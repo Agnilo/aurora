@@ -1,0 +1,362 @@
+.aurora-rail-link:hover,
+.aurora-rail-toggle:hover,
+.dashboard-ui-side-links a:hover,
+.dashboard-ui-sidebar-bottom a:hover,
+.aurora-app .app-nav a:hover,
+.aurora-app .app-nav a:is(:hover, [aria-current]):not([aria-current]),
+.aurora-app .app-user-menu .dropdown-item:is(:hover, :focus),
+.dashboard-ui-calendar-navigation a:hover,
+.dashboard-day-trigger:is(:hover, :focus-visible),
+.dashboard-home .dh-filters a:hover,
+.dashboard-home .dh-goal:hover,
+.dashboard-home .dh-area:hover {
+    background: var(--color-accent-hover);
+}
+
+.aurora-rail-link.is-active,
+.aurora-rail-link[aria-current="page"],
+.dashboard-ui-side-links a.is-current,
+.aurora-app .app-nav a[aria-current],
+.dashboard-home .dh-filters a[aria-current],
+.dashboard-ui-task-tabs {
+    background: var(--color-accent-soft);
+}
+
+.aurora-rail-link.is-active::before,
+.dashboard-daily-meter>span {
+    background: var(--color-accent);
+}
+
+.dashboard-ui-task-tabs a:hover:not([aria-current]) {
+    background: var(--color-accent-hover);
+}
+
+.dashboard-ui-content-grid .dashboard-focus-card :is(.dashboard-focus-task, .dashboard-focus-goal):is(:hover, :focus-within) {
+    background: var(--color-accent-hover);
+}
+
+.dashboard-ui-content-grid .dashboard-focus-card .dashboard-focus-task.is-completed:is(:hover, :focus-within) {
+    background: transparent;
+}
+
+.dashboard-home .dh-check[aria-pressed="true"] {
+    background: var(--activity-done-check, var(--color-text-muted));
+    border-color: var(--activity-done-check, var(--color-text-muted));
+}
+
+.dashboard-home .dh-check:hover {
+    border-color: var(--color-accent-strong);
+    box-shadow: none;
+}
+
+.dashboard-home .dh-check[aria-pressed="true"]:hover {
+    border-color: var(--activity-done-check-hover, var(--color-ink-hover));
+    background: var(--activity-done-check-hover, var(--color-ink-hover));
+}
+
+.dashboard-ui-calendar-markers i.is-completed,
+.dashboard-ui-calendar-legend i.is-completed {
+    background: var(--activity-done-check, var(--color-text-muted));
+}
+
+.dashboard-home .dh-icon-badge {
+    background: color-mix(in srgb, var(--area-accent, var(--color-accent)) 16%, transparent);
+}
+
+.aurora-app .app-avatar-initial {
+    background: var(--color-accent-tint);
+}
+
+.goals-page .gp-statuses a:hover,
+.pl-tabs a:hover,
+.pl-filters a:hover,
+.pl-secondary:hover,
+.pl-task-actions .pl-secondary:hover,
+.pl-task-preview-actions .pl-secondary:hover,
+.aurora-app .pagination .page-link:hover,
+.pl-pager a.pl-pager-arrow:hover,
+.profile-page .pr-button-secondary:hover,
+.profile-page .pr-avatar-edit:hover {
+    background: var(--color-accent-hover);
+}
+
+.goals-page .gp-statuses a[aria-current],
+.pl-tabs a[aria-current],
+.pl-filters a[aria-current],
+.profile-page .pr-tab.is-active {
+    background: var(--color-accent-soft);
+}
+
+.goals-page .accordion-button:not(.collapsed) {
+    background: var(--color-accent-hover);
+}
+
+.goals-page .accordion-button .bg-warning {
+    background: var(--color-accent-soft) !important;
+}
+
+.goals-page .milestone-item {
+    border-color: var(--color-accent-border) !important;
+}
+
+.goals-page .btn-outline-warning:hover,
+.goal-form .gf-remove:hover {
+    background: var(--color-accent-hover);
+}
+
+.goals-page .task-done-toggle {
+    accent-color: var(--activity-done-check, var(--color-text-muted));
+}
+
+.goal-form .gf-field :is(input, select, textarea):focus {
+    border-color: var(--color-accent-strong);
+}
+
+.goal-form .gf-check input,
+.pref-option input,
+.pref-profile-toggle input,
+.pref-scale-option input {
+    accent-color: var(--color-accent-text);
+}
+
+.goal-form :focus-visible,
+.aurora-app .pagination .page-link:focus-visible,
+.leaderboard-page :focus-visible,
+.pref-page :focus-visible,
+.pref-onboarding-body :focus-visible,
+.onb-choice:has(input:focus-visible),
+.onb-scale label:has(input:focus-visible),
+.motivation-actions :focus-visible,
+.motivation-overlay .motivation-later button:focus-visible,
+.pl-page :focus-visible,
+.pl-dialog :focus-visible,
+.pl-preset input:focus-visible+span,
+.pl-editor .pl-days input:focus-visible+span,
+.pl-pager :focus-visible {
+    outline-color: var(--color-focus);
+}
+
+.pl-choices>a:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-border);
+}
+
+.pl-preset input:checked+span {
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent-strong);
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-accent-strong);
+}
+
+.pl-editor .pl-days input:checked+span {
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent-strong);
+    color: var(--color-ink);
+}
+
+.pl-days input {
+    accent-color: var(--color-accent-text);
+}
+
+.aurora-app .pagination .page-item.active .page-link {
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent-strong);
+    color: var(--color-ink);
+}
+
+.leaderboard-page .lb-table tbody tr:hover {
+    background: var(--color-accent-hover);
+}
+
+.leaderboard-page .lb-table tbody tr.lb-current {
+    background: var(--color-accent-soft);
+    box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+.leaderboard-page .lb-rank-leading {
+    background: var(--color-accent-tint);
+    color: var(--color-accent-text);
+}
+
+.leaderboard-page .lb-avatar {
+    background: var(--color-accent-tint);
+    color: var(--color-accent-text);
+}
+
+.profile-page .pr-avatar,
+.placeholder-avatar {
+    background: var(--color-accent-tint);
+    color: var(--color-accent-text);
+}
+
+.public-profile-page .pp-progress-track span {
+    background: var(--color-accent);
+}
+
+.pl-task-preview-summary:hover .pl-task-preview-title,
+.aurora-rich-content a,
+.mascot-back:hover,
+.admin-body .btn-link:hover {
+    color: var(--color-accent-text);
+}
+
+.pl-task-preview.is-done .pl-task-preview-summary:hover .pl-task-preview-title {
+    color: var(--activity-done-text, var(--color-text-muted));
+}
+
+.pref-option:has(input:checked),
+.pref-scale-option:has(input:checked) {
+    border-color: var(--color-accent-strong);
+    background: var(--color-accent-soft);
+}
+
+.pref-scale-option:hover {
+    background: var(--color-accent-hover);
+}
+
+.pref-scale-option:active,
+.pref-scale-option:has(input:checked):hover {
+    background: var(--color-accent-soft);
+}
+
+.pref-result.is-dominant {
+    border-left-color: var(--color-accent);
+    background: var(--color-accent-soft);
+}
+
+.pref-dot.is-current {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    box-shadow: 0 0 0 5px var(--color-accent-halo);
+}
+
+.pref-auto-track>span {
+    background: var(--color-accent);
+}
+
+.onb-dots li {
+    border-color: var(--color-accent-border);
+}
+
+.onb-dots .is-complete {
+    background: var(--color-accent-tint);
+    border-color: var(--color-accent-tint);
+}
+
+.onb-dots .is-current {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    outline-color: var(--color-accent-strong);
+}
+
+.onb-pink,
+.onb-colored-dots i {
+    background: var(--color-accent-tint);
+}
+
+.onb-scale label:has(input:checked) {
+    background: var(--color-accent);
+    color: var(--color-accent-on);
+}
+
+.onb-next {
+    box-shadow: 3px 3px 0 var(--color-accent);
+}
+
+.motivation-primary {
+    box-shadow: 3px 4px 0 var(--color-accent);
+}
+
+.aurora-date-popover .aurora-date-row.is-week:has(.aurora-date-day:not(:disabled):hover),
+.aurora-date-popover .aurora-date-day:not(:disabled):hover,
+.aurora-date-popover .aurora-date-row.is-selected-week .aurora-date-day:not(:disabled):hover {
+    background: var(--color-accent-hover);
+}
+
+.aurora-date-popover .aurora-date-day.is-selected:not(:disabled),
+.aurora-date-popover .aurora-date-row.is-selected-week .aurora-date-day.is-selected:not(:disabled) {
+    background: var(--color-accent);
+    color: var(--color-accent-on);
+}
+
+.aurora-rte .aurora-rte-button:hover,
+.mascot-choice:hover .mascot-choice-content,
+.mascot-editor-group:hover,
+.mascot-category[data-mascot-inactive="true"] .mascot-choice:hover .mascot-choice-content {
+    background: var(--color-accent-hover);
+}
+
+.aurora-rte .aurora-rte-button[aria-pressed="true"],
+.aurora-rte .aurora-rte-button[aria-expanded="true"],
+.mascot-choice input:checked+.mascot-choice-content,
+.mascot-editor-group[aria-pressed="true"],
+.mascot-category-toggle[aria-expanded="true"] {
+    background: var(--color-accent-soft);
+}
+
+.admin-body {
+    --admin-hover: var(--color-accent-hover);
+}
+
+.admin-body :is(.sidebar-link, .sidebar-sublink):hover,
+.admin-body button.sidebar-link.sidebar-toggle:hover,
+.admin-body .admin-lang-switch a:hover,
+.admin-body .admin-user-btn:hover,
+.admin-body .dropdown-item:is(:hover, :focus),
+.admin-body :is(.btn-outline-secondary, .btn-outline-primary, .btn-light, .btn-secondary):is(:hover, :focus, :active),
+.admin-body .admin-tab:hover,
+.admin-body .tp-pagination .tp-control>a.tp-arrow:hover,
+.admin-body .list-group-item-action:hover,
+.admin-body a.admin-card:hover,
+.admin-body .admin-container table.table.table-hover tbody tr:hover>td,
+.admin-body .admin-container .btn-outline-warning:hover,
+.admin-body .admin-container table.table .btn-link:hover {
+    background: var(--color-accent-hover);
+}
+
+.admin-body :is(.sidebar-link, .sidebar-sublink).active,
+.admin-body button.sidebar-link.sidebar-toggle.active,
+.admin-body .admin-tab.is-active,
+.admin-body .admin-tab[aria-current="page"],
+.admin-body .nav-pills .nav-link.active,
+.admin-body .admin-user-btn[aria-expanded="true"] {
+    background: var(--color-accent-soft);
+}
+
+.admin-body .sidebar-link.active::before,
+.admin-body .sidebar-sublink.active::before {
+    background: var(--color-accent);
+}
+
+.admin-body .pagination .page-item.active .page-link {
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent-strong);
+    color: var(--color-ink);
+}
+
+.dashboard-ui-error,
+.mascot-error,
+.admin-body .alert-danger,
+.admin-body .btn-outline-danger:hover {
+    background: var(--color-danger-surface);
+}
+
+.aurora-flag--is_important:has(input:checked) {
+    background: var(--color-danger-surface);
+    border-color: var(--color-danger-border);
+    color: var(--color-danger);
+}
+
+.dashboard-ui-win-icon--pink {
+    background: var(--color-palette-pink);
+}
+
+.goal-review .gr-action:hover,
+.profile-page .pr-public-link:hover,
+.profile-page .pr-tab:hover:not(.is-active),
+.dashboard-ui-companion .dashboard-ui-companion-counters .dashboard-ui-badge-count:hover,
+.admin-body .admin-game__table tbody tr:hover td,
+.admin-body .admin-game__badge:hover,
+.admin-body .admin-container .admin-coin-rewards .admin-game__table tbody tr:hover td {
+    background: var(--color-accent-hover);
+}

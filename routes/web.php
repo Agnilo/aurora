@@ -78,6 +78,10 @@ Route::group([
         ->middleware('auth')
         ->name('leaderboard.index');
 
+    Route::post('/leaderboard/participation', [LeaderboardController::class, 'participation'])
+        ->middleware('auth')
+        ->name('leaderboard.participation');
+
     Route::get('/public/{user}', [PublicProfileController::class, 'show'])
         ->middleware('auth')
         ->name('public.show');
@@ -134,4 +138,3 @@ Route::group([
 
     require __DIR__ . '/auth.php';
 });
-

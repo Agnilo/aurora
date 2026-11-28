@@ -1,6 +1,22 @@
+import '../css/frontend/layout/portal-brand.css';
+
+function initDashboardBrand(doc) {
+    const topbar = doc.querySelector('.dashboard-ui-topbar');
+    const brand = doc.querySelector('.app-header .app-logo');
+    if (!topbar || !brand || topbar.querySelector('.dashboard-ui-topbar-brand')) return;
+
+    const dashboardBrand = brand.cloneNode(true);
+    dashboardBrand.classList.remove('app-logo');
+    dashboardBrand.classList.add('dashboard-ui-topbar-brand');
+    dashboardBrand.removeAttribute('id');
+    topbar.prepend(dashboardBrand);
+}
+
 export function initPortalSidebar(doc = document) {
     const toggle = doc.querySelector('[data-rail-toggle]');
-    if (!toggle || toggle.dataset.ready === 'true') return;
+    if (!toggle) return;
+    initDashboardBrand(doc);
+    if (toggle.dataset.ready === 'true') return;
     toggle.dataset.ready = 'true';
     const root = doc.documentElement;
 
@@ -19,7 +35,7 @@ export function initPortalSidebar(doc = document) {
         syncToggle();
         try {
             doc.defaultView.localStorage.setItem('aurora.sidebar', root.dataset.auroraSidebar);
-        } catch {}
+        } catch { }
     });
 }
 

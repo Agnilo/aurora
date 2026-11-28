@@ -17,28 +17,47 @@
     --color-text-nav: var(--color-text-main);
     --color-text-nav-muted: var(--color-text-muted);
 
-    --color-pink: #f5c6cd;
+    --color-accent: #ab9480;
+    --color-accent-soft: #ede5dc;
+    --color-accent-hover: #f3eee8;
+    --color-accent-strong: #917b69;
+    --color-accent-text: #725b49;
+    --color-accent-tint: color-mix(in srgb, var(--color-accent) 35%, var(--color-accent-soft));
+    --color-accent-halo: color-mix(in srgb, var(--color-accent) 24%, transparent);
+    --color-accent-border: color-mix(in srgb, var(--color-accent) 45%, var(--color-accent-soft));
+    --color-accent-on: var(--color-ink);
+
+    --color-palette-pink: #f5c6cd;
+    --color-palette-pink-soft: #fae8eb;
+    --color-palette-pink-deep: #ba7588;
+    --color-palette-pink-text: #875969;
+    --color-palette-pink-shadow: #e9b1be;
+    --color-palette-blue-text: #426482;
+    --color-palette-mint-text: #386e58;
+    --color-pink: var(--color-accent-tint);
+    --color-pink-deep: var(--color-accent);
+    --color-pink-soft: var(--color-accent-soft);
     --color-blue: #cfe3f5;
     --color-mint: #cceada;
     --color-yellow: #ffdb86;
     --color-lavender: #e9dff2;
     --color-peach: #f7d9c6;
-    --color-pink-deep: #ba7588;
-    --color-pink-soft: #fae8eb;
     --color-blue-soft: #e9f3fc;
     --color-mint-soft: #e8f5ee;
 
     --color-primary: var(--color-ink);
     --color-primary-hover: var(--color-ink-hover);
-    --color-primary-soft: var(--color-pink);
+    --color-primary-soft: var(--color-accent-soft);
     --color-primary-text: var(--color-ink-inverse);
-    --color-focus: #6953a4;
-    --color-focus-halo: rgba(105, 83, 164, .16);
-    --color-positive: #518d6d;
-    --color-danger: #a43f56;
+    --color-focus: var(--color-accent-text);
+    --color-focus-halo: var(--color-accent-halo);
+    --color-positive: #38673a;
+    --color-danger: #9f3449;
+    --color-danger-surface: #fae8eb;
+    --color-danger-border: #ba7588;
     --color-warning: #926017;
     --color-progress-track: #eae5e3;
-    --color-progress-fill: var(--color-pink-deep);
+    --color-progress-fill: var(--color-accent);
 
     --color-border: var(--color-ink);
     --color-border-soft: #ddd5d1;
@@ -81,7 +100,7 @@
     --shadow-soft: 0 6px 22px rgba(40, 34, 44, .055);
     --shadow-medium: 0 12px 32px rgba(40, 34, 44, .085);
     --shadow-card: 0 8px 28px rgba(40, 34, 44, .06);
-    --shadow-retro: 3px 4px 0 var(--color-pink-deep);
+    --shadow-retro: 3px 4px 0 var(--color-accent);
     --shadow-retro-subtle: 2px 3px 0 var(--color-ink);
     --transition-fast: 160ms ease;
     --transition-normal: 220ms ease;
@@ -90,34 +109,39 @@
     --color-bg-soft-3: var(--color-blue-soft);
     --color-bg-soft-4: var(--color-bg-card);
     --color-bg-soft-5: var(--color-bg-elevated);
-    --color-bg-soft-6: var(--color-pink-soft);
+    --color-bg-soft-6: var(--color-accent-soft);
     --color-bg-soft-7: var(--color-bg-card);
     --color-progress-bg: var(--color-progress-track);
-    --color-hero-grad-start: var(--color-pink-soft);
+    --color-hero-grad-start: var(--color-accent-soft);
     --color-hero-grad-end: var(--color-blue-soft);
     --color-hero-shadow: rgba(40, 34, 44, .08);
-    --color-xp-grad-start: var(--color-pink-deep);
-    --color-xp-grad-end: var(--color-pink);
+    --color-xp-grad-start: var(--color-accent);
+    --color-xp-grad-end: var(--color-accent-tint);
     --color-skeleton-1: #e7e2df;
     --color-skeleton-2: #f3efec;
-    --color-avatar-placeholder: var(--color-pink);
+    --color-avatar-placeholder: var(--color-accent-tint);
     --color-text-dark-muted: var(--color-text-main);
     --color-text-grey: var(--color-text-muted);
+    --color-positive-text: #79b99a;
+    --color-danger-text: #d98a9c;
 
     --app-ink: var(--color-ink);
     --app-muted: var(--color-text-muted);
-    --app-rose: var(--color-pink-deep);
-    --app-rose-deep: var(--color-pink-deep);
+    --app-rose: var(--color-accent);
+    --app-rose-deep: var(--color-accent);
     --app-rule: var(--color-rule-soft);
 
     --welcome-ink: var(--color-ink);
     --welcome-muted: var(--color-text-muted);
     --welcome-rule: var(--color-rule);
     --welcome-background: var(--color-bg-page);
-    --welcome-pink: var(--color-pink);
+    --welcome-pink: var(--color-palette-pink);
     --welcome-blue: var(--color-blue);
     --welcome-mint: var(--color-mint);
     --welcome-yellow: var(--color-yellow);
+    --welcome-goals-accent: #d98a9c;
+    --welcome-habits-accent: #80add4;
+    --welcome-progress-accent: #79b99a;
 
     --color-dot: rgba(70, 65, 75, 0.35);
     --dot-size: 0.7px;
@@ -134,4 +158,44 @@ body {
             var(--color-dot) var(--dot-size),
             transparent 0.9px);
     background-size: var(--dot-spacing) var(--dot-spacing);
+}
+
+.welcome-page {
+    --color-pink: var(--color-palette-pink);
+    --color-pink-soft: var(--color-palette-pink-soft);
+    --color-pink-deep: var(--color-palette-pink-deep);
+    --welcome-pink: var(--color-palette-pink);
+}
+
+.welcome-page .welcome-hero::before {
+    background: radial-gradient(ellipse, color-mix(in srgb, var(--color-palette-pink) 24%, transparent), transparent 70%);
+}
+
+.welcome-page .welcome-eyebrow {
+    border-color: var(--color-palette-pink-soft);
+}
+
+.welcome-page .welcome-eyebrow-dot {
+    background: var(--color-palette-pink-deep);
+}
+
+.welcome-page .welcome-button-primary {
+    box-shadow: 3px 4px 0 var(--color-palette-pink-shadow);
+}
+
+.welcome-page .welcome-button-primary:hover {
+    box-shadow: 1px 2px 0 var(--color-palette-pink-shadow);
+}
+
+:root .welcome-page :is(a, button):focus-visible {
+    outline-color: var(--color-palette-pink-text);
+}
+
+.auth-page .auth-languages a:hover,
+.auth-page .auth-text-button:hover {
+    background: var(--color-accent-hover);
+}
+
+.auth-page .auth-languages a[aria-current="page"] {
+    background: var(--color-accent-soft);
 }

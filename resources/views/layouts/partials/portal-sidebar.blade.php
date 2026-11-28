@@ -44,10 +44,10 @@
             </a>
             <a class="aurora-rail-link {{ $railLeaderboard ? 'is-active' : '' }}"
                 href="{{ route('leaderboard.index', ['locale' => $railLocale]) }}"
-                aria-label="{{ t('app_shell.leaderboard') }}" title="{{ t('app_shell.leaderboard') }}"
-                @if($railLeaderboard) aria-current="page" @endif>
+                aria-label="{{ t('community.title') }}" title="{{ t('community.title') }}" @if($railLeaderboard)
+                aria-current="page" @endif>
                 <x-lucide-users class="aurora-icon" width="21" height="21" aria-hidden="true" focusable="false" />
-                <span class="aurora-rail-label">{{ t('app_shell.leaderboard') }}</span>
+                <span class="aurora-rail-label">{{ t('community.title') }}</span>
             </a>
             <a class="aurora-rail-link {{ $railBadges ? 'is-active' : '' }}"
                 href="{{ route('profile.badges', ['locale' => $railLocale]) }}"
