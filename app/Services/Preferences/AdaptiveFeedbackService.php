@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Services\Preferences;
+
+use App\Models\Preferences\UserPreference;
+use App\Models\User;
+use InvalidArgumentException;
+
+class AdaptiveFeedbackService
+{
+    public function __construct(private readonly MotivationProfileService $profiles)
+    {
+    }
+
+    public function completion(User $user, string $activity, array $reward, bool $goalCompleted = false, bool $milestoneCompleted = false): array
+    {
+        $level = $this->profiles->gamificationLevel($user);
+        $types = $level === UserPreference::GAMIFICATION_PROMINENT
+            ? AdaptiveGamificationService::focusTypes(
+                $this->profiles->scores($user),
+                $level,
+                $user->preferences?->player_type_override
+            )
+            : [];
+
+        return self::compose(
+            $activity,
+            $reward,
+            $types,
+            $goalCompleted,
+            $milestoneCompleted,
+            static fn(string $key, array $replace, string $fallback): string => t($key, $replace, $fallback),
+            true
+        );
+    }
+
+    public static function compose(string $activity, array $reward, array $types, bool $goalCompleted, bool $milestoneCompleted, callable $translate, bool $structured = false): array
+    {
+        if (!in_array($activity, ['task', 'habit'], true)) {
+            throw new InvalidArgumentException('Unsupported completion activity.');
+        }
+
+        $reward = ['xp' => (int) ($reward['xp'] ?? 0), 'coins' => (int) ($reward['coins'] ?? 0)];
+        $baseKey = $activity === 'task' ? 'gamification.task_done' : 'gamification.habit_done';
+        $parts = [$translate($baseKey, $reward, $baseKey)];
+
+        if ($activity === 'task' && $goalCompleted) {
+            $parts[] = $translate('adaptive_feedback.goal_completed', [], '');
+        }
+        if ($activity === 'task' && $milestoneCompleted) {
+            $parts[] = $translate('adaptive_feedback.milestone_completed', [], '');
+        }
+
+        $allowed = ['philanthropist', 'socializer', 'free_spirit', 'achiever', 'player', 'disruptor'];
+        $types = array_values(array_intersect($allowed, $types));
+        if (count($types) <= 2) {
+            foreach ($types as $type) {
+                $parts[] = $translate('adaptive_feedback.' . $type, [], '');
+            }
+        }
+
+        $parts = array_values(array_unique(array_filter(array_map('trim', $parts))));
+        $main = implode(' ', $parts);
+        $messages = [
+            $structured ? [
+                'kind' => 'activity',
+                'message' => $main,
+                'title' => $parts[0] ?? $main,
+                'detail' => implode(' ', array_slice($parts, 1)),
+            ] : $main
+        ];
+        if ($reward['xp'] > 0) {
+            $xpNotice = trim($translate('gamification.xp_earned', ['xp' => $reward['xp']], ''));
+            if ($xpNotice !== '') {
+                $messages[] = $structured ? self::rewardNotice('xp', $reward['xp'], $xpNotice, $translate) : $xpNotice;
+            }
+        }
+        if ($reward['coins'] > 0) {
+            $coinNotice = trim($translate('gamification.coins_earned', ['coins' => $reward['coins']], ''));
+            if ($coinNotice !== '') {
+                $messages[] = $structured ? self::rewardNotice('coins', $reward['coins'], $coinNotice, $translate) : $coinNotice;
+            }
+        }
+
+        return $messages;
+    }
+
+    private static function rewardNotice(string $kind, int $amount, string $message, callable $translate): array
+    {
+        $title = trim($translate('gamification.toast_' . $kind . '_title', [], ''));
+        return [
+            'kind' => $kind,
+            'message' => $message,
+            'title' => $title !== '' ? $title : $message,
+            'detail' => $title !== '' ? $translate('gamification.toast_' . $kind . '_detail', [], '') : '',
+            'amount' => $title !== '' ? '+' . $amount . ($kind === 'xp' ? ' XP' : '') : '',
+        ];
+    }
+}

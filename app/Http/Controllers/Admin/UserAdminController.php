@@ -76,6 +76,7 @@ class UserAdminController extends Controller
     {
         $data = $request->validate([
             'answers' => ['required', 'array', 'max:100'],
+            'player_type_override' => ['sometimes', 'required', 'string', Rule::in(array_merge(['survey'], UserAssessment::PLAYER_TYPES))],
             'gamification_level' => ['required', Rule::in(['survey', 'hidden', 'subtle', 'prominent'])],
             'xp_mode' => ['required', Rule::in(['survey', 'manual', 'system'])],
             'show_streak' => ['required', Rule::in(['survey', 'show', 'hide'])],
@@ -117,6 +118,9 @@ class UserAdminController extends Controller
                 $taskXp->rememberManualPoints($user);
             }
 
+            if (array_key_exists('player_type_override', $data)) {
+                $preferences->player_type_override = $data['player_type_override'] === 'survey' ? null : $data['player_type_override'];
+            }
             $preferences->gamification_level = $data['gamification_level'] === 'survey' ? null : $data['gamification_level'];
             $preferences->xp_mode = $nextChoice;
             $preferences->show_streak = match ($data['show_streak']) {
@@ -134,6 +138,7 @@ class UserAdminController extends Controller
                 || $preferences->xp_mode !== null
                 || $preferences->show_streak !== null
                 || $preferences->priority_category_ids !== null
+                || $preferences->player_type_override !== null
                 ? now() : null;
             $preferences->save();
             app(OnboardingAssessmentService::class)->reviseActive($user, (int) $latest->id, $data['answers']);

@@ -6,6 +6,7 @@ use App\Http\Controllers\Concerns\ResolvesActivityAssignment;
 use App\Models\{Habit, Task, Category, TaskPriority};
 use App\Models\Preferences\UserPreference;
 use App\Services\{TaskXpService, HabitService, GamificationService, PointsService};
+use App\Services\Preferences\AdaptiveFeedbackService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -125,10 +126,8 @@ class HabitController extends Controller
         $this->authorizeHabit($request, $habit);
         $request->validate(['completed' => 'required|boolean']);
         $reward = app(HabitService::class)->complete($habit, $request->boolean('completed'));
-        return back()->with('completion_notice', $reward === null ? null : t(
-            $reward['coins'] > 0 ? 'gamification.habit_done_reward' : 'gamification.habit_done',
-            $reward
-        ));
+        return back()->with('completion_notice', $reward === null ? null : app(AdaptiveFeedbackService::class)
+            ->completion($request->user(), 'habit', $reward));
     }
 
     public function archive(Request $request, string $locale, Habit $habit)

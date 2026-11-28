@@ -30,18 +30,17 @@
 
 <section class="card mt-4" aria-labelledby="admin-preferences-title">
     <div class="card-body">
-        <h2 id="admin-preferences-title" class="h4">{{ t('admin_user_preferences.title') }}</h2>
-        <p class="text-muted">{{ t('admin_user_preferences.hint') }}</p>
-
-
         <form method="POST"
             action="{{ route('admin.users.preferences.update', ['locale' => app()->getLocale(), 'user' => $user->id]) }}">
             @csrf
             @method('PUT')
 
-            <div class="row g-3">
-
-                <div class="col-md-6">
+            <div class="row g-3 align-items-start mb-3">
+                <div class="col-12 col-md-7">
+                    <h2 id="admin-preferences-title" class="h4">{{ t('admin_user_preferences.title') }}</h2>
+                    <p class="text-muted mb-0">{{ t('admin_user_preferences.hint') }}</p>
+                </div>
+                <div class="col-12 col-md-5">
                     <label for="admin-active-assessment"
                         class="form-label">{{ t('admin_user_preferences.active_assessment') }}</label>
                     <select id="admin-active-assessment" name="active_assessment_id" class="form-select">
@@ -54,11 +53,51 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-md-6">
+            </div>
+
+            @if($activeAssessment)
+                @include('preferences.partials.profile-summary', ['profileAssessment' => $activeAssessment, 'profileIsAdmin' => true])
+            @endif
+
+            @if($activeAssessment)
+                @php
+                    $playerTypes = \App\Models\Preferences\UserAssessment::PLAYER_TYPES;
+                    $surveyTypes = array_values(array_intersect($playerTypes, $activeAssessment->dominant_player_types ?? []));
+                    $surveyTypeNames = array_map(fn($type) => t('preferences.profile_summary.type.' . $type), $surveyTypes);
+                    $savedOverride = $user->preferences?->player_type_override;
+                    $typeChoice = old('player_type_override', in_array($savedOverride, $playerTypes, true) ? $savedOverride : 'survey');
+                @endphp
+                <div class="row g-3 mt-1">
+                    <div class="col-12 col-md-6">
+                        <label for="admin-player-type-override"
+                            class="form-label">{{ t('admin_user_preferences.player_type_override') }}</label>
+                        <select id="admin-player-type-override" name="player_type_override"
+                            class="form-select @error('player_type_override') is-invalid @enderror" @disabled(!$editable)
+                            required aria-describedby="admin-player-type-hint">
+                            <option value="survey" @selected($typeChoice === 'survey')>
+                                {{ t('admin_user_preferences.player_type_survey') }}{{ $surveyTypeNames ? ' (' . implode(', ', $surveyTypeNames) . ')' : '' }}
+                            </option>
+                            @foreach($playerTypes as $type)
+                                <option value="{{ $type }}" @selected($typeChoice === $type)>
+                                    {{ t('preferences.profile_summary.type.' . $type) }}</option>
+                            @endforeach
+                        </select>
+                        @error('player_type_override')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                </div>
+            @endif
+
+            <div class="mt-4 border-top pt-3">
+                <h3 class="h6">{{ t('admin_user_preferences.gamification_settings') }}</h3>
+            </div>
+            <div class="row g-3 mt-1">
+                <div class="col-md-6 d-flex flex-column">
                     <label for="admin-gamification-level"
                         class="form-label">{{ t('admin_user_preferences.gamification_level') }}</label>
                     <select id="admin-gamification-level" name="gamification_level" @disabled(!$editable)
-                        class="form-select" required>
+                        class="form-select mt-auto" required>
                         @foreach(['survey', 'hidden', 'subtle', 'prominent'] as $value)
                             <option @if($value === 'survey') data-survey-field="gamification"
                             data-survey-base="{{ t('admin_user_preferences.gamification.survey') }}" @endif
@@ -69,9 +108,10 @@
                     </select>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-md-6 d-flex flex-column">
                     <label for="admin-xp-mode" class="form-label">{{ t('admin_user_preferences.xp_mode') }}</label>
-                    <select id="admin-xp-mode" name="xp_mode" @disabled(!$editable) class="form-select" required>
+                    <select id="admin-xp-mode" name="xp_mode" @disabled(!$editable) class="form-select mt-auto"
+                        required>
                         @foreach(['survey', 'manual', 'system'] as $value)
                             <option @if($value === 'survey') data-survey-field="xp"
                             data-survey-base="{{ t('admin_user_preferences.xp.survey') }}" @endif value="{{ $value }}"
@@ -82,13 +122,13 @@
                     </select>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-md-6 d-flex flex-column">
                     <label for="admin-show-streak"
                         class="form-label">{{ t('admin_user_preferences.show_streak') }}</label>
                     @php
                         $streakChoice = $preference?->show_streak === null ? 'survey' : ($preference->show_streak ? 'show' : 'hide');
                     @endphp
-                    <select id="admin-show-streak" name="show_streak" @disabled(!$editable) class="form-select"
+                    <select id="admin-show-streak" name="show_streak" @disabled(!$editable) class="form-select mt-auto"
                         required>
                         @foreach(['survey', 'show', 'hide'] as $value)
                             <option @if($value === 'survey') data-survey-field="streak"
@@ -99,21 +139,20 @@
                         @endforeach
                     </select>
                 </div>
-            </div>
-
-            <div class="mt-4 col-md-6">
-                <label for="admin-priority-mode"
-                    class="form-label">{{ t('admin_user_preferences.priority_categories') }}</label>
-                <select id="admin-priority-mode" name="priority_mode" @disabled(!$editable) class="form-select"
-                    aria-controls="admin-priority-areas">
-                    @foreach(['survey', 'none', 'custom'] as $mode)
-                        <option value="{{ $mode }}" @selected($priorityMode === $mode)
-                            @if($mode === 'survey') data-survey-field="priority"
+                <div class="col-md-6 d-flex flex-column">
+                    <label for="admin-priority-mode"
+                        class="form-label">{{ t('admin_user_preferences.priority_categories') }}</label>
+                    <select id="admin-priority-mode" name="priority_mode" @disabled(!$editable) class="form-select"
+                        aria-controls="admin-priority-areas">
+                        @foreach(['survey', 'none', 'custom'] as $mode)
+                            <option value="{{ $mode }}" @selected($priorityMode === $mode)
+                             @if($mode === 'survey') data-survey-field="priority"
                             data-survey-base="{{ t('admin_user_preferences.priority.survey') }}" @endif>
-                            {{ t('admin_user_preferences.priority.' . $mode) }}{{ $mode === 'survey' && !empty($selectedSurvey['priority']) ? ' (' . $selectedSurvey['priority'] . ')' : '' }}
-                        </option>
-                    @endforeach
-                </select>
+                                {{ t('admin_user_preferences.priority.' . $mode) }}{{ $mode === 'survey' && !empty($selectedSurvey['priority']) ? ' (' . $selectedSurvey['priority'] . ')' : '' }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
             </div>
             <fieldset id="admin-priority-areas" class="mt-3" @if($priorityMode !== 'custom') hidden disabled @endif>
                 <legend class="visually-hidden">{{ t('admin_user_preferences.priority_categories') }}</legend>
@@ -135,32 +174,26 @@
                         $savedAnswers = $activeAssessment->answers->keyBy('assessmentQuestion.code');
                         $submitted = (string) old('active_assessment_id') === (string) $activeAssessment->id;
                     @endphp
-                    @foreach($assessmentQuestions as $question)
-                        @php
-                            $code = $question->code;
-                            $value = $submitted ? old('answers.' . $code) : $savedAnswers->get($code)?->value;
-                        @endphp
-                        <div class="mb-3">
-                            <label class="form-label" for="answer-{{ $code }}">{{ $question->translated_text }}</label>
-                            <select class="form-select" id="answer-{{ $code }}" name="answers[{{ $code }}]"
-                                @disabled(!$editable) required>
-                                <option value=""></option>
-                                @foreach($question->translated_options as $option)
-                                    <option value="{{ $option['value'] }}" @selected((string) $value === (string) $option['value'])>
-                                        {{ $option['label'] }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                    @endforeach
-                    <dl class="row">
-                        @foreach($activeAssessment->profile_scores ?? [] as $type => $score)
-                            <dt class="col-sm-4">{{ t('preferences.admin.dimensions.' . $type) }}</dt>
-                            <dd class="col-sm-8">{{ $score }} / 14</dd>
+                    <div class="row g-3 align-items-stretch mt-1">
+                        @foreach($assessmentQuestions as $question)
+                            @php
+                                $code = $question->code;
+                                $value = $submitted ? old('answers.' . $code) : $savedAnswers->get($code)?->value;
+                            @endphp
+                            <div class="col-12 col-md-6 d-flex flex-column">
+                                <label class="form-label" for="answer-{{ $code }}">{{ $question->translated_text }}</label>
+                                <select class="form-select mt-auto" id="answer-{{ $code }}" name="answers[{{ $code }}]"
+                                    @disabled(!$editable) required>
+                                    <option value=""></option>
+                                    @foreach($question->translated_options as $option)
+                                        <option value="{{ $option['value'] }}" @selected((string) $value === (string) $option['value'])>
+                                            {{ $option['label'] }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
                         @endforeach
-                    </dl>
-
-
+                    </div>
                 @else
                     <p class="text-muted">{{ t('admin_user_preferences.no_assessment') }}</p>
                 @endif

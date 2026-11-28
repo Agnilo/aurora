@@ -209,8 +209,10 @@
                                 {{ $dailyHabitTotal }}</strong></div>
                         <div class="aurora-reward dashboard-daily-xp">
                             <span>{{ t('dashboard.ui.daily_xp') }}</span><strong>{{ $dailyXp > 0 ? '+' : '' }}{{ $dailyXp }}
-                                XP</strong></div>
+                                XP</strong>
+                        </div>
                     </div>
+                    @include('dashboard.adaptive-focus')
                 </section>
                 <section id="dashboard-ui-tasks"
                     class="dashboard-ui-card dashboard-ui-panel dashboard-ui-tasks dashboard-focus-card"
@@ -235,7 +237,8 @@
                             @include('dashboard.focus-task-row')
                         @empty
                             <p class="dashboard-ui-empty">
-                                {{ t($filter === 'completed' ? 'dashboard.ui.no_completed' : 'dashboard.ui.no_tasks') }}</p>
+                                {{ t($filter === 'completed' ? 'dashboard.ui.no_completed' : 'dashboard.ui.no_tasks') }}
+                            </p>
                         @endforelse
                     </div>
                 </section>
@@ -286,7 +289,8 @@
                     </div>
                 </section>
                 <p class="dashboard-ui-empty dashboard-focus-search-empty" data-dashboard-ui-search-empty hidden>
-                    {{ t('dashboard.ui.search_empty') }}</p>
+                    {{ t('dashboard.ui.search_empty') }}
+                </p>
                 <section id="dashboard-ui-weekly" class="dashboard-ui-card dashboard-ui-panel dashboard-ui-weekly"
                     aria-labelledby="dashboard-ui-week-heading">
                     <div class="dashboard-ui-panel-header">

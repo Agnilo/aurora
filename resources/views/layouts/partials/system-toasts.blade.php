@@ -29,7 +29,9 @@
     if (session('mascot_saved')) {
         $addSystemToast('success', t('mascot.saved'), 5000);
     }
-    $addSystemToast('completion', session('completion_notice'), 5000);
+    $completionNotices = session('completion_notice');
+    $completionNotices = is_array($completionNotices) && array_key_exists('kind', $completionNotices)
+        ? [$completionNotices] : (array) $completionNotices;
 
     $validationMessages = [];
     foreach (($errors ?? new \Illuminate\Support\ViewErrorBag())->getBags() as $bag) {
@@ -38,7 +40,8 @@
     $addSystemToast('error', $validationMessages, 0);
 @endphp
 <div id="aurora-system-toasts" class="aurora-system-toasts" role="region" aria-label="{{ t('system.toast_region') }}"
-    data-close-label="{{ t('system.toast_close') }}">
+    data-close-label="{{ t('system.toast_close') }}"
+    data-completion-notices="{{ json_encode($completionNotices, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) }}">
     @foreach($systemToasts as $toast)
         <div class="aurora-system-toast aurora-system-toast--{{ $toast['type'] }}" data-toast-type="{{ $toast['type'] }}"
             data-toast-duration="{{ $toast['duration'] }}">

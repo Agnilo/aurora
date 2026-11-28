@@ -1,0 +1,129 @@
+<?php
+
+namespace App\Services\Preferences;
+
+use App\Models\Preferences\UserAssessment;
+use App\Models\Preferences\UserPreference;
+use App\Models\User;
+use Illuminate\Support\Str;
+
+class AdaptiveGamificationService
+{
+    public function __construct(private readonly MotivationProfileService $profiles)
+    {
+    }
+
+    public static function focusTypes(array $scores, string $level, ?string $override = null): array
+    {
+        if (!in_array($level, [UserPreference::GAMIFICATION_SUBTLE, UserPreference::GAMIFICATION_PROMINENT], true)) {
+            return [];
+        }
+
+        $types = UserAssessment::PLAYER_TYPES;
+        if (in_array($override, $types, true)) {
+            return [$override];
+        }
+        if (count($scores) !== count($types) || array_diff($types, array_keys($scores))) {
+            return [];
+        }
+
+        foreach ($scores as $score) {
+            if (!is_int($score) || $score < 2 || $score > 14) {
+                return [];
+            }
+        }
+
+        $highest = max($scores);
+        $dominant = array_values(array_filter($types, fn($type) => $scores[$type] === $highest));
+
+        return count($dominant) <= 2 ? $dominant : [];
+    }
+
+    public function dashboardFocus(User $user, iterable $activeGoals, iterable $categoryLevels): array
+    {
+        $level = $this->profiles->gamificationLevel($user);
+        $types = self::focusTypes(
+            $this->profiles->scores($user),
+            $level,
+            $user->preferences?->player_type_override
+        );
+
+        if (!$types) {
+            return [];
+        }
+
+        $goals = collect($activeGoals);
+        $levels = collect($categoryLevels);
+        $recommendations = [];
+
+        foreach ($types as $type) {
+            $item = match ($type) {
+                'achiever' => $this->achievement($goals),
+                'player' => $this->item('player', 'badge-cent', 'mascot.edit', [], ['coins' => (int) ($user->gameDetails?->coins ?? 0)]),
+                'socializer' => $this->item('socializer', 'users', 'leaderboard.index'),
+                'free_spirit' => $this->freedom($goals),
+                'philanthropist' => $this->community($levels),
+                'disruptor' => $this->item('disruptor', 'repeat-2', 'plans.index', ['tab' => 'habits']),
+            };
+
+            if ($item !== null) {
+                $recommendations[] = $item + ['type' => $type];
+            }
+        }
+
+        return $recommendations;
+    }
+
+    private function achievement($goals): array
+    {
+        $goal = $goals->filter(fn($goal) => (float) $goal->progress > 0 && (float) $goal->progress < 100)
+            ->sortBy([
+                ['is_important', 'desc'],
+                ['is_favorite', 'desc'],
+                ['progress', 'desc'],
+                ['id', 'asc'],
+            ])->first();
+
+        if ($goal === null) {
+            return $this->item('achiever_start', 'target', 'plans.index', ['tab' => 'goals']);
+        }
+
+        return $this->item('achiever_goal', 'target', 'goals.show', ['goal' => $goal->id], [
+            'title' => $goal->title,
+            'progress' => (int) round((float) $goal->progress),
+        ]);
+    }
+
+    private function freedom($goals): array
+    {
+        $favorite = $goals->first(fn($goal) => (bool) $goal->is_favorite);
+
+        if ($favorite !== null) {
+            return $this->item('free_spirit_goal', 'star', 'goals.show', ['goal' => $favorite->id], [
+                'title' => $favorite->title,
+            ]);
+        }
+
+        return $this->item('free_spirit', 'star', 'plans.index', ['tab' => 'goals']);
+    }
+
+    private function community($levels): ?array
+    {
+        $community = $levels->first(fn($level) => $level->category && in_array(
+            Str::slug($level->category->name, '_'),
+            ['community', 'bendruomene'],
+            true
+        ));
+
+        if ($community === null) {
+            return null;
+        }
+
+        return $this->item('philanthropist', 'users', 'category.show', ['category' => $community->category_id]);
+    }
+
+    private function item(string $key, string $icon, string $route, array $parameters = [], array $replace = []): array
+    {
+        return compact('key', 'icon', 'route', 'parameters', 'replace');
+    }
+}

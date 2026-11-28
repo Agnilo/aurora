@@ -1,0 +1,162 @@
+.aurora-app {
+    --activity-done-check: #5C5B59;
+    --activity-done-check-hover: #484745;
+    --activity-done-text: #77736F;
+    --activity-done-meta: #797572;
+    --activity-done-strike: #A7A39F;
+}
+
+.dashboard-ui-content-grid .dashboard-focus-card .dashboard-focus-task.is-completed,
+.dashboard-ui-content-grid .dashboard-focus-card .dashboard-focus-task.is-completed:is(:hover, :focus-within) {
+    background: transparent;
+    border-radius: 0;
+    opacity: 1;
+}
+
+.dashboard-ui-task.is-completed .dashboard-ui-task-info strong,
+.pl-row.is-done .pl-row-copy>a,
+.pl-task-preview.is-done .pl-task-preview-title,
+.pl-task-preview.is-done .pl-task-preview-summary:hover .pl-task-preview-title {
+    color: var(--activity-done-text, #77736F);
+    text-decoration: line-through;
+    text-decoration-color: var(--activity-done-strike, #A7A39F);
+    text-decoration-thickness: 1px;
+    font-weight: 500;
+    opacity: 1;
+}
+
+.dashboard-ui-task.is-completed .dashboard-focus-meta,
+.dashboard-ui-task.is-completed .dashboard-focus-meta>span:not(.dashboard-focus-dot),
+.dashboard-focus-task.is-completed .dashboard-focus-xp,
+.pl-row.is-done .pl-row-copy small,
+.pl-task-preview.is-done .pl-task-preview-meta,
+.pl-row.is-done .pl-number,
+.pl-task-preview.is-done .pl-number {
+    color: var(--activity-done-meta, #797572);
+    text-decoration: line-through;
+    text-decoration-color: var(--activity-done-strike, #A7A39F);
+    text-decoration-thickness: 1px;
+}
+
+.pl-row.is-done .pl-row-copy small a {
+    color: inherit;
+    text-decoration: inherit;
+}
+
+.dashboard-ui-task.is-completed .dashboard-focus-dot {
+    background: color-mix(in srgb, var(--area-accent, #999) 50%, #BDBAB6);
+    filter: saturate(.65);
+}
+
+.dashboard-ui-task.is-completed :is(.dashboard-focus-star, .dashboard-focus-alert) {
+    filter: saturate(.45);
+    opacity: .7;
+}
+
+.dashboard-ui-content-grid .dashboard-focus-card .dashboard-focus-task .dashboard-ui-task-check[aria-pressed="true"],
+.pl-check[aria-pressed="true"] {
+    background: var(--activity-done-check, #5C5B59);
+    border-color: var(--activity-done-check, #5C5B59);
+    color: #fff;
+    box-shadow: none;
+}
+
+.dashboard-ui-content-grid .dashboard-focus-card .dashboard-focus-task .dashboard-ui-task-check[aria-pressed="true"]:hover,
+.pl-check[aria-pressed="true"]:hover {
+    background: var(--activity-done-check-hover, #484745);
+    border-color: var(--activity-done-check-hover, #484745);
+}
+
+.dashboard-ui-task-check[aria-pressed="true"] .aurora-icon,
+.pl-check[aria-pressed="true"] .aurora-icon {
+    color: #fff;
+    stroke: currentColor;
+    stroke-width: 2.5;
+}
+
+.dashboard-ui-task-check[aria-pressed="true"]:focus-visible,
+.pl-check[aria-pressed="true"]:focus-visible {
+    outline: 2px solid var(--activity-done-check, #5C5B59);
+    outline-offset: 3px;
+}
+
+.pl-row,
+.pl-task-preview {
+    padding-inline: 10px;
+}
+
+.pl-row.is-done,
+.pl-task-preview.is-done,
+.pl-row.is-done:is(:hover, :focus-within),
+.pl-task-preview.is-done:is(:hover, :focus-within) {
+    background: transparent;
+    border-radius: 0;
+    opacity: 1;
+}
+
+.pl-check {
+    border-radius: 7px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+span.pl-check {
+    cursor: default;
+}
+
+
+.dashboard-ui-content-grid .dashboard-focus-card .dashboard-focus-task .dashboard-ui-task-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+}
+
+.dashboard-focus-task .dashboard-ui-task-check .aurora-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.dashboard-ui-content-grid .dashboard-focus-card .dashboard-focus-task {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: 10px;
+    row-gap: 3px;
+}
+
+.dashboard-focus-card .dashboard-focus-task>form {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+}
+
+.dashboard-focus-card .dashboard-focus-task>.dashboard-ui-task-info {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: grid;
+    grid-template-rows: subgrid;
+    align-self: stretch;
+    row-gap: 3px;
+}
+
+.dashboard-focus-card .dashboard-focus-task .dashboard-focus-meta {
+    align-items: baseline;
+    line-height: 1.4;
+}
+
+.dashboard-focus-card .dashboard-focus-task .dashboard-focus-dot {
+    align-self: center;
+}
+
+.dashboard-focus-card .dashboard-focus-task>.dashboard-focus-xp {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: first baseline;
+    justify-self: end;
+    line-height: 1.4;
+}
+
+body[data-gamification="hidden"] .dashboard-ui-content-grid .dashboard-focus-card .dashboard-focus-task {
+    grid-template-columns: 20px minmax(0, 1fr);
+}

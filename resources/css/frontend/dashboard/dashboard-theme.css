@@ -486,7 +486,7 @@ body.aurora-app:has(.dashboard-ui-shell) .dashboard-ui-shell {
     display: flex;
     gap: 5px;
     padding: 4px;
-    background: var(--color-pink-soft);
+    background: #ede5dc;
     border-radius: var(--radius-sm);
     width: fit-content;
     margin-bottom: 14px;
@@ -1743,13 +1743,13 @@ body.aurora-app:has(.aurora-rail) .dashboard-ui-shell {
 
 .aurora-rail-link:hover {
     color: var(--color-ink);
-    background: var(--color-bg-muted);
+    background: #f3eee8;
 }
 
 .aurora-rail-link.is-active,
 .aurora-rail-link[aria-current="page"] {
     color: var(--color-ink);
-    background: var(--color-pink-soft);
+    background: #ede5dc;
 }
 
 .aurora-rail-link.is-active::before {
@@ -1758,7 +1758,7 @@ body.aurora-app:has(.aurora-rail) .dashboard-ui-shell {
     inset: 16px auto 16px -6px;
     width: 3px;
     border-radius: var(--radius-pill);
-    background: var(--color-pink-deep);
+    background: #ab9480;
 }
 
 .aurora-rail a:focus-visible,

@@ -6,6 +6,7 @@ use App\Http\Controllers\Concerns\ResolvesActivityAssignment;
 use App\Models\{Task, TaskStatus, Category, TaskPriority};
 use App\Models\Preferences\UserPreference;
 use App\Services\{GamificationService, PointsService, BadgeAwardingService, TaskXpService, CoinRewardService};
+use App\Services\Preferences\AdaptiveFeedbackService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -115,6 +116,8 @@ class TaskController extends Controller
             $balanceBefore = CoinRewardService::balanceForUpdate($user);
             $wasDone = (bool) $task->completed_at;
             $done = $request->has('completed') ? $request->boolean('completed') : !$wasDone;
+            $goalWasCompleted = (bool) $task->goal?->is_completed;
+            $milestoneWasCompleted = (bool) $task->milestone?->is_completed;
             if ($done !== $wasDone) {
                 if (!$wasDone && app(TaskXpService::class)->mode($user) === UserPreference::XP_SYSTEM) {
                     app(TaskXpService::class)->syncOpenTask($task);
@@ -147,10 +150,16 @@ class TaskController extends Controller
             return [
                 'success' => true,
                 'completion_notice' => $done && !$wasDone
-                    ? t($coinsEarned > 0 ? 'gamification.task_done_reward' : 'gamification.task_done', [
-                        'xp' => (int) \App\Models\PointsLog::where('task_id', $task->id)->where('type', 'task_completed')->value('points'),
-                        'coins' => $coinsEarned,
-                    ])
+                    ? app(AdaptiveFeedbackService::class)->completion(
+                        $user,
+                        'task',
+                        [
+                            'xp' => (int) \App\Models\PointsLog::where('task_id', $task->id)->where('type', 'task_completed')->value('points'),
+                            'coins' => $coinsEarned,
+                        ],
+                        !$goalWasCompleted && (bool) $task->goal?->is_completed,
+                        !$milestoneWasCompleted && (bool) $task->milestone?->is_completed
+                    )
                     : null,
                 'coins_earned' => $coinsEarned,
                 'task_id' => $task->id,
