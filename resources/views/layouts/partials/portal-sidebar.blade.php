@@ -5,8 +5,12 @@
     $railGoals = request()->routeIs('goals.*', 'category.show') || (request()->routeIs('plans.index') && !in_array($railTab, ['tasks', 'habits'], true));
     $railTasks = request()->routeIs('tasks.*') || (request()->routeIs('plans.index') && $railTab === 'tasks');
     $railHabits = request()->routeIs('habits.*') || (request()->routeIs('plans.index') && $railTab === 'habits');
+    $railProgress = request()->routeIs('progress.index');
     $railLeaderboard = request()->routeIs('leaderboard.*');
     $railBadges = request()->routeIs('profile.badges');
+    $railUser = auth()->user();
+    $railDetails = $railUser?->details;
+    $railAvatar = $railDetails?->avatar ? asset('storage/' . $railDetails->avatar) : null;
 @endphp
 <aside class="aurora-rail" id="aurora-sidebar" aria-label="{{ t('app_shell.navigation') }}">
     <div class="aurora-rail-body">
@@ -42,6 +46,14 @@
                 <x-lucide-repeat-2 class="aurora-icon" width="21" height="21" aria-hidden="true" focusable="false" />
                 <span class="aurora-rail-label">{{ t('plans.habits') }}</span>
             </a>
+            @if(\Illuminate\Support\Facades\Route::has('progress.index'))
+                <a class="aurora-rail-link {{ $railProgress ? 'is-active' : '' }}"
+                    href="{{ route('progress.index', ['locale' => $railLocale]) }}" aria-label="{{ t('progress.title') }}"
+                    title="{{ t('progress.title') }}" @if($railProgress) aria-current="page" @endif>
+                    <x-lucide-trending-up class="aurora-icon" width="21" height="21" aria-hidden="true" focusable="false" />
+                    <span class="aurora-rail-label">{{ t('progress.title') }}</span>
+                </a>
+            @endif
             <a class="aurora-rail-link {{ $railLeaderboard ? 'is-active' : '' }}"
                 href="{{ route('leaderboard.index', ['locale' => $railLocale]) }}"
                 aria-label="{{ t('community.title') }}" title="{{ t('community.title') }}" @if($railLeaderboard)
@@ -58,6 +70,63 @@
             </a>
         </nav>
     </div>
+    @auth
+        <div class="aurora-rail-account">
+            <div class="dropup aurora-rail-account-dropdown aurora-rail-profile">
+                <button class="aurora-rail-link aurora-rail-account-button aurora-rail-profile-button" type="button"
+                    id="aurora-rail-profile-menu" data-bs-toggle="dropdown" aria-expanded="false"
+                    aria-label="{{ t('app_shell.profile') }}" title="{{ t('app_shell.profile') }}">
+                    @if($railAvatar)
+                        <img class="aurora-rail-avatar" src="{{ $railAvatar }}" alt="">
+                    @else
+                        <span class="aurora-rail-avatar aurora-rail-avatar-initial"
+                            aria-hidden="true">{{ mb_substr($railUser->name, 0, 1) }}</span>
+                    @endif
+                    <span class="aurora-rail-label aurora-rail-profile-name">{{ $railUser->name }}</span>
+                    <x-lucide-chevron-up class="aurora-rail-profile-chevron" width="15" height="15" aria-hidden="true" />
+                </button>
+                <ul class="dropdown-menu aurora-rail-account-menu" aria-labelledby="aurora-rail-profile-menu">
+                    <li><a class="dropdown-item"
+                            href="{{ route('profile.edit', ['locale' => $railLocale]) }}"><x-lucide-user-round width="17"
+                                height="17" aria-hidden="true" />{{ t('app_shell.profile') }}</a></li>
+                    @if(\Illuminate\Support\Facades\Route::has('notifications.settings'))
+                        <li><a class="dropdown-item"
+                                href="{{ route('notifications.settings', ['locale' => $railLocale]) }}"><x-lucide-bell
+                                    width="17" height="17" aria-hidden="true" />{{ t('notifications.settings') }}</a></li>
+                    @endif
+                    <li class="aurora-rail-profile-language">
+                        <span class="aurora-rail-profile-language-label">
+                            <x-lucide-globe width="17" height="17" aria-hidden="true" focusable="false" />
+                            <span>{{ t('app_shell.language') }}</span>
+                        </span>
+                        <span class="aurora-rail-profile-language-options">
+                            @foreach(['lt', 'en'] as $language)
+                                <a class="dropdown-item aurora-rail-menu-language"
+                                    href="{{ route('lang.switch', ['locale' => $language]) }}" lang="{{ $language }}"
+                                    hreflang="{{ $language }}" @if($railLocale === $language) aria-current="true"
+                                    @endif>{{ strtoupper($language) }}</a>
+                            @endforeach
+                        </span>
+                    </li>
+                    @role('admin')
+                    <li><a class="dropdown-item"
+                            href="{{ route('admin.dashboard', ['locale' => $railLocale]) }}"><x-lucide-shield-check
+                                width="17" height="17" aria-hidden="true" />{{ t('app_shell.admin') }}</a></li>
+                    @endrole
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li>
+                        <form method="POST" action="{{ route('logout', ['locale' => $railLocale]) }}">
+                            @csrf
+                            <button class="dropdown-item" type="submit"><x-lucide-log-out width="17" height="17"
+                                    aria-hidden="true" />{{ t('app_shell.logout') }}</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    @endauth
     <button class="aurora-rail-toggle" type="button" data-rail-toggle hidden aria-controls="aurora-sidebar"
         aria-expanded="false" aria-label="{{ t('app_shell.sidebar_expand') }}"
         data-expand-label="{{ t('app_shell.sidebar_expand') }}"

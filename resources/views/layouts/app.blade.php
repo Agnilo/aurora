@@ -33,6 +33,8 @@
         }
     </style>
     @include('layouts.partials.system-toast-assets')
+    <link rel="stylesheet" href="{{ asset('css/aurora-quantity.css') }}">
+    <script defer src="{{ asset('js/aurora-quantity.js') }}"></script>
 </head>
 
 <body class="aurora-app"

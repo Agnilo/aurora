@@ -51,13 +51,17 @@ class BadgeAwardingService
                             return 0;
                     }
                     $now = now();
-                    return DB::table('badge_user')->insertOrIgnore([
+                    $inserted = DB::table('badge_user')->insertOrIgnore([
                         'user_id' => $user->id,
                         'badge_id' => $locked->id,
                         'awarded_at' => $now,
                         'created_at' => $now,
                         'updated_at' => $now,
                     ]);
+                    if ($inserted) {
+                        app(NotificationCenter::class)->publish($user, $categoryKey === 'streak' ? 'streak_badge' : 'badge', (string) $locked->id, ['badge_id' => $locked->id, 'name' => $locked->name]);
+                    }
+                    return $inserted;
                 });
             }
         }

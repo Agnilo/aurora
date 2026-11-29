@@ -1,18 +1,23 @@
 <div class="pl-task-preview {{ $task->completed_at ? 'is-done' : '' }}">
     @if (!$task->archived_at)
-        <form class="pl-task-preview-check" method="POST"
-            action="{{ route('tasks.toggle-complete', ['locale' => app()->getLocale(), 'task' => $task]) }}"
-            data-plan-submit>
-            @csrf
-            <input type="hidden" name="completed" value="{{ $task->completed_at ? 0 : 1 }}">
-            <button type="submit" class="pl-check"
-                aria-label="{{ t($task->completed_at ? 'plans.undo' : 'plans.complete') }}: {{ $task->title }}"
-                aria-pressed="{{ $task->completed_at ? 'true' : 'false' }}">
-                @if ($task->completed_at)
-                    <x-lucide-check class="aurora-icon" width="20" height="20" aria-hidden="true" focusable="false" />
-                @endif
-            </button>
-        </form>
+
+        @if($task->quantity_target)
+            @include('plans.quantity-controls', ['record' => $task])
+        @else
+            <form class="pl-task-preview-check" method="POST"
+                action="{{ route('tasks.toggle-complete', ['locale' => app()->getLocale(), 'task' => $task]) }}"
+                data-plan-submit>
+                @csrf
+                <input type="hidden" name="completed" value="{{ $task->completed_at ? 0 : 1 }}">
+                <button type="submit" class="pl-check"
+                    aria-label="{{ t($task->completed_at ? 'plans.undo' : 'plans.complete') }}: {{ $task->title }}"
+                    aria-pressed="{{ $task->completed_at ? 'true' : 'false' }}">
+                    @if ($task->completed_at)
+                        <x-lucide-check class="aurora-icon" width="20" height="20" aria-hidden="true" focusable="false" />
+                    @endif
+                </button>
+            </form>
+        @endif
     @endif
 
     <details class="pl-task-preview-details">

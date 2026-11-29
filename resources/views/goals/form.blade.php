@@ -19,6 +19,7 @@
             ];
         })->all()
         : [];
+    $quantityTaskIds = isset($goal) ? $goal->milestones->flatMap(fn($m) => $m->tasks)->filter(fn($task) => (int) $task->quantity_target > 0)->pluck('id')->map(fn($id) => (int) $id)->all() : [];
     $formMilestones = old('milestones', session()->hasOldInput() ? [] : $savedMilestones);
     $formMilestones = is_array($formMilestones) ? array_filter($formMilestones, 'is_array') : [];
     foreach ($formMilestones as &$formMilestone) {
@@ -278,7 +279,9 @@
                                     <label
                                         for="gf-task-{{ $milestoneIndex }}-{{ $taskIndex }}-status">{{ t('goals.task.status') }}</label>
                                     <select id="gf-task-{{ $milestoneIndex }}-{{ $taskIndex }}-status"
-                                        name="milestones[{{ $milestoneIndex }}][tasks][{{ $taskIndex }}][status_id]">
+                                        name="milestones[{{ $milestoneIndex }}][tasks][{{ $taskIndex }}][status_id]"
+                                        @disabled(in_array((int) ($task['id'] ?? 0), $quantityTaskIds, true)) @if(in_array((int) ($task['id'] ?? 0), $quantityTaskIds, true))
+                                        title="{{ t('quantity.goal_status_locked') }}" @endif>
                                         <option value="">{{ t('goals.choose') }}</option>
                                         @foreach($taskStatuses as $item)
                                             <option value="{{ $item->id }}" @selected(($task['status_id'] ?? '') == $item->id)>

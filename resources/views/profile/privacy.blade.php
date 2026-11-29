@@ -1,0 +1,34 @@
+@extends('profile.layout', ['activeTab' => 'privacy'])
+@section('profile-content')
+    <h2 class="pr-section-title">{{ t('profile_settings.privacy') }}</h2>
+    <form method="POST" action="{{ route('profile.privacy.save', ['locale' => app()->getLocale()]) }}" class="pr-form">
+        @csrf
+        <div class="pr-privacy-choice">
+            <div>
+                <h3>{{ t('profile_settings.community') }}</h3>
+                <p class="pr-settings-description">{{ t('profile_settings.community_description') }}</p>
+            </div>
+            <label class="pr-switch"><input type="hidden" name="participate" value="0"><input type="checkbox" role="switch"
+                    name="participate" value="1" aria-label="{{ t('profile_settings.community') }}"
+                    @checked(old('participate', $participates))></label>
+        </div>
+        <div class="pr-actions"><button type="submit" class="pr-button">{{ t('button.save') }}</button></div>
+    </form>
+    <section class="pr-settings-section">
+        <h2 class="pr-section-title">{{ t('profile_settings.delete_account') }}</h2>
+        <p class="pr-settings-description">{{ t('profile_settings.delete_description') }}</p>
+        <details class="pr-delete-details" @if($errors->userDeletion->any()) open @endif>
+            <summary>{{ t('profile_settings.delete_account') }}</summary>
+            <form method="POST" action="{{ route('profile.destroy', ['locale' => app()->getLocale()]) }}" class="pr-form">
+                @csrf @method('DELETE')
+                <div class="pr-field"><label for="pr-delete-password">{{ t('profile.ui.current_password') }}</label><input
+                        id="pr-delete-password" type="password" name="password" autocomplete="current-password"
+                        required>@error('password', 'userDeletion')
+                        <p class="pr-error">{{ $message }}</p>@enderror
+                </div>
+                <div class="pr-actions"><button type="submit"
+                        class="pr-delete-button">{{ t('profile_settings.delete_confirm') }}</button></div>
+            </form>
+        </details>
+    </section>
+@endsection

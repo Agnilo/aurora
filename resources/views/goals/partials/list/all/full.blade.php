@@ -156,11 +156,15 @@
 
                                 <div class="d-flex align-items-center gap-2">
 
-                                    <input type="checkbox"
+                                    @if($task->quantity_target)
+                                        @include('plans.quantity-controls', ['record' => $task])
+                                    @else
+                                        <input type="checkbox"
                                         class="task-done-toggle flex-shrink-0 m-0"
                                         aria-label="{{ $task->title }}"
                                         data-task-id="{{ $task->id }}"
                                         {{ $task->completed_at ? 'checked' : '' }}>
+                                    @endif
 
                                     @if($task->is_favorite) <x-lucide-star class="text-warning aurora-icon" width="20" height="20" aria-hidden="true" focusable="false" /> @endif
                                     @if($task->is_important) <x-lucide-circle-alert class="text-danger aurora-icon" width="20" height="20" aria-hidden="true" focusable="false" /> @endif

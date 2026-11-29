@@ -38,6 +38,7 @@
             </nav>
 
             @auth
+                @include('layouts.partials.notification-bell')
                 @php
                     $details = Auth::user()->details;
                     $avatar = $details?->avatar ? asset('storage/'.$details->avatar) : null;

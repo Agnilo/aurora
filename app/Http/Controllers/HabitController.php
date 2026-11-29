@@ -27,7 +27,7 @@ class HabitController extends Controller
         ]);
         if ($request->filled('source_task')) {
             $task = Task::ownedBy($request->user())->findOrFail($request->query('source_task'));
-            $habit->fill($task->only('title', 'description', 'goal_id', 'category_id', 'points', 'manual_points', 'priority_id'));
+            $habit->fill($task->only('title', 'description', 'goal_id', 'category_id', 'points', 'manual_points', 'priority_id', 'quantity_target', 'quantity_unit', 'quantity_step'));
             $habit->source_task_id = $task->id;
         }
         if ($request->filled('goal')) {
@@ -107,6 +107,7 @@ class HabitController extends Controller
                     }
                 }
             }
+            $data += \App\Services\ActivityQuantity::settings($request, $habit, $habit->exists && $habit->completions()->exists());
             $data['points'] = $system ? app(TaskXpService::class)->pointsForPriority((int) $data['priority_id']) : $data['points'];
             $data['manual_points'] = $system ? $habit->manual_points : $data['points'];
             $data += $this->activityAssignment($request);
@@ -124,6 +125,18 @@ class HabitController extends Controller
     public function complete(Request $request, string $locale, Habit $habit)
     {
         $this->authorizeHabit($request, $habit);
+        if ($request->has('direction')) {
+            $request->validate(['direction' => 'required|in:increase,decrease']);
+            $result = app(HabitService::class)->changeQuantity($habit, $request->input('direction'));
+            $notice = $result['reward'] === null ? null : app(AdaptiveFeedbackService::class)->completion($request->user(), 'habit', $result['reward']);
+            if ($request->expectsJson()) {
+                if ($result['reload'])
+                    $request->session()->flash('completion_notice', $notice);
+                unset($result['reward']);
+                return response()->json($result);
+            }
+            return back()->with('completion_notice', $notice);
+        }
         $request->validate(['completed' => 'required|boolean']);
         $reward = app(HabitService::class)->complete($habit, $request->boolean('completed'));
         return back()->with('completion_notice', $reward === null ? null : app(AdaptiveFeedbackService::class)

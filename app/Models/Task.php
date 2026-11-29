@@ -25,6 +25,10 @@ class Task extends Model
         'points',
         'manual_points',
         'completed_at',
+        'quantity_target',
+        'quantity_unit',
+        'quantity_step',
+        'quantity_progress',
         'is_favorite',
         'is_important',
     ];

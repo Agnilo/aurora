@@ -382,13 +382,17 @@ class GoalController extends Controller
                 foreach (($mData['tasks'] ?? []) as $tData) {
 
                     $previousTask = !empty($tData['id'])
-                        ? $milestone->tasks()->find($tData['id'])
+                        ? $milestone->tasks()->lockForUpdate()->find($tData['id'])
                         : null;
 
                     $status = !empty($tData['status_id'])
                         ? TaskStatus::find($tData['status_id'])
                         : null;
                     $newCompleted = $status && strtolower($status->name) === 'completed';
+                    if ($previousTask?->quantity_target) {
+                        $status = $previousTask->status;
+                        $newCompleted = (bool) $previousTask->completed_at;
+                    }
 
                     $priorityId = $systemXp
                         ? ($tData['priority_id'] ?? $previousTask?->priority_id
@@ -411,7 +415,7 @@ class GoalController extends Controller
                             'title' => $tData['title'] ?? '',
                             'points' => $points,
                             'manual_points' => $manualPoints,
-                            'status_id' => $tData['status_id'] ?? null,
+                            'status_id' => ($previousTask?->quantity_target ? $previousTask->status_id : ($tData['status_id'] ?? null)),
                             'type_id' => $tData['type_id'] ?? null,
                             'priority_id' => $priorityId,
                             'category_id' => $goal->category_id,

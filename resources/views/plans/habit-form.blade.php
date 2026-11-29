@@ -87,6 +87,8 @@
                 </p>
             </section>
 
+            @include('plans.quantity-fields', ['record' => $habit, 'quantityLocked' => $scheduleLocked])
+
             <div class="pl-editor-section">
                 @include('plans.reward-fields', ['record' => $habit])
                 <p class="pl-hint">{{ t('plans.habit_reward_hint') }}</p>
@@ -151,7 +153,8 @@
                 @forelse ($history as $entry)
                     <div class="pl-row">
                         <span>{{ $entry->period_start->format('Y-m-d') }}</span>
-                        <span>{{ t($entry->completed_at ? 'plans.completed' : 'plans.undone') }}</span>
+                        <span>@if($habit->quantity_target){{ (int) $entry->quantity_progress }} / {{ $habit->quantity_target }}
+                        {{ $habit->quantity_unit }}@else{{ t($entry->completed_at ? 'plans.completed' : 'plans.undone') }}@endif</span>
                         <span class="pl-number aurora-reward">{{ $entry->completed_at ? $entry->awarded_xp : 0 }} XP</span>
                     </div>
                 @empty

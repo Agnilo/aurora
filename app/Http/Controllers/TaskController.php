@@ -74,6 +74,7 @@ class TaskController extends Controller
                 'points' => [Rule::excludeIf($system || $done), 'required', 'integer', 'min:0', 'max:100000'],
                 'priority_id' => [Rule::excludeIf(!$system || $done), 'required', 'integer', Rule::exists('task_priorities', 'id')->whereIn('name', ['Low', 'Medium', 'High'])],
             ]);
+            $data += \App\Services\ActivityQuantity::settings($request, $task, $done || (int) $task->quantity_progress > 0);
             $oldGoal = $task->goal;
             $data += $this->activityAssignment($request, $task);
             if (!$done) {
@@ -108,20 +109,35 @@ class TaskController extends Controller
     public function toggleComplete(Request $request, string $locale, Task $task)
     {
         $this->authorizeTask($request, $task);
-        $request->validate(['completed' => 'sometimes|boolean']);
+        $request->validate(['completed' => 'sometimes|boolean', 'direction' => 'sometimes|required|in:increase,decrease']);
         $result = DB::transaction(function () use ($task, $request) {
             $task = Task::whereKey($task->id)->lockForUpdate()->firstOrFail();
             abort_if($task->archived_at, 422, t('plans.archived'));
             $user = $task->user;
-            $balanceBefore = CoinRewardService::balanceForUpdate($user);
+            abort_unless((int) $task->user_id === (int) $request->user()->id, 403);
             $wasDone = (bool) $task->completed_at;
-            $done = $request->has('completed') ? $request->boolean('completed') : !$wasDone;
+            $quantitative = (int) $task->quantity_target > 0;
+            abort_unless($quantitative === $request->has('direction'), 422, t('quantity.use_controls'));
+            $progress = (int) $task->quantity_progress;
+            if ($quantitative) {
+                $progress = \App\Services\ActivityQuantity::next($progress, (int) $task->quantity_target, (int) $task->quantity_step, $request->input('direction'));
+                $done = $progress >= (int) $task->quantity_target;
+                if ($done === $wasDone) {
+                    $task->update(['quantity_progress' => $progress]);
+                    return ['success' => true, 'quantity_progress' => $progress, 'reload' => false, 'completion_notice' => null];
+                }
+            } else {
+                $done = $request->has('completed') ? $request->boolean('completed') : !$wasDone;
+            }
+            $balanceBefore = CoinRewardService::balanceForUpdate($user);
             $goalWasCompleted = (bool) $task->goal?->is_completed;
             $milestoneWasCompleted = (bool) $task->milestone?->is_completed;
             if ($done !== $wasDone) {
                 if (!$wasDone && app(TaskXpService::class)->mode($user) === UserPreference::XP_SYSTEM) {
                     app(TaskXpService::class)->syncOpenTask($task);
                 }
+                if ($quantitative)
+                    $task->quantity_progress = $progress;
                 $task->completed_at = $done ? now() : null;
                 $task->status_id = $done
                     ? TaskStatus::whereRaw("LOWER(name)='completed'")->first()?->id
@@ -163,6 +179,8 @@ class TaskController extends Controller
                     : null,
                 'coins_earned' => $coinsEarned,
                 'task_id' => $task->id,
+                'quantity_progress' => (int) $task->quantity_progress,
+                'reload' => $quantitative && $done !== $wasDone,
                 'completed_at' => $task->completed_at,
                 'status_id' => $task->status_id,
                 'status_key' => $key,
@@ -182,6 +200,9 @@ class TaskController extends Controller
                 ]),
             ];
         });
+        if ($request->expectsJson() && $request->has('direction') && ($result['reload'] ?? false)) {
+            $request->session()->flash('completion_notice', $result['completion_notice']);
+        }
         return $request->expectsJson() ? response()->json($result) : back()->with('completion_notice', $result['completion_notice']);
     }
 }

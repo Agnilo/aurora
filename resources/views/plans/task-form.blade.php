@@ -65,6 +65,8 @@
                 </label>
             </section>
 
+            @include('plans.quantity-fields', ['record' => $task, 'quantityLocked' => (bool) ($task->completed_at || (int) $task->quantity_progress > 0)])
+
             <div class="pl-editor-section">
                 @include('plans.reward-fields', ['record' => $task, 'locked' => (bool) $task->completed_at])
             </div>

@@ -13,6 +13,7 @@ use App\Http\Controllers\TaskController;
 use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\PublicProfileController;
 use App\Http\Controllers\Preferences\OnboardingController;
+use App\Http\Controllers\ProfileSettingsController;
 
 Route::get('{locale}/lang', function ($locale) {
     $available = ['en', 'lt'];
@@ -86,6 +87,10 @@ Route::group([
         ->middleware('auth')
         ->name('public.show');
 
+    Route::get('/progress', [\App\Http\Controllers\PersonalProgressController::class, 'index'])
+        ->middleware('auth')
+        ->name('progress.index');
+
     Route::middleware('auth')->group(function () {
         Route::prefix('profile')->as('profile.')->group(function () {
 
@@ -105,8 +110,16 @@ Route::group([
                 ->name('avatar');
             Route::post('/avatar', [ProfileController::class, 'updateAvatar'])
                 ->name('avatar.update');
-            Route::get('/badges', [ProfileController::class, 'badges'])
+            Route::get('/badges', [ProfileSettingsController::class, 'badges'])
                 ->name('badges');
+            Route::get('/personalization', [ProfileSettingsController::class, 'personalization'])
+                ->name('personalization');
+            Route::post('/personalization', [ProfileSettingsController::class, 'savePersonalization'])
+                ->name('personalization.save');
+            Route::get('/privacy', [ProfileSettingsController::class, 'privacy'])
+                ->name('privacy');
+            Route::post('/privacy', [ProfileSettingsController::class, 'savePrivacy'])
+                ->name('privacy.save');
 
         });
     });

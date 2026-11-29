@@ -1,0 +1,127 @@
+.aq-fields [hidden],
+.aq-settings[hidden] {
+    display: none !important;
+}
+
+.aq-settings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 12px;
+}
+
+.aq-controls {
+    min-width: 100px;
+    max-width: 180px;
+    width: 100%;
+    display: grid;
+    gap: 4px;
+    flex: 0 1 144px;
+    align-self: center;
+    color: var(--color-text-main);
+    text-decoration: none !important;
+}
+
+.aq-count {
+    font: 11px/1.35 var(--font-mono, monospace);
+    color: var(--color-text-muted);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.aq-adjust {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.aq-adjust form {
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: none;
+}
+
+.aq-adjust button {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid var(--color-rule-soft, #ddd5d1);
+    border-radius: 6px;
+    background: var(--color-bg-card, #fffdfa);
+    color: var(--color-text-main, #28222c);
+    cursor: pointer;
+}
+
+.aq-adjust button:hover:not(:disabled) {
+    background: var(--color-accent-soft, #ede5dc);
+}
+
+.aq-adjust button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.aq-meter {
+    height: 5px;
+    background: var(--color-progress-track, #eae5e3);
+    border-radius: 99px;
+    overflow: hidden;
+    flex: 1;
+    min-width: 20px;
+}
+
+.aq-meter span {
+    display: block;
+    height: 100%;
+    background: var(--area-accent, var(--color-progress-fill, #ab9480));
+    border-radius: inherit;
+    transition: width .18s ease;
+}
+
+.aq-controls[data-busy] {
+    opacity: .65;
+}
+
+.aq-readonly {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    flex-shrink: 0;
+}
+
+.aq-controls .aq-count,
+.aq-controls form,
+.aq-controls button {
+    text-decoration: none !important;
+}
+
+.pl-task-preview:has(> .aq-controls) {
+    grid-template-columns: auto minmax(0, 1fr) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aq-meter span {
+        transition: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .aq-controls {
+        min-width: 74px;
+        flex-basis: 100px;
+    }
+
+    .aq-adjust {
+        gap: 3px;
+    }
+
+    .aq-adjust button {
+        width: 23px;
+        height: 23px;
+    }
+
+    .aq-count {
+        font-size: 10px;
+    }
+}

@@ -10,54 +10,72 @@ class HabitService
 {
     public function complete(Habit $habit, bool $completed): ?array
     {
-        return DB::transaction(function () use ($habit, $completed) {
+        return $this->updateCompletion($habit, $completed, null)['reward'];
+    }
+
+    public function changeQuantity(Habit $habit, string $direction): array
+    {
+        return $this->updateCompletion($habit, null, $direction);
+    }
+
+    private function updateCompletion(Habit $habit, ?bool $completed, ?string $direction): array
+    {
+        return DB::transaction(function () use ($habit, $completed, $direction) {
             $habit = Habit::whereKey($habit->id)->lockForUpdate()->firstOrFail();
             abort_unless($habit->dueToday(), 422, t('plans.not_due'));
+            $quantitative = (int) $habit->quantity_target > 0;
+            abort_unless($quantitative === ($direction !== null), 422, t('quantity.use_controls'));
             $user = $habit->user;
-            $balanceBefore = CoinRewardService::balanceForUpdate($user);
             $entry = $habit->completions()->where('period_start', $habit->period())->first();
-            $newCompletion = false;
-            if (!$completed) {
-                if ($entry) {
-                    $entry->update(['completed_at' => null]);
-                    PointsLog::where('habit_completion_id', $entry->id)->delete();
-                }
-            } else {
-                if (!$entry) {
-                    $xp = app(TaskXpService::class)->mode($user) === UserPreference::XP_SYSTEM
-                        ? app(TaskXpService::class)->pointsForPriority((int) ($habit->priority_id
-                            ?? \App\Models\TaskPriority::where('name', 'Medium')->value('id')))
-                        : (int) $habit->points;
-                    $xp = BonusService::applyForContext($user, 'task_multiplication', $xp, $habit);
-                    $entry = $habit->completions()->create([
-                        'period_start' => $habit->period(),
-                        'awarded_xp' => $xp,
-                        'category_id' => $habit->category_id,
-                    ]);
-                }
-                $newCompletion = !$entry->completed_at;
-                if ($newCompletion) {
-                    $entry->update(['completed_at' => now()]);
-                    CoinRewardService::awardActivity($user, 'habit_completed', $entry->id);
-                }
-                PointsLog::firstOrCreate(['habit_completion_id' => $entry->id], [
-                    'user_id' => $habit->user_id,
-                    'category_id' => $entry->category_id,
-                    'type' => 'habit_completed',
-                    'points' => $entry->awarded_xp,
-                    'amount' => $entry->awarded_xp,
+            $wasDone = (bool) $entry?->completed_at;
+            $progress = (int) ($entry?->quantity_progress ?? 0);
+            if ($quantitative) {
+                $progress = ActivityQuantity::next($progress, (int) $habit->quantity_target, (int) $habit->quantity_step, $direction);
+                $completed = $progress >= (int) $habit->quantity_target;
+            }
+            if (!$entry && ($completed || $progress > 0)) {
+                $xp = app(TaskXpService::class)->mode($user) === UserPreference::XP_SYSTEM
+                    ? app(TaskXpService::class)->pointsForPriority((int) ($habit->priority_id
+                        ?? \App\Models\TaskPriority::where('name', 'Medium')->value('id')))
+                    : (int) $habit->points;
+                $xp = BonusService::applyForContext($user, 'task_multiplication', $xp, $habit);
+                $entry = $habit->completions()->create([
+                    'period_start' => $habit->period(),
+                    'awarded_xp' => $xp,
+                    'category_id' => $habit->category_id,
+                    'quantity_progress' => $progress,
                 ]);
-                if ($newCompletion) {
+            }
+            if ($quantitative && $entry) {
+                $entry->update(['quantity_progress' => $progress]);
+            }
+            $reward = null;
+            if ($completed !== $wasDone) {
+                $balanceBefore = CoinRewardService::balanceForUpdate($user);
+                $entry->update(['completed_at' => $completed ? now() : null]);
+                if ($completed) {
+                    CoinRewardService::awardActivity($user, 'habit_completed', $entry->id);
+                    PointsLog::firstOrCreate(['habit_completion_id' => $entry->id], [
+                        'user_id' => $habit->user_id,
+                        'category_id' => $entry->category_id,
+                        'type' => 'habit_completed',
+                        'points' => $entry->awarded_xp,
+                        'amount' => $entry->awarded_xp,
+                    ]);
                     GamificationService::registerStreak($user);
                     BadgeAwardingService::check($user, 'streak');
+                } else {
+                    PointsLog::where('habit_completion_id', $entry->id)->delete();
+                }
+                PointsService::syncUserGamification($user);
+                if ($completed) {
+                    $reward = [
+                        'xp' => (int) $entry->awarded_xp,
+                        'coins' => max(0, (int) $user->gameDetails->coins - $balanceBefore)
+                    ];
                 }
             }
-            PointsService::syncUserGamification($user);
-
-            return $newCompletion ? [
-                'xp' => (int) $entry->awarded_xp,
-                'coins' => max(0, (int) $user->gameDetails->coins - $balanceBefore),
-            ] : null;
+            return ['success' => true, 'quantity_progress' => $progress, 'reload' => $completed !== $wasDone, 'reward' => $reward];
         });
     }
 }

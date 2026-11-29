@@ -24,7 +24,7 @@ body.aurora-app:has(.aurora-rail) :is(.app-header .app-logo, .dashboard-ui-topba
 
 @media (min-width: 721px) {
     html:not([data-aurora-sidebar="expanded"]) body.aurora-app .aurora-rail .aurora-rail-brand {
-        display: none !important;
+        visibility: hidden;
     }
 
     html[data-aurora-sidebar="expanded"] body.aurora-app:has(.aurora-rail) :is(.app-header .app-logo, .dashboard-ui-topbar > .dashboard-ui-topbar-brand) {
@@ -96,5 +96,297 @@ body.aurora-app:has(.aurora-rail) .dashboard-ui-topbar-end {
         width: 100%;
         min-width: 0;
         max-width: none;
+    }
+}
+
+@media (min-width: 761px) {
+    body.aurora-app:has(.aurora-rail) .dashboard-ui-main-column {
+        --portal-dashboard-max: 1540px;
+        --portal-dashboard-gutter: clamp(22px, 3.6vw, 54px);
+    }
+
+    body.aurora-app:has(.aurora-rail) .dashboard-ui-content {
+        width: min(100%, var(--portal-dashboard-max));
+        padding-inline: var(--portal-dashboard-gutter);
+    }
+
+    body.aurora-app:has(.aurora-rail) .dashboard-ui-topbar {
+        padding-inline: calc(max(0px, (100% - var(--portal-dashboard-max)) / 2) + var(--portal-dashboard-gutter));
+    }
+}
+
+.aurora-rail-account {
+    display: none;
+}
+
+@media (min-width: 721px) {
+
+    body.aurora-app:has(.aurora-rail-account) :is(.app-header .app-languages, .dashboard-ui-topbar .dashboard-ui-languages),
+    body.aurora-app:has(.aurora-rail-account) :is(.app-header-actions, .dashboard-ui-topbar-end)>.dropdown:has(> :is(#app-user-menu, #dashboard-ui-user-menu)) {
+        display: none;
+    }
+
+    body.aurora-app:has(.aurora-rail-account) .aurora-rail {
+        display: flex;
+        flex-direction: column;
+        overflow: visible;
+    }
+
+    body.aurora-app:has(.aurora-rail-account) .aurora-rail-body {
+        flex: 1 1 auto;
+        height: auto;
+    }
+
+    .aurora-rail-account {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 8px 12px 12px;
+    }
+
+    .aurora-rail-account-button {
+        border: 0;
+        background: transparent;
+        text-align: left;
+        color: var(--color-ink);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    .aurora-rail-account-button:hover,
+    .aurora-rail-account-button[aria-expanded="true"] {
+        color: var(--color-ink);
+        background: var(--color-accent-hover);
+    }
+
+    .aurora-rail-account-dropdown {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .aurora-rail-profile {
+        border-top: 1px solid var(--color-rule-soft);
+        padding-top: 8px;
+        margin-top: 3px;
+    }
+
+    .aurora-rail-profile-button {
+        padding: 8px 10px;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .aurora-rail-avatar {
+        display: block;
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    .aurora-rail-avatar-initial {
+        display: grid;
+        place-items: center;
+        background: var(--color-avatar-placeholder);
+        color: var(--color-accent-text);
+        font-weight: 600;
+    }
+
+    .aurora-rail-profile-name {
+        min-width: 0;
+        text-overflow: ellipsis;
+    }
+
+    .aurora-rail-profile-chevron {
+        display: none;
+        margin-inline-start: auto;
+        flex-shrink: 0;
+    }
+
+    html[data-aurora-sidebar="expanded"] .aurora-rail-profile-name {
+        flex: 1 1 auto;
+    }
+
+    html[data-aurora-sidebar="expanded"] .aurora-rail-profile-chevron {
+        display: block;
+    }
+
+    html:not([data-aurora-sidebar="expanded"]) .aurora-rail-account-button {
+        justify-content: center;
+        padding-inline: 0;
+        gap: 0;
+    }
+
+    .aurora-rail-account-menu {
+        min-width: 190px;
+        max-width: min(280px, calc(100vw - 40px));
+        padding: 6px;
+        color: var(--color-ink);
+        background: var(--color-bg-card);
+        border: 1px solid var(--color-border-soft);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-medium);
+        --bs-dropdown-link-active-bg: var(--color-accent-soft);
+        --bs-dropdown-link-active-color: var(--color-ink);
+    }
+
+    .aurora-rail-account-menu .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 10px;
+        font-size: 13px;
+        color: var(--color-ink);
+        border-radius: var(--radius-xs);
+        white-space: normal;
+    }
+
+    .aurora-rail-account-menu .dropdown-item:hover,
+    .aurora-rail-account-menu .dropdown-item:focus,
+    .aurora-rail-account-menu .dropdown-item[aria-current="true"] {
+        color: var(--color-ink);
+        background: var(--color-accent-hover);
+    }
+
+    .aurora-rail-profile-language {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 5px 10px;
+        color: var(--color-ink);
+        font-size: 13px;
+    }
+
+    .aurora-rail-profile-language-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .aurora-rail-profile-language-label svg {
+        flex: 0 0 17px;
+    }
+
+    .aurora-rail-profile-language-options {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 3px;
+    }
+
+    .aurora-rail-account-menu .aurora-rail-menu-language {
+        width: auto;
+        justify-content: center;
+        padding: 5px 7px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .aurora-rail-account-menu .aurora-rail-menu-language[aria-current="true"] {
+        background: var(--color-accent-soft);
+        color: var(--color-ink);
+        font-weight: 600;
+    }
+}
+
+@media (min-width: 721px) and (max-height: 640px) {
+    .aurora-rail-account {
+        gap: 2px;
+        padding-block: 4px 8px;
+    }
+
+    .aurora-rail-account-button {
+        min-height: 40px;
+        padding-block: 6px;
+    }
+}
+
+
+.aurora-inbox .aurora-inbox-rail-label {
+    display: none;
+}
+
+@media (min-width: 721px) {
+    .aurora-app .aurora-rail-account .aurora-inbox {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .aurora-app .aurora-rail-account .aurora-inbox-bell {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 14px;
+        width: 100%;
+        height: auto;
+        min-height: 48px;
+        padding: 12px 15px;
+        border-radius: 14px;
+        text-align: left;
+        font: 500 13px var(--font-ui);
+    }
+
+    .aurora-app .aurora-rail-account .aurora-inbox-bell>svg {
+        flex: 0 0 21px;
+    }
+
+    .aurora-app .aurora-rail-account .aurora-inbox-bell:hover,
+    .aurora-app .aurora-rail-account .aurora-inbox-bell[aria-expanded="true"] {
+        background: var(--color-accent-hover);
+    }
+
+    .aurora-app .aurora-rail-account .aurora-inbox-rail-label {
+        display: block;
+        min-width: 0;
+        text-overflow: ellipsis;
+    }
+
+    html[data-aurora-sidebar="expanded"] .aurora-rail-account .aurora-inbox-bell {
+        padding-inline-end: 37px;
+    }
+
+    html[data-aurora-sidebar="expanded"] .aurora-rail-account .aurora-inbox-count {
+        top: 50%;
+        right: 9px;
+        transform: translateY(-50%);
+    }
+
+    html:not([data-aurora-sidebar="expanded"]) .aurora-rail-account .aurora-inbox-bell {
+        justify-content: center;
+        gap: 0;
+        padding-inline: 0;
+    }
+
+    html:not([data-aurora-sidebar="expanded"]) .aurora-rail-account .aurora-inbox-count {
+        top: 5px;
+        right: 5px;
+    }
+
+    .aurora-app .aurora-rail-account .aurora-inbox-menu {
+        margin-top: 0 !important;
+        margin-inline-start: 8px;
+        width: min(390px, calc(100vw - 280px));
+    }
+
+    .aurora-app .aurora-rail-account .aurora-inbox-list {
+        max-height: min(440px, 45vh);
+    }
+
+    body.aurora-app:has(.aurora-rail-account) .dashboard-ui-topbar-end:empty {
+        display: none;
+    }
+}
+
+@media (min-width: 721px) and (max-height: 640px) {
+    .aurora-app .aurora-rail-account .aurora-inbox-bell {
+        min-height: 40px;
+        padding-block: 6px;
     }
 }

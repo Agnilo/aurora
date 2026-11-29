@@ -1,0 +1,472 @@
+.aurora-app .aurora-inbox {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.aurora-app .aurora-inbox-bell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    color: var(--color-ink);
+    background: transparent;
+    transition: background var(--transition-fast);
+}
+
+.aurora-app .aurora-inbox-bell:hover,
+.aurora-app .aurora-inbox-bell[aria-expanded="true"] {
+    background: var(--color-accent-soft);
+}
+
+.aurora-app .aurora-inbox-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 17px;
+    height: 17px;
+    display: grid;
+    place-items: center;
+    padding: 0 3px;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent-text);
+    color: var(--color-ink-inverse);
+    font: 500 10px var(--font-mono);
+    border: 1px solid var(--color-bg-page);
+}
+
+.aurora-app .aurora-inbox-count[hidden] {
+    display: none;
+}
+
+.aurora-app .aurora-inbox-menu {
+    width: min(390px, calc(100vw - 24px));
+    padding: 0;
+    margin-top: 10px !important;
+    color: var(--color-text-main);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-muted);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-medium);
+    overflow: hidden;
+}
+
+.aurora-app .aurora-inbox-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 18px 12px;
+}
+
+.aurora-app .aurora-inbox-heading h2 {
+    font-size: 19px;
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: -.025em;
+}
+
+.aurora-app .aurora-inbox-icon-link,
+.aurora-app .aurora-inbox-dismiss {
+    color: var(--color-text-muted);
+    border: 0;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.aurora-app :is(.aurora-inbox-icon-link, .aurora-inbox-dismiss):hover {
+    background: var(--color-accent-soft);
+    color: var(--color-accent-text);
+}
+
+.aurora-app .aurora-inbox-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 0 18px 13px;
+}
+
+.aurora-app .aurora-inbox-tabs {
+    display: inline-flex;
+    gap: 3px;
+    background: var(--color-accent-soft);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+}
+
+.aurora-app .aurora-inbox-tabs :is(a, button) {
+    font: 500 12px var(--font-ui);
+    color: var(--color-text-main);
+    background: transparent;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: var(--radius-xs);
+    text-decoration: none;
+}
+
+.aurora-app .aurora-inbox-tabs :is([aria-pressed="true"], [aria-current="page"]) {
+    background: var(--color-bg-card);
+}
+
+.aurora-app .aurora-inbox-text-button {
+    border: 0;
+    background: transparent;
+    color: var(--color-accent-text);
+    padding: 4px 0;
+    font: 500 11px var(--font-ui);
+    text-align: left;
+}
+
+.aurora-app .aurora-inbox-text-button:hover {
+    text-decoration: underline;
+}
+
+.aurora-app .aurora-inbox-text-button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+.aurora-app .aurora-inbox-list {
+    max-height: min(440px, 55vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.aurora-app .aurora-inbox-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 0 12px 0 0;
+    border-top: 1px solid var(--color-rule-soft);
+    background: var(--color-bg-card);
+}
+
+.aurora-app .aurora-inbox-item.is-unread {
+    background: var(--color-accent-hover);
+}
+
+.aurora-app .aurora-inbox-item:hover {
+    background: var(--color-accent-soft);
+}
+
+.aurora-app .aurora-inbox-open {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+}
+
+.aurora-app .aurora-inbox-item-button {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+    border: 0;
+    padding: 15px 3px 15px 18px;
+    background: transparent;
+    color: inherit;
+    font-family: var(--font-ui);
+}
+
+.aurora-app .aurora-inbox-symbol {
+    flex: 0 0 35px;
+    width: 35px;
+    height: 35px;
+    border-radius: var(--radius-sm);
+    display: grid;
+    place-items: center;
+    background: var(--color-bg-muted);
+    color: var(--color-accent-text);
+}
+
+.aurora-app .aurora-inbox-symbol.tone-gold {
+    color: var(--color-warning);
+    background: color-mix(in srgb, var(--color-yellow) 48%, var(--color-bg-card));
+}
+
+.aurora-app .aurora-inbox-symbol.tone-danger {
+    color: var(--color-danger);
+    background: var(--color-danger-surface);
+}
+
+.aurora-app .aurora-inbox-symbol.tone-purple {
+    color: #735098;
+    background: var(--color-lavender);
+}
+
+.aurora-app .aurora-inbox-symbol.tone-green {
+    color: var(--color-palette-mint-text);
+    background: var(--color-mint);
+}
+
+.aurora-app .aurora-inbox-symbol.tone-pink {
+    color: var(--color-palette-pink-text);
+    background: var(--color-palette-pink-soft);
+}
+
+.aurora-app .aurora-inbox-symbol.tone-blue {
+    color: var(--color-palette-blue-text);
+    background: var(--color-blue);
+}
+
+.aurora-app .aurora-inbox-copy {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.aurora-app .aurora-inbox-copy strong {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.aurora-app .aurora-inbox-copy>span {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--color-text-muted);
+}
+
+.aurora-app .aurora-inbox-copy time {
+    font-size: 10px;
+    color: var(--color-text-soft);
+    margin-top: 3px;
+}
+
+.aurora-app .aurora-inbox-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex: 0 0 7px;
+    background: var(--color-accent-strong);
+    margin-top: 6px;
+}
+
+.aurora-app .aurora-inbox-dismiss {
+    margin-top: 10px;
+}
+
+.aurora-app .aurora-inbox-empty {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 32px 18px;
+    color: var(--color-text-muted);
+    font: 12px var(--font-ui);
+    margin: 0;
+}
+
+.aurora-app .aurora-inbox-empty p {
+    margin: 0;
+}
+
+.aurora-app .aurora-inbox-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px;
+    border-top: 1px solid var(--color-rule-soft);
+    color: var(--color-accent-text);
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.aurora-app .aurora-inbox-footer:hover {
+    background: var(--color-accent-hover);
+}
+
+.aurora-app .aurora-notifications-page {
+    max-width: 980px;
+    width: calc(100% - 48px);
+    margin: 0 auto;
+    padding: 36px 0 60px;
+    font-family: var(--font-ui);
+    color: var(--color-text-main);
+}
+
+.aurora-app .aurora-notifications-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.aurora-app .aurora-notifications-page-heading h1 {
+    font-size: clamp(29px, 3vw, 40px);
+    font-weight: 600;
+    letter-spacing: var(--tracking-heading);
+    margin: 0 0 6px;
+}
+
+.aurora-app .aurora-notifications-page-heading p {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.aurora-app .aurora-notifications-panel {
+    background: var(--color-surface-glass);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.aurora-app .aurora-notifications-panel .aurora-inbox-tools {
+    padding: 18px;
+}
+
+.aurora-app .aurora-notifications-panel .aurora-inbox-item-button {
+    padding: 17px 5px 17px 20px;
+}
+
+.aurora-app .aurora-notifications-panel .aurora-inbox-copy strong {
+    font-size: 14px;
+}
+
+.aurora-app .aurora-notifications-panel .aurora-inbox-copy>span {
+    font-size: 13px;
+}
+
+.aurora-app .aurora-notifications-pagination {
+    padding: 15px 20px;
+}
+
+.aurora-app .aurora-notifications-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    margin-bottom: 16px;
+    text-decoration: none;
+}
+
+.aurora-app :is(.aurora-notifications-secondary, .aurora-notifications-primary) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 500 13px var(--font-ui);
+    padding: 10px 15px;
+    border: 1px solid var(--color-border-soft);
+    background: var(--color-bg-card);
+    color: var(--color-text-main);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+}
+
+.aurora-app .aurora-notifications-secondary:hover {
+    background: var(--color-accent-hover);
+}
+
+.aurora-app .aurora-notifications-primary {
+    background: var(--color-primary);
+    color: var(--color-primary-text);
+    border-color: var(--color-primary);
+}
+
+.aurora-app .aurora-notifications-primary:hover {
+    background: var(--color-primary-hover);
+}
+
+.aurora-app .aurora-notifications-settings {
+    padding: 8px 24px;
+}
+
+.aurora-app .aurora-notifications-setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--color-rule-soft);
+    cursor: pointer;
+}
+
+.aurora-app .aurora-notifications-setting>span {
+    display: grid;
+    gap: 4px;
+}
+
+.aurora-app .aurora-notifications-setting strong {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.aurora-app .aurora-notifications-setting small {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.aurora-app .aurora-notifications-setting input[type=checkbox] {
+    width: 36px;
+    height: 20px;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-pill);
+    appearance: none;
+    background: var(--color-bg-muted);
+    flex-shrink: 0;
+    position: relative;
+    cursor: pointer;
+}
+
+.aurora-app .aurora-notifications-setting input[type=checkbox]::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    top: 2px;
+    left: 2px;
+    background: var(--color-bg-card);
+    border-radius: 50%;
+    box-shadow: var(--shadow-soft);
+    transition: transform var(--transition-fast);
+}
+
+.aurora-app .aurora-notifications-setting input[type=checkbox]:checked {
+    background: var(--color-accent-strong);
+    border-color: var(--color-accent-strong);
+}
+
+.aurora-app .aurora-notifications-setting input[type=checkbox]:checked::after {
+    transform: translateX(16px);
+}
+
+.aurora-app .aurora-notifications-settings-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 18px 0;
+}
+
+@media (max-width: 600px) {
+    .aurora-app .aurora-inbox-menu {
+        position: fixed !important;
+        inset: auto 12px auto auto !important;
+        top: 72px !important;
+        transform: none !important;
+        width: min(390px, calc(100vw - 24px));
+    }
+
+    .aurora-app .aurora-notifications-page {
+        width: calc(100% - 28px);
+        padding-top: 24px;
+    }
+
+    .aurora-app .aurora-inbox-bell {
+        width: 34px;
+        height: 34px;
+    }
+}

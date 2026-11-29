@@ -1,13 +1,20 @@
 @php($done = (bool) $habit->currentCompletion?->completed_at)
 <div class="pl-row {{ $done ? 'is-done' : '' }}">
     @if($habit->dueToday())
-        <form method="POST" action="{{ route('habits.complete', ['locale' => app()->getLocale(), 'habit' => $habit]) }}"
-            data-plan-submit>
-            @csrf<input type="hidden" name="completed" value="{{ $done ? 0 : 1 }}">
-            <button class="pl-check" aria-label="{{ t($done ? 'plans.undo' : 'plans.complete') }}: {{ $habit->title }}"
-                aria-pressed="{{ $done ? 'true' : 'false' }}">@if ($done)<x-lucide-check class="aurora-icon" width="20"
-                height="20" aria-hidden="true" focusable="false" />@endif</button>
-        </form>
+
+        @if($habit->quantity_target)
+            <span class="aq-readonly" aria-hidden="true">@if($habit->currentCompletion?->completed_at)<x-lucide-check
+            class="aurora-icon" width="16" height="16" />@else<x-lucide-list-checks class="aurora-icon" width="16"
+                    height="16" />@endif</span>
+        @else
+            <form method="POST" action="{{ route('habits.complete', ['locale' => app()->getLocale(), 'habit' => $habit]) }}"
+                data-plan-submit>
+                @csrf<input type="hidden" name="completed" value="{{ $done ? 0 : 1 }}">
+                <button class="pl-check" aria-label="{{ t($done ? 'plans.undo' : 'plans.complete') }}: {{ $habit->title }}"
+                    aria-pressed="{{ $done ? 'true' : 'false' }}">@if ($done)<x-lucide-check class="aurora-icon" width="20"
+                    height="20" aria-hidden="true" focusable="false" />@endif</button>
+            </form>
+        @endif
     @else <span class="pl-check" aria-hidden="true">—</span> @endif
     <div class="pl-row-copy">
         <a
@@ -17,5 +24,6 @@
             @elseif(!$habit->dueToday()) | {{ t('plans.not_today') }} @endif
         </small>
     </div>
+    @if($habit->quantity_target)@include('plans.quantity-controls', ['record' => $habit])@endif
     <span class="pl-number aurora-reward">{{ $habit->currentCompletion?->awarded_xp ?? $habit->points }} XP</span>
 </div>

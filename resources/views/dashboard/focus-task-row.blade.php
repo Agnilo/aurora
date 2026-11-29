@@ -6,15 +6,21 @@
 @endphp
 <div class="dashboard-ui-task dashboard-focus-task {{ $done ? 'is-completed' : '' }} {{ $task->is_important ? 'is-important' : '' }}"
     data-dashboard-ui-task style="--area-accent: {{ $colorFor($category) }}">
-    <form method="POST" action="{{ route('tasks.toggle-complete', ['locale' => app()->getLocale(), 'task' => $task]) }}"
-        data-task-toggle>
-        @csrf
-        <input type="hidden" name="completed" value="{{ $done ? 0 : 1 }}">
-        <button class="dashboard-ui-task-check" type="submit" aria-pressed="{{ $done ? 'true' : 'false' }}"
-            aria-label="{{ t($done ? 'plans.undo' : 'plans.complete') }}: {{ $task->title }}">
-            @if($done)<x-lucide-check class="aurora-icon" width="17" height="17" aria-hidden="true" />@endif
-        </button>
-    </form>
+
+    @if($task->quantity_target)
+        <span class="aq-readonly" aria-hidden="true">@if($task->completed_at)<x-lucide-check class="aurora-icon" width="16"
+        height="16" />@else<x-lucide-list-checks class="aurora-icon" width="16" height="16" />@endif</span>
+    @else
+        <form method="POST" action="{{ route('tasks.toggle-complete', ['locale' => app()->getLocale(), 'task' => $task]) }}"
+            data-task-toggle>
+            @csrf
+            <input type="hidden" name="completed" value="{{ $done ? 0 : 1 }}">
+            <button class="dashboard-ui-task-check" type="submit" aria-pressed="{{ $done ? 'true' : 'false' }}"
+                aria-label="{{ t($done ? 'plans.undo' : 'plans.complete') }}: {{ $task->title }}">
+                @if($done)<x-lucide-check class="aurora-icon" width="17" height="17" aria-hidden="true" />@endif
+            </button>
+        </form>
+    @endif
     <a class="dashboard-ui-task-info" href="{{ $taskUrl }}">
         <span class="dashboard-focus-title"><strong>{{ $task->title }}</strong>
             @if($task->is_important)<span title="{{ t('goals.important') }}"><x-lucide-circle-alert
@@ -32,5 +38,6 @@
             @if($goal) <span>| {{ $goal->title }}</span>@endif
         </small>
     </a>
+    @if($task->quantity_target)@include('plans.quantity-controls', ['record' => $task])@endif
     <small class="aurora-reward dashboard-focus-xp">+{{ (int) $task->points }} XP</small>
 </div>
