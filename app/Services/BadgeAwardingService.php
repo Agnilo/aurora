@@ -3,70 +3,101 @@
 namespace App\Services;
 
 use App\Models\Badge;
+use App\Models\HabitCompletion;
 use App\Models\Task;
 use App\Models\User;
+use App\Models\UserMascot;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class BadgeAwardingService
 {
-    public static function check(User $user, string $categoryKey): void
+    public static function check(User $user, string $categoryKey): int
     {
-        $user->loadMissing('badges', 'gameDetails');
+        if (!in_array($categoryKey, BadgeRules::CATEGORIES, true))
+            return 0;
+        $badges = Badge::query()->where('active', true)->whereHas('category', fn($q) => $q->where('key', $categoryKey)->where('active', true))
+            ->whereDoesntHave('users', fn($q) => $q->where('users.id', $user->id))->get();
+        if ($badges->isEmpty())
+            return 0;
 
-        $badges = Badge::whereHas('category', function ($q) use ($categoryKey) {
-            $q->where('key', $categoryKey);
-        })->with('category')->get();
-
+        $actual = $categoryKey === 'general' ? null : self::actual($user, $categoryKey);
+        $events = [];
+        $count = 0;
         foreach ($badges as $badge) {
-            if ($user->badges->contains($badge->id)) {
-                continue;
+            if ($categoryKey === 'general') {
+                $event = BadgeRules::event($badge->condition);
+                if ($event === null)
+                    continue;
+                $eligible = $events[$event] ??= self::hasEvent($user, $event);
+            } else {
+                $required = BadgeRules::threshold($categoryKey, $badge->condition);
+                $eligible = $required !== null && $actual >= $required;
             }
-
-            if (self::meetsCondition($user, $badge)) {
-                self::award($user, $badge);
+            if ($eligible) {
+                $count += DB::transaction(function () use ($user, $badge, $categoryKey, $actual) {
+                    $locked = Badge::query()->where('active', true)
+                        ->whereHas('category', fn($q) => $q->where('key', $categoryKey)->where('active', true))
+                        ->lockForUpdate()->find($badge->id);
+                    if (!$locked)
+                        return 0;
+                    if ($categoryKey === 'general') {
+                        $event = BadgeRules::event($locked->condition);
+                        if (!$event || !self::hasEvent($user, $event))
+                            return 0;
+                    } else {
+                        $required = BadgeRules::threshold($categoryKey, $locked->condition);
+                        if ($required === null || $actual < $required)
+                            return 0;
+                    }
+                    $now = now();
+                    return DB::table('badge_user')->insertOrIgnore([
+                        'user_id' => $user->id,
+                        'badge_id' => $locked->id,
+                        'awarded_at' => $now,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ]);
+                });
             }
         }
+        if ($count)
+            $user->unsetRelation('badges');
+        return $count;
     }
 
-    private static function meetsCondition(User $user, Badge $badge): bool
+    public static function checkAll(User $user): int
     {
-        $key = $badge->category->key;
-        $conditionKeys = match ($key) {
-            'task' => ['tasks_completed', 'task_completed'],
-            'milestones' => ['milestones_completed', 'milestone_completed'],
-            'goals' => ['goals_completed', 'goal_completed'],
-            'streak' => ['days', 'days'],
-            'level' => ['level', 'level'],
-            default => null,
-        };
-
-        if ($conditionKeys === null) {
-            return false;
-        }
-
-        // Keep valid older conditions readable; a missing/zero threshold grants nothing.
-        $required = $badge->condition[$conditionKeys[0]]
-            ?? $badge->condition[$conditionKeys[1]] ?? null;
-        if (!is_numeric($required) || (int) $required < 1) {
-            return false;
-        }
-
-        $actual = match ($key) {
-            // Count completed task records, not XP entries or completion clicks.
-            'task' => Task::whereNotNull('completed_at')
-                ->ownedBy($user)
-                ->count(),
-            'milestones' => $user->pointsLog()->where('type', 'milestone_completed')->count(),
-            'goals' => $user->pointsLog()->where('type', 'goal_completed')->count(),
-            'streak' => $user->gameDetails?->streak_current ?? 0,
-            'level' => $user->gameDetails?->level ?? 0,
-        };
-
-        return $actual >= (int) $required;
+        $count = 0;
+        foreach (BadgeRules::CATEGORIES as $category)
+            $count += self::check($user, $category);
+        return $count;
     }
 
-    private static function award(User $user, Badge $badge): void
+    private static function actual(User $user, string $category): int
     {
-        $user->badges()->syncWithoutDetaching([$badge->id => ['awarded_at' => now()]]);
-        $user->unsetRelation('badges');
+        return match ($category) {
+            'task' => Task::query()->ownedBy($user)->whereNotNull('completed_at')->count(),
+            'habit' => HabitCompletion::query()->whereNotNull('completed_at')
+                ->whereHas('habit', fn($q) => $q->where('user_id', $user->id))->count(),
+            'milestones' => $user->milestones()->where('milestones.is_completed', true)->count(),
+            'goals' => $user->goals()->where('is_completed', true)->count(),
+            'streak' => (int) $user->gameDetails()->value('streak_best'),
+            'level' => (int) $user->gameDetails()->value('level'),
+            default => 0,
+        };
+    }
+
+    private static function hasEvent(User $user, string $event): bool
+    {
+        return match ($event) {
+            'motivation_completed' => $user->assessments()->whereNotNull('completed_at')
+                ->whereNotNull('scoring_version')->whereNotNull('profile_scores')->exists(),
+            'mascot_saved' => UserMascot::query()->where('user_id', $user->id)->exists(),
+            'community_joined' => Schema::hasTable('community_participants')
+                && DB::table('community_participants')->where('user_id', $user->id)->exists(),
+            'goal_created' => $user->goals()->exists(),
+            default => false,
+        };
     }
 }

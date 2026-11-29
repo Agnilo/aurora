@@ -113,6 +113,7 @@ class LeaderboardController extends Controller
         $userId = (int) $request->user()->id;
         if ((bool) $validated['participate']) {
             DB::table('community_participants')->insertOrIgnore(['user_id' => $userId, 'joined_at' => now()]);
+            \App\Services\BadgeAwardingService::check($request->user(), 'general');
         } else {
             DB::table('community_participants')->where('user_id', $userId)->delete();
         }

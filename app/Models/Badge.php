@@ -14,10 +14,14 @@ class Badge extends Model
         'description',
         'icon_path',
         'condition',
+        'active',
     ];
+
+    protected $attributes = ['active' => true];
 
     protected $casts = [
         'condition' => 'array',
+        'active' => 'boolean',
     ];
 
     public function getTranslatedNameAttribute(): string
@@ -34,17 +38,11 @@ class Badge extends Model
 
     public function category()
     {
-        return $this->belongsTo(
-            BadgeCategory::class,
-            'badge_category_id',
-            'id'
-        );
+        return $this->belongsTo(BadgeCategory::class, 'badge_category_id', 'id');
     }
 
     public function users()
     {
-        return $this->belongsToMany(User::class)
-            ->withPivot('awarded_at')
-            ->withTimestamps();
+        return $this->belongsToMany(User::class)->withPivot('awarded_at')->withTimestamps();
     }
 }

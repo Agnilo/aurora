@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\BadgeAwardingService;
 use App\Services\MascotService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -45,6 +46,7 @@ class MascotController extends Controller
         $selection = array_intersect_key($data, $catalog) + ['clothing_mode' => $mode, 'hair_color' => $data['hair_color']];
         $buy = $data['intent'] === 'buy';
         $mascot->saveSelection($request->user(), $selection, $buy, isset($data['quoted_price']) ? (int) $data['quoted_price'] : null);
+        BadgeAwardingService::check($request->user(), 'general');
         return redirect()->route('mascot.edit', ['locale' => app()->getLocale()])->with('mascot_saved', true);
     }
 }
