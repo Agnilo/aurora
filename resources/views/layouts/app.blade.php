@@ -27,18 +27,28 @@
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
 
-    <style>
-        [data-gamification="hidden"] :is(.aurora-reward, .dashboard-ui-coins, .dashboard-ui-companion-stat:first-child, .gc-progress, small[data-unit], .dashboard-ui-area small, .dashboard-ui-area .dashboard-ui-meter) {
-            display: none;
+    @php
+        $auroraGameMode = auth()->check() ? app(\App\Services\Preferences\MotivationProfileService::class)->gamificationLevel(auth()->user()) : 'subtle';
+        $auroraDefaultPriority = null;
+        $auroraDefaultPoints = 0;
+        if ($auroraGameMode === 'hidden' && request()->routeIs('goals.create', 'goals.edit', 'goals.store', 'goals.update')) {
+            $auroraDefaultPriority = \App\Models\TaskPriority::where('name', 'Medium')->value('id');
+            if ($auroraDefaultPriority) {
+                $auroraDefaultPoints = app(\App\Services\TaskXpService::class)->pointsForPriority((int) $auroraDefaultPriority);
+            }
         }
-    </style>
+    @endphp
+    <link rel="stylesheet" href="{{ asset('css/aurora-progress-only.css') }}?v=3">
+    @if($auroraGameMode === 'hidden')
+        <script defer src="{{ asset('js/aurora-progress-only.js') }}?v=1"></script>
+    @endif
     @include('layouts.partials.system-toast-assets')
     <link rel="stylesheet" href="{{ asset('css/aurora-quantity.css') }}">
     <script defer src="{{ asset('js/aurora-quantity.js') }}"></script>
 </head>
 
-<body class="aurora-app"
-    data-gamification="{{ auth()->check() ? app(\App\Services\Preferences\MotivationProfileService::class)->gamificationLevel(auth()->user()) : 'subtle' }}"
+<body class="aurora-app" data-gamification="{{ $auroraGameMode }}"
+    data-default-task-priority="{{ $auroraDefaultPriority }}" data-default-task-points="{{ $auroraDefaultPoints }}"
     data-calendar-load-error-message="{{ t('dashboard.ui.calendar_load_error') }}">
 
     @php

@@ -13,7 +13,7 @@ class MotivationProfileService
     public function gamificationLevel(User $user): string
     {
         return $user->preferences?->gamification_level
-            ?? ($this->active($user)?->effectiveSurveyPreferences()['gamification_level'] ?? null)
+            ?? app(SurveyPreferencesService::class)->latest($user)['gamification_level']
             ?? UserPreference::GAMIFICATION_SUBTLE;
     }
 
@@ -36,7 +36,6 @@ class MotivationProfileService
                 throw new LogicException('The assessment must contain all six player-type scores.');
             }
 
-            // Recommendations are not confirmed choices. Activation only links the profile.
             $preferences = UserPreference::firstOrCreate(['user_id' => $user->getKey()]);
             $preferences->forceFill([
                 'active_assessment_id' => $record->getKey(),
@@ -49,7 +48,6 @@ class MotivationProfileService
         });
     }
 
-    /** Always scope the active assessment to its owner, even if the pointer is invalid. */
     public function active(User $user): ?UserAssessment
     {
         $assessmentId = $user->preferences()->value('active_assessment_id');
@@ -65,7 +63,6 @@ class MotivationProfileService
             ->first();
     }
 
-    /** Raw 2–14 scores, not percentages or probabilities. Empty means no profile. */
     public function scores(User $user): array
     {
         return $this->active($user)?->profile_scores ?? [];

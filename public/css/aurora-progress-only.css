@@ -1,0 +1,255 @@
+[data-gamification="hidden"] :is(.aurora-reward, .dashboard-ui-coins, .dashboard-ui-companion-stats, .gc-progress, small[data-unit], .dashboard-ui-area small, .dashboard-ui-area .dashboard-ui-meter, .life-area-progress, .dashboard-ui-badge-count, .pr-sidebar .pr-stats, .public-profile-page [aria-labelledby="pp-badges-title"], .public-profile-page .pr-sidebar, .aurora-notifications-setting:has(input[name="gamification"]), .pl-editor-section:has([data-progress-only-reward]), .gf-task-points[hidden]) {
+    display: none !important;
+}
+
+[data-gamification="hidden"] .public-profile-page .pr-columns {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+[data-gamification="hidden"] .goal-form .gf-task:has(.gf-task-points[hidden]) {
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) 32px;
+}
+
+@media (max-width: 900px) {
+    [data-gamification="hidden"] .goal-form .gf-task:has(.gf-task-points[hidden]) {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) 32px;
+    }
+
+    [data-gamification="hidden"] .goal-form .gf-task:has(.gf-task-points[hidden]) .gf-task-title {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    [data-gamification="hidden"] .goal-form .gf-task:has(.gf-task-points[hidden]) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) 32px;
+    }
+}
+
+[data-gamification="hidden"] .list-group-item .d-flex>span.text-break+span.badge.bg-secondary.flex-shrink-0 {
+    display: none !important;
+}
+
+[data-gamification="hidden"] .dashboard-ui-companion .aurora-mascot-stack:not(.aurora-mascot-link) {
+    cursor: default;
+}
+
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-primary-grid {
+    align-items: stretch;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-area-grid {
+    grid-auto-rows: minmax(92px, 1fr);
+    gap: 12px;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-areas .dashboard-ui-area {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) 16px;
+    grid-template-rows: auto;
+    align-content: center;
+    align-items: center;
+    gap: 12px;
+    min-height: 92px;
+    padding: 14px 16px;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-areas .dashboard-ui-area-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--area-accent) 15%, var(--color-bg-card, #fffdfa));
+    color: var(--area-icon-stroke);
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-areas .dashboard-ui-area-icon .aurora-icon {
+    width: 25px;
+    height: 25px;
+    stroke: var(--area-icon-stroke);
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-areas .dashboard-ui-area strong {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-area-arrow {
+    grid-column: 3;
+    grid-row: 1;
+    color: var(--color-text-muted);
+    opacity: .65;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-companion {
+    min-height: 218px;
+    grid-template-rows: auto minmax(176px, 1fr);
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-companion .dashboard-ui-companion-top {
+    padding: 13px 16px 3px;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-companion .dashboard-ui-companion-art {
+    min-height: 176px;
+    align-self: stretch;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-companion .aurora-mascot-room-link {
+    width: 100%;
+    height: 176px;
+    margin-block: 0 4px;
+    align-self: end;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-companion .aurora-mascot-room-link>.aurora-mascot-layer {
+    width: min(86%, 174px);
+    height: auto;
+    bottom: 8px;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-companion .dashboard-ui-room-background {
+    bottom: 0;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-companion .dashboard-ui-mascot:not(.aurora-mascot-room-link) {
+    width: min(70%, 174px);
+    height: auto;
+    aspect-ratio: 1;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-wins {
+    display: flex;
+    flex-direction: column;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-wins .dashboard-daily-summary {
+    flex: 1;
+    min-height: 90px;
+    gap: 16px;
+    padding-block: 12px 18px;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-wins .dashboard-daily-percent {
+    display: grid;
+    place-items: center;
+    flex: 0 0 86px;
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    font: 600 24px/1 var(--font-mono, monospace);
+    letter-spacing: -.05em;
+    background: radial-gradient(closest-side, var(--dashboard-ui-surface, #fffdfa) 82%, transparent 84%), conic-gradient(#83b9a2 var(--daily-progress, 0%), var(--color-progress-track, #eae5e3) 0);
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-wins .dashboard-daily-meter>span {
+    background: #83b9a2;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-wins .dashboard-daily-breakdown {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-wins .dashboard-daily-breakdown>div:not(.aurora-reward) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    padding: 13px 14px;
+    border-radius: 10px;
+    background: var(--color-blue-soft, #e9f3fc);
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-wins .dashboard-daily-breakdown>div:nth-child(2) {
+    background: var(--color-mint-soft, #e8f5ee);
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-wins .dashboard-daily-breakdown strong {
+    font: 600 17px/1.3 var(--font-mono, monospace);
+    color: var(--color-text-main);
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-content-grid .dashboard-focus-card .dashboard-focus-task:has(> .aq-controls) {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    row-gap: 8px;
+    align-items: start;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-focus-task:has(> .aq-controls)>.aq-readonly {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    margin-top: 2px;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-focus-task:has(> .aq-controls)>.dashboard-ui-task-info {
+    grid-column: 2;
+    grid-row: 1;
+    position: static;
+    min-width: 0;
+    width: 100%;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-focus-task:has(> .aq-controls)>.aq-controls {
+    grid-column: 2;
+    grid-row: 2;
+    position: static;
+    inset: auto;
+    transform: none;
+    margin: 0;
+    width: min(100%, 150px);
+    min-width: 0;
+    max-width: 150px;
+    justify-self: start;
+}
+
+@media (max-width: 510px) {
+    body.aurora-app[data-gamification="hidden"] .dashboard-ui-areas .dashboard-ui-area {
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 8px;
+        padding: 10px;
+        min-height: 70px;
+    }
+
+    body.aurora-app[data-gamification="hidden"] .dashboard-ui-area-grid {
+        grid-auto-rows: minmax(70px, auto);
+        gap: 9px;
+    }
+
+    body.aurora-app[data-gamification="hidden"] .dashboard-ui-areas .dashboard-ui-area-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+    }
+
+    body.aurora-app[data-gamification="hidden"] .dashboard-ui-areas .dashboard-ui-area-icon .aurora-icon {
+        width: 21px;
+        height: 21px;
+    }
+
+    body.aurora-app[data-gamification="hidden"] .dashboard-ui-area-arrow {
+        display: none;
+    }
+
+    body.aurora-app[data-gamification="hidden"] .dashboard-ui-areas .dashboard-ui-area strong {
+        font-size: 12px;
+    }
+}
+
+body.aurora-app[data-gamification="hidden"] .mascot-customizer :is(.mascot-shop-balance, .mascot-buy, .mascot-item-state, .mascot-description, [data-mascot-insufficient]) {
+    display: none !important;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-companion .aurora-mascot-link {
+    pointer-events: auto;
+    cursor: pointer;
+}

@@ -11,6 +11,7 @@
         return preg_match('/^#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?$/', $color) ? $color : '#ba7588';
     };
     $visibleCategoryLevels = $categoryLevels->filter(fn($level) => $level->category);
+    $showGame = app(\App\Services\Preferences\MotivationProfileService::class)->gamificationLevel($user) !== 'hidden';
     $details = $user->gameDetails;
     $xpPercent = $details && $details->xp_next > 0
         ? max(0, min(100, ($details->xp / $details->xp_next) * 100))
@@ -34,8 +35,10 @@
                     class="aurora-icon" width="20" height="20" />{{ t('plans.habits') }}</a>
             <a href="{{ route('leaderboard.index', ['locale' => app()->getLocale()]) }}"><x-lucide-users
                     class="aurora-icon" width="20" height="20" />{{ t('app_shell.leaderboard') }}</a>
-            <a href="{{ route('profile.badges', ['locale' => app()->getLocale()]) }}"><x-lucide-award
-                    class="aurora-icon" width="20" height="20" />{{ t('dashboard.ui.badges') }}</a>
+            @if($showGame)
+                <a href="{{ route('profile.badges', ['locale' => app()->getLocale()]) }}"><x-lucide-award
+                        class="aurora-icon" width="20" height="20" />{{ t('dashboard.ui.badges') }}</a>
+            @endif
         </nav>
         <div class="dashboard-ui-sidebar-bottom">
             <a href="{{ route('profile.edit', ['locale' => app()->getLocale()]) }}"><x-lucide-settings-2
@@ -113,7 +116,10 @@
                                         :category="$level->category" width="20"
                                         height="20" /></span><span><strong>{{ $level->category->translated_name }}</strong><small>{{ round($areaProgress) }}%</small><span
                                         class="dashboard-ui-meter"><span
-                                            style="width: {{ $areaProgress }}%; background: var(--area-accent)"></span></span></span></a>
+                                            style="width: {{ $areaProgress }}%; background: var(--area-accent)"></span></span>
+                                    @if(!$showGame)<x-lucide-chevron-right class="dashboard-ui-area-arrow aurora-icon"
+                                    width="16" height="16" aria-hidden="true" />@endif
+                                </span></a>
                             @empty
                             <p class="dashboard-ui-empty">{{ t('dashboard.ui.no_areas') }}</p>
                             @endforelse
@@ -124,52 +130,56 @@
                     aria-label="{{ t('dashboard.ui.companion') }}">
                     <div class="dashboard-ui-companion-top">
                         <h2>{{ t('dashboard.ui.companion') }}</h2>
-                        <div class="dashboard-ui-companion-counters">
-                            @if(app(\App\Services\Preferences\MotivationProfileService::class)->gamificationLevel($user) === 'prominent')
-                                <a class="dashboard-ui-badge-count"
-                                    href="{{ route('profile.badges', ['locale' => app()->getLocale()]) }}"
-                                    title="{{ t('dashboard.ui.badges') }}"
-                                    aria-label="{{ t('dashboard.ui.badges') }}: {{ $user->badges()->count() }}">
-                                    <x-lucide-award class="aurora-icon" width="17" height="17" aria-hidden="true" />
-                                    <strong>{{ $user->badges()->count() }}</strong>
-                                </a>
-                            @endif
-                            <div class="dashboard-ui-coins" title="{{ t('dashboard.ui.coins') }}">
-                                <x-lucide-badge-cent class="aurora-icon" width="18" height="18" aria-hidden="true" />
-                                <strong>{{ $details?->coins ?? 0 }}</strong>
-                                <span class="visually-hidden">{{ t('dashboard.ui.coins') }}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="dashboard-ui-companion-art">
-                        <x-mascot />
-                    </div>
-                    <div class="dashboard-ui-companion-stats">
-                        <div class="dashboard-ui-companion-stat">
-                            <span class="dashboard-ui-stat-icon dashboard-ui-stat-icon--level"><x-lucide-star
-                                    class="aurora-icon" width="20" height="20" aria-hidden="true" /></span>
-                            <div class="dashboard-ui-companion-stat-copy">
-                                <strong>{{ t('dashboard.ui.level') }} {{ $details?->level ?? '—' }}</strong>
-                                @if ($details)
-                                    <small>{{ $details->xp }} / {{ $details->xp_next }} XP</small>
-                                    <div class="dashboard-ui-meter" role="progressbar" aria-label="XP" aria-valuemin="0"
-                                        aria-valuemax="100" aria-valuenow="{{ round($xpPercent) }}">
-                                        <span style="width: {{ $xpPercent }}%"></span>
-                                    </div>
+                        @if($showGame)
+                            <div class="dashboard-ui-companion-counters">
+                                @if(app(\App\Services\Preferences\MotivationProfileService::class)->gamificationLevel($user) === 'prominent')
+                                    <a class="dashboard-ui-badge-count"
+                                        href="{{ route('profile.badges', ['locale' => app()->getLocale()]) }}"
+                                        title="{{ t('dashboard.ui.badges') }}"
+                                        aria-label="{{ t('dashboard.ui.badges') }}: {{ $user->badges()->count() }}">
+                                        <x-lucide-award class="aurora-icon" width="17" height="17" aria-hidden="true" />
+                                        <strong>{{ $user->badges()->count() }}</strong>
+                                    </a>
                                 @endif
-                            </div>
-                        </div>
-                        @if ($showStreak)
-                            <div class="dashboard-ui-companion-stat">
-                                <span class="dashboard-ui-stat-icon dashboard-ui-stat-icon--streak"><x-lucide-flame
-                                        class="aurora-icon" width="20" height="20" aria-hidden="true" /></span>
-                                <div class="dashboard-ui-companion-stat-copy">
-                                    <strong>{{ $details?->streak_current ?? 0 }}</strong>
-                                    <small>{{ t('dashboard.ui.streak') }}</small>
+                                <div class="dashboard-ui-coins" title="{{ t('dashboard.ui.coins') }}">
+                                    <x-lucide-badge-cent class="aurora-icon" width="18" height="18" aria-hidden="true" />
+                                    <strong>{{ $details?->coins ?? 0 }}</strong>
+                                    <span class="visually-hidden">{{ t('dashboard.ui.coins') }}</span>
                                 </div>
                             </div>
                         @endif
                     </div>
+                    <div class="dashboard-ui-companion-art">
+                        <x-mascot />
+                    </div>
+                    @if($showGame)
+                        <div class="dashboard-ui-companion-stats">
+                            <div class="dashboard-ui-companion-stat">
+                                <span class="dashboard-ui-stat-icon dashboard-ui-stat-icon--level"><x-lucide-star
+                                        class="aurora-icon" width="20" height="20" aria-hidden="true" /></span>
+                                <div class="dashboard-ui-companion-stat-copy">
+                                    <strong>{{ t('dashboard.ui.level') }} {{ $details?->level ?? '—' }}</strong>
+                                    @if ($details)
+                                        <small>{{ $details->xp }} / {{ $details->xp_next }} XP</small>
+                                        <div class="dashboard-ui-meter" role="progressbar" aria-label="XP" aria-valuemin="0"
+                                            aria-valuemax="100" aria-valuenow="{{ round($xpPercent) }}">
+                                            <span style="width: {{ $xpPercent }}%"></span>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                            @if ($showStreak)
+                                <div class="dashboard-ui-companion-stat">
+                                    <span class="dashboard-ui-stat-icon dashboard-ui-stat-icon--streak"><x-lucide-flame
+                                            class="aurora-icon" width="20" height="20" aria-hidden="true" /></span>
+                                    <div class="dashboard-ui-companion-stat-copy">
+                                        <strong>{{ $details?->streak_current ?? 0 }}</strong>
+                                        <small>{{ t('dashboard.ui.streak') }}</small>
+                                    </div>
+                                </div>
+                            @endif
+                        </div>
+                    @endif
                 </section>
             </div>
 
@@ -195,7 +205,8 @@
                         <h2 id="dashboard-ui-wins-heading">{{ t('dashboard.ui.daily_progress') }}</h2>
                     </div>
                     <div class="dashboard-daily-summary">
-                        <strong class="dashboard-daily-percent">{{ $dailyPercent }}%</strong>
+                        <strong class="dashboard-daily-percent"
+                            style="--daily-progress: {{ max(0, min(100, (float) $dailyPercent)) }}%">{{ $dailyPercent }}%</strong>
                         <div class="dashboard-daily-summary-copy">
                             <small>{{ $dailyTotal ? t('dashboard.ui.daily_activity_count', ['done' => $dailyDone, 'total' => $dailyTotal]) : t('dashboard.ui.no_daily_plan') }}</small>
                             <span class="dashboard-daily-meter" role="progressbar"

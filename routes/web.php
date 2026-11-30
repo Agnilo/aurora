@@ -14,6 +14,7 @@ use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\PublicProfileController;
 use App\Http\Controllers\Preferences\OnboardingController;
 use App\Http\Controllers\ProfileSettingsController;
+use App\Http\Controllers\MascotController;
 
 Route::get('{locale}/lang', function ($locale) {
     $available = ['en', 'lt'];
@@ -42,7 +43,6 @@ Route::get('/', function () {
 });
 
 require __DIR__ . '/admin.php';
-require __DIR__ . '/mascot.php';
 require __DIR__ . '/coin-rewards.php';
 
 Route::group([
@@ -60,6 +60,8 @@ Route::group([
         Route::get('/focus', [\App\Http\Controllers\FocusController::class, 'index'])->name('focus.index');
         Route::post('/focus/action', [\App\Http\Controllers\FocusController::class, 'action'])->middleware('throttle:120,1')->name('focus.action');
         Route::get('/focus/export', [\App\Http\Controllers\FocusController::class, 'export'])->name('focus.export');
+        Route::get('/mascot', [MascotController::class, 'edit'])->name('mascot.edit');
+        Route::patch('/mascot', [MascotController::class, 'update'])->name('mascot.update');
         Route::resource('tasks', TaskController::class)->only(['create', 'store', 'edit', 'update']);
         Route::post('/tasks/{task}/archive', [TaskController::class, 'archive'])->name('tasks.archive');
         Route::resource('habits', \App\Http\Controllers\HabitController::class)->only(['create', 'store', 'edit', 'update']);

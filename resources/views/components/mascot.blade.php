@@ -1,10 +1,10 @@
-@props(['selection' => null, 'pose' => null, 'customizable' => true])
+@props(['selection' => null, 'pose' => null, 'customizable' => true, 'staticRoom' => false])
 @php
     $service = app(\App\Services\MascotService::class);
     $isLink = $customizable && $selection === null && $pose === null && auth()->check() && \Illuminate\Support\Facades\Route::has('mascot.edit');
     $resolved = $selection ?? (auth()->check() ? $service->forUser(auth()->user()) : []);
     $mascot = $service->render($resolved, $pose);
-    $roomBackground = $isLink && $mascot['mode'] === 'layered' ? ($mascot['layers']['background'] ?? null) : null;
+    $roomBackground = ($isLink || $staticRoom) && $mascot['mode'] === 'layered' ? ($mascot['layers']['background'] ?? null) : null;
 @endphp
 @if($mascot['mode'] === 'layered' || $mascot['image'])
     @if($roomBackground)
@@ -16,7 +16,7 @@
             href="{{ route('mascot.edit', ['locale' => app()->getLocale()]) }}" aria-label="{{ t('mascot.title') }}"
             title="{{ t('mascot.title') }}">
     @else
-            <div {{ $attributes->class(['dashboard-ui-mascot', 'aurora-mascot-stack']) }} aria-hidden="true">
+            <div {{ $attributes->class(['dashboard-ui-mascot', 'aurora-mascot-stack', 'aurora-mascot-room-link' => $roomBackground !== null]) }} aria-hidden="true">
         @endif
             @if($mascot['mode'] === 'layered')
                 @foreach($mascot['layers'] as $slot => $path)

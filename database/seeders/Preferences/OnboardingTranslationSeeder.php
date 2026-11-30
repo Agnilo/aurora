@@ -47,18 +47,18 @@ class OnboardingTranslationSeeder extends Seeder
             }
 
             foreach ($this->englishMessages() as $key => $value) {
-                $this->store(OnboardingQuestionSeeder::TRANSLATION_PREFIX.'.'.$key, 'en', $value);
+                $this->store(OnboardingQuestionSeeder::TRANSLATION_PREFIX . '.' . $key, 'en', $value);
             }
 
             foreach ($this->validationMessages() as $locale => $messages) {
                 foreach ($messages as $key => $value) {
-                    $this->store(OnboardingQuestionSeeder::TRANSLATION_PREFIX.'.errors.'.$key, $locale, $value);
+                    $this->store(OnboardingQuestionSeeder::TRANSLATION_PREFIX . '.errors.' . $key, $locale, $value);
                 }
             }
         });
 
         // Respect the existing t() cache, including when called inside another transaction.
-        DB::afterCommit(fn () => Cache::forget('translations.cache'));
+        DB::afterCommit(fn() => Cache::forget('translations.cache'));
     }
 
     private function store(string $fullKey, string $locale, string $value): void
@@ -91,7 +91,7 @@ class OnboardingTranslationSeeder extends Seeder
 
             'options.show_streak.show' => 'Show it. I like seeing and continuing my daily streak.',
             'options.show_streak.hide' => 'Hide it. I do not want the streak to be emphasized.',
-            'options.show_streak.unsure' => 'Not sure yet. Hide the streak for now.',
+            'options.show_streak.unsure' => 'Not sure yet. Show the streak for now.',
             'options.priority_categories.none' => 'I am not prioritizing any area yet.',
 
             'likert.1' => 'Strongly disagree',

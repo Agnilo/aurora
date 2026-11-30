@@ -7,6 +7,7 @@ use App\Models\Task;
 use App\Models\TaskPriority;
 use App\Models\User;
 use App\Models\XpRule;
+use App\Services\Preferences\SurveyPreferencesService;
 use Illuminate\Validation\ValidationException;
 
 class TaskXpService
@@ -58,12 +59,10 @@ class TaskXpService
             ->chunkById(100, function ($tasks) {
                 foreach ($tasks as $task) {
                     if ($task->manual_points === null) {
-                        // Tasks originally created by Aurora have no previous manual value.
                         $task->manual_points = (int) $task->points;
                     } else {
                         $task->points = (int) $task->manual_points;
                     }
-
                     if ($task->isDirty()) {
                         $task->save();
                     }
@@ -95,19 +94,11 @@ class TaskXpService
             return $choice;
         }
 
-        $recommended = app(\App\Services\Preferences\MotivationProfileService::class)
-            ->active($user)?->effectiveSurveyPreferences() ?? [];
-
-        // The progress-only path did not ask an XP question; it still earns system XP.
-        if (($recommended['gamification_level'] ?? null) === UserPreference::GAMIFICATION_HIDDEN) {
-            return UserPreference::XP_SYSTEM;
-        }
-
+        $recommended = app(SurveyPreferencesService::class)->latest($user);
         if (in_array($recommended['xp_mode'] ?? null, [UserPreference::XP_MANUAL, UserPreference::XP_SYSTEM], true)) {
             return $recommended['xp_mode'];
         }
 
-        // Keep the established behaviour for accounts without a questionnaire.
         return UserPreference::XP_MANUAL;
     }
 

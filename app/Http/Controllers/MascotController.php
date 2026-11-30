@@ -2,21 +2,50 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Services\BadgeAwardingService;
 use App\Services\MascotService;
+use App\Services\Preferences\MotivationProfileService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
 class MascotController extends Controller
 {
+    private function freeOnly(User $user): bool
+    {
+        return app(MotivationProfileService::class)->gamificationLevel($user) === 'hidden';
+    }
+
+    private function editableCatalog(MascotService $mascot, User $user, bool $freeOnly): array
+    {
+        $catalog = $mascot->catalog($user);
+        if (!$freeOnly) {
+            return $catalog;
+        }
+
+        foreach ($catalog as $slot => $options) {
+            $catalog[$slot] = array_filter($options, static fn(array $option): bool => $option['owned']);
+        }
+
+        return $catalog;
+    }
+
     public function edit(Request $request, MascotService $mascot)
     {
         $user = $request->user();
+        $freeOnly = $this->freeOnly($user);
         $selection = $mascot->forUser($user);
-        $catalog = $mascot->catalog($user);
+        $catalog = $this->editableCatalog($mascot, $user, $freeOnly);
         $defaults = config('mascot.defaults', []);
-        $balance = (int) ($user->gameDetails()->value('coins') ?? 0);
+        if ($freeOnly) {
+            foreach ($catalog as $slot => $options) {
+                if (!isset($options[$defaults[$slot] ?? ''])) {
+                    $defaults[$slot] = array_key_first($options);
+                }
+            }
+        }
+        $balance = $freeOnly ? 0 : (int) ($user->gameDetails()->value('coins') ?? 0);
         $ready = $mascot->render($selection)['mode'] === 'layered';
         foreach ($mascot->activeSlots($selection['clothing_mode']) as $slot) {
             $options = $catalog[$slot];
@@ -27,10 +56,13 @@ class MascotController extends Controller
 
     public function update(Request $request, MascotService $mascot)
     {
-        $catalog = $mascot->catalog($request->user());
+        $user = $request->user();
+        $freeOnly = $this->freeOnly($user);
+        abort_if($freeOnly && $request->input('intent') === 'buy', 403);
+        $catalog = $this->editableCatalog($mascot, $user, $freeOnly);
         $request->validate(['clothing_mode' => ['required', Rule::in(['separate', 'full'])]]);
         $mode = $request->input('clothing_mode');
-        $rules = ['intent' => ['required', Rule::in(['save', 'buy'])], 'quoted_price' => ['nullable', 'integer', 'min:0']];
+        $rules = ['intent' => ['required', Rule::in($freeOnly ? ['save'] : ['save', 'buy'])], 'quoted_price' => ['nullable', 'integer', 'min:0']];
         foreach ($mascot->activeSlots($mode) as $slot) {
             $options = $catalog[$slot];
             $rules[$slot] = ['required', 'string', Rule::in(array_keys($options))];
@@ -44,9 +76,9 @@ class MascotController extends Controller
             'min' => t('mascot.invalid'),
         ])->validate();
         $selection = array_intersect_key($data, $catalog) + ['clothing_mode' => $mode, 'hair_color' => $data['hair_color']];
-        $buy = $data['intent'] === 'buy';
-        $mascot->saveSelection($request->user(), $selection, $buy, isset($data['quoted_price']) ? (int) $data['quoted_price'] : null);
-        BadgeAwardingService::check($request->user(), 'general');
+        $buy = !$freeOnly && $data['intent'] === 'buy';
+        $mascot->saveSelection($user, $selection, $buy, isset($data['quoted_price']) ? (int) $data['quoted_price'] : null);
+        BadgeAwardingService::check($user, 'general');
         return redirect()->route('mascot.edit', ['locale' => app()->getLocale()])->with('mascot_saved', true);
     }
 }

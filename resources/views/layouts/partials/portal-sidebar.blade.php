@@ -11,6 +11,7 @@
     $railLeaderboard = request()->routeIs('leaderboard.*');
     $railBadges = request()->routeIs('profile.badges');
     $railUser = auth()->user();
+    $railShowGame = !$railUser || app(\App\Services\Preferences\MotivationProfileService::class)->gamificationLevel($railUser) !== 'hidden';
     $railDetails = $railUser?->details;
     $railAvatar = $railDetails?->avatar ? asset('storage/' . $railDetails->avatar) : null;
 @endphp
@@ -76,13 +77,15 @@
                 <x-lucide-users class="aurora-icon" width="21" height="21" aria-hidden="true" focusable="false" />
                 <span class="aurora-rail-label">{{ t('community.title') }}</span>
             </a>
-            <a class="aurora-rail-link {{ $railBadges ? 'is-active' : '' }}"
-                href="{{ route('profile.badges', ['locale' => $railLocale]) }}"
-                aria-label="{{ t('dashboard.ui.badges') }}" title="{{ t('dashboard.ui.badges') }}" @if($railBadges)
-                aria-current="page" @endif>
-                <x-lucide-award class="aurora-icon" width="21" height="21" aria-hidden="true" focusable="false" />
-                <span class="aurora-rail-label">{{ t('dashboard.ui.badges') }}</span>
-            </a>
+            @if($railShowGame)
+                <a class="aurora-rail-link {{ $railBadges ? 'is-active' : '' }}"
+                    href="{{ route('profile.badges', ['locale' => $railLocale]) }}"
+                    aria-label="{{ t('dashboard.ui.badges') }}" title="{{ t('dashboard.ui.badges') }}" @if($railBadges)
+                    aria-current="page" @endif>
+                    <x-lucide-award class="aurora-icon" width="21" height="21" aria-hidden="true" focusable="false" />
+                    <span class="aurora-rail-label">{{ t('dashboard.ui.badges') }}</span>
+                </a>
+            @endif
         </nav>
     </div>
     @auth

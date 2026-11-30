@@ -10,8 +10,7 @@ class CategoryVisibilityService
     public function ids(User $user): array
     {
         $ids = $user->preferences?->priority_category_ids
-            ?? (app(MotivationProfileService::class)->active($user)
-                ?->effectiveSurveyPreferences()['priority_category_ids'] ?? []);
+            ?? app(SurveyPreferencesService::class)->latest($user)['priority_category_ids'] ?? [];
 
         return Category::query()
             ->when(!empty($ids), fn($query) => $query->whereIn('id', $ids))

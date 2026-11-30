@@ -15,12 +15,14 @@ class OnboardingQuestionSeeder extends Seeder
 
     public const LOCALE = 'lt';
 
+    public const TRANSLATION_PREFIX = AssessmentQuestion::ONBOARDING_V1_PREFIX;
+
     public function run(): void
     {
         $categoryOptions = Category::query()
             ->orderBy('id')
             ->get(['id', 'name'])
-            ->map(fn (Category $category) => [
+            ->map(fn(Category $category) => [
                 'value' => (int) $category->id,
                 'label' => $category->name,
             ]);
@@ -105,7 +107,7 @@ class OnboardingQuestionSeeder extends Seeder
                     ],
                     [
                         'value' => 'unsure',
-                        'label' => 'Dar nežinau. Pradžioje serijos nerodyti.',
+                        'label' => 'Dar nežinau. Pradžioje seriją rodyti.',
                     ],
                 ],
             ],
