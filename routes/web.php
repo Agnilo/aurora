@@ -57,6 +57,9 @@ Route::group([
     Route::middleware('auth')->group(function () {
         Route::get('/plans', [\App\Http\Controllers\PlansController::class, 'index'])->name('plans.index');
         Route::get('/calendar', [\App\Http\Controllers\CalendarController::class, 'index'])->name('calendar.index');
+        Route::get('/focus', [\App\Http\Controllers\FocusController::class, 'index'])->name('focus.index');
+        Route::post('/focus/action', [\App\Http\Controllers\FocusController::class, 'action'])->middleware('throttle:120,1')->name('focus.action');
+        Route::get('/focus/export', [\App\Http\Controllers\FocusController::class, 'export'])->name('focus.export');
         Route::resource('tasks', TaskController::class)->only(['create', 'store', 'edit', 'update']);
         Route::post('/tasks/{task}/archive', [TaskController::class, 'archive'])->name('tasks.archive');
         Route::resource('habits', \App\Http\Controllers\HabitController::class)->only(['create', 'store', 'edit', 'update']);

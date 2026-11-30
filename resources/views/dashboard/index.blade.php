@@ -334,6 +334,9 @@
                         @endforeach
                     </div>
                 </section>
+                @if(\Illuminate\Support\Facades\Route::has('focus.index'))
+                    @include('dashboard.focus-timer')
+                @endif
                 <section class="dashboard-ui-card dashboard-ui-panel ahc-panel dashboard-ui-habit-calendar"
                     data-habit-calendar data-week-param="habit_week" data-error="{{ t('plans.calendar_load_error') }}"
                     aria-labelledby="dashboard-habit-calendar-title">

@@ -6,6 +6,7 @@
     $railTasks = request()->routeIs('tasks.*') || (request()->routeIs('plans.index') && $railTab === 'tasks');
     $railHabits = request()->routeIs('habits.*') || (request()->routeIs('plans.index') && $railTab === 'habits');
     $railCalendar = request()->routeIs('calendar.index');
+    $railFocus = request()->routeIs('focus.*');
     $railProgress = request()->routeIs('progress.index');
     $railLeaderboard = request()->routeIs('leaderboard.*');
     $railBadges = request()->routeIs('profile.badges');
@@ -54,6 +55,12 @@
                     focusable="false" />
                 <span class="aurora-rail-label">{{ t('calendar.title') }}</span>
             </a>
+            <a class="aurora-rail-link {{ $railFocus ? 'is-active' : '' }}"
+                href="{{ route('focus.index', ['locale' => $railLocale]) }}" aria-label="{{ t('focus.title') }}"
+                title="{{ t('focus.title') }}" @if($railFocus) aria-current="page" @endif>
+                <x-lucide-timer class="aurora-icon" width="21" height="21" aria-hidden="true" focusable="false" />
+                <span class="aurora-rail-label">{{ t('focus.title') }}</span>
+            </a>
             @if(\Illuminate\Support\Facades\Route::has('progress.index'))
                 <a class="aurora-rail-link {{ $railProgress ? 'is-active' : '' }}"
                     href="{{ route('progress.index', ['locale' => $railLocale]) }}" aria-label="{{ t('progress.title') }}"
@@ -79,6 +86,7 @@
         </nav>
     </div>
     @auth
+        @include('focus.mini')
         <div class="aurora-rail-account">
             <div class="dropup aurora-rail-account-dropdown aurora-rail-profile">
                 <button class="aurora-rail-link aurora-rail-account-button aurora-rail-profile-button" type="button"
