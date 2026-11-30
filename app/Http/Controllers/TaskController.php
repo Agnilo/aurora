@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Concerns\ResolvesActivityAssignment;
 use App\Models\{Task, TaskStatus, Category, TaskPriority};
 use App\Models\Preferences\UserPreference;
-use App\Services\{GamificationService, PointsService, BadgeAwardingService, TaskXpService, CoinRewardService};
+use App\Services\{GamificationService, PointsService, BadgeAwardingService, TaskXpService, CoinRewardService, CompletionCelebration};
 use App\Services\Preferences\AdaptiveFeedbackService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -18,8 +18,8 @@ class TaskController extends Controller
 
     public function create(Request $request, string $locale)
     {
-        $request->validate(['goal' => 'nullable|integer']);
-        $task = new Task(['goal_id' => $request->query('goal')]);
+        $request->validate(['goal' => 'nullable|integer', 'calendar_date' => 'nullable|date_format:Y-m-d|after_or_equal:1900-01-01|before_or_equal:2100-12-31', 'calendar_view' => 'nullable|in:month,week,day']);
+        $task = new Task(['goal_id' => $request->query('goal'), 'scheduled_on' => $request->query('calendar_date')]);
         if ($task->goal_id)
             abort_unless($request->user()->goals()->whereNotNull('category_id')->whereKey($task->goal_id)->exists(), 404);
         return $this->form($request, $task);
@@ -45,8 +45,12 @@ class TaskController extends Controller
 
     public function store(Request $request, string $locale)
     {
+        $request->validate(['calendar_date' => 'nullable|date_format:Y-m-d|after_or_equal:1900-01-01|before_or_equal:2100-12-31', 'calendar_view' => 'nullable|in:month,week,day']);
         $task = new Task(['user_id' => $request->user()->id]);
         $this->saveTask($request, $task);
+        if ($request->filled('calendar_date')) {
+            return redirect()->route('calendar.index', ['locale' => $locale, 'date' => $task->scheduled_on?->toDateString() ?? $request->query('calendar_date'), 'view' => $request->query('calendar_view', 'day')])->with('success', t('plans.saved'));
+        }
         return redirect()->route('plans.index', ['locale' => $locale, 'tab' => 'tasks'])->with('success', t('plans.saved'));
     }
 
@@ -130,6 +134,7 @@ class TaskController extends Controller
                 $done = $request->has('completed') ? $request->boolean('completed') : !$wasDone;
             }
             $balanceBefore = CoinRewardService::balanceForUpdate($user);
+            $celebrationBefore = $done && !$wasDone ? CompletionCelebration::snapshot($user) : null;
             $goalWasCompleted = (bool) $task->goal?->is_completed;
             $milestoneWasCompleted = (bool) $task->milestone?->is_completed;
             if ($done !== $wasDone) {
@@ -170,7 +175,7 @@ class TaskController extends Controller
                         $user,
                         'task',
                         [
-                            'xp' => (int) \App\Models\PointsLog::where('task_id', $task->id)->where('type', 'task_completed')->value('points'),
+                            ...CompletionCelebration::changes($user, $celebrationBefore),
                             'coins' => $coinsEarned,
                         ],
                         !$goalWasCompleted && (bool) $task->goal?->is_completed,

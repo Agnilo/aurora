@@ -4,6 +4,8 @@
     root.dataset.ready = '1';
     const content = root.querySelector('[data-habit-calendar-content]');
     const feedback = root.querySelector('[data-calendar-feedback]');
+    const weekParam = root.dataset.weekParam || 'week';
+    const onDashboard = weekParam === 'habit_week';
     let controller;
     let sequence = 0;
     let desiredUrl = new URL(window.location.href);
@@ -19,8 +21,28 @@
         });
     }
 
+    function updateDashboardLinks(fragment) {
+        document.querySelectorAll('.dashboard-ui-task-tabs a, .dashboard-ui-weekly .dashboard-ui-calendar-navigation a').forEach(link => {
+            const url = new URL(link.href, location.href);
+            if (url.origin !== location.origin || url.pathname !== location.pathname) return;
+            url.searchParams.set(weekParam, fragment.dataset.week);
+            url.searchParams.set('calendar_page', fragment.dataset.calendarPage);
+            link.href = url.href;
+        });
+    }
+
+    function mergeDashboardUrl(target) {
+        const url = new URL(location.href);
+        for (const key of [weekParam, 'calendar_page']) {
+            if (target.searchParams.has(key)) url.searchParams.set(key, target.searchParams.get(key));
+            else url.searchParams.delete(key);
+        }
+        return url;
+    }
+
     async function load(url, focusKey = null) {
         if (url.origin !== location.origin || url.pathname !== location.pathname) return;
+        if (onDashboard) url = mergeDashboardUrl(url);
         desiredUrl = new URL(url.href);
         const id = ++sequence;
         controller?.abort();
@@ -40,15 +62,26 @@
             if (id !== sequence) return;
             if (!fragment) throw new Error('Missing calendar fragment');
             fragment.querySelectorAll('script').forEach(script => script.remove());
+            const active = document.activeElement;
+            const quantityKey = content.contains(active) && active.matches('button[name="direction"]')
+                ? active.closest('[data-quantity-control]')?.dataset.key : null;
+            const direction = quantityKey ? active.value : null;
             content.replaceChildren(document.importNode(fragment, true));
-            url.searchParams.set('week', fragment.dataset.week);
+            if (quantityKey) {
+                const group = [...content.querySelectorAll('[data-quantity-control]')].find(el => el.dataset.key === quantityKey);
+                const buttons = [...(group?.querySelectorAll('button[name="direction"]:not(:disabled)') || [])];
+                (buttons.find(button => button.value === direction) || buttons[0])?.focus({ preventScroll: true });
+            }
+            url.searchParams.set(weekParam, fragment.dataset.week);
             url.searchParams.set('calendar_page', fragment.dataset.calendarPage);
+            if (onDashboard) url = mergeDashboardUrl(url);
             desiredUrl = new URL(url.href);
             try { history.replaceState(history.state, '', url.href); } catch { }
-            updateListLinks(fragment);
+            if (onDashboard) updateDashboardLinks(fragment);
+            else updateListLinks(fragment);
             if (focusKey) {
                 const next = [...content.querySelectorAll('[data-calendar-nav]')].find(link => link.dataset.calendarNav === focusKey);
-                (next || content.querySelector('[name=week]'))?.focus({ preventScroll: true });
+                (next || content.querySelector(`[name="${weekParam}"]`))?.focus({ preventScroll: true });
             }
         } catch (error) {
             if (id !== sequence) return;
@@ -82,7 +115,15 @@
         selectDate(event.target);
     });
     root.addEventListener('change', event => {
-        if (event.target.matches('[data-calendar-date-form] [name=week]')) selectDate(event.target.form);
+        if (!event.target.matches(`[data-calendar-date-form] [name="${weekParam}"]`)) return;
+        if (onDashboard) event.stopPropagation();
+        selectDate(event.target.form);
     });
+    const initial = content.querySelector('[data-calendar-fragment]');
+    if (initial && onDashboard) {
+        desiredUrl.searchParams.set(weekParam, initial.dataset.week);
+        desiredUrl.searchParams.set('calendar_page', initial.dataset.calendarPage);
+        updateDashboardLinks(initial);
+    }
     document.addEventListener('aurora:quantity-updated', () => load(new URL(desiredUrl.href)));
 })();

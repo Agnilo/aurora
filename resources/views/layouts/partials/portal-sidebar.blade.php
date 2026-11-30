@@ -5,6 +5,7 @@
     $railGoals = request()->routeIs('goals.*', 'category.show') || (request()->routeIs('plans.index') && !in_array($railTab, ['tasks', 'habits'], true));
     $railTasks = request()->routeIs('tasks.*') || (request()->routeIs('plans.index') && $railTab === 'tasks');
     $railHabits = request()->routeIs('habits.*') || (request()->routeIs('plans.index') && $railTab === 'habits');
+    $railCalendar = request()->routeIs('calendar.index');
     $railProgress = request()->routeIs('progress.index');
     $railLeaderboard = request()->routeIs('leaderboard.*');
     $railBadges = request()->routeIs('profile.badges');
@@ -45,6 +46,13 @@
                 aria-current="page" @endif>
                 <x-lucide-repeat-2 class="aurora-icon" width="21" height="21" aria-hidden="true" focusable="false" />
                 <span class="aurora-rail-label">{{ t('plans.habits') }}</span>
+            </a>
+            <a class="aurora-rail-link {{ $railCalendar ? 'is-active' : '' }}"
+                href="{{ route('calendar.index', ['locale' => $railLocale]) }}" aria-label="{{ t('calendar.title') }}"
+                title="{{ t('calendar.title') }}" @if($railCalendar) aria-current="page" @endif>
+                <x-lucide-calendar-days class="aurora-icon" width="21" height="21" aria-hidden="true"
+                    focusable="false" />
+                <span class="aurora-rail-label">{{ t('calendar.title') }}</span>
             </a>
             @if(\Illuminate\Support\Facades\Route::has('progress.index'))
                 <a class="aurora-rail-link {{ $railProgress ? 'is-active' : '' }}"

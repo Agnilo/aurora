@@ -171,10 +171,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.featured-carousel').forEach(carousel => {
 
-        const track   = carousel.querySelector('.carousel-track');
+        const track = carousel.querySelector('.carousel-track');
         const nextBtn = carousel.querySelector('.carousel-btn.next');
         const prevBtn = carousel.querySelector('.carousel-btn.prev');
-        const cards   = carousel.querySelectorAll('.featured-card');
+        const cards = carousel.querySelectorAll('.featured-card');
 
         if (!track || cards.length < 2) return;
 
@@ -206,6 +206,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
+    function initCelebrationAlignment() {
+        const column = document.querySelector('.dashboard-ui-main-column')
+            || document.querySelector('.app-main');
+
+        if (!column) return;
+
+        function updateCenter() {
+            const rect = column.getBoundingClientRect();
+
+            document.documentElement.style.setProperty(
+                '--aurora-celebration-center',
+                `${rect.left + rect.width / 2}px`
+            );
+        }
+
+        const observer = new ResizeObserver(updateCenter);
+        observer.observe(column);
+
+        window.addEventListener('resize', updateCenter);
+        updateCenter();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCelebrationAlignment);
+    } else {
+        initCelebrationAlignment();
+    }
 
 });
 

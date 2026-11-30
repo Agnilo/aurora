@@ -2,6 +2,8 @@
 
 @section('title', t('dashboard.ui.page_title') . ' | Aurora')
 @section('content')
+<link rel="stylesheet" href="{{ asset('css/aurora-habit-calendar.css') }}">
+<script defer src="{{ asset('js/aurora-habit-calendar.js') }}"></script>
 @include('preferences.partials.motivation-offer')
 @php
     $colorFor = function ($category) {
@@ -226,7 +228,7 @@
                     </div>
                     <nav class="dashboard-ui-task-tabs" aria-label="{{ t('dashboard.ui.task_filters') }}">
                         @foreach(['active' => $activeTaskCount, 'completed' => $completedToday] as $taskFilter => $total)
-                            <a href="{{ route('dashboard', ['locale' => app()->getLocale(), 'tasks' => $taskFilter, 'month' => $calendarMonth->format('Y-m'), 'week' => $weekStart->toDateString()]) }}#dashboard-ui-tasks"
+                            <a href="{{ route('dashboard', ['locale' => app()->getLocale(), 'tasks' => $taskFilter, 'habit_week' => $habitCalendar['selected'], 'calendar_page' => $habitCalendar['page'], 'week' => $weekStart->toDateString()]) }}#dashboard-ui-tasks"
                                 @if($filter === $taskFilter) aria-current="page" @endif>{{ t('dashboard.ui.' . $taskFilter) }}
                                 ({{ $total }})</a>
                         @endforeach
@@ -299,7 +301,7 @@
                         </div>
                         <nav class="dashboard-ui-calendar-navigation"
                             aria-label="{{ t('dashboard.ui.weekly_rhythm') }}">
-                            <a href="{{ route('dashboard', ['locale' => app()->getLocale(), 'week' => $weekPrev, 'month' => $calendarMonth->format('Y-m'), 'tasks' => $filter]) }}#dashboard-ui-weekly"
+                            <a href="{{ route('dashboard', ['locale' => app()->getLocale(), 'week' => $weekPrev, 'habit_week' => $habitCalendar['selected'], 'calendar_page' => $habitCalendar['page'], 'tasks' => $filter]) }}#dashboard-ui-weekly"
                                 aria-label="{{ t('dashboard.ui.previous') }}">
                                 <x-lucide-chevron-left class="aurora-icon" width="16" height="16" aria-hidden="true" />
                             </a>
@@ -311,7 +313,7 @@
                                     aria-label="{{ t('dashboard.ui.weekly_rhythm') }}: {{ $weekRange }}">
                             </label>
                             @if ($weekNext)
-                                <a href="{{ route('dashboard', ['locale' => app()->getLocale(), 'week' => $weekNext, 'month' => $calendarMonth->format('Y-m'), 'tasks' => $filter]) }}#dashboard-ui-weekly"
+                                <a href="{{ route('dashboard', ['locale' => app()->getLocale(), 'week' => $weekNext, 'habit_week' => $habitCalendar['selected'], 'calendar_page' => $habitCalendar['page'], 'tasks' => $filter]) }}#dashboard-ui-weekly"
                                     aria-label="{{ t('dashboard.ui.next') }}">
                                     <x-lucide-chevron-right class="aurora-icon" width="16" height="16" aria-hidden="true" />
                                 </a>
@@ -332,45 +334,45 @@
                         @endforeach
                     </div>
                 </section>
-                <section class="dashboard-ui-card dashboard-ui-panel dashboard-ui-calendar"
-                    aria-labelledby="dashboard-ui-calendar-title">
-                    <div class="dashboard-ui-panel-header dashboard-ui-calendar-header">
-                        <h2 id="dashboard-ui-calendar-title">{{ t('dashboard.ui.activity_calendar') }}</h2>
-                        <nav class="dashboard-ui-calendar-navigation"
-                            aria-label="{{ t('dashboard.ui.activity_calendar') }}">
-                            <a href="{{ route('dashboard', ['locale' => app()->getLocale(), 'month' => $calendarPrev, 'tasks' => $filter, 'week' => $weekStart->toDateString()]) }}"
-                                aria-label="{{ t('dashboard.ui.previous_month') }}">
-                                <x-lucide-chevron-left class="aurora-icon" width="16" height="16" aria-hidden="true" />
-                            </a>
-                            <strong>{{ $calendarMonth->locale(app()->getLocale())->isoFormat('MMMM YYYY') }}</strong>
-                            <a href="{{ route('dashboard', ['locale' => app()->getLocale(), 'month' => $calendarNext, 'tasks' => $filter, 'week' => $weekStart->toDateString()]) }}"
-                                aria-label="{{ t('dashboard.ui.next_month') }}">
-                                <x-lucide-chevron-right class="aurora-icon" width="16" height="16" aria-hidden="true" />
-                            </a>
-                        </nav>
+                <section class="dashboard-ui-card dashboard-ui-panel ahc-panel dashboard-ui-habit-calendar"
+                    data-habit-calendar data-week-param="habit_week" data-error="{{ t('plans.calendar_load_error') }}"
+                    aria-labelledby="dashboard-habit-calendar-title">
+                    <div class="dashboard-ui-panel-header">
+                        <h2 id="dashboard-habit-calendar-title">{{ t('plans.calendar_title') }}</h2>
+                        @if(\Illuminate\Support\Facades\Route::has('calendar.index'))
+                            <a class="dashboard-ui-panel-link"
+                                href="{{ route('calendar.index', ['locale' => app()->getLocale()]) }}">{{ t('calendar.title') }}</a>
+                        @endif
                     </div>
-                    <div class="dashboard-ui-calendar-weekdays" aria-hidden="true">
-                        @foreach($calendarWeekdays as $weekday)
-                            <span>{{ $weekday }}</span>
-                        @endforeach
+                    <div data-habit-calendar-content>
+                        @include('habits.calendar-content', ['calendar' => $habitCalendar, 'status' => 'active', 'calendarContext' => 'dashboard'])
                     </div>
-                    <div class="dashboard-ui-calendar-grid" role="group" aria-labelledby="dashboard-ui-calendar-title">
-                        @foreach($calendarDays as $day)
-                            @include('dashboard.activity-day', ['section' => 'calendar'])
-                        @endforeach
-                    </div>
-                    <div class="dashboard-ui-calendar-legend">
-                        <span><i class="is-scheduled"
-                                aria-hidden="true"></i>{{ t('dashboard.ui.scheduled_count') }}</span>
-                        <span><i class="is-completed"
-                                aria-hidden="true"></i>{{ t('dashboard.ui.completed_count') }}</span>
-                    </div>
+                    <p class="ahc-feedback" data-calendar-feedback role="alert" hidden></p>
                 </section>
             </div>
         </div>
     </div>
 </div>
 <style>
+    .dashboard-ui-content-grid>.dashboard-ui-weekly,
+    .dashboard-ui-content-grid>.dashboard-ui-habit-calendar {
+        grid-column: 1 / -1;
+        min-width: 0;
+    }
+
+    .aurora-app .dashboard-ui-habit-calendar.ahc-panel {
+        margin-bottom: 0;
+    }
+
+    .dashboard-ui-habit-calendar .dashboard-ui-panel-header {
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-ui-weekly .dashboard-ui-chart {
+        height: 145px;
+    }
+
     .dashboard-week-picker {
         position: relative;
         display: inline-flex;

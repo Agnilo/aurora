@@ -18,9 +18,9 @@ class HabitController extends Controller
 
     public function create(Request $request, string $locale)
     {
-        $request->validate(['goal' => 'nullable|integer', 'source_task' => 'nullable|integer']);
+        $request->validate(['goal' => 'nullable|integer', 'source_task' => 'nullable|integer', 'calendar_date' => 'nullable|date_format:Y-m-d|after_or_equal:1900-01-01|before_or_equal:2100-12-31', 'calendar_view' => 'nullable|in:month,week,day']);
         $habit = new Habit([
-            'starts_on' => today('Europe/Vilnius'),
+            'starts_on' => $request->query('calendar_date') ?? today('Europe/Vilnius'),
             'frequency' => 'daily',
             'weekdays' => range(1, 7),
             'timezone' => 'Europe/Vilnius'
@@ -60,9 +60,12 @@ class HabitController extends Controller
 
     public function store(Request $request, string $locale)
     {
-        $request->validate(['goal' => 'nullable|integer', 'source_task' => 'nullable|integer']);
+        $request->validate(['goal' => 'nullable|integer', 'source_task' => 'nullable|integer', 'calendar_date' => 'nullable|date_format:Y-m-d|after_or_equal:1900-01-01|before_or_equal:2100-12-31', 'calendar_view' => 'nullable|in:month,week,day']);
         $habit = new Habit(['user_id' => $request->user()->id]);
         $this->saveHabit($request, $habit);
+        if ($request->filled('calendar_date')) {
+            return redirect()->route('calendar.index', ['locale' => $locale, 'date' => $habit->starts_on->toDateString(), 'view' => $request->query('calendar_view', 'day')])->with('success', t('plans.saved'));
+        }
         if ($habit->goal_id && (string) $habit->goal_id === $request->query('goal')) {
             return redirect()->route('goals.show', ['locale' => $locale, 'goal' => $habit->goal_id])
                 ->with('success', t('plans.saved'));

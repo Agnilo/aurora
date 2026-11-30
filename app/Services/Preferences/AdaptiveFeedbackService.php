@@ -14,7 +14,14 @@ class AdaptiveFeedbackService
 
     public function completion(User $user, string $activity, array $reward, bool $goalCompleted = false, bool $milestoneCompleted = false): array
     {
+        if (!in_array($activity, ['task', 'habit'], true)) {
+            throw new InvalidArgumentException('Unsupported completion activity.');
+        }
         $level = $this->profiles->gamificationLevel($user);
+        if ($level === UserPreference::GAMIFICATION_HIDDEN) {
+            $message = t('celebration.' . $activity . '_saved');
+            return [['kind' => 'confirmation', 'message' => $message, 'title' => $message, 'detail' => '', 'amount' => '']];
+        }
         $types = $level === UserPreference::GAMIFICATION_PROMINENT
             ? AdaptiveGamificationService::focusTypes(
                 $this->profiles->scores($user),
@@ -23,15 +30,41 @@ class AdaptiveFeedbackService
             )
             : [];
 
-        return self::compose(
+        $notices = self::compose(
             $activity,
             $reward,
             $types,
-            $goalCompleted,
-            $milestoneCompleted,
+            false,
+            false,
             static fn(string $key, array $replace, string $fallback): string => t($key, $replace, $fallback),
             true
         );
+        if ($activity === 'task' && $milestoneCompleted) {
+            $notices[] = self::achievement('milestone', t('celebration.milestone_title'), t('adaptive_feedback.milestone_completed'));
+        }
+        if ($activity === 'task' && $goalCompleted) {
+            $notices[] = self::achievement('goal', t('celebration.goal_title'), t('adaptive_feedback.goal_completed'));
+        }
+        if ((int) ($reward['level'] ?? 0) > 0) {
+            $notices[] = self::achievement('level', t('celebration.level_title'), t('celebration.level_detail', ['level' => $reward['level']]), (string) $reward['level']);
+        }
+        foreach ($reward['badges'] ?? [] as $badge) {
+            $notices[] = self::achievement('badge', t('celebration.badge_title'), $badge['name'], '', $badge['image'] ?? null, $badge['description'] ?? '');
+        }
+        return $notices;
+    }
+
+    private static function achievement(string $kind, string $title, string $detail, string $amount = '', ?string $image = null, string $description = ''): array
+    {
+        return [
+            'kind' => $kind,
+            'message' => trim($title . ' ' . $detail),
+            'title' => $title,
+            'detail' => $detail,
+            'amount' => $amount,
+            'image' => $image,
+            'description' => $description,
+        ];
     }
 
     public static function compose(string $activity, array $reward, array $types, bool $goalCompleted, bool $milestoneCompleted, callable $translate, bool $structured = false): array

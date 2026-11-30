@@ -12,17 +12,39 @@ use App\Models\User;
 use Illuminate\Support\Collection;
 use App\Services\Preferences\StreakVisibilityService;
 use App\Services\TaskXpService;
+use App\Services\HabitCalendarService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request, StreakVisibilityService $streakVisibility): View
+    public function index(Request $request, StreakVisibilityService $streakVisibility): View|Response
     {
-        $request->validate(['month' => 'sometimes|date_format:Y-m', 'week' => 'sometimes|date_format:Y-m-d', 'tasks' => 'sometimes|string|in:active,completed']);
+        $request->validate([
+            'week' => 'sometimes|date_format:Y-m-d',
+            'tasks' => 'sometimes|string|in:active,completed',
+            'habit_week' => ['sometimes', 'required', 'date_format:Y-m-d', 'after_or_equal:' . HabitCalendarService::MIN_DATE, 'before_or_equal:' . HabitCalendarService::MAX_DATE],
+            'calendar_page' => ['sometimes', 'integer', 'min:1', 'max:1000000'],
+        ], [
+            'habit_week.*' => t('plans.calendar_invalid_date'),
+            'calendar_page.*' => t('plans.calendar_invalid_page'),
+        ]);
         $user = $request->user();
         $visibleCategoryIds = app(CategoryVisibilityService::class)->ids($user);
+        $habitRequest = $request->duplicate(array_replace($request->query(), [
+            'week' => $request->query('habit_week', today('Europe/Vilnius')->toDateString()),
+        ]));
+        $habitCalendar = app(HabitCalendarService::class)->build($habitRequest, $visibleCategoryIds, 'active');
+        if ($request->header('X-Aurora-Habit-Calendar') === '1') {
+            return response()->view('habits.calendar-content', [
+                'calendar' => $habitCalendar,
+                'status' => 'active',
+                'calendarContext' => 'dashboard',
+            ])->header('Cache-Control', 'private, no-store');
+        }
+
         app(TaskXpService::class)->syncOpenTasks($user);
         $showStreak = $streakVisibility->visible($user);
         $user->load('gameDetails');
@@ -95,18 +117,6 @@ class DashboardController extends Controller
         $activeGoalCount = $user->goals()->whereIn('category_id', $visibleCategoryIds)->where('is_completed', false)->count();
         $categoryLevels = $user->categoryLevels()->whereIn('category_id', $visibleCategoryIds)->with('category')->get();
 
-        // The request parameter changes only the calendar, not the task listing.
-        $requestedMonth = (string) $request->query('month', '');
-        $calendarMonth = preg_match('/^20\d{2}-(0[1-9]|1[0-2])$/', $requestedMonth)
-            ? Carbon::createFromFormat('!Y-m', $requestedMonth, 'Europe/Vilnius')->startOfMonth()
-            : now('Europe/Vilnius')->startOfMonth();
-        $calendarPrev = $calendarMonth->copy()->subMonth()->format('Y-m');
-        $calendarNext = $calendarMonth->copy()->addMonth()->format('Y-m');
-        $calendarStart = $calendarMonth->copy()->startOfWeek(Carbon::MONDAY);
-        $calendarEnd = $calendarMonth->copy()->endOfMonth()->endOfWeek(Carbon::SUNDAY);
-
-        $calendarUntil = $calendarEnd->copy()->addDay()->startOfDay();
-        $calendarEntries = $this->activityDays($user, $activeHabits, $calendarStart, $calendarUntil, $visibleCategoryIds);
         $currentWeekStart = $today->copy()->startOfWeek(Carbon::MONDAY);
         $requestedWeek = $request->query('week');
         $weekStart = $requestedWeek
@@ -146,19 +156,6 @@ class DashboardController extends Controller
         $weeklyTotal = $weeklyActivity->sum('count');
         $weeklyMax = max(1, (int) $weeklyActivity->max('count'));
 
-        $calendarDays = collect($calendarEntries)->values()->map(function ($day) use ($calendarMonth, $today) {
-            $date = Carbon::parse($day['date'], 'Europe/Vilnius');
-            return $day + [
-                'number' => $date->day,
-                'currentMonth' => $date->isSameMonth($calendarMonth),
-                'today' => $date->isSameDay($today),
-            ];
-        });
-        $calendarWeekdays = collect(range(0, 6))->map(
-            fn($offset) =>
-                mb_strtoupper($calendarStart->copy()->addDays($offset)->locale(app()->getLocale())->isoFormat('dd'))
-        );
-
         return view('dashboard.index', compact(
             'user',
             'tasks',
@@ -187,11 +184,7 @@ class DashboardController extends Controller
             'weekRange',
             'weeklyTotal',
             'weeklyMax',
-            'calendarMonth',
-            'calendarPrev',
-            'calendarNext',
-            'calendarDays',
-            'calendarWeekdays'
+            'habitCalendar'
         ));
     }
 

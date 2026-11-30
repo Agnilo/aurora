@@ -65,6 +65,8 @@ class HabitCalendarService
     public function row(Habit $habit, array $days): array
     {
         $today = $habit->today()->toDateString();
+        $period = $habit->period();
+        $dueToday = $habit->dueToday();
         $first = $habit->starts_on->toDateString();
         $last = $habit->ends_on?->toDateString();
         $archiveDate = $habit->archived_at?->copy()->setTimezone($habit->timezone)->toDateString();
@@ -75,24 +77,25 @@ class HabitCalendarService
 
         if ($habit->frequency === 'weekly') {
             $eligible = array_values(array_filter($days, fn($day) => $scheduled($day->toDateString())));
-            $entry = $completions->get($days[0]->toDateString());
+            $week = $days[0]->toDateString();
+            $entry = $completions->get($week);
             $firstDay = $eligible ? $eligible[0]->toDateString() : null;
             $lastDay = $eligible ? end($eligible)->toDateString() : null;
-            $cells = [$this->cell($habit, $entry, $firstDay, $lastDay, $today)];
+            $cells = [$this->cell($habit, $entry, $firstDay, $lastDay, $today, $dueToday && $period === $week)];
         } else {
-            $cells = array_map(function ($day) use ($habit, $completions, $scheduled, $today) {
+            $cells = array_map(function ($day) use ($habit, $completions, $scheduled, $today, $period, $dueToday) {
                 $date = $day->toDateString();
                 $due = $scheduled($date) && in_array($day->dayOfWeekIso, $habit->weekdays ?? [], true);
-                return $this->cell($habit, $completions->get($date), $due ? $date : null, $due ? $date : null, $today);
+                return $this->cell($habit, $completions->get($date), $due ? $date : null, $due ? $date : null, $today, $due && $dueToday && $period === $date);
             }, $days);
         }
 
         return ['habit' => $habit, 'weekly' => $habit->frequency === 'weekly', 'cells' => $cells];
     }
 
-    private function cell(Habit $habit, ?HabitCompletion $entry, ?string $first, ?string $last, string $today): array
+    private function cell(Habit $habit, ?HabitCompletion $entry, ?string $first, ?string $last, string $today, bool $actionable): array
     {
-        $target = (int) $habit->quantity_target;
+        $target = max(0, (int) $habit->quantity_target);
         $progress = max(0, (int) ($entry?->quantity_progress ?? 0));
         $state = match (true) {
             (bool) $entry?->completed_at => 'done',
@@ -106,6 +109,9 @@ class HabitCalendarService
             'state' => $state,
             'quantity' => $target > 0 && !in_array($state, ['unscheduled', 'future'], true)
                 ? $progress . '/' . $target : null,
+            'target' => $target,
+            'progress' => $progress,
+            'actionable' => $actionable,
         ];
     }
 }

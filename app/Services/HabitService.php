@@ -52,6 +52,7 @@ class HabitService
             $reward = null;
             if ($completed !== $wasDone) {
                 $balanceBefore = CoinRewardService::balanceForUpdate($user);
+                $celebrationBefore = $completed ? CompletionCelebration::snapshot($user) : null;
                 $entry->update(['completed_at' => $completed ? now() : null]);
                 if ($completed) {
                     CoinRewardService::awardActivity($user, 'habit_completed', $entry->id);
@@ -64,14 +65,15 @@ class HabitService
                     ]);
                     GamificationService::registerStreak($user);
                     BadgeAwardingService::check($user, 'streak');
+                    BadgeAwardingService::check($user, 'habit');
                 } else {
                     PointsLog::where('habit_completion_id', $entry->id)->delete();
                 }
                 PointsService::syncUserGamification($user);
                 if ($completed) {
                     $reward = [
-                        'xp' => (int) $entry->awarded_xp,
-                        'coins' => max(0, (int) $user->gameDetails->coins - $balanceBefore)
+                        ...CompletionCelebration::changes($user, $celebrationBefore),
+                        'coins' => max(0, (int) $user->gameDetails->coins - $balanceBefore),
                     ];
                 }
             }

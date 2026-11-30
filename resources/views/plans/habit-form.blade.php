@@ -4,9 +4,13 @@
 
 @section('content')
     <div class="container pl-page pl-form-page">
-        <a class="pl-back" href="{{ route('plans.index', ['locale' => app()->getLocale(), 'tab' => 'habits']) }}">
+        @php
+            $fromCalendar = !$habit->exists && request()->filled('calendar_date');
+            $backUrl = $fromCalendar ? route('calendar.index', ['locale' => app()->getLocale(), 'date' => request()->query('calendar_date'), 'view' => request()->query('calendar_view', 'day')]) : route('plans.index', ['locale' => app()->getLocale(), 'tab' => 'habits']);
+        @endphp
+        <a class="pl-back" href="{{ $backUrl }}">
             <x-lucide-arrow-left class="aurora-icon" width="20" height="20" aria-hidden="true" focusable="false" />
-            {{ t('plans.habits') }}
+            {{ t($fromCalendar ? 'calendar.title' : 'plans.habits') }}
         </a>
 
         <h1>{{ t($habit->exists ? 'plans.edit_habit' : 'plans.new_habit') }}</h1>
@@ -14,7 +18,7 @@
 
 
         <form class="pl-panel pl-form pl-editor" data-plan-editor="habit" method="POST"
-            action="{{ $habit->exists ? route('habits.update', ['locale' => app()->getLocale(), 'habit' => $habit]) : route('habits.store', ['locale' => app()->getLocale(), 'goal' => request()->query('goal')]) }}">
+            action="{{ $habit->exists ? route('habits.update', ['locale' => app()->getLocale(), 'habit' => $habit]) : route('habits.store', ['locale' => app()->getLocale(), 'goal' => request()->query('goal'), 'calendar_date' => request()->query('calendar_date'), 'calendar_view' => request()->query('calendar_view')]) }}">
             @csrf
             @if ($habit->exists)
                 @method('PUT')
@@ -135,7 +139,7 @@
                 <button class="pl-primary" type="submit">
                     {{ t($habit->exists ? 'plans.save' : 'plans.form.create_habit') }}
                 </button>
-                <a href="{{ route('plans.index', ['locale' => app()->getLocale(), 'tab' => 'habits']) }}">
+                <a href="{{ $backUrl }}">
                     {{ t('plans.form.cancel') }}
                 </a>
             </div>

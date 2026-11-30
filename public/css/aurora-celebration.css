@@ -1,0 +1,237 @@
+.aurora-app[data-gamification="subtle"] .aurora-system-toasts>.aurora-system-toast--completion {
+    --toast-accent: #607466;
+    --toast-icon-bg: #e5ece5;
+    --toast-bg: #fcfaf8;
+    --toast-border: #e5dfdb;
+    --toast-ink: #30372f;
+    --toast-muted: #666b65;
+    box-shadow: 0 4px 14px rgba(37, 31, 47, .08);
+}
+
+.aurora-app[data-gamification="prominent"] .aurora-system-toast[data-toast-kind="xp"] .aurora-system-toast__amount,
+.aurora-app[data-gamification="prominent"] .aurora-system-toast[data-toast-kind="coins"] .aurora-system-toast__amount {
+    animation: aurora-reward-amount .5s ease-out both;
+}
+
+.aurora-celebration-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    box-sizing: border-box;
+    width: min(420px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    height: fit-content;
+    max-height: min(680px, calc(100dvh - 40px));
+    padding: 0;
+    border: 0;
+    border-radius: 22px;
+    background: var(--color-bg-card, #fcfaf8);
+    color: var(--color-text-main, #28232c);
+    box-shadow: 0 16px 70px rgba(31, 28, 35, .18);
+    font-family: var(--font-ui, 'DM Sans', sans-serif);
+    overflow: auto;
+}
+
+.aurora-celebration-dialog::backdrop {
+    background: rgba(31, 28, 35, .26);
+    backdrop-filter: blur(2px);
+}
+
+.aurora-app dialog.aurora-celebration-dialog[open] {
+    position: fixed;
+    top: 50%;
+    left: var(--aurora-celebration-center, 50%);
+    right: auto;
+    bottom: auto;
+    margin: 0;
+    translate: -50% -50%;
+    animation: aurora-celebration-in .32s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.aurora-celebration-inner {
+    padding: 26px 26px 22px;
+}
+
+.aurora-celebration-heading.aurora-system-toast__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.aurora-celebration-list {
+    display: grid;
+    gap: 20px;
+}
+
+.aurora-celebration-card {
+    display: grid;
+    justify-items: center;
+    gap: 7px;
+    text-align: center;
+    min-width: 0;
+    --reward-color: #9c7388;
+    --reward-bg: #f3e5ed;
+}
+
+.aurora-celebration-card+.aurora-celebration-card {
+    border-top: 1px solid rgba(100, 91, 100, .12);
+    padding-top: 20px;
+}
+
+.aurora-celebration-card[data-kind="level"] {
+    --reward-color: #9c742c;
+    --reward-bg: #f6e8c9;
+}
+
+.aurora-celebration-card[data-kind="goal"],
+.aurora-celebration-card[data-kind="milestone"] {
+    --reward-color: #547a63;
+    --reward-bg: #e3eee5;
+}
+
+.aurora-celebration-art {
+    display: grid;
+    place-items: center;
+    position: relative;
+    width: 94px;
+    height: 94px;
+    margin-bottom: 5px;
+    border-radius: 24px;
+    background: var(--reward-bg);
+    color: var(--reward-color);
+    animation: aurora-celebration-art .48s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.aurora-celebration-art:has(img) {
+    background: transparent;
+    width: 128px;
+    height: 128px;
+}
+
+.aurora-celebration-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.aurora-celebration-art>svg {
+    width: 42px;
+    height: 42px;
+    stroke-width: 1.6;
+}
+
+.aurora-celebration-art:has(.aurora-celebration-level)>svg {
+    width: 66px;
+    height: 66px;
+    opacity: .24;
+}
+
+.aurora-celebration-level {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font: 600 28px/1 var(--font-mono, 'JetBrains Mono', monospace);
+    transform: translateY(3px);
+    font-variant-numeric: tabular-nums;
+}
+
+.aurora-celebration-card h3 {
+    margin: 0;
+    font: 600 23px/1.2 var(--font-ui, 'DM Sans', sans-serif);
+    letter-spacing: -.035em;
+    overflow-wrap: anywhere;
+}
+
+.aurora-celebration-card p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.aurora-celebration-detail {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.aurora-celebration-description {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-text-muted, #756c72);
+}
+
+.aurora-celebration-close {
+    display: block;
+    width: 100%;
+    min-height: 42px;
+    margin: 24px 0 0;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: #222124;
+    color: white;
+    font: 500 14px var(--font-ui, 'DM Sans', sans-serif);
+    cursor: pointer;
+}
+
+.aurora-celebration-close:hover {
+    background: #3a383b;
+}
+
+.aurora-celebration-close:focus-visible {
+    outline: 2px solid #bc8392;
+    outline-offset: 3px;
+}
+
+@keyframes aurora-reward-amount {
+    0% {
+        opacity: .3;
+        transform: translateY(4px);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(-2px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aurora-celebration-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes aurora-celebration-art {
+    from {
+        opacity: 0;
+        transform: scale(.88);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .aurora-celebration-dialog[open],
+    .aurora-celebration-art,
+    .aurora-app[data-gamification="prominent"] .aurora-system-toast[data-toast-kind="xp"] .aurora-system-toast__amount,
+    .aurora-app[data-gamification="prominent"] .aurora-system-toast[data-toast-kind="coins"] .aurora-system-toast__amount {
+        animation: none;
+    }
+}
