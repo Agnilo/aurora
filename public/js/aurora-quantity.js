@@ -40,6 +40,7 @@
             if (result.success !== true || !Number.isInteger(result.quantity_progress)) throw new Error('Invalid response');
             progress = result.quantity_progress;
             if (result.reload) { reloading = true; window.location.reload(); return; }
+            document.dispatchEvent(new CustomEvent('aurora:quantity-updated', { detail: { key, progress } }));
         } catch (error) {
             document.dispatchEvent(new CustomEvent('aurora:toast', { detail: { type: 'error', message: group.dataset.error } }));
         } finally {

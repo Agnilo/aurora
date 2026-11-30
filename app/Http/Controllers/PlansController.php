@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\Preferences\CategoryVisibilityService;
 
 use App\Models\{Task, Habit};
-use App\Services\TaskXpService;
+use App\Services\{TaskXpService, HabitCalendarService};
 use Illuminate\Http\Request;
 
 class PlansController extends Controller
@@ -18,13 +18,30 @@ class PlansController extends Controller
             $tab = 'goals';
         if ($tab === 'goals')
             return app(GoalController::class)->index($locale, $request);
-        app(TaskXpService::class)->syncOpenTasks($request->user());
+
         $status = $request->query('status', 'active');
         if (!in_array($status, ['active', 'completed', 'archived', 'all'], true))
             $status = 'active';
+        $visibleCategoryIds = app(CategoryVisibilityService::class)->ids($request->user());
+
+        if ($tab === 'habits') {
+            $request->validate([
+                'week' => ['sometimes', 'required', 'date_format:Y-m-d', 'after_or_equal:1900-01-01', 'before_or_equal:2100-12-31'],
+                'calendar_page' => ['sometimes', 'integer', 'min:1', 'max:1000000'],
+            ], [
+                'week.*' => t('plans.calendar_invalid_date'),
+                'calendar_page.*' => t('plans.calendar_invalid_page'),
+            ]);
+            $calendar = app(HabitCalendarService::class)->build($request, $visibleCategoryIds, $status);
+            if ($request->header('X-Aurora-Habit-Calendar') === '1') {
+                return response()->view('habits.calendar-content', compact('calendar', 'status'))
+                    ->header('Cache-Control', 'private, no-store');
+            }
+        }
+
+        app(TaskXpService::class)->syncOpenTasks($request->user());
         $query = $tab === 'tasks' ? Task::ownedBy($request->user())->with('goal', 'category')
             : Habit::where('user_id', $request->user()->id)->with('category', 'latestCompletion');
-        $visibleCategoryIds = app(CategoryVisibilityService::class)->ids($request->user());
         $query->whereIn('category_id', $visibleCategoryIds);
         if ($status === 'archived')
             $query->whereNotNull('archived_at');
@@ -35,6 +52,7 @@ class PlansController extends Controller
             }
         }
         $items = $query->orderByDesc('created_at')->orderByDesc('id')->paginate(15)->withQueryString();
-        return view($tab === 'tasks' ? 'tasks.index' : 'habits.index', compact('status', 'items'));
+        return $tab === 'tasks' ? view('tasks.index', compact('status', 'items'))
+            : view('habits.index', compact('status', 'items', 'calendar'));
     }
 }
