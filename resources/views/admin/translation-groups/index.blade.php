@@ -26,7 +26,7 @@
                             'locale' => app()->getLocale(),
                             'translation_group' => $grp->id
                         ]) }}" method="POST" class="m-0" data-confirm="{{ t('dashboard.confirm_delete') }}"
-                                                    onsubmit="return confirm(this.dataset.confirm)">
+                                                    data-native-confirm>
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-sm btn-outline-danger text-nowrap">

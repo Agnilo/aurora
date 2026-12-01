@@ -17,7 +17,7 @@
                     <label class="btn btn-outline-secondary mb-0">
                         {{ t('button.import_csv') }}
                         <input type="file" name="file" class="d-none" accept=".csv,text/csv"
-                            aria-label="{{ t('button.import_csv') }}" onchange="this.form.submit()">
+                            aria-label="{{ t('button.import_csv') }}" data-admin-upload-submit>
                     </label>
                 </form>
             </div>
@@ -28,9 +28,9 @@
                 class="d-flex flex-wrap align-items-end gap-3 mb-4">
                 <input type="hidden" name="sort" value="{{ $sort }}">
                 <input type="hidden" name="direction" value="{{ $direction }}">
-                <div style="width: min(100%, 280px);">
+                <div class="admin-translation-group-filter">
                     <label for="translation-group-filter" class="form-label">{{ t('admin.ui.translation_groups') }}</label>
-                    <select id="translation-group-filter" name="group" class="form-select" onchange="this.form.requestSubmit()">
+                    <select id="translation-group-filter" name="group" class="form-select" data-admin-auto-submit>
                         <option value="">{{ t('admin.ui.all') }}</option>
                         @foreach($groups as $grp)
                             <option value="{{ $grp->key }}" @selected($group === $grp->key)>{{ $grp->display_label ?? $grp->label() }}
@@ -38,7 +38,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div style="width: min(100%, 400px);">
+                <div class="admin-translation-search-filter">
                     <label for="translation-search" class="form-label">{{ t('header.search') }}</label>
                     <div class="input-group">
                         <input id="translation-search" type="text" name="search" value="{{ request('search') }}" maxlength="255"

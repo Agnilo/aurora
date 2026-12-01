@@ -26,3 +26,15 @@
 .admin-body .admin-page-size-form select {
     width: auto;
 }
+
+.admin-body .admin-translation-group-filter {
+    width: min(100%, 280px);
+}
+
+.admin-body .admin-translation-search-filter {
+    width: min(100%, 400px);
+}
+
+.admin-body .admin-question-order {
+    max-width: 180px;
+}

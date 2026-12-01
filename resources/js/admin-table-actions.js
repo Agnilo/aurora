@@ -26,15 +26,12 @@ function initLookupSorting() {
     });
 }
 
-document.addEventListener('submit', event => {
-    const form = event.target;
-    if (!form.matches('form[data-native-confirm]')) return;
-    if (!window.confirm(form.dataset.confirm)) event.preventDefault();
-});
-
 document.addEventListener('change', event => {
-    const select = event.target;
-    if (select.matches('select[data-admin-auto-submit]')) select.form?.requestSubmit();
+    const field = event.target;
+    if (field.matches('select[data-admin-auto-submit]')) field.form?.requestSubmit();
+    if (field.matches('input[type="file"][data-admin-upload-submit]') && field.files.length) {
+        if (field.form) HTMLFormElement.prototype.submit.call(field.form);
+    }
 });
 
 function initAdminTables() {

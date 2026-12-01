@@ -5,7 +5,8 @@
         <div>
             <h1 class="admin-title">{{ t('preferences.admin.edit_title') }}</h1>
             <p class="admin-subtitle mb-0"><code>{{ $question->code }}</code> | {{ t('preferences.admin.version') }}
-                {{ $question->questionnaire_version }}</p>
+                {{ $question->questionnaire_version }}
+            </p>
         </div>
         <a class="btn btn-outline-secondary"
             href="{{ route('admin.preferences.questions.index', ['locale' => app()->getLocale()]) }}">{{ t('preferences.admin.back') }}</a>
@@ -53,8 +54,8 @@
                             @endif
                         </label>
                         <textarea id="question-{{ $language->code }}" name="question_translations[{{ $language->code }}]"
-                            class="form-control @error('question_translations.' . $language->code) is-invalid @enderror" rows="4"
-                            maxlength="5000" lang="{{ $language->code }}"
+                            class="form-control @error('question_translations.' . $language->code) is-invalid @enderror"
+                            rows="4" maxlength="5000" lang="{{ $language->code }}"
                             @required($language->code === $question->locale)>{{ old('question_translations.' . $language->code, $questionTexts[$language->code]) }}</textarea>
                         @error('question_translations.' . $language->code)
                         <div class="invalid-feedback">{{ $message }}</div>@enderror
@@ -113,9 +114,9 @@
 
         <section class="lookup-card p-4 mb-4">
             <label class="form-label" for="question-order">{{ t('preferences.admin.order') }}</label>
-            <input id="question-order" class="form-control @error('sort_order') is-invalid @enderror" type="number"
-                name="sort_order" min="0" max="65535" value="{{ old('sort_order', $question->sort_order) }}" required
-                style="max-width: 180px">
+            <input id="question-order" class="form-control admin-question-order @error('sort_order') is-invalid @enderror"
+                type="number" name="sort_order" min="0" max="65535" value="{{ old('sort_order', $question->sort_order) }}"
+                required>
             @error('sort_order')
             <div class="invalid-feedback">{{ $message }}</div>@enderror
         </section>

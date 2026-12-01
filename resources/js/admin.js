@@ -10,3 +10,4 @@ import './admin-badges.js';
 import './admin-mascot-items.js';
 import './admin-mascot-editor.js';
 import './admin-user-preferences.js';
+import './form-confirmation.js';

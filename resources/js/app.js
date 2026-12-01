@@ -17,3 +17,4 @@ import './mascot-editor.js';
 import './profile-avatar.js';
 import './onboarding-wizard.js';
 import './motivation-offer.js';
+import './form-confirmation.js';

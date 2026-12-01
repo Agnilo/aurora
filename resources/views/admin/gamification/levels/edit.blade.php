@@ -16,7 +16,7 @@
         <div class="card shadow-sm">
             <div class="card-body">
 
-                <form method="POST" action="{{ route('admin.gamification.levels.update', [
+                <form method="POST" data-native-confirm data-confirm="{{ t('admin.confirm_change_range') }}" action="{{ route('admin.gamification.levels.update', [
         'locale' => app()->getLocale(),
         'level' => $level->id
     ]) }}">
@@ -91,8 +91,7 @@
                                 focusable="false" /> {{ t('preferences.ui.back') }}
                         </a>
 
-                        <button class="btn btn-primary" data-confirm="{{ t('admin.confirm_change_range') }}"
-                            onclick="return confirm(this.dataset.confirm)">
+                        <button type="submit" class="btn btn-primary">
                             {{ t('button.save') }}
                         </button>
 

@@ -36,11 +36,11 @@
                                         class="btn btn-sm btn-outline-warning me-1">{{ t('button.edit') }}</a>
                                     <form
                                         action="{{ route('users.destroy', ['locale' => app()->getLocale(), 'user' => $user->id]) }}"
-                                        method="POST" class="d-inline">
+                                        method="POST" class="d-inline" data-native-confirm
+                                        data-confirm="{{ t('dashboard.confirm_delete') }}">
                                         @csrf @method('DELETE')
-                                        <button class="btn btn-sm btn-outline-danger"
-                                            data-confirm="{{ t('dashboard.confirm_delete') }}"
-                                            onclick="return confirm(this.dataset.confirm)">{{ t('button.delete') }}</button>
+                                        <button type="submit"
+                                            class="btn btn-sm btn-outline-danger">{{ t('button.delete') }}</button>
                                     </form>
                                 </td>
                             </tr>
