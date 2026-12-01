@@ -1,0 +1,14 @@
+.goal-color-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+.progress.goal-list-progress {
+    height: 6px;
+}
+
+.badge.task-status-badge {
+    color: #000;
+}

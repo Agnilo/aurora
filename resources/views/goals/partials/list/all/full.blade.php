@@ -95,8 +95,7 @@
                 @endif
 
                 {{-- COLOR --}}
-                <span class="ms-2"
-                      style="display:inline-block;width:14px;height:14px;background:{{ $goal->color }};border-radius:50%;">
+                <span class="ms-2 goal-color-swatch" style="background:{{ $goal->color }};">
                 </span>
 
             </div>
@@ -134,7 +133,7 @@
                     </h5>
 
                     <div class="milestone-progress mt-1 mb-2">
-                        <div class="progress" style="height: 6px;">
+                        <div class="progress goal-list-progress">
                             <div class="progress-bar milestone-progress-bar"
                                 role="progressbar"
                                 style="
@@ -190,7 +189,7 @@
                                         @endphp
 
                                         <span class="badge text-dark task-status-badge"
-                                            style="background: {{ $color }}; color: #000;">
+                                            style="background: {{ $color }};">
                                             {{ t($key) }}
                                         </span>
                                     @endif
@@ -212,7 +211,7 @@
 
                 <form action="{{ route('goals.destroy', ['locale' => app()->getLocale(), 'goal' => $goal->id]) }}"
                       method="POST"
-                      data-confirm="{{ t('goals.confirm_delete') }}" onsubmit="return confirm(this.dataset.confirm)">
+                      data-confirm="{{ t('goals.confirm_delete') }}" data-goal-delete-confirm>
                     @csrf
                     @method('DELETE')
                     <button class="btn btn-sm btn-danger">{{ t('button.delete') }}</button>
