@@ -2,50 +2,38 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Concerns\ResolvesActivityAssignment;
-use App\Models\{Task, Category, TaskPriority};
-use App\Models\Preferences\UserPreference;
-use App\Services\{GamificationService, PointsService, TaskXpService, TaskService};
+use App\Models\Task;
+use App\Services\{ActivityEditorService, TaskXpService, TaskService};
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\Rule;
 
 class TaskController extends Controller
 {
-    use ResolvesActivityAssignment;
+    public function __construct(private readonly ActivityEditorService $editor)
+    {
+    }
 
     public function create(Request $request, string $locale)
     {
         $request->validate(['goal' => 'nullable|integer', 'calendar_date' => 'nullable|date_format:Y-m-d|after_or_equal:1900-01-01|before_or_equal:2100-12-31', 'calendar_view' => 'nullable|in:month,week,day']);
         $task = new Task(['goal_id' => $request->query('goal'), 'scheduled_on' => $request->query('calendar_date')]);
-        if ($task->goal_id)
+        if ($task->goal_id) {
             abort_unless($request->user()->goals()->whereNotNull('category_id')->whereKey($task->goal_id)->exists(), 404);
-        return $this->form($request, $task);
+        }
+        return view('plans.task-form', $this->editor->formData($request->user(), $task));
     }
 
     public function edit(Request $request, string $locale, Task $task)
     {
         $this->authorizeTask($request, $task);
         app(TaskXpService::class)->syncOpenTasks($request->user());
-        return $this->form($request, $task->fresh());
-    }
-
-    private function form(Request $request, Task $task)
-    {
-        return view('plans.task-form', [
-            'task' => $task,
-            'categories' => Category::orderBy('order')->get(),
-            'goals' => $request->user()->goals()->whereNotNull('category_id')->orderBy('title')->get(),
-            'priorities' => TaskPriority::orderBy('order')->get(),
-            'systemXp' => app(TaskXpService::class)->mode($request->user()) === UserPreference::XP_SYSTEM,
-        ]);
+        return view('plans.task-form', $this->editor->formData($request->user(), $task->fresh()));
     }
 
     public function store(Request $request, string $locale)
     {
         $request->validate(['calendar_date' => 'nullable|date_format:Y-m-d|after_or_equal:1900-01-01|before_or_equal:2100-12-31', 'calendar_view' => 'nullable|in:month,week,day']);
         $task = new Task(['user_id' => $request->user()->id]);
-        $this->saveTask($request, $task);
+        $this->editor->saveTask($request, $task);
         if ($request->filled('calendar_date')) {
             return redirect()->route('calendar.index', ['locale' => $locale, 'date' => $task->scheduled_on?->toDateString() ?? $request->query('calendar_date'), 'view' => $request->query('calendar_view', 'day')])->with('success', t('plans.saved'));
         }
@@ -55,51 +43,14 @@ class TaskController extends Controller
     public function update(Request $request, string $locale, Task $task)
     {
         $this->authorizeTask($request, $task);
-        $this->saveTask($request, $task);
+        $this->editor->saveTask($request, $task);
         return redirect()->route('plans.index', ['locale' => $locale, 'tab' => 'tasks'])->with('success', t('plans.saved'));
-    }
-
-    private function saveTask(Request $request, Task $task): void
-    {
-        $system = app(TaskXpService::class)->mode($request->user()) === UserPreference::XP_SYSTEM;
-        DB::transaction(function () use ($request, $task, $system) {
-            if ($task->exists) {
-                $task = Task::ownedBy($request->user())->lockForUpdate()->findOrFail($task->id);
-            }
-            $done = (bool) $task->completed_at;
-            $data = $request->validate([
-                'title' => 'required|string|max:255',
-                'description' => 'nullable|string|max:10000',
-                'scheduled_on' => 'nullable|date_format:Y-m-d',
-                'is_favorite' => 'sometimes|boolean',
-                'is_important' => 'sometimes|boolean',
-                'points' => [Rule::excludeIf($system || $done), 'required', 'integer', 'min:0', 'max:100000'],
-                'priority_id' => [Rule::excludeIf(!$system || $done), 'required', 'integer', Rule::exists('task_priorities', 'id')->whereIn('name', ['Low', 'Medium', 'High'])],
-            ]);
-            $data += \App\Services\ActivityQuantity::settings($request, $task, $done || (int) $task->quantity_progress > 0);
-            $oldGoal = $task->goal;
-            $data += $this->activityAssignment($request, $task);
-            if (!$done) {
-                $data['points'] = $system ? app(TaskXpService::class)->pointsForPriority((int) $data['priority_id']) : $data['points'];
-                $data['manual_points'] = $system ? $task->manual_points : $data['points'];
-            }
-            $task->fill($data)->save();
-            foreach (collect([$oldGoal, $task->fresh()->goal])->filter()->unique('id') as $goal) {
-                GamificationService::recalcGoalAndMilestones($goal);
-            }
-            PointsService::syncUserGamification($task->user);
-        });
     }
 
     public function archive(Request $request, string $locale, Task $task)
     {
         $this->authorizeTask($request, $task);
-        DB::transaction(function () use ($task) {
-            $task->update(['archived_at' => $task->archived_at ? null : now()]);
-            if ($task->goal)
-                GamificationService::recalcGoalAndMilestones($task->goal);
-            PointsService::syncUserGamification($task->user);
-        });
+        $this->editor->toggleTaskArchive($task);
         return back();
     }
 
@@ -112,14 +63,12 @@ class TaskController extends Controller
     {
         $this->authorizeTask($request, $task);
         $request->validate(['completed' => 'sometimes|boolean', 'direction' => 'sometimes|required|in:increase,decrease']);
-
         $result = app(TaskService::class)->toggleComplete(
             $task,
             (int) $request->user()->id,
             $request->has('completed') ? $request->boolean('completed') : null,
             $request->has('direction') ? $request->input('direction') : null,
         );
-
         if ($request->expectsJson() && $request->has('direction') && ($result['reload'] ?? false)) {
             $request->session()->flash('completion_notice', $result['completion_notice']);
         }

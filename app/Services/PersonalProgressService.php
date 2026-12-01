@@ -1,0 +1,93 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\User;
+use App\Models\UserCoinAward;
+use App\Services\Preferences\CategoryVisibilityService;
+use App\Services\Preferences\MotivationProfileService;
+use App\Services\Preferences\StreakVisibilityService;
+use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\DB;
+
+class PersonalProgressService
+{
+    public function __construct(
+        private readonly MotivationProfileService $profiles,
+        private readonly CategoryVisibilityService $visibility,
+        private readonly StreakVisibilityService $streaks,
+    ) {
+    }
+
+    public function pageData(User $user, mixed $requestedPeriod, mixed $date): array
+    {
+        $now = CarbonImmutable::now(config('app.timezone'));
+        $today = $now->startOfDay();
+        $period = $requestedPeriod === 'month' ? 'month' : 'week';
+        $anchor = $today;
+        if (
+            is_string($date) && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $date, $parts)
+            && (int) $parts[1] >= 1900 && checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1])
+        ) {
+            $candidate = CarbonImmutable::createFromFormat('!Y-m-d', $date, $today->getTimezone());
+            if ($candidate && $candidate->lte($today)) {
+                $anchor = $candidate;
+            }
+        }
+        $start = $period === 'month' ? $anchor->startOfMonth() : $anchor->startOfWeek(CarbonImmutable::MONDAY);
+        $end = $period === 'month' ? $start->addMonth() : $start->addWeek();
+        $cutoff = $end->lt($now->addSecond()) ? $end : $now->addSecond();
+        $previous = $period === 'month' ? $start->subMonth() : $start->subWeek();
+        $next = $end->lte($today) ? $end : null;
+
+        $tasks = DB::table('tasks')->where('tasks.user_id', $user->id)->whereNotNull('tasks.completed_at');
+        $habits = DB::table('habit_completions')->join('habits', 'habits.id', '=', 'habit_completions.habit_id')
+            ->where('habits.user_id', $user->id)->whereNotNull('habit_completions.completed_at');
+        $taskPeriod = (clone $tasks)->where('tasks.completed_at', '>=', $start)->where('tasks.completed_at', '<', $cutoff);
+        $habitPeriod = (clone $habits)->where('habit_completions.completed_at', '>=', $start)->where('habit_completions.completed_at', '<', $cutoff);
+        $taskDays = (clone $taskPeriod)->selectRaw('DATE(tasks.completed_at) AS day, COUNT(*) AS total')->groupByRaw('DATE(tasks.completed_at)')->pluck('total', 'day');
+        $habitDays = (clone $habitPeriod)->selectRaw('DATE(habit_completions.completed_at) AS day, COUNT(*) AS total')->groupByRaw('DATE(habit_completions.completed_at)')->pluck('total', 'day');
+        $days = [];
+        for ($day = $start; $day->lt($end); $day = $day->addDay()) {
+            $key = $day->toDateString();
+            $days[] = ['date' => $day, 'tasks' => (int) ($taskDays[$key] ?? 0), 'habits' => (int) ($habitDays[$key] ?? 0), 'future' => $day->gt($today)];
+        }
+        $taskCount = (int) $taskDays->sum();
+        $habitCount = (int) $habitDays->sum();
+        $activeDays = count(array_filter($days, fn($day) => $day['tasks'] + $day['habits'] > 0));
+        $chartMax = max(1, ...array_map(fn($day) => $day['tasks'] + $day['habits'], $days));
+
+        $taskCategories = (clone $taskPeriod)->selectRaw('tasks.category_id AS category_id, COUNT(*) AS total')->groupBy('tasks.category_id')->pluck('total', 'category_id');
+        $habitCategories = (clone $habitPeriod)->selectRaw('habit_completions.category_id AS category_id, COUNT(*) AS total')->groupBy('habit_completions.category_id')->pluck('total', 'category_id');
+        $categoryLevels = $user->categoryLevels()->with('category')->get()->keyBy('category_id');
+        $categories = $this->visibility->categories($user)->map(function ($category) use ($taskCategories, $habitCategories, $categoryLevels) {
+            $color = preg_match('/^#[0-9a-fA-F]{6}$/D', (string) $category->color) ? $category->color : null;
+            return [
+                'category' => $category,
+                'activities' => (int) ($taskCategories[$category->id] ?? 0) + (int) ($habitCategories[$category->id] ?? 0),
+                'progress' => (float) ($categoryLevels->get($category->id)?->progress_percent ?? 0),
+                'color' => $color,
+            ];
+        });
+
+        $taskHistory = (clone $taskPeriod)->selectRaw("tasks.id AS item_id, tasks.title AS title, tasks.completed_at AS completed_at, 'task' AS kind");
+        $habitHistory = (clone $habitPeriod)->selectRaw("habits.id AS item_id, habits.title AS title, habit_completions.completed_at AS completed_at, 'habit' AS kind");
+        $history = DB::query()->fromSub($taskHistory->unionAll($habitHistory), 'activity_history')->orderByDesc('completed_at')->orderBy('kind')->orderBy('item_id')->limit(12)->get();
+
+        $showGame = $this->profiles->gamificationLevel($user) !== 'hidden';
+        $showStreak = $showGame && $this->streaks->visible($user);
+        $game = $showGame ? $user->gameDetails : null;
+        $xp = $showGame ? (int) $user->pointsLog()->where('created_at', '>=', $start)->where('created_at', '<', $cutoff)->sum('amount') : 0;
+        $coinQuery = UserCoinAward::query()->where('user_id', $user->id)->where('awarded_at', '>=', $start)->where('awarded_at', '<', $cutoff)->where('coins', '>', 0);
+        $coins = $showGame ? (int) (clone $coinQuery)->sum('coins') : 0;
+        $coinHistory = $showGame ? (clone $coinQuery)->orderByDesc('awarded_at')->orderByDesc('id')->limit(8)->get() : collect();
+        $totals = [
+            'tasks' => (clone $tasks)->count(),
+            'habits' => (clone $habits)->count(),
+            'goals' => $user->goals()->where('is_completed', true)->count(),
+            'milestones' => $user->milestones()->where('milestones.is_completed', true)->count(),
+        ];
+
+        return compact('period', 'anchor', 'start', 'end', 'previous', 'next', 'today', 'days', 'taskCount', 'habitCount', 'activeDays', 'chartMax', 'categories', 'history', 'showGame', 'showStreak', 'game', 'xp', 'coins', 'coinHistory', 'totals');
+    }
+}
