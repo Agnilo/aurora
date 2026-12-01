@@ -12,9 +12,7 @@ class MotivationProfileService
 {
     public function gamificationLevel(User $user): string
     {
-        return $user->preferences?->gamification_level
-            ?? app(SurveyPreferencesService::class)->latest($user)['gamification_level']
-            ?? UserPreference::GAMIFICATION_SUBTLE;
+        return app(SurveyPreferencesService::class)->gamificationLevel($user);
     }
 
     /** Activate a completed, owned profile without treating settings as confirmed. */

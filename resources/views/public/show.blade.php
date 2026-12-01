@@ -5,6 +5,7 @@
 @section('content')
     @php
         $details = $user->details;
+        $showGame = app(\App\Services\Preferences\MotivationProfileService::class)->gamificationLevel(auth()->user()) !== 'hidden';
         $progressRows = [
             ['label' => 'lookup.menu.goals', 'completed' => 'goals_completed', 'total' => 'goals_total'],
             ['label' => 'goals.milestones', 'completed' => 'milestones_completed', 'total' => 'milestones_total'],
@@ -30,7 +31,7 @@
             </div>
         </header>
 
-        <div class="pr-columns">
+        <div @class(['pr-columns' => $showGame])>
             <div class="pp-main">
                 <section class="pr-panel" aria-labelledby="pp-description-title">
                     <h2 id="pp-description-title" class="pr-section-title">{{ t('profile.description') }}</h2>
@@ -58,23 +59,27 @@
                     </dl>
                 </section>
 
-                <section class="pr-panel" aria-labelledby="pp-badges-title">
-                    <h2 id="pp-badges-title" class="pr-section-title">{{ t('gamification.badges') }}</h2>
-                    <div class="pr-badges">
-                        @forelse($user->badges as $badge)
-                            <article class="pr-badge">
-                                <img src="{{ asset('storage/' . $badge->icon_path) }}" alt="" width="80" height="80"
-                                    loading="lazy">
-                                <h3>{{ $badge->translated_name }}</h3>
-                            </article>
-                        @empty
-                            <p class="pr-empty">{{ t('public.badges_empty') }}</p>
-                        @endforelse
-                    </div>
-                </section>
+                @if($showGame)
+                    <section class="pr-panel" aria-labelledby="pp-badges-title">
+                        <h2 id="pp-badges-title" class="pr-section-title">{{ t('gamification.badges') }}</h2>
+                        <div class="pr-badges">
+                            @forelse($user->badges as $badge)
+                                <article class="pr-badge">
+                                    <img src="{{ asset('storage/' . $badge->icon_path) }}" alt="" width="80" height="80"
+                                        loading="lazy">
+                                    <h3>{{ $badge->translated_name }}</h3>
+                                </article>
+                            @empty
+                                <p class="pr-empty">{{ t('public.badges_empty') }}</p>
+                            @endforelse
+                        </div>
+                    </section>
+                @endif
             </div>
 
-            @include('public.stats', ['game' => $user->gameDetails])
+            @if($showGame)
+                @include('public.stats', ['game' => $user->gameDetails])
+            @endif
         </div>
     </div>
 @endsection

@@ -22,21 +22,72 @@ class SurveyPreferencesService
         return $assessment?->effectiveSurveyPreferences() ?? [];
     }
 
+    public function gamificationLevel(User $user): string
+    {
+        return $this->resolveFields($user, ['gamification_level'])['gamification_level'];
+    }
+
+    public function xpMode(User $user): string
+    {
+        return $this->resolveFields($user, ['xp_mode'])['xp_mode'];
+    }
+
+    public function showStreak(User $user): bool
+    {
+        return $this->resolveFields($user, ['gamification_level', 'show_streak'])['show_streak'];
+    }
+
+    public function categoryIds(User $user): array
+    {
+        return $this->resolveFields($user, ['priority_category_ids'])['priority_category_ids'];
+    }
+
     public function resolve(User $user): array
+    {
+        return $this->resolveFields($user, [
+            'gamification_level',
+            'xp_mode',
+            'show_streak',
+            'priority_category_ids',
+        ]);
+    }
+
+    private function resolveFields(User $user, array $fields): array
     {
         $user->loadMissing('preferences');
         $preferences = $user->preferences;
-        $survey = $this->latest($user);
+        $survey = null;
+        $resolved = [];
+        foreach ($fields as $field) {
+            // Hidden mode suppresses streak presentation, without changing the saved choice.
+            if ($field === 'show_streak' && ($resolved['gamification_level'] ?? null) === UserPreference::GAMIFICATION_HIDDEN) {
+                $resolved[$field] = false;
+                continue;
+            }
+            $override = $preferences?->{$field};
+            if ($this->valid($field, $override)) {
+                $resolved[$field] = $override;
+                continue;
+            }
+            $survey ??= $this->latest($user);
+            $value = $survey[$field] ?? null;
+            $resolved[$field] = $this->valid($field, $value) ? $value : match ($field) {
+                'gamification_level' => UserPreference::GAMIFICATION_SUBTLE,
+                'xp_mode' => UserPreference::XP_MANUAL,
+                'show_streak' => true,
+                'priority_category_ids' => [],
+            };
+        }
+        return $resolved;
+    }
 
-        return [
-            'gamification_level' => $preferences?->gamification_level
-                ?? $survey['gamification_level'] ?? UserPreference::GAMIFICATION_SUBTLE,
-            'xp_mode' => $preferences?->xp_mode
-                ?? $survey['xp_mode'] ?? UserPreference::XP_MANUAL,
-            'show_streak' => (bool) ($preferences?->show_streak
-                ?? $survey['show_streak'] ?? true),
-            'priority_category_ids' => $preferences?->priority_category_ids
-                ?? $survey['priority_category_ids'] ?? [],
-        ];
+    private function valid(string $field, mixed $value): bool
+    {
+        return match ($field) {
+            'gamification_level' => in_array($value, [UserPreference::GAMIFICATION_HIDDEN, UserPreference::GAMIFICATION_SUBTLE, UserPreference::GAMIFICATION_PROMINENT], true),
+            'xp_mode' => in_array($value, [UserPreference::XP_MANUAL, UserPreference::XP_SYSTEM], true),
+            'show_streak' => is_bool($value),
+            'priority_category_ids' => is_array($value),
+        };
     }
 }

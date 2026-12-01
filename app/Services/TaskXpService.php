@@ -89,17 +89,7 @@ class TaskXpService
 
     public function mode(User $user): string
     {
-        $choice = $user->preferences?->xp_mode;
-        if (in_array($choice, [UserPreference::XP_MANUAL, UserPreference::XP_SYSTEM], true)) {
-            return $choice;
-        }
-
-        $recommended = app(SurveyPreferencesService::class)->latest($user);
-        if (in_array($recommended['xp_mode'] ?? null, [UserPreference::XP_MANUAL, UserPreference::XP_SYSTEM], true)) {
-            return $recommended['xp_mode'];
-        }
-
-        return UserPreference::XP_MANUAL;
+        return app(SurveyPreferencesService::class)->xpMode($user);
     }
 
     public function pointsForPriority(int $priorityId): int

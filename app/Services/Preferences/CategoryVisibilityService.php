@@ -9,22 +9,19 @@ class CategoryVisibilityService
 {
     public function ids(User $user): array
     {
-        $ids = $user->preferences?->priority_category_ids
-            ?? app(SurveyPreferencesService::class)->latest($user)['priority_category_ids'] ?? [];
-
-        return Category::query()
-            ->when(!empty($ids), fn($query) => $query->whereIn('id', $ids))
-            ->orderBy('order')
-            ->pluck('id')
-            ->map(fn($id) => (int) $id)
-            ->all();
+        return $this->query($user)->pluck('id')->map(fn($id) => (int) $id)->all();
     }
 
     public function categories(User $user)
     {
+        return $this->query($user)->get();
+    }
+
+    private function query(User $user)
+    {
+        $ids = app(SurveyPreferencesService::class)->categoryIds($user);
         return Category::query()
-            ->whereIn('id', $this->ids($user))
-            ->orderBy('order')
-            ->get();
+            ->when(!empty($ids), fn($query) => $query->whereIn('id', $ids))
+            ->orderBy('order');
     }
 }
