@@ -3,99 +3,35 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Services\ProfileService;
+use App\Services\Preferences\StreakVisibilityService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
-use App\Models\User;
-use App\Models\UserDetails;
-use App\Services\Preferences\StreakVisibilityService;
 
 class ProfileController extends Controller
 {
-    /**
-     * Display the user's profile form.
-     */
-    public function edit(Request $request): View
+    public function __construct(private readonly ProfileService $profiles)
     {
-        $user = $request->user();
-
-        $game = $user->gameDetails;
-
-        $totalPoints = $user->pointsLog()
-            ->where(function ($q) {
-                $q->where('type', 'task_completed');
-            })
-            ->sum('amount');
-
-        if (!$game) {
-            $game = (object) [
-                'level' => 1,
-                'xp' => 0,
-                'xp_next' => 100,
-                'coins' => 0,
-                'streak_current' => 0,
-                'streak_best' => 0,
-                'last_activity_date' => null,
-            ];
-        }
-
-        $details = $user->details;
-
-        if (!$details) {
-            $details = new UserDetails([
-                'user_id' => $user->id,
-                'birthdate' => null,
-                'gender' => null,
-                'description' => null,
-                'handle' => null,
-            ]);
-        }
-
-        return view('profile.edit', [
-            'user' => $user,
-            'game' => $game,
-            'totalPoints' => $totalPoints,
-            'details' => $details,
-            'activeTab' => 'details'
-        ]);
     }
 
-    /**
-     * Update the user's profile information.
-     */
+    public function edit(Request $request): View
+    {
+        return view('profile.edit', $this->profiles->privatePage($request->user(), 'details'));
+    }
+
     public function update(ProfileUpdateRequest $request, $locale): RedirectResponse
     {
-        $user = $request->user();
-
-        $user->name = $request->name;
-        if ($request->email) {
-            $user->email = $request->email;
-        }
-        if ($user->isDirty('email')) {
-            $user->email_verified_at = null;
-        }
-        $user->save();
-
-        $details = $user->details ?: new UserDetails();
-        $details->user_id = $user->id;
-
-        $details->birthdate = $request->input('birthdate') ?: null;
-        $details->gender = $request->input('gender') ?: null;
-        $details->description = $request->input('description') ?: null;
-        $details->handle = $request->input('handle') ?: null;
-
-        $details->save();
+        $this->profiles->update($request->user(), $request->validated());
 
         return redirect()
             ->route('profile.edit', ['locale' => $locale])
             ->with('success', t('profile.updated'));
     }
 
-    /**
-     * Delete the user's account.
-     */
     public function destroy(Request $request): RedirectResponse
     {
         $request->validateWithBag('userDeletion', [
@@ -103,11 +39,8 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
-
         Auth::logout();
-
         $user->delete();
-
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
@@ -116,37 +49,7 @@ class ProfileController extends Controller
 
     public function passwordForm($locale): View
     {
-        $user = auth()->user();
-        $game = $user->gameDetails;
-        $details = $user->details;
-
-        if (!$game) {
-            $game = (object) [
-                'level' => 1,
-                'xp' => 0,
-                'xp_next' => 100,
-                'coins' => 0,
-                'streak_current' => 0,
-                'streak_best' => 0,
-                'last_activity_date' => null,
-            ];
-        }
-
-        $totalPoints = $user->pointsLog()
-            ->where(function ($q) {
-                $q->where('type', 'task_completed')
-                    ->orWhere('type', 'milestone_completed')
-                    ->orWhere('type', 'goal_completed');
-            })
-            ->sum('amount');
-
-        return view('profile.password', [
-            'user' => $user,
-            'game' => $game,
-            'totalPoints' => $totalPoints,
-            'details' => $details,
-            'activeTab' => 'password'
-        ]);
+        return view('profile.password', $this->profiles->privatePage(auth()->user(), 'password'));
     }
 
     public function updatePassword(Request $request, $locale): RedirectResponse
@@ -163,52 +66,17 @@ class ProfileController extends Controller
         );
 
         $user = $request->user();
-        $user->password = \Illuminate\Support\Facades\Hash::make(
-            $validated['password']
-        );
+        $user->password = Hash::make($validated['password']);
         $user->save();
 
         return redirect()
             ->route('profile.password.form', ['locale' => $locale])
-            ->with(
-                'success',
-                t('profile.ui.password_updated')
-            );
+            ->with('success', t('profile.ui.password_updated'));
     }
 
     public function avatar()
     {
-        $user = auth()->user();
-        $game = $user->gameDetails;
-        $details = $user->details;
-
-        if (!$game) {
-            $game = (object) [
-                'level' => 1,
-                'xp' => 0,
-                'xp_next' => 100,
-                'coins' => 0,
-                'streak_current' => 0,
-                'streak_best' => 0,
-                'last_activity_date' => null,
-            ];
-        }
-
-        $totalPoints = $user->pointsLog()
-            ->where(function ($q) {
-                $q->where('type', 'task_completed')
-                    ->orWhere('type', 'milestone_completed')
-                    ->orWhere('type', 'goal_completed');
-            })
-            ->sum('amount');
-
-        return view('profile.avatar', [
-            'user' => $user,
-            'game' => $game,
-            'totalPoints' => $totalPoints,
-            'details' => $details,
-            'activeTab' => 'avatar'
-        ]);
+        return view('profile.avatar', $this->profiles->privatePage(auth()->user(), 'avatar'));
     }
 
     public function updateAvatar(Request $request, $locale)
@@ -225,50 +93,10 @@ class ProfileController extends Controller
             'remove_avatar' => ['sometimes', 'boolean'],
         ]);
 
-        $user = $request->user();
-        $details = $user->details;
-        $oldAvatar = $details->avatar;
+        $remove = $request->boolean('remove_avatar');
+        $this->profiles->updateAvatar($request->user(), $request->file('avatar'), $remove);
 
-        if ($request->boolean('remove_avatar')) {
-            $details->avatar = null;
-            $details->save();
-
-            if ($oldAvatar) {
-                \Illuminate\Support\Facades\Storage::disk('public')
-                    ->delete($oldAvatar);
-            }
-
-            return back()->with(
-                'success',
-                t('profile.ui.photo_removed')
-            );
-        }
-
-        if ($request->hasFile('avatar')) {
-            $path = $request->file('avatar')->store('avatars', 'public');
-
-            abort_if($path === false, 500);
-
-            try {
-                $details->avatar = $path;
-                $details->save();
-            } catch (\Throwable $exception) {
-                \Illuminate\Support\Facades\Storage::disk('public')
-                    ->delete($path);
-
-                throw $exception;
-            }
-
-            if ($oldAvatar && $oldAvatar !== $path) {
-                \Illuminate\Support\Facades\Storage::disk('public')
-                    ->delete($oldAvatar);
-            }
-        }
-
-        return back()->with(
-            'success',
-            t('profile.ui.photo_updated')
-        );
+        return back()->with('success', t($remove ? 'profile.ui.photo_removed' : 'profile.ui.photo_updated'));
     }
 
     public function updateCover(Request $request)
@@ -276,61 +104,13 @@ class ProfileController extends Controller
         $request->validate([
             'cover' => 'nullable|image|max:4096'
         ]);
-
-        $user = auth()->user();
-        $details = $user->details;
-
-        if ($request->hasFile('cover')) {
-
-            if ($details->cover && \Storage::disk('public')->exists($details->cover)) {
-                \Storage::disk('public')->delete($details->cover);
-            }
-
-            $path = $request->file('cover')->store('covers', 'public');
-            $details->cover = $path;
-            $details->save();
-        }
+        $this->profiles->updateCover($request->user(), $request->file('cover'));
 
         return back()->with('success', t('profile.cover_updated'));
     }
 
     public function badges($locale, StreakVisibilityService $streakVisibility)
     {
-        $user = auth()->user();
-
-        $game = $user->gameDetails;
-        $details = $user->details;
-
-        if (!$game) {
-            $game = (object) [
-                'level' => 1,
-                'xp' => 0,
-                'xp_next' => 100,
-                'coins' => 0,
-                'streak_current' => 0,
-                'streak_best' => 0,
-                'last_activity_date' => null,
-            ];
-        }
-
-        if (!$details) {
-            $details = new \App\Models\UserDetails([
-                'user_id' => $user->id,
-            ]);
-        }
-
-        return view('profile.badges', [
-            'user' => $user,
-            'game' => $game,
-            'details' => $details,
-            'badges' => $user->badges()->with('category')
-                ->when(
-                    !$streakVisibility->visible($user),
-                    fn($query) =>
-                        $query->whereDoesntHave('category', fn($category) => $category->where('key', 'streak'))
-                )->get(),
-            'activeTab' => 'badges',
-        ]);
+        return view('profile.badges', $this->profiles->privateBadges(auth()->user(), $streakVisibility));
     }
-
 }

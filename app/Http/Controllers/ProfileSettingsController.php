@@ -3,11 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
-use App\Services\BadgeAwardingService;
 use App\Services\BadgeCollectionService;
+use App\Services\ProfileService;
 use App\Services\Preferences\MotivationProfileService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class ProfileSettingsController extends Controller
 {
@@ -42,25 +41,17 @@ class ProfileSettingsController extends Controller
         abort(403);
     }
 
-    public function privacy(Request $request)
+    public function privacy(Request $request, ProfileService $profiles)
     {
         $user = $request->user();
-        $participates = DB::table('community_participants')->where('user_id', $user->id)->exists();
+        $participates = $profiles->participates($user);
         return view('profile.privacy', compact('user', 'participates'));
     }
 
-    public function savePrivacy(Request $request, string $locale)
+    public function savePrivacy(Request $request, string $locale, ProfileService $profiles)
     {
         $data = $request->validate(['participate' => ['required', 'boolean']], ['participate.required' => t('community.invalid_participation'), 'participate.boolean' => t('community.invalid_participation')]);
-        $user = $request->user();
-        DB::transaction(function () use ($user, $data) {
-            if ((bool) $data['participate']) {
-                DB::table('community_participants')->insertOrIgnore(['user_id' => $user->id, 'joined_at' => now()]);
-                BadgeAwardingService::check($user, 'general');
-            } else {
-                DB::table('community_participants')->where('user_id', $user->id)->delete();
-            }
-        });
+        $profiles->setParticipation($request->user(), (bool) $data['participate']);
         return redirect()->route('profile.privacy', ['locale' => $locale])->with('success', t('community.participation_saved'));
     }
 }
