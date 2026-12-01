@@ -45,14 +45,3 @@
         </form>
     </div>
 @endsection
-@section('scripts')
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const picker = document.getElementById('colorPicker');
-            const input = document.getElementById('colorHex');
-            if (!picker || !input) return;
-            picker.addEventListener('input', e => { input.value = e.target.value.toLowerCase(); });
-            input.addEventListener('input', e => { const hex = e.target.value.trim(); if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex)) picker.value = hex; });
-        });
-    </script>
-@endsection

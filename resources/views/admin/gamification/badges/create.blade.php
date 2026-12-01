@@ -15,7 +15,8 @@
                             @foreach($categories as $category)
                                 <option value="{{ $category->id }}" data-key="{{ $category->key }}"
                                     @selected(old('badge_category_id') == $category->id)>
-                                    {{ t('gamification.' . $category->label) }}</option>
+                                    {{ t('gamification.' . $category->label) }}
+                                </option>
                             @endforeach
                         </select>
                         @error('badge_category_id')
@@ -37,20 +38,4 @@
             </div>
         </div>
     </div>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const select = document.getElementById('badge-category');
-            const fields = document.querySelectorAll('.condition-field');
-            function sync() {
-                const key = select.selectedOptions[0]?.dataset.key;
-                fields.forEach(field => {
-                    const active = field.dataset.category === key;
-                    field.classList.toggle('d-none', !active);
-                    field.querySelectorAll('input, select').forEach(input => { input.disabled = !active; input.required = active; });
-                });
-            }
-            select.addEventListener('change', sync);
-            sync();
-        });
-    </script>
 @endsection

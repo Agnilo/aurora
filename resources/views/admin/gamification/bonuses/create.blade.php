@@ -41,21 +41,3 @@
         </form>
     </div>
 @endsection
-@section('scripts')
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const select = document.getElementById('bonus-context');
-            const wrap = document.getElementById('streak-days-wrap');
-            const field = document.getElementById('streak-days');
-            if (!select || !wrap) return;
-            const toggle = () => {
-                const selected = select.options[select.selectedIndex];
-                const visible = selected?.dataset?.key === 'streak';
-                wrap.hidden = !visible;
-                if (field) field.required = visible;
-            };
-            select.addEventListener('change', toggle);
-            toggle();
-        });
-    </script>
-@endsection

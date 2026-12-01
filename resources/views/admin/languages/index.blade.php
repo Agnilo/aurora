@@ -60,7 +60,7 @@
                                     @else
                                         <form action="{{ route('admin.languages.destroy', [app()->getLocale(), $lang]) }}"
                                             method="POST" class="m-0" data-confirm="{{ t('dashboard.confirm_delete') }}"
-                                            onsubmit="return confirm(this.dataset.confirm)">
+                                            data-native-confirm>
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-sm btn-outline-danger text-nowrap">
@@ -86,17 +86,4 @@
             </table>
         </div>
     </div>
-@endsection
-
-@section('scripts')
-    <script>
-        document.querySelectorAll('[data-language-delete-info]').forEach((element) => {
-            if (window.bootstrap?.Tooltip) {
-                bootstrap.Tooltip.getOrCreateInstance(element, {
-                    container: 'body',
-                    trigger: 'hover focus',
-                });
-            }
-        });
-    </script>
 @endsection

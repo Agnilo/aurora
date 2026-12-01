@@ -13,14 +13,16 @@
                 <table class="table table-hover align-middle mb-0">
                     <thead>
                         <tr>
-                            <th style="width:40px"></th>
+                            <th class="admin-lookup-drag-column"></th>
                             <th>{{ t('lookup.column.technical_key') }}</th>
                             <th>{{ t('lookup.column.translation') }}</th>
                             <th>{{ t('lookup.column.appearance') }}</th>
                             <th class="text-end">{{ t('lookup.column.actions') }}</th>
                         </tr>
                     </thead>
-                    <tbody id="sortable-{{ $block['type'] }}">
+                    <tbody id="sortable-{{ $block['type'] }}" data-lookup-sortable
+                        data-reorder-url="{{ url(app()->getLocale() . '/admin/lookups/' . $section . '/' . $block['type'] . '/reorder') }}"
+                        data-csrf="{{ csrf_token() }}">
                         @foreach($block['items'] as $item)
                             <tr data-id="{{ $item['row']->id }}">
                                 <td class="drag-handle" aria-label="{{ t('admin.consistency.reorder') }}">⋮⋮</td>
@@ -44,8 +46,7 @@
                                             class="btn btn-sm btn-outline-primary">{{ t('button.edit') }}</a>
                                         <form method="POST"
                                             action="{{ route('admin.lookups.destroy', ['locale' => app()->getLocale(), 'section' => $section, 'type' => $block['type'], 'id' => $item['row']->id]) }}"
-                                            onsubmit="return confirm(this.dataset.confirm)"
-                                            data-confirm="{{ t('lookup.confirm_delete') }}">
+                                            data-native-confirm data-confirm="{{ t('lookup.confirm_delete') }}">
                                             @csrf @method('DELETE')
                                             <button type="submit"
                                                 class="btn btn-sm btn-outline-danger">{{ t('button.delete') }}</button>
@@ -59,28 +60,4 @@
             </div>
         </div>
     @endforeach
-@endsection
-
-@section('scripts')
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            @foreach($blocks as $block)
-                const block_{{ $loop->index }} = document.getElementById('sortable-{{ $block['type'] }}');
-                if (block_{{ $loop->index }} && window.Sortable) {
-                    new Sortable(block_{{ $loop->index }}, {
-                        animation: 150,
-                        handle: '.drag-handle',
-                        onEnd: () => {
-                            const order = Array.from(block_{{ $loop->index }}.querySelectorAll('tr')).map((row, index) => ({ id: row.dataset.id, order: index + 1 }));
-                            fetch(`/{{ app()->getLocale() }}/admin/lookups/{{ $section }}/{{ $block['type'] }}/reorder`, {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
-                                body: JSON.stringify({ order }),
-                            });
-                        },
-                    });
-                }
-            @endforeach
-            });
-    </script>
 @endsection
