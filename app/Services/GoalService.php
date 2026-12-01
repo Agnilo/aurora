@@ -168,7 +168,11 @@ class GoalService
 
         $toDeleteMilestones = array_diff($existingMilestones, $submittedMilestones);
         if (!empty($toDeleteMilestones)) {
-            $milestonesToDelete = $goal->milestones()->whereIn('id', $toDeleteMilestones)->get();
+            $milestonesToDelete = $goal->milestones()->whereIn('id', $toDeleteMilestones)->with('tasks')->get();
+            PointsLog::where('user_id', $goal->user_id)
+                ->where('type', 'milestone_completed')
+                ->whereIn('milestone_id', $milestonesToDelete->modelKeys())
+                ->delete();
             foreach ($milestonesToDelete as $m) {
                 foreach ($m->tasks as $t) {
                     PointsService::deleteTaskLog($t);
