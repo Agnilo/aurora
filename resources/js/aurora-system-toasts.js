@@ -243,17 +243,21 @@ function show(message, type = 'info', options = {}) {
     if (!items.length) return null;
     const confirmations = items.filter(item => item.kind === 'confirmation');
     if (!allowsCompletion()) return confirmations.length ? renderToast(confirmations.map(item => item.message), 'success', options) : null;
-    if (mode() === 'subtle') {
-        const main = items.find(item => item.kind === 'activity' || item.kind === 'confirmation') || items[0];
-        const parts = [main.detail, ...items.filter(item => item !== main).map(item => item.kind === 'xp' || item.kind === 'coins' ? item.message : [item.title, item.detail].filter(Boolean).join(' – '))].filter(Boolean);
-        const summary = { ...main, kind: 'activity', amount: '', detail: [...new Set(parts)].join(' | ') };
-        return renderToast([main.message], type, options, summary);
-    }
+
     const achievements = items.filter(item => achievementKinds.has(item.kind));
     const ordinary = items.filter(item => !achievementKinds.has(item.kind));
     const rank = { coins: 0, xp: 1, activity: 2, confirmation: 3 };
     ordinary.sort((a, b) => rank[a.kind] - rank[b.kind]);
     const toasts = ordinary.map(item => renderToast([item.message], item.kind === 'confirmation' ? 'success' : type, options, item));
+
+    if (mode() === 'subtle') {
+        // Quiet mode uses the same individual rewards, but no celebration modal or amount animation.
+        for (const item of achievements) {
+            toasts.push(renderToast([item.message], type, { ...options, duration: options.duration ?? 8000 }, item));
+        }
+        return toasts.at(-1) ?? null;
+    }
+
     reactOnDashboard(items);
     if (achievements.length) {
         achievementQueue.push(achievements);

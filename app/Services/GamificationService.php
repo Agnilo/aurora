@@ -87,14 +87,16 @@ class GamificationService
                         'amount' => $xp,
                         'type' => 'milestone_completed',
                     ]);
-
-                    BadgeAwardingService::check($goal->user, 'milestones');
                 } else {
                     $log->category_id = $goal->category_id;
                     $log->save();
                 }
             } elseif ($log) {
                 $log->delete();
+            }
+
+            if ($shouldHave && (!$log || $xp <= 0)) {
+                BadgeAwardingService::check($goal->user, 'milestones');
             }
         }
     }
@@ -118,14 +120,16 @@ class GamificationService
                     'amount' => $xp,
                     'type' => 'goal_completed',
                 ]);
-
-                BadgeAwardingService::check($goal->user, 'goals');
             } else {
                 $log->category_id = $goal->category_id;
                 $log->save();
             }
         } elseif ($log) {
             $log->delete();
+        }
+
+        if ($shouldHave && (!$log || $xp <= 0)) {
+            BadgeAwardingService::check($goal->user, 'goals');
         }
     }
 

@@ -1,11 +1,7 @@
+/* Quiet mode retains the shared success, XP and coin palettes. */
 .aurora-app[data-gamification="subtle"] .aurora-system-toasts>.aurora-system-toast--completion {
-    --toast-accent: #607466;
-    --toast-icon-bg: #e5ece5;
-    --toast-bg: #fcfaf8;
-    --toast-border: #e5dfdb;
-    --toast-ink: #30372f;
-    --toast-muted: #666b65;
     box-shadow: 0 4px 14px rgba(37, 31, 47, .08);
+    animation: none;
 }
 
 .aurora-app[data-gamification="prominent"] .aurora-system-toast[data-toast-kind="xp"] .aurora-system-toast__amount,
