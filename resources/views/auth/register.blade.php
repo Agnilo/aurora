@@ -72,7 +72,6 @@
                 aria-hidden="true"><x-lucide-arrow-right class="aurora-icon" width="20" height="20" aria-hidden="true"
                     focusable="false" /></span></button>
     </form>
-    <script src="/js/registration-validation.js" defer></script>
     <p class="auth-switch">
         {{ t('auth.register_switch') }}
         <a href="{{ route('login', ['locale' => app()->getLocale()]) }}">{{ t('auth.login') }}</a>

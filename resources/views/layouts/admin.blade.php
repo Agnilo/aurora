@@ -14,14 +14,7 @@
         rel="stylesheet">
     {{-- Bootstrap first, Aurora styles second so theme tokens/overrides take precedence. --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    @vite([
-        'resources/css/theme.css',
-        'resources/css/admin/admin.css',
-        'resources/css/admin/layout.css',
-        'resources/css/admin/sidebar.css',
-        'resources/css/admin/dashboard.css',
-        'resources/js/aurora-date-picker.js',
-    ])
+    @vite(['resources/css/admin/app.css', 'resources/js/admin.js'])
     @include('layouts.partials.system-toast-assets')
 </head>
 

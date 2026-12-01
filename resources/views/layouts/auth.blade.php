@@ -11,7 +11,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
-    @vite('resources/css/frontend/pages/auth.css')
+    @vite(['resources/css/frontend/auth.css', 'resources/js/auth.js'])
     @include('layouts.partials.system-toast-assets')
 </head>
 

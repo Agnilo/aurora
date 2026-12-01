@@ -3,8 +3,6 @@
 @section('title', t('plans.title') . ' | Aurora')
 
 @section('content')
-    <link rel="stylesheet" href="{{ asset('css/aurora-habit-calendar.css') }}">
-    <script defer src="{{ asset('js/aurora-habit-calendar.js') }}"></script>
     <div class="container goals-page pl-page">
         <header class="gp-heading">
             <div>

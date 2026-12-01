@@ -10,7 +10,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
-    @vite(['resources/css/frontend/app.css'])
+    @vite(['resources/css/frontend/app.css', 'resources/js/aurora-system-toasts.js'])
     @include('layouts.partials.system-toast-assets')
 </head>
 

@@ -1,5 +1,3 @@
-<link rel="stylesheet" href="{{ asset('css/aurora-focus.css') }}?v=4">
-<script defer src="{{ asset('js/aurora-focus.js') }}?v=4"></script>
 <div class="af-mini" data-focus-mini hidden
     data-endpoint="{{ route('focus.action', ['locale' => app()->getLocale()]) }}" data-csrf="{{ csrf_token() }}"
     data-labels="{{ json_encode(collect(['work', 'short', 'long', 'start', 'pause', 'resume', 'stop', 'ready', 'paused', 'finished', 'conflict', 'error', 'settings_saved', 'round', 'minutes', 'seconds', 'confirm_stop'])->mapWithKeys(fn($key) => [$key => t('focus.' . $key)])->put('cancel', t('plans.form.cancel')), JSON_UNESCAPED_UNICODE) }}">

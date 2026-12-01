@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    @vite('resources/css/frontend/pages/welcome.css')
+    @vite(['resources/css/frontend/welcome.css', 'resources/js/aurora-system-toasts.js'])
     @include('layouts.partials.system-toast-assets')
 </head>
 <body class="welcome-page">

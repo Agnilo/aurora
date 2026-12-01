@@ -35,6 +35,3 @@
             <x-lucide-arrow-right width="15" height="15" /></a>
     </div>
 </div>
-@once
-    <script src="{{ asset('js/aurora-notifications.js') }}" defer></script>
-@endonce

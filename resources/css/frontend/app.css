@@ -37,3 +37,12 @@
 @import "./components/mascot-hair-colors.css";
 @import "./components/completed-activities.css";
 @import "./components/notification-center.css";
+
+@import "./components/aurora-progress-only.css";
+@import "../components/aurora-feedback.css";
+@import "./components/aurora-quantity.css";
+@import "./components/aurora-mascot-editor-preview.css";
+@import "./pages/aurora-focus.css";
+@import "./components/aurora-habit-calendar.css";
+@import "./dashboard/aurora-adaptive-dashboard.css";
+@import "./pages/aurora-planning-calendar.css";

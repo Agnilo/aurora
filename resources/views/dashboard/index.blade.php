@@ -2,9 +2,6 @@
 
 @section('title', t('dashboard.ui.page_title') . ' | Aurora')
 @section('content')
-<link rel="stylesheet" href="{{ asset('css/aurora-habit-calendar.css') }}">
-<link rel="stylesheet" href="{{ asset('css/aurora-adaptive-dashboard.css') }}?v=10">
-<script defer src="{{ asset('js/aurora-habit-calendar.js') }}"></script>
 @include('preferences.partials.motivation-offer')
 @php
     $colorFor = function ($category) {

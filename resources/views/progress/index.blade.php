@@ -216,5 +216,4 @@
         @endif
     </div>
 </div>
-<script src="{{ asset('js/aurora-progress-period.js') }}" defer></script>
 @endsection

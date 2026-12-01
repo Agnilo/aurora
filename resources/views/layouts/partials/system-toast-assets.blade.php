@@ -1,5 +1,3 @@
-@vite(['resources/css/components/system-toasts.css', 'resources/js/aurora-system-toasts.js'])
-<link rel="stylesheet" href="{{ asset('css/aurora-celebration.css') }}">
 <template id="aurora-toast-icon-activity"><x-lucide-check-check aria-hidden="true" /></template>
 <template id="aurora-toast-icon-confirmation"><x-lucide-circle-check aria-hidden="true" /></template>
 <template id="aurora-toast-icon-xp"><x-lucide-zap aria-hidden="true" /></template>

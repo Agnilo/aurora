@@ -19,7 +19,7 @@
             }
         } catch { }
     </script>
-    @vite(['resources/css/frontend/app.css', 'resources/js/app.js', 'resources/js/aurora-date-picker.js', 'resources/js/aurora-rich-text-editor.js', 'resources/js/aurora-goal-settings.js'])
+    @vite(['resources/css/frontend/app.css', 'resources/js/app.js'])
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,16 +38,7 @@
             }
         }
     @endphp
-    <link rel="stylesheet" href="{{ asset('css/aurora-progress-only.css') }}?v=3">
-    @if($auroraGameMode === 'hidden')
-        <script defer src="{{ asset('js/aurora-progress-only.js') }}?v=1"></script>
-    @endif
     @include('layouts.partials.system-toast-assets')
-    <link rel="stylesheet" href="{{ asset('css/aurora-quantity.css') }}">
-    <script defer src="{{ asset('js/aurora-quantity.js') }}"></script>
-    @if(request()->routeIs('mascot.edit'))
-        <link rel="stylesheet" href="{{ asset('css/aurora-mascot-editor-preview.css') }}?v=1">
-    @endif
 </head>
 
 <body class="aurora-app" data-gamification="{{ $auroraGameMode }}"
