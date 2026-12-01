@@ -13,3 +13,5 @@ import './aurora-progress-period.js';
 import './dashboard-actions.js';
 import './goal-form.js';
 import './goal-task-actions.js';
+import './mascot-editor.js';
+import './profile-avatar.js';
