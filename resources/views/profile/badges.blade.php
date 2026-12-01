@@ -45,8 +45,9 @@
                 @if($row['earned'])<span class="collection-earned"><x-lucide-check width="15" height="15"
                     aria-hidden="true" />{{ t('badge_collection.earned_one') }}</span>
                 @elseif($row['required'])
-                    <span class="collection-badge-meter" role="presentation"><span
-                            style="width: {{ $row['current'] / $row['required'] * 100 }}%"></span></span>
+                    <progress class="collection-badge-meter aurora-native-meter" aria-hidden="true"
+                        value="{{ max(0, min($row['current'], $row['required'])) }}"
+                        max="{{ max(1, $row['required']) }}"></progress>
                     <span class="collection-count">{{ $row['current'] }} / {{ $row['required'] }}</span>
                 @else<span class="collection-count"><x-lucide-lock width="13" height="13"
                 aria-hidden="true" />{{ t('badge_collection.locked_one') }}</span>@endif
@@ -70,9 +71,11 @@
                     <p>{{ $badge->translated_description }}</p>
                     @if($row['earned'])
                         <p class="collection-earned">{{ t('badge_collection.earned_one') }} @if($row['awarded_at']) |
-                        {{ \Illuminate\Support\Carbon::parse($row['awarded_at'])->format('Y-m-d') }} @endif</p>
+                        {{ \Illuminate\Support\Carbon::parse($row['awarded_at'])->format('Y-m-d') }} @endif
+                        </p>
                     @else<p>{{ t('badge_collection.locked_one') }} @if($row['required']) | {{ $row['current'] }} /
-                    {{ $row['required'] }} @endif</p>@endif
+                        {{ $row['required'] }} @endif
+                    </p>@endif
                 </div>
             </div>
         </div>

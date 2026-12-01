@@ -22,14 +22,12 @@
             </div>
 
             {{-- Progress bar --}}
-            <div class="progress mt-2 goal-list-progress">
-                <div class="progress-bar bg-dark" style="width: {{ $goal->progress }}%"></div>
-            </div>
+            <progress class="progress mt-2 goal-list-progress aurora-native-meter" aria-hidden="true"
+                value="{{ max(0, min(100, $goal->progress)) }}" max="100"></progress>
 
         </div>
     @empty
-        <p class="text-muted">{{ t('goals.noGoalsYet') }}
-            << /p>
+        <p class="text-muted">{{ t('goals.noGoalsYet') }}</p>
     @endforelse
 
 </div>

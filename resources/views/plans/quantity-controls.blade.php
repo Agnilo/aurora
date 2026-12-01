@@ -9,7 +9,8 @@
     data-target="{{ $target }}" data-error="{{ t('quantity.update_error') }}"
     data-available="{{ $available ? '1' : '0' }}">
     <div class="aq-count"><span data-quantity-value>{{ $quantity }}</span> / {{ $target }}
-        <span>{{ $record->quantity_unit }}</span></div>
+        <span>{{ $record->quantity_unit }}</span>
+    </div>
     <div class="aq-adjust">
         @if($available)
             <form method="POST" action="{{ $url }}" data-quantity-adjust>
@@ -19,9 +20,8 @@
                         class="aurora-icon" width="14" height="14" aria-hidden="true" /></button>
             </form>
         @endif
-        <div class="aq-meter" role="progressbar" aria-label="{{ $record->title }}" aria-valuemin="0"
-            aria-valuemax="{{ $target }}" aria-valuenow="{{ $quantity }}"><span
-                style="width:{{ $target > 0 ? min(100, 100 * $quantity / $target) : 0 }}%"></span></div>
+        <progress class="aq-meter aurora-native-meter" aria-label="{{ $record->title }}"
+            value="{{ $target > 0 ? max(0, min($quantity, $target)) : 0 }}" max="{{ max(1, $target) }}"></progress>
         @if($available)
             <form method="POST" action="{{ $url }}" data-quantity-adjust>
                 @csrf

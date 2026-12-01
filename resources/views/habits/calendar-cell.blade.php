@@ -15,16 +15,16 @@
             <div class="aq-controls ahc-quantity-controls" data-quantity-control data-key="habit-{{ $habit->id }}"
                 data-target="{{ $target }}" data-error="{{ t('quantity.update_error') }}" data-available="1">
                 <div class="aq-count"><span data-quantity-value>{{ $progress }}</span> / {{ $target }}
-                    @if($weekly){{ $habit->quantity_unit }}@endif</div>
+                    @if($weekly){{ $habit->quantity_unit }}@endif
+                </div>
                 <div class="aq-adjust">
                     <form method="POST" action="{{ $action }}" data-quantity-adjust>
                         @csrf
                         <button type="submit" name="direction" value="decrease"
                             aria-label="{{ t('quantity.decrease') }}: {{ $habit->title }}" @disabled($progress <= 0)><x-lucide-minus width="13" height="13" aria-hidden="true" /></button>
                     </form>
-                    <div class="aq-meter" role="progressbar" aria-label="{{ $habit->title }}" aria-valuemin="0"
-                        aria-valuemax="{{ $target }}" aria-valuenow="{{ $progress }}"><span
-                            style="width: {{ min(100, 100 * $progress / $target) }}%"></span></div>
+                    <progress class="aq-meter aurora-native-meter" aria-label="{{ $habit->title }}"
+                        value="{{ max(0, min($progress, $target)) }}" max="{{ $target }}"></progress>
                     <form method="POST" action="{{ $action }}" data-quantity-adjust>
                         @csrf
                         <button type="submit" name="direction" value="increase"
@@ -41,9 +41,8 @@
                 @if($state !== 'unscheduled')
                     <div class="ahc-progress-copy"><span>{{ $weeklyProgress }} / {{ $weeklyTarget }}
                             @if($quantitative){{ $habit->quantity_unit }}@endif</span></div>
-                    <div class="ahc-progress-track" role="progressbar" aria-label="{{ $habit->title }}" aria-valuemin="0"
-                        aria-valuemax="{{ $weeklyTarget }}" aria-valuenow="{{ $weeklyProgress }}"><span
-                            style="width: {{ min(100, 100 * $weeklyProgress / $weeklyTarget) }}%"></span></div>
+                    <progress class="ahc-progress-track aurora-native-meter" aria-label="{{ $habit->title }}"
+                        value="{{ max(0, min($weeklyProgress, $weeklyTarget)) }}" max="{{ $weeklyTarget }}"></progress>
                 @endif
             </div>
         @endif

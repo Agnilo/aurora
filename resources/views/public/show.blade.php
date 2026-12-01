@@ -35,7 +35,8 @@
                 <section class="pr-panel" aria-labelledby="pp-description-title">
                     <h2 id="pp-description-title" class="pr-section-title">{{ t('profile.description') }}</h2>
                     <p class="pp-description">
-                        {{ filled($details?->description) ? $details->description : t('goals.noDescription') }}</p>
+                        {{ filled($details?->description) ? $details->description : t('goals.noDescription') }}
+                    </p>
                 </section>
 
                 <section class="pr-panel" aria-labelledby="pp-progress-title">
@@ -50,9 +51,8 @@
                             <div class="pp-progress-item">
                                 <dt>{{ t($row['label']) }}</dt>
                                 <dd><strong>{{ $done }}</strong> / {{ $total }}</dd>
-                                <div class="pp-progress-track" aria-hidden="true">
-                                    <span style="width: {{ $percentage }}%"></span>
-                                </div>
+                                <progress class="pp-progress-track aurora-native-meter" aria-hidden="true"
+                                    value="{{ $percentage }}" max="100"></progress>
                             </div>
                         @endforeach
                     </dl>

@@ -12,9 +12,7 @@
             <span>{{ t('profile.level') }}</span>
             <strong>{{ $game->level ?? 1 }}</strong>
         </div>
-        <div class="pr-xp-track" role="progressbar" aria-label="XP" aria-valuenow="{{ $xpPercent }}" aria-valuemin="0" aria-valuemax="100">
-            <span style="width: {{ $xpPercent }}%"></span>
-        </div>
+        <progress class="pr-xp-track aurora-native-meter" aria-label="XP" value="{{ $xpPercent }}" max="100"></progress>
         <p class="pr-xp-label">{{ $xp }} / {{ $xpNext }} XP</p>
 
         <dl class="pr-stat-list">

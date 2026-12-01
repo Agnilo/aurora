@@ -1,0 +1,67 @@
+progress.aurora-native-meter {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    color: var(--aurora-meter-fill, var(--color-progress-fill));
+    accent-color: var(--aurora-meter-fill, var(--color-progress-fill));
+}
+
+progress.aurora-native-meter::-webkit-progress-bar {
+    background: transparent;
+    border-radius: inherit;
+}
+
+progress.aurora-native-meter::-webkit-progress-value {
+    background: var(--aurora-meter-fill, var(--color-progress-fill));
+    border-radius: inherit;
+}
+
+progress.aurora-native-meter::-moz-progress-bar {
+    background: var(--aurora-meter-fill, var(--color-progress-fill));
+    border-radius: inherit;
+}
+
+.profile-page progress.pr-xp-track {
+    --aurora-meter-fill: #d6a64c;
+}
+
+.public-profile-page progress.pp-progress-track {
+    --aurora-meter-fill: #9b4f61;
+}
+
+progress.aq-meter {
+    --aurora-meter-fill: var(--area-accent, var(--color-progress-fill, #ab9480));
+    width: 0;
+    min-width: 20px;
+}
+
+progress.ahc-progress-track {
+    --aurora-meter-fill: #a7bba9;
+}
+
+.ahc-cell.is-partial progress.ahc-progress-track,
+.ahc-cell .ahc-quantity-controls progress.aq-meter {
+    --aurora-meter-fill: #d3b86e;
+}
+
+.ahc-cell.is-done .ahc-quantity-controls progress.aq-meter {
+    --aurora-meter-fill: #a7bba9;
+}
+
+.ahc-cell--daily .ahc-quantity-controls progress.aq-meter {
+    min-width: 5px;
+}
+
+progress.collection-badge-meter {
+    --aurora-meter-fill: var(--color-progress-fill);
+}
+
+progress.goal-list-progress {
+    --aurora-meter-fill: var(--bs-dark, #212529);
+    display: block;
+}

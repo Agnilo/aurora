@@ -51,8 +51,7 @@
                     const max = Number(el.dataset.target);
                     el.querySelector('[data-quantity-value]').textContent = progress;
                     const meter = el.querySelector('.aq-meter');
-                    meter.setAttribute('aria-valuenow', String(progress));
-                    meter.firstElementChild.style.width = `${Math.min(100, progress / max * 100)}%`;
+                    meter.value = max > 0 ? Math.max(0, Math.min(progress, max)) : 0;
                     el.querySelectorAll('button').forEach(b => b.disabled = el.dataset.available !== '1' || (b.value === 'decrease' ? progress <= 0 : progress >= max));
                 });
             }
