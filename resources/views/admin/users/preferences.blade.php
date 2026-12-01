@@ -79,7 +79,8 @@
                             </option>
                             @foreach($playerTypes as $type)
                                 <option value="{{ $type }}" @selected($typeChoice === $type)>
-                                    {{ t('preferences.profile_summary.type.' . $type) }}</option>
+                                    {{ t('preferences.profile_summary.type.' . $type) }}
+                                </option>
                             @endforeach
                         </select>
                         @error('player_type_override')
@@ -202,21 +203,5 @@
                 <button class="btn btn-primary mt-4" type="submit">{{ t('button.save') }}</button>
             @endif
         </form>
-        <script>
-            (() => {
-                const select = document.getElementById('admin-active-assessment');
-                select.addEventListener('change', () => {
-                    const url = new URL(window.location.href);
-                    url.searchParams.set('assessment', select.value);
-                    url.hash = 'admin-preferences-title';
-                    window.location.assign(url);
-                });
-                const mode = document.getElementById('admin-priority-mode');
-                const areas = document.getElementById('admin-priority-areas');
-                mode.addEventListener('change', () => {
-                    areas.hidden = areas.disabled = mode.value !== 'custom';
-                });
-            })();
-        </script>
     </div>
 </section>

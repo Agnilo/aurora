@@ -1,0 +1,47 @@
+.admin-body .admin-mascot-hair-variants,
+.admin-body .admin-mascot-hair-variants .admin-mascot-fields-grid>div,
+.admin-body .admin-mascot-hair-variant,
+.admin-body .admin-mascot-hair-variant .form-control {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.admin-body .admin-mascot-hair-variant {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-3) 0 0;
+    border: 0;
+    border-top: 1px solid var(--color-border-muted);
+    background: transparent;
+}
+
+.admin-body .admin-mascot-hair-variant-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    font: 600 14px/1.4 var(--font-ui);
+}
+
+.admin-body .admin-mascot-hair-variant-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--space-2) var(--space-3);
+}
+
+.admin-body .admin-mascot-hair-variant-fields>div {
+    min-width: 0;
+}
+
+.admin-body .admin-mascot-hair-variant-fields .form-label {
+    margin-bottom: 4px;
+}
+
+.admin-body .admin-mascot-hair-swatch {
+    flex: 0 0 13px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--color-border-muted);
+}

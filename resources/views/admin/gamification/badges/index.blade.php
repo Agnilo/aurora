@@ -41,7 +41,8 @@
                 <select id="badge-status-filter" name="status" class="form-select">
                     <option value="">{{ t('mascot.admin.all') }}</option>
                     <option value="published" @selected(($filters['status'] ?? '') === 'published')>
-                        {{ t('mascot.admin.published') }}</option>
+                        {{ t('mascot.admin.published') }}
+                    </option>
                     <option value="draft" @selected(($filters['status'] ?? '') === 'draft')>{{ t('mascot.admin.draft') }}
                     </option>
                 </select>
@@ -87,7 +88,8 @@
                     disabled>{{ t('mascot.admin.clear_selection') }}</button>
             </div>
             <p class="w-100 mb-0 small text-danger" data-bulk-blocked role="status" hidden>
-                {{ t('badges.admin_delete_used') }}</p>
+                {{ t('badges.admin_delete_used') }}
+            </p>
         </form>
 
         <div class="admin-panel admin-mascot-catalog">
@@ -95,10 +97,11 @@
                 <table class="table table-hover align-middle mb-0">
                     <thead>
                         <tr>
-                            <th scope="col" style="width: 44px"><input class="form-check-input m-0" type="checkbox"
+                            <th scope="col" class="admin-select-column"><input class="form-check-input m-0" type="checkbox"
                                     data-select-page aria-label="{{ t('badges.admin_select_page') }}"
                                     title="{{ t('badges.admin_select_page') }}"></th>
-                            <th scope="col" class="text-center" style="width: 72px">{{ t('admin.consistency.icon') }}</th>
+                            <th scope="col" class="text-center admin-badge-icon-column">{{ t('admin.consistency.icon') }}
+                            </th>
                             @foreach(['name' => 'admin.consistency.name', 'key' => 'admin.consistency.key'] as $column => $label)
                                 <th scope="col" @if($sort === $column)
                                 aria-sort="{{ $direction === 'asc' ? 'ascending' : 'descending' }}" @endif>
@@ -140,7 +143,7 @@
                                 <td class="text-center">
                                     @if($badge->icon_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($badge->icon_path))
                                         <img src="{{ asset('storage/' . $badge->icon_path) }}" alt="" width="40" height="40"
-                                            class="rounded" style="object-fit:contain" loading="lazy">
+                                            class="rounded admin-badge-image" loading="lazy">
                                     @else
                                         <x-lucide-medal class="aurora-icon text-muted" width="24" height="24" aria-hidden="true" />
                                     @endif
@@ -205,7 +208,7 @@
                 @endforeach
                 <label for="badge-page-size" class="small text-nowrap mb-0">{{ t('mascot.admin.per_page') }}</label>
                 <select id="badge-page-size" name="per_page" class="form-select form-select-sm w-auto"
-                    onchange="this.form.requestSubmit()">
+                    data-admin-auto-submit>
                     @foreach([10, 25, 50, 100] as $size)
                         <option value="{{ $size }}" @selected($badges->perPage() === $size)>{{ $size }}</option>
                     @endforeach
@@ -216,93 +219,5 @@
             <div class="ms-auto">@include('admin.translations.pagination', ['keyPage' => $badges])</div>
         </div>
     </div>
-@endsection
-
-@section('scripts')
     @include('admin.partials.confirm-dialog')
-    <script>
-        (() => {
-            document.querySelectorAll('[data-badge-delete-info]').forEach(element => {
-                if (window.bootstrap?.Tooltip) {
-                    bootstrap.Tooltip.getOrCreateInstance(element, { container: 'body', trigger: 'hover focus' });
-                }
-            });
-            const form = document.querySelector('[data-badge-bulk]');
-            if (!form) return;
-            const checks = [...document.querySelectorAll('[data-item-check]')];
-            const all = document.querySelector('[data-select-page]');
-            const count = form.querySelector('[data-selected-count]');
-            const scope = form.querySelector('[data-selection-scope]');
-            const action = form.querySelector('[data-bulk-action]');
-            const submit = form.querySelector('[data-bulk-submit]');
-            const clear = form.querySelector('[data-clear-selection]');
-            const selectFiltered = form.querySelector('[data-select-filtered]');
-            const blocked = form.querySelector('[data-bulk-blocked]');
-            let submitting = false;
-            let confirming = false;
-            const sync = () => {
-                const filtered = scope.value === 'filtered';
-                const selected = filtered ? Number(form.dataset.total) : checks.filter(check => check.checked).length;
-                form.classList.toggle('d-none', selected === 0);
-                form.classList.toggle('d-flex', selected > 0);
-                count.textContent = String(selected);
-                if (selected === 0) action.value = '';
-                for (const check of checks) check.disabled = filtered;
-                all.checked = filtered || (selected > 0 && selected === checks.length);
-                all.indeterminate = !filtered && selected > 0 && selected < checks.length;
-                all.disabled = !checks.length;
-                if (selectFiltered) {
-                    selectFiltered.setAttribute('aria-pressed', String(filtered));
-                    selectFiltered.disabled = filtered;
-                }
-                const hasProtected = filtered ? Number(form.dataset.protectedCount) > 0 : checks.some(check => check.checked && check.dataset.cannotDelete === 'true');
-                const blockedDelete = selected > 0 && action.value === 'delete' && hasProtected;
-                blocked.hidden = !blockedDelete;
-                submit.disabled = submitting || confirming || !selected || !action.value || blockedDelete;
-                clear.disabled = !selected;
-            };
-            checks.forEach(check => check.addEventListener('change', sync));
-            all.addEventListener('change', () => {
-                scope.value = 'page';
-                checks.forEach(check => { check.checked = all.checked; });
-                sync();
-            });
-            selectFiltered?.addEventListener('click', () => {
-                scope.value = 'filtered';
-                checks.forEach(check => { check.checked = true; });
-                sync();
-            });
-            clear.addEventListener('click', () => {
-                scope.value = 'page';
-                checks.forEach(check => { check.checked = false; });
-                sync();
-                all.focus();
-            });
-            action.addEventListener('change', sync);
-            const signature = () => JSON.stringify([scope.value, action.value, checks.filter(check => check.checked).map(check => check.value)]);
-            form.addEventListener('submit', async event => {
-                event.preventDefault();
-                sync();
-                if (submit.disabled) return;
-                const before = signature();
-                const selectedAction = action.value;
-                const message = { delete: form.dataset.deleteConfirm, draft: form.dataset.draftConfirm, publish: form.dataset.publishConfirm }[selectedAction];
-                confirming = true;
-                sync();
-                let accepted = false;
-                try {
-                    accepted = await window.auroraAdminConfirm(message, { danger: selectedAction === 'delete' });
-                } finally {
-                    confirming = false;
-                    sync();
-                }
-                if (!accepted || signature() !== before || submit.disabled || !form.reportValidity()) return;
-                submitting = true;
-                sync();
-                HTMLFormElement.prototype.submit.call(form);
-            });
-            window.addEventListener('pageshow', () => { submitting = false; confirming = false; sync(); });
-            sync();
-        })();
-    </script>
 @endsection

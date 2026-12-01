@@ -5,3 +5,8 @@ import './admin-confirm-dialog.js';
 import './admin-form-fields.js';
 import './icon-picker.js';
 import './admin-table-actions.js';
+import './admin-translations.js';
+import './admin-badges.js';
+import './admin-mascot-items.js';
+import './admin-mascot-editor.js';
+import './admin-user-preferences.js';

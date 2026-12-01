@@ -1,0 +1,28 @@
+#translation-bulk-actions[hidden] {
+    display: none !important;
+}
+
+.admin-body .admin-select-column {
+    width: 44px;
+}
+
+.admin-body .admin-badge-icon-column {
+    width: 72px;
+}
+
+.admin-body .admin-level-column {
+    width: 140px;
+}
+
+.admin-body .admin-badge-image {
+    object-fit: contain;
+}
+
+.admin-body .admin-pagination-bar {
+    overflow-x: auto;
+}
+
+.admin-body .admin-page-size-form,
+.admin-body .admin-page-size-form select {
+    width: auto;
+}

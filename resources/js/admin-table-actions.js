@@ -1,6 +1,6 @@
-function initLanguageTooltips() {
+function initDeleteTooltips() {
     if (!window.bootstrap?.Tooltip) return;
-    document.querySelectorAll('[data-language-delete-info]').forEach(element => {
+    document.querySelectorAll('[data-language-delete-info], [data-badge-delete-info], [data-mascot-delete-info], [data-level-delete-info]').forEach(element => {
         window.bootstrap.Tooltip.getOrCreateInstance(element, {
             container: 'body',
             trigger: 'hover focus',
@@ -32,8 +32,13 @@ document.addEventListener('submit', event => {
     if (!window.confirm(form.dataset.confirm)) event.preventDefault();
 });
 
+document.addEventListener('change', event => {
+    const select = event.target;
+    if (select.matches('select[data-admin-auto-submit]')) select.form?.requestSubmit();
+});
+
 function initAdminTables() {
-    initLanguageTooltips();
+    initDeleteTooltips();
     initLookupSorting();
 }
 

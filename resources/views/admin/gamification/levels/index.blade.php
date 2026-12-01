@@ -17,7 +17,7 @@
                 <table class="table table-hover mb-0 align-middle">
                     <thead class="table-light">
                         <tr>
-                            <th style="width: 140px">{{ t('gamification.levels') }}</th>
+                            <th class="admin-level-column">{{ t('gamification.levels') }}</th>
                             <th>{{ t('lookup.name')}}</th>
                             <th>{{ t('gamification.xp_needed') }}</th>
                             <th>{{ t('gamification.monetery_award') }}</th>
@@ -70,8 +70,7 @@
                                                                 'locale' => app()->getLocale(),
                                                                 'level' => $level->id
                                                             ]) }}" class="m-0"
-                                                                                        data-confirm="{{ t('admin.confirm_delete_range') }}"
-                                                                                        onsubmit="return confirm(this.dataset.confirm)">
+                                                                                        data-confirm="{{ t('admin.confirm_delete_range') }}" data-native-confirm>
                                                                                         @csrf
                                                                                         @method('DELETE')
 
@@ -115,17 +114,4 @@
 
     </div>
 
-@endsection
-
-@section('scripts')
-    <script>
-        document.querySelectorAll('[data-level-delete-info]').forEach((element) => {
-            if (window.bootstrap?.Tooltip) {
-                bootstrap.Tooltip.getOrCreateInstance(element, {
-                    container: 'body',
-                    trigger: 'hover focus',
-                });
-            }
-        });
-    </script>
 @endsection
