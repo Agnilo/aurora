@@ -10,3 +10,4 @@ import './aurora-focus.js';
 import './aurora-habit-calendar.js';
 import './aurora-planning-calendar.js';
 import './aurora-progress-period.js';
+import './dashboard-actions.js';

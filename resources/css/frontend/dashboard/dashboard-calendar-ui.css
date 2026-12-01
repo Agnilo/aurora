@@ -1,0 +1,72 @@
+.dashboard-ui-content-grid>.dashboard-ui-weekly,
+.dashboard-ui-content-grid>.dashboard-ui-habit-calendar {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.aurora-app .dashboard-ui-habit-calendar.ahc-panel {
+    margin-bottom: 0;
+}
+
+.dashboard-ui-habit-calendar .dashboard-ui-panel-header {
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.dashboard-ui-weekly .dashboard-ui-chart {
+    height: 145px;
+}
+
+.dashboard-week-picker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 4px;
+    white-space: nowrap;
+}
+
+.dashboard-week-picker:hover {
+    background: rgba(25, 30, 40, 0.05);
+}
+
+.dashboard-week-picker:focus-within {
+    outline: 2px solid var(--app-rose-deep, #bc8392);
+    outline-offset: 2px;
+}
+
+.dashboard-week-picker input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.dashboard-week-picker input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    cursor: pointer;
+}
+
+.dashboard-week-picker:has(input:disabled) {
+    opacity: .5;
+}
+
+.dashboard-ui-calendar-disabled {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    opacity: .35;
+}
+
+.dashboard-ui-shell .dashboard-ui-area .dashboard-ui-meter > span,
+.dashboard-ui-shell .dashboard-focus-goal .dashboard-ui-meter > span {
+    background: var(--area-accent);
+}

@@ -46,3 +46,7 @@
 @import "./components/aurora-habit-calendar.css";
 @import "./dashboard/aurora-adaptive-dashboard.css";
 @import "./pages/aurora-planning-calendar.css";
+
+@import "./dashboard/dashboard-calendar-ui.css";
+@import "../components/hexad-summary.css";
+@import "./pages/profile-personalization.css";

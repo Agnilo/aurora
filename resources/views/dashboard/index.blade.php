@@ -23,7 +23,7 @@
     $profileDetails = $user->details;
     $avatar = $profileDetails?->avatar ? asset('storage/' . $profileDetails->avatar) : null;
 @endphp
-<div class="dashboard-ui-shell">
+<div class="dashboard-ui-shell" data-task-save-error="{{ t('dashboard.ui.save_error') }}">
     <aside class="dashboard-ui-sidebar" aria-label="{{ t('dashboard.ui.navigation') }}">
         <a class="dashboard-ui-wordmark" href="{{ route('dashboard', ['locale' => app()->getLocale()]) }}">AURORA<span
                 aria-hidden="true">✳</span></a>
@@ -121,7 +121,7 @@
                                         :category="$level->category" width="20"
                                         height="20" /></span><span><strong>{{ $level->category->translated_name }}</strong><small>{{ round($areaProgress) }}%</small><span
                                         class="dashboard-ui-meter"><span
-                                            style="width: {{ $areaProgress }}%; background: var(--area-accent)"></span></span>
+                                            style="width: {{ $areaProgress }}%"></span></span>
                                     @if(!$showGame)<x-lucide-chevron-right class="dashboard-ui-area-arrow aurora-icon"
                                     width="16" height="16" aria-hidden="true" />@endif
                                 </span></a>
@@ -301,7 +301,7 @@
                                 <small class="dashboard-focus-meta"><span class="dashboard-focus-dot"
                                         aria-hidden="true"></span>{{ $goal->category?->translated_name ?? t('plans.goals') }}</small>
                                 <span class="dashboard-focus-progress"><span class="dashboard-ui-meter"><span
-                                            style="width: {{ $progress }}%; background: var(--area-accent)"></span></span><span
+                                            style="width: {{ $progress }}%"></span></span><span
                                         class="dashboard-ui-percent">{{ round($progress) }}%</span></span>
                                 @if($goal->visible_tasks_count > 0)<small>{{ t('dashboard.ui.remaining_tasks', ['count' => $goal->remaining_tasks_count]) }}</small>@endif
                             </span>
@@ -341,8 +341,7 @@
                                     <x-lucide-chevron-right class="aurora-icon" width="16" height="16" aria-hidden="true" />
                                 </a>
                             @else
-                                <span aria-disabled="true"
-                                    style="display: grid; place-items: center; width: 28px; height: 28px; opacity: .35;">
+                                <span class="dashboard-ui-calendar-disabled" aria-disabled="true">
                                     <x-lucide-chevron-right class="aurora-icon" width="16" height="16" aria-hidden="true" />
                                 </span>
                             @endif
@@ -379,111 +378,4 @@
         </div>
     </div>
 </div>
-<style>
-    .dashboard-ui-content-grid>.dashboard-ui-weekly,
-    .dashboard-ui-content-grid>.dashboard-ui-habit-calendar {
-        grid-column: 1 / -1;
-        min-width: 0;
-    }
-
-    .aurora-app .dashboard-ui-habit-calendar.ahc-panel {
-        margin-bottom: 0;
-    }
-
-    .dashboard-ui-habit-calendar .dashboard-ui-panel-header {
-        align-items: center;
-        flex-wrap: wrap;
-    }
-
-    .dashboard-ui-weekly .dashboard-ui-chart {
-        height: 145px;
-    }
-
-    .dashboard-week-picker {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        cursor: pointer;
-        border-radius: 6px;
-        padding: 4px;
-        white-space: nowrap;
-    }
-
-    .dashboard-week-picker:hover {
-        background: rgba(25, 30, 40, 0.05);
-    }
-
-    .dashboard-week-picker:focus-within {
-        outline: 2px solid var(--app-rose-deep, #bc8392);
-        outline-offset: 2px;
-    }
-
-    .dashboard-week-picker input {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        opacity: 0;
-        cursor: pointer;
-    }
-
-    .dashboard-week-picker input::-webkit-calendar-picker-indicator {
-        position: absolute;
-        inset: 0;
-        width: auto;
-        height: auto;
-        cursor: pointer;
-    }
-
-    .dashboard-week-picker:has(input:disabled) {
-        opacity: .5;
-    }
-</style>
-<script>
-    (() => {
-        // Search only the tasks loaded on this Dashboard page (not a global search).
-        const search = document.querySelector('[data-dashboard-ui-search]');
-        const rows = [...document.querySelectorAll('[data-dashboard-ui-task]')];
-        const empty = document.querySelector('[data-dashboard-ui-search-empty]');
-        search?.addEventListener('input', () => {
-            const query = search.value.trim().toLocaleLowerCase();
-            let visible = 0;
-            rows.forEach(row => {
-                const matches = !query || row.textContent.toLocaleLowerCase().includes(query);
-                row.hidden = !matches;
-                if (matches) visible++;
-            });
-            if (empty) empty.hidden = !query || visible > 0 || rows.length === 0;
-        });
-
-        document.querySelectorAll('[data-task-toggle]').forEach(form => {
-            form.addEventListener('submit', async event => {
-                event.preventDefault();
-                const button = form.querySelector('button');
-                if (button.disabled) return;
-                button.disabled = true;
-                button.setAttribute('aria-busy', 'true');
-                try {
-                    const response = await fetch(form.action, {
-                        method: 'POST', body: new FormData(form),
-                        headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-                        credentials: 'same-origin'
-                    });
-                    if (!response.ok) throw new Error('Task save failed');
-                    const result = await response.json();
-                    if (!result.success) throw new Error('Task save failed');
-                    if (result.completion_notice) {
-                        window.AuroraToast?.persistForReload(result.completion_notice, 'completion');
-                    }
-                    window.location.reload();
-                } catch (e) {
-                    document.dispatchEvent(new CustomEvent('aurora:toast', { detail: { type: 'error', message: @json(t('dashboard.ui.save_error')) } }));
-                    button.disabled = false;
-                    button.removeAttribute('aria-busy');
-                }
-            });
-        });
-    })();
-</script>
 @endsection
