@@ -25,8 +25,12 @@
         if (value === undefined || value === null) return;
         const progress = percent(value);
         if (bar) {
-            bar.style.width = `${progress}%`;
-            bar.setAttribute('aria-valuenow', String(progress));
+            if (bar instanceof HTMLProgressElement) {
+                bar.value = progress;
+            } else {
+                bar.style.width = `${progress}%`;
+                bar.setAttribute('aria-valuenow', String(progress));
+            }
         }
         if (label) label.textContent = `${progress}%`;
     };
@@ -69,7 +73,7 @@
             if (!link) return;
 
             const bar = link.querySelector('.gc-progress');
-            const fill = bar?.querySelector('span');
+            const fill = bar instanceof HTMLProgressElement ? bar : bar?.querySelector('span');
             const label = link.querySelector('.life-area-progress small');
             const xp = Number(values.xp ?? 0);
             const maximum = Number(values.xp_next ?? bar?.dataset.max ?? 100);
@@ -77,7 +81,7 @@
             const progress = percent(maximum > 0 ? xp / maximum * 100 : 0);
 
             updateProgress(fill, null, progress);
-            if (bar) bar.setAttribute('aria-valuenow', String(progress));
+            if (bar && !(bar instanceof HTMLProgressElement)) bar.setAttribute('aria-valuenow', String(progress));
             link.querySelectorAll('.xp-squares-goals span').forEach((square, index) => {
                 const fillPercent = percent((progress - index * 10) * 10);
                 square.classList.toggle('filled', fillPercent === 100);

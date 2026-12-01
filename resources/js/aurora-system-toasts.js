@@ -229,7 +229,7 @@ function reactOnDashboard(items) {
         document.querySelector('.dashboard-ui-coins strong')?.animate?.([{ scale: '1' }, { scale: '1.18' }, { scale: '1' }], { duration: 520, easing: 'ease-in-out' });
     }
     if (items.some(item => item.kind === 'xp')) {
-        document.querySelector('.dashboard-ui-companion-stat .dashboard-ui-meter > span')?.animate?.([{ opacity: .35 }, { opacity: 1 }], { duration: 550, easing: 'ease-out' });
+        document.querySelector('.dashboard-ui-companion-stat progress.dashboard-ui-meter, .dashboard-ui-companion-stat .dashboard-ui-meter > span')?.animate?.([{ opacity: .35 }, { opacity: 1 }], { duration: 550, easing: 'ease-out' });
     }
 }
 

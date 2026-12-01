@@ -11,8 +11,10 @@
     aria-current="date" @endif>
     @if($week)
         <span class="dashboard-ui-chart-count">{{ $day['count'] }}</span>
-        <span class="dashboard-ui-chart-bar"
-            style="height: {{ $day['count'] ? max(12, $day['count'] / $weeklyMax * 100) : 3 }}%"></span>
+        <svg class="dashboard-ui-chart-bar" viewBox="0 0 42 100" preserveAspectRatio="none" aria-hidden="true"
+            height="{{ $day['count'] ? max(12, $day['count'] / max(1, $weeklyMax) * 100) : 3 }}%">
+            <rect width="42" height="100" />
+        </svg>
         <span class="dashboard-ui-chart-label">{{ $day['label'] }}</span>
     @else
         <time datetime="{{ $day['date'] }}">{{ $day['number'] }}</time>

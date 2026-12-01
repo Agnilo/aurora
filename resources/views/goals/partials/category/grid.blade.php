@@ -1,7 +1,4 @@
-<div
-    id="categoryGrid"
-    class="life-aspects-row category-grid {{ isset($activeCategory) ? 'has-active' : '' }}"
->
+<div id="categoryGrid" class="life-aspects-row category-grid {{ isset($activeCategory) ? 'has-active' : '' }}">
     @foreach ($categories as $category)
         @php
             $isActive = isset($activeCategory)
@@ -12,7 +9,7 @@
                 'status' => $statusFilter ?? 'active',
             ];
 
-            if (! $isActive) {
+            if (!$isActive) {
                 $parameters['category'] = $category->id;
             }
 
@@ -30,17 +27,12 @@
 
         @endphp
 
-        <a
-            class="category-link {{ $isActive ? 'active' : '' }}"
-            href="{{ route('goals.index', $parameters) }}"
-            data-category-id="{{ $category->id }}"
-        >
-            <div
-                class="life-area-card"
-                style="--accent: {{ $color }}"
-            >
+        <a class="category-link {{ $isActive ? 'active' : '' }}" href="{{ route('goals.index', $parameters) }}"
+            data-category-id="{{ $category->id }}">
+            <div class="life-area-card" style="--accent: {{ $color }}">
                 <span class="gc-icon" aria-hidden="true">
-                    <x-category-lucide :category="$category"  class="aurora-icon" width="25" height="25" aria-hidden="true" focusable="false" />
+                    <x-category-lucide :category="$category" class="aurora-icon" width="25" height="25" aria-hidden="true"
+                        focusable="false" />
                 </span>
 
                 <span class="life-area-title">
@@ -48,17 +40,8 @@
                 </span>
 
                 <div class="life-area-progress">
-                    <div
-                        class="gc-progress"
-                        data-max="{{ $max }}"
-                        role="progressbar"
-                        aria-label="{{ $category->translated_name }}"
-                        aria-valuenow="{{ $percent }}"
-                        aria-valuemin="0"
-                        aria-valuemax="100"
-                    >
-                        <span style="width: {{ $percent }}%"></span>
-                    </div>
+                    <progress class="gc-progress aurora-native-meter" data-max="{{ $max }}"
+                        aria-label="{{ $category->translated_name }}" value="{{ $percent }}" max="100"></progress>
 
                     <small data-unit="{{ t('goals.points.short') }}">
                         {{ $xp }} / {{ $max }} {{ t('goals.points.short') }}

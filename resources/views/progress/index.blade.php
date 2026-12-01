@@ -84,20 +84,21 @@
                                 class="ap-habit-key"></i>{{ t('plans.habits') }}</span></div>
                 </div>
                 <div class="ap-progress-chart-scroll">
-                    <div class="ap-progress-chart {{ $period === 'month' ? 'is-month' : '' }}"
-                        style="--ap-days: {{ count($days) }}">
+                    <div class="ap-progress-chart {{ $period === 'month' ? 'is-month' : '' }} aurora-auto-chart">
                         @foreach($days as $day)
                         @php($dayLabel = $day['date']->format('m.d') . ' | ' . t('progress.tasks') . ': ' . $day['tasks'] . ' | ' . t('progress.habits') . ': ' . $day['habits'])
                         <div class="ap-progress-day {{ $day['future'] ? 'is-future' : '' }}" role="img"
                             title="{{ $dayLabel }}" aria-label="{{ $dayLabel }}">
                             <span
                                 class="ap-progress-day-total">{{ $day['future'] ? '' : $day['tasks'] + $day['habits'] }}</span>
-                            <div class="ap-progress-bar-track">
-                                <div class="ap-progress-bar-task"
-                                    style="height: {{ $day['tasks'] / $chartMax * 100 }}%"></div>
-                                <div class="ap-progress-bar-habit"
-                                    style="height: {{ $day['habits'] / $chartMax * 100 }}%"></div>
-                            </div>
+                            @php
+                                $taskHeight = max(0, $day['tasks'] / max(1, $chartMax) * 100);
+                                $habitHeight = max(0, $day['habits'] / max(1, $chartMax) * 100);
+                            @endphp
+                            <svg class="ap-progress-bar-track" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                                <rect class="ap-progress-bar-task" x="0" y="{{ 100 - $taskHeight }}" width="100" height="{{ $taskHeight }}" />
+                                <rect class="ap-progress-bar-habit" x="0" y="{{ 100 - $taskHeight - $habitHeight }}" width="100" height="{{ $habitHeight }}" />
+                            </svg>
                             <span
                                 class="ap-progress-day-label">{{ $period === 'month' ? $day['date']->format('j') : $day['date']->format('m.d') }}</span>
                         </div>
@@ -134,8 +135,8 @@
                         </div>
                         @if($showGame)
                             <div class="ap-progress-category-meter">
-                                <div class="ap-progress-meter"><span
-                                        style="width: {{ min(100, max(0, $row['progress'])) }}%"></span></div>
+                                <progress class="ap-progress-meter aurora-native-meter" aria-hidden="true"
+                                    value="{{ min(100, max(0, $row['progress'])) }}" max="100"></progress>
                                 <small>{{ round($row['progress']) }}%</small>
                             </div>
                         @endif
@@ -156,9 +157,8 @@
                         <div class="ap-progress-row"><x-lucide-star class="ap-icon-level" width="25" height="25"
                                 aria-hidden="true" /><span>{{ t('profile.ui.current_level') }}</span><strong>{{ $game?->level ?? 1 }}</strong>
                         </div>
-                        <div class="ap-progress-meter" role="progressbar" aria-label="XP" aria-valuemin="0"
-                            aria-valuemax="100" aria-valuenow="{{ round($xpPercent) }}"><span
-                                style="width: {{ $xpPercent }}%"></span></div>
+                        <progress class="ap-progress-meter aurora-native-meter" aria-label="XP"
+                            value="{{ $xpPercent }}" max="100"></progress>
                         <div class="ap-progress-xp-label"><span>{{ $xpTotal }} / {{ $xpNext }}
                                 XP</span><span>{{ t('profile.ui.xp_remaining', ['xp' => max(0, $xpNext - $xpTotal)]) }}</span>
                         </div>

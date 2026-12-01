@@ -119,9 +119,9 @@
                                 href="{{ route('category.show', ['locale' => app()->getLocale(), 'category' => $level->category_id]) }}"><span
                                     class="dashboard-ui-area-icon"><x-category-lucide class="aurora-icon"
                                         :category="$level->category" width="20"
-                                        height="20" /></span><span><strong>{{ $level->category->translated_name }}</strong><small>{{ round($areaProgress) }}%</small><span
-                                        class="dashboard-ui-meter"><span
-                                            style="width: {{ $areaProgress }}%"></span></span>
+                                        height="20" /></span><span><strong>{{ $level->category->translated_name }}</strong><small>{{ round($areaProgress) }}%</small><progress
+                                        class="dashboard-ui-meter aurora-native-meter" aria-hidden="true"
+                                        value="{{ $areaProgress }}" max="100"></progress>
                                     @if(!$showGame)<x-lucide-chevron-right class="dashboard-ui-area-arrow aurora-icon"
                                     width="16" height="16" aria-hidden="true" />@endif
                                 </span></a>
@@ -167,10 +167,8 @@
                                     <strong>{{ t('dashboard.ui.level') }} {{ $details?->level ?? '—' }}</strong>
                                     @if ($details)
                                         <small>{{ $details->xp }} / {{ $details->xp_next }} XP</small>
-                                        <div class="dashboard-ui-meter" role="progressbar" aria-label="XP" aria-valuemin="0"
-                                            aria-valuemax="100" aria-valuenow="{{ round($xpPercent) }}">
-                                            <span style="width: {{ $xpPercent }}%"></span>
-                                        </div>
+                                        <progress class="dashboard-ui-meter aurora-native-meter" aria-label="XP"
+                                            value="{{ $xpPercent }}" max="100"></progress>
                                     @endif
                                 </div>
                             </div>
@@ -214,14 +212,15 @@
                             <h2 id="dashboard-ui-wins-heading">{{ t('dashboard.ui.daily_progress') }}</h2>
                         </div>
                         <div class="dashboard-daily-summary">
-                            <strong class="dashboard-daily-percent"
-                                style="--daily-progress: {{ max(0, min(100, (float) $dailyPercent)) }}%">{{ $dailyPercent }}%</strong>
+                            <strong class="dashboard-daily-percent">
+                                <x-progress-ring class="dashboard-daily-ring" :value="$dailyPercent" :thickness="9" />
+                                <span>{{ $dailyPercent }}%</span>
+                            </strong>
                             <div class="dashboard-daily-summary-copy">
                                 <small>{{ $dailyTotal ? t('dashboard.ui.daily_activity_count', ['done' => $dailyDone, 'total' => $dailyTotal]) : t('dashboard.ui.no_daily_plan') }}</small>
-                                <span class="dashboard-daily-meter" role="progressbar"
-                                    aria-label="{{ t('dashboard.ui.daily_progress') }}" aria-valuemin="0"
-                                    aria-valuemax="100" aria-valuenow="{{ $dailyPercent }}"><span
-                                        style="width: {{ $dailyPercent }}%"></span></span>
+                                <progress class="dashboard-daily-meter aurora-native-meter"
+                                    aria-label="{{ t('dashboard.ui.daily_progress') }}" value="{{ $dailyPercent }}"
+                                    max="100"></progress>
                             </div>
                         </div>
                         <div class="dashboard-daily-breakdown">
@@ -300,8 +299,9 @@
                                 </span>
                                 <small class="dashboard-focus-meta"><span class="dashboard-focus-dot"
                                         aria-hidden="true"></span>{{ $goal->category?->translated_name ?? t('plans.goals') }}</small>
-                                <span class="dashboard-focus-progress"><span class="dashboard-ui-meter"><span
-                                            style="width: {{ $progress }}%"></span></span><span
+                                <span class="dashboard-focus-progress"><progress
+                                        class="dashboard-ui-meter aurora-native-meter" aria-hidden="true"
+                                        value="{{ $progress }}" max="100"></progress><span
                                         class="dashboard-ui-percent">{{ round($progress) }}%</span></span>
                                 @if($goal->visible_tasks_count > 0)<small>{{ t('dashboard.ui.remaining_tasks', ['count' => $goal->remaining_tasks_count]) }}</small>@endif
                             </span>

@@ -65,3 +65,140 @@ progress.goal-list-progress {
     --aurora-meter-fill: var(--bs-dark, #212529);
     display: block;
 }
+
+.dashboard-ui-shell .dashboard-ui-area progress.dashboard-ui-meter,
+.dashboard-ui-shell .dashboard-focus-goal progress.dashboard-ui-meter {
+    --aurora-meter-fill: var(--area-accent, var(--color-progress-fill));
+}
+
+.dashboard-ui-companion:has(.dashboard-ui-room-background) .dashboard-ui-companion-stat-copy progress.dashboard-ui-meter {
+    --aurora-meter-fill: #d6a64c;
+}
+
+progress.dashboard-daily-meter {
+    --aurora-meter-fill: #ab9480;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-wins progress.dashboard-daily-meter {
+    --aurora-meter-fill: #83b9a2;
+}
+
+progress.ap-progress-meter {
+    --aurora-meter-fill: var(--ap-category-color, var(--color-progress-fill));
+}
+
+.ap-progress .ap-progress-level progress.ap-progress-meter {
+    --aurora-meter-fill: var(--ap-gold-meter);
+}
+
+.goals-page progress.gc-progress {
+    --aurora-meter-fill: var(--accent);
+}
+
+progress.gr-meter {
+    --aurora-meter-fill: var(--gr-accent);
+}
+
+.gr-stage.is-completed progress.gr-meter {
+    --aurora-meter-fill: #8d8984;
+}
+
+progress.milestone-progress-bar {
+    background: var(--bs-progress-bg, #e9ecef);
+}
+
+.aurora-progress-ring {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+}
+
+.aurora-progress-ring-track {
+    stroke: var(--color-progress-track, #eae5e3);
+}
+
+.aurora-progress-ring-fill {
+    stroke: var(--aurora-ring-fill, var(--color-progress-fill));
+    stroke-linecap: butt;
+}
+
+.dashboard-daily-ring {
+    display: none;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-wins .dashboard-daily-percent {
+    position: relative;
+    background: var(--dashboard-ui-surface, #fffdfa);
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-wins .dashboard-daily-ring {
+    position: absolute;
+    inset: 0;
+    display: block;
+    --aurora-ring-fill: #83b9a2;
+    pointer-events: none;
+}
+
+body.aurora-app[data-gamification="hidden"] .dashboard-ui-wins .dashboard-daily-percent>span {
+    position: relative;
+}
+
+.collection-progress-ring:has(.collection-ring-graphic) {
+    background: var(--color-bg-page);
+}
+
+.collection-progress-ring:has(.collection-ring-graphic)::after {
+    content: none;
+}
+
+.ap-progress-chart.aurora-auto-chart,
+.af-chart.aurora-auto-chart {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+}
+
+.ap-progress-chart.aurora-auto-chart {
+    grid-auto-columns: minmax(24px, 1fr);
+}
+
+.af-chart.aurora-auto-chart {
+    min-width: 0;
+    grid-auto-columns: minmax(29px, 1fr);
+    grid-auto-rows: minmax(0, 1fr);
+}
+
+.af-chart.aurora-auto-chart .af-bar-day,
+.af-chart.aurora-auto-chart .af-bar-track {
+    min-height: 0;
+}
+
+svg.ap-progress-bar-track {
+    display: block;
+    height: 100%;
+}
+
+svg.ap-progress-bar-track .ap-progress-bar-task {
+    fill: var(--ap-blue-ink);
+}
+
+svg.ap-progress-bar-track .ap-progress-bar-habit {
+    fill: var(--ap-pink-ink);
+}
+
+.af-bar-track svg.af-bar-meter {
+    display: block;
+    width: min(65%, 38px);
+    max-height: 100%;
+    min-height: 0;
+    flex: none;
+    overflow: hidden;
+    fill: var(--af-blue);
+    border-radius: 5px 5px 0 0;
+}
+
+svg.dashboard-ui-chart-bar {
+    background: transparent;
+    overflow: hidden;
+    fill: var(--color-blue);
+}

@@ -123,8 +123,7 @@
                     <h2>{{ t('focus.cycle') }}</h2>
                     <span class="af-cycle-help">
                         <button type="button" class="af-cycle-info" aria-label="{{ t('focus.cycle_info_label') }}"
-                            aria-describedby="af-cycle-tooltip" onclick="this.focus()"
-                            onkeydown="if(event.key === 'Escape') this.blur()">
+                            aria-describedby="af-cycle-tooltip" data-focus-cycle-info>
                             <x-lucide-info width="16" height="16" aria-hidden="true" />
                         </button>
                         <span class="af-cycle-tooltip" id="af-cycle-tooltip"
@@ -166,11 +165,15 @@
             <p>{{ $format(array_sum(array_column($chart, 'seconds'))) }} | {{ t('focus.finished_date_hint') }}</p>
             @php($max = max(60, max(array_column($chart, 'seconds'))))
             <div class="af-chart-scroll">
-                <div class="af-chart" style="--af-days: {{ count($chart) }}">
+                <div class="af-chart aurora-auto-chart">
                     @foreach($chart as $day)
                         <div class="af-bar-day" title="{{ $day['label'] }} | {{ $format($day['seconds']) }}"><span
                                 class="af-bar-value">{{ round($day['seconds'] / 60) }}</span>
-                            <div class="af-bar-track"><span style="height: {{ $day['seconds'] / $max * 100 }}%"></span></div>
+                            <div class="af-bar-track"><svg class="af-bar-meter" viewBox="0 0 38 100"
+                                    preserveAspectRatio="none" aria-hidden="true"
+                                    height="{{ $day['seconds'] / $max * 100 }}%">
+                                    <rect width="38" height="100" />
+                                </svg></div>
                             <small>{{ $day['label'] }}</small>
                     </div>@endforeach
                 </div>
@@ -186,14 +189,16 @@
                     value="{{ $days }}"><label>{{ t('focus.category') }} <select name="category">
                         <option value="">{{ t('focus.all_categories') }}</option>@foreach($categories as $item)
                             <option value="{{ $item->id }}" @selected($category === (int) $item->id)>
-                        {{ $item->translated_name }}</option>@endforeach
+                                {{ $item->translated_name }}
+                        </option>@endforeach
                     </select></label><button class="pl-secondary" type="submit">{{ t('plans.filter') }}</button></form>
             @forelse($history as $session)
                 <div class="af-history-row">
                     <span><strong>{{ $session->task_title ?? t('focus.free') }}</strong><small>{{ \Carbon\CarbonImmutable::createFromTimestamp($session->finished_epoch, \App\Services\FocusTimerService::ZONE)->format('Y-m-d H:i') }}
                             | {{ $session->category?->translated_name ?? t('focus.no_category') }}</small></span><span
                         class="af-history-status">{{ t('focus.' . $session->status) }}</span><strong
-                        class="af-duration">{{ $format($session->elapsed_seconds) }}</strong></div>
+                        class="af-duration">{{ $format($session->elapsed_seconds) }}</strong>
+                </div>
             @empty <p>{{ t('focus.empty') }}</p> @endforelse
             {{ $history->links('plans.pagination') }}
         </section>

@@ -14,8 +14,9 @@
                 <span>{{ t('badge_collection.unlocked') }}</span>
             </div>
             <div class="collection-progress-ring" role="img"
-                aria-label="{{ t('badge_collection.unlocked') }}: {{ $earnedCount }} / {{ $totalCount }}"
-                style="--collection-progress: {{ $collectionPercent }}%"></div>
+                aria-label="{{ t('badge_collection.unlocked') }}: {{ $earnedCount }} / {{ $totalCount }}">
+                <x-progress-ring class="collection-ring-graphic" :value="$collectionPercent" :thickness="12.07" />
+            </div>
         </div>
     </header>
     <section class="collection-panel collection-main">

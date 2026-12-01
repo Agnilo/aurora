@@ -133,15 +133,9 @@
                     </h5>
 
                     <div class="milestone-progress mt-1 mb-2">
-                        <div class="progress goal-list-progress">
-                            <div class="progress-bar milestone-progress-bar"
-                                role="progressbar"
-                                style="
-                                    width: {{ $milestone->progress }}%;
-                                    background-color: {{ $goal->category->color }};
-                                    ">
-                            </div>
-                        </div>
+                        <progress class="progress goal-list-progress milestone-progress-bar aurora-native-meter"
+                            aria-label="{{ t('goal_review.progress') }}" value="{{ max(0, min(100, $milestone->progress)) }}" max="100"
+                            style="--aurora-meter-fill: {{ preg_match('/^#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?$/D', $goal->category?->color ?? '') ? $goal->category->color : 'var(--color-progress-fill)' }}"></progress>
                         <div class="small text-muted milestone-progress-label mt-1">
                             {{ $milestone->progress }}%
                         </div>

@@ -37,10 +37,8 @@
                 <strong class="gr-progress-value">{{ $progress }}%</strong>
                 <div class="gr-progress-copy">
                     <span>{{ t('goal_review.task_progress', ['done' => $doneTasksCount, 'total' => $tasksCount]) }}</span>
-                    <div class="gr-meter" role="progressbar" aria-label="{{ t('goal_review.progress') }}" aria-valuemin="0"
-                        aria-valuemax="100" aria-valuenow="{{ $progress }}">
-                        <span style="width: {{ $progress }}%"></span>
-                    </div>
+                    <progress class="gr-meter aurora-native-meter" aria-label="{{ t('goal_review.progress') }}"
+                        value="{{ $progress }}" max="100"></progress>
                 </div>
             </div>
             <div class="gr-stats">
@@ -89,10 +87,8 @@
                                     </div>
                                     <div class="gr-stage-progress">
                                         <span>{{ $stageProgress }}%</span>
-                                        <div class="gr-meter" role="progressbar" aria-label="{{ t('goal_review.progress') }}"
-                                            aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $stageProgress }}">
-                                            <span style="width: {{ $stageProgress }}%"></span>
-                                        </div>
+                                        <progress class="gr-meter aurora-native-meter" aria-label="{{ t('goal_review.progress') }}"
+                                            value="{{ $stageProgress }}" max="100"></progress>
                                     </div>
                                     <x-lucide-chevron-down class="aurora-icon gr-chevron" width="18" height="18" aria-hidden="true"
                                         focusable="false" />
