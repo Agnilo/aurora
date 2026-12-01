@@ -3,6 +3,7 @@
 @section('title', t('dashboard.ui.page_title') . ' | Aurora')
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/aurora-habit-calendar.css') }}">
+<link rel="stylesheet" href="{{ asset('css/aurora-adaptive-dashboard.css') }}?v=10">
 <script defer src="{{ asset('js/aurora-habit-calendar.js') }}"></script>
 @include('preferences.partials.motivation-offer')
 @php
@@ -12,6 +13,12 @@
     };
     $visibleCategoryLevels = $categoryLevels->filter(fn($level) => $level->category);
     $showGame = app(\App\Services\Preferences\MotivationProfileService::class)->gamificationLevel($user) !== 'hidden';
+    $adaptiveService = app(\App\Services\Preferences\DashboardPersonalizationService::class);
+    $adaptiveLayout = $adaptiveService->forUser($user);
+    $adaptiveCards = $adaptiveService->cards($user, $adaptiveLayout, $activeGoals, $visibleCategoryLevels, [
+        'habit_total' => $dailyHabitTotal,
+        'habit_done' => $dailyHabitDone,
+    ]);
     $details = $user->gameDetails;
     $xpPercent = $details && $details->xp_next > 0
         ? max(0, min(100, ($details->xp / $details->xp_next) * 100))
@@ -102,7 +109,8 @@
         </header>
 
         <div class="dashboard-ui-content">
-            <div class="dashboard-ui-primary-grid">
+            <div
+                class="dashboard-ui-primary-grid{{ !empty($adaptiveCards) ? ' dashboard-ui-primary-grid--adaptive' : '' }}">
                 <div class="dashboard-ui-main-overview">
                     <section class="dashboard-ui-areas" aria-labelledby="dashboard-ui-areas-heading">
                         <h2 id="dashboard-ui-areas-heading" class="visually-hidden">{{ t('dashboard.ui.life_areas') }}
@@ -125,6 +133,7 @@
                             @endforelse
                         </div>
                     </section>
+                    @include('dashboard.adaptive-focus')
                 </div>
                 <section class="dashboard-ui-companion dashboard-ui-card"
                     aria-label="{{ t('dashboard.ui.companion') }}">
@@ -184,77 +193,81 @@
             </div>
 
             <div class="dashboard-ui-content-grid">
-                <section class="dashboard-ui-card dashboard-ui-panel dashboard-ui-habits dashboard-focus-card"
-                    aria-labelledby="dashboard-ui-habits-heading">
-                    <div class="dashboard-ui-panel-header">
-                        <h2 id="dashboard-ui-habits-heading">{{ t('plans.today_habits') }}</h2>
-                        <a class="dashboard-ui-panel-link"
-                            href="{{ route('plans.index', ['locale' => app()->getLocale(), 'tab' => 'habits']) }}">{{ t('dashboard.ui.all_habits') }}</a>
-                    </div>
-                    <div class="dashboard-ui-habit-list">
-                        @forelse($todayHabits as $habit)
-                            @include('dashboard.focus-habit-row')
-                        @empty
-                            <p class="dashboard-ui-empty">{{ t('plans.no_habits_today') }}</p>
-                        @endforelse
-                    </div>
-                </section>
-                <section class="dashboard-ui-card dashboard-ui-panel dashboard-ui-wins dashboard-focus-card"
-                    aria-labelledby="dashboard-ui-wins-heading">
-                    <div class="dashboard-ui-panel-header">
-                        <h2 id="dashboard-ui-wins-heading">{{ t('dashboard.ui.daily_progress') }}</h2>
-                    </div>
-                    <div class="dashboard-daily-summary">
-                        <strong class="dashboard-daily-percent"
-                            style="--daily-progress: {{ max(0, min(100, (float) $dailyPercent)) }}%">{{ $dailyPercent }}%</strong>
-                        <div class="dashboard-daily-summary-copy">
-                            <small>{{ $dailyTotal ? t('dashboard.ui.daily_activity_count', ['done' => $dailyDone, 'total' => $dailyTotal]) : t('dashboard.ui.no_daily_plan') }}</small>
-                            <span class="dashboard-daily-meter" role="progressbar"
-                                aria-label="{{ t('dashboard.ui.daily_progress') }}" aria-valuemin="0"
-                                aria-valuemax="100" aria-valuenow="{{ $dailyPercent }}"><span
-                                    style="width: {{ $dailyPercent }}%"></span></span>
+                @foreach($adaptiveLayout['panels'] as $adaptivePanel)
+                @if($adaptivePanel === 'habits')
+                    <section class="dashboard-ui-card dashboard-ui-panel dashboard-ui-habits dashboard-focus-card"
+                        aria-labelledby="dashboard-ui-habits-heading">
+                        <div class="dashboard-ui-panel-header">
+                            <h2 id="dashboard-ui-habits-heading">{{ t('plans.today_habits') }}</h2>
+                            <a class="dashboard-ui-panel-link"
+                                href="{{ route('plans.index', ['locale' => app()->getLocale(), 'tab' => 'habits']) }}">{{ t('dashboard.ui.all_habits') }}</a>
                         </div>
-                    </div>
-                    <div class="dashboard-daily-breakdown">
-                        <div><span>{{ t('plans.tasks') }}</span><strong>{{ $dailyTaskDone }} /
-                                {{ $dailyTaskTotal }}</strong></div>
-                        <div><span>{{ t('plans.habits') }}</span><strong>{{ $dailyHabitDone }} /
-                                {{ $dailyHabitTotal }}</strong></div>
-                        <div class="aurora-reward dashboard-daily-xp">
-                            <span>{{ t('dashboard.ui.daily_xp') }}</span><strong>{{ $dailyXp > 0 ? '+' : '' }}{{ $dailyXp }}
-                                XP</strong>
+                        <div class="dashboard-ui-habit-list">
+                            @forelse($todayHabits as $habit)
+                                @include('dashboard.focus-habit-row')
+                            @empty
+                                <p class="dashboard-ui-empty">{{ t('plans.no_habits_today') }}</p>
+                            @endforelse
                         </div>
-                    </div>
-                    @include('dashboard.adaptive-focus')
-                </section>
-                <section id="dashboard-ui-tasks"
-                    class="dashboard-ui-card dashboard-ui-panel dashboard-ui-tasks dashboard-focus-card"
-                    aria-labelledby="dashboard-ui-task-heading" data-dashboard-tasks>
-                    <div class="dashboard-ui-panel-header">
-                        <h2 id="dashboard-ui-task-heading">{{ t('plans.tasks') }}</h2>
-                        <a class="dashboard-ui-panel-link"
-                            href="{{ route('plans.index', ['locale' => app()->getLocale(), 'tab' => 'tasks']) }}">
-                            {{ t('dashboard.ui.all_tasks') }}
-                        </a>
-                    </div>
-                    <nav class="dashboard-ui-task-tabs" aria-label="{{ t('dashboard.ui.task_filters') }}">
-                        @foreach(['active' => $activeTaskCount, 'completed' => $completedToday] as $taskFilter => $total)
-                            <a href="{{ route('dashboard', ['locale' => app()->getLocale(), 'tasks' => $taskFilter, 'habit_week' => $habitCalendar['selected'], 'calendar_page' => $habitCalendar['page'], 'week' => $weekStart->toDateString()]) }}#dashboard-ui-tasks"
-                                @if($filter === $taskFilter) aria-current="page" @endif>{{ t('dashboard.ui.' . $taskFilter) }}
-                                ({{ $total }})</a>
-                        @endforeach
-                    </nav>
+                    </section>
+                @elseif($adaptivePanel === 'progress')
+                    <section class="dashboard-ui-card dashboard-ui-panel dashboard-ui-wins dashboard-focus-card"
+                        aria-labelledby="dashboard-ui-wins-heading">
+                        <div class="dashboard-ui-panel-header">
+                            <h2 id="dashboard-ui-wins-heading">{{ t('dashboard.ui.daily_progress') }}</h2>
+                        </div>
+                        <div class="dashboard-daily-summary">
+                            <strong class="dashboard-daily-percent"
+                                style="--daily-progress: {{ max(0, min(100, (float) $dailyPercent)) }}%">{{ $dailyPercent }}%</strong>
+                            <div class="dashboard-daily-summary-copy">
+                                <small>{{ $dailyTotal ? t('dashboard.ui.daily_activity_count', ['done' => $dailyDone, 'total' => $dailyTotal]) : t('dashboard.ui.no_daily_plan') }}</small>
+                                <span class="dashboard-daily-meter" role="progressbar"
+                                    aria-label="{{ t('dashboard.ui.daily_progress') }}" aria-valuemin="0"
+                                    aria-valuemax="100" aria-valuenow="{{ $dailyPercent }}"><span
+                                        style="width: {{ $dailyPercent }}%"></span></span>
+                            </div>
+                        </div>
+                        <div class="dashboard-daily-breakdown">
+                            <div><span>{{ t('plans.tasks') }}</span><strong>{{ $dailyTaskDone }} /
+                                    {{ $dailyTaskTotal }}</strong></div>
+                            <div><span>{{ t('plans.habits') }}</span><strong>{{ $dailyHabitDone }} /
+                                    {{ $dailyHabitTotal }}</strong></div>
+                            <div class="aurora-reward dashboard-daily-xp">
+                                <span>{{ t('dashboard.ui.daily_xp') }}</span><strong>{{ $dailyXp > 0 ? '+' : '' }}{{ $dailyXp }}
+                                    XP</strong>
+                            </div>
+                        </div>
+                    </section>
+                @elseif($adaptivePanel === 'tasks')
+                    <section id="dashboard-ui-tasks"
+                        class="dashboard-ui-card dashboard-ui-panel dashboard-ui-tasks dashboard-focus-card"
+                        aria-labelledby="dashboard-ui-task-heading" data-dashboard-tasks>
+                        <div class="dashboard-ui-panel-header">
+                            <h2 id="dashboard-ui-task-heading">{{ t('plans.tasks') }}</h2>
+                            <a class="dashboard-ui-panel-link"
+                                href="{{ route('plans.index', ['locale' => app()->getLocale(), 'tab' => 'tasks']) }}">
+                                {{ t('dashboard.ui.all_tasks') }}
+                            </a>
+                        </div>
+                        <nav class="dashboard-ui-task-tabs" aria-label="{{ t('dashboard.ui.task_filters') }}">
+                            @foreach(['active' => $activeTaskCount, 'completed' => $completedToday] as $taskFilter => $total)
+                                <a href="{{ route('dashboard', ['locale' => app()->getLocale(), 'tasks' => $taskFilter, 'habit_week' => $habitCalendar['selected'], 'calendar_page' => $habitCalendar['page'], 'week' => $weekStart->toDateString()]) }}#dashboard-ui-tasks"
+                                    @if($filter === $taskFilter) aria-current="page" @endif>{{ t('dashboard.ui.' . $taskFilter) }}
+                                    ({{ $total }})</a>
+                            @endforeach
+                        </nav>
 
-                    <div class="dashboard-ui-task-list">
-                        @forelse($tasks as $task)
-                            @include('dashboard.focus-task-row')
-                        @empty
-                            <p class="dashboard-ui-empty">
-                                {{ t($filter === 'completed' ? 'dashboard.ui.no_completed' : 'dashboard.ui.no_tasks') }}
-                            </p>
-                        @endforelse
-                    </div>
-                </section>
+                        <div class="dashboard-ui-task-list">
+                            @forelse($tasks as $task)
+                                @include('dashboard.focus-task-row')
+                            @empty
+                                <p class="dashboard-ui-empty">
+                                    {{ t($filter === 'completed' ? 'dashboard.ui.no_completed' : 'dashboard.ui.no_tasks') }}
+                                </p>
+                            @endforelse
+                        </div>
+                    </section>
+                @elseif($adaptivePanel === 'goals')
                 <section class="dashboard-ui-card dashboard-ui-panel dashboard-ui-goals dashboard-focus-card"
                     aria-labelledby="dashboard-ui-goals-heading">
                     <div class="dashboard-ui-panel-header">
@@ -301,6 +314,8 @@
                         @endforelse
                     </div>
                 </section>
+                @endif
+                @endforeach
                 <p class="dashboard-ui-empty dashboard-focus-search-empty" data-dashboard-ui-search-empty hidden>
                     {{ t('dashboard.ui.search_empty') }}
                 </p>

@@ -1,0 +1,389 @@
+.dashboard-ui-primary-grid--adaptive .dashboard-ui-main-overview {
+    gap: 14px;
+}
+
+.dashboard-ui-primary-grid--adaptive .dashboard-ui-areas {
+    flex: 1 1 auto;
+}
+
+.dashboard-ui-primary-grid--adaptive .dashboard-ui-area-grid {
+    grid-auto-rows: minmax(78px, 1fr);
+    gap: 12px;
+}
+
+.dashboard-ui-primary-grid--adaptive .dashboard-ui-areas .dashboard-ui-area {
+    min-height: 78px;
+    grid-template-columns: minmax(36px, max-content) minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 9px;
+    padding: 13px 17px;
+}
+
+.dashboard-ui-primary-grid--adaptive .dashboard-ui-areas .dashboard-ui-area-icon,
+.dashboard-ui-primary-grid--adaptive .dashboard-ui-areas .dashboard-ui-area-icon .aurora-icon {
+    width: 25px;
+    height: 25px;
+}
+
+.dashboard-ui-primary-grid--adaptive .dashboard-ui-areas .dashboard-ui-area strong {
+    font-size: 13px;
+}
+
+.dashboard-ui-primary-grid--adaptive .dashboard-ui-areas .dashboard-ui-area small {
+    font-size: clamp(17px, 1.6vw, 21px);
+}
+
+.dashboard-ui-primary-grid--adaptive .dashboard-ui-areas .dashboard-ui-area .dashboard-ui-meter {
+    height: 6px;
+}
+
+.dashboard-adaptive-focus {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin: 0;
+    min-width: 0;
+    flex: none;
+}
+
+.dashboard-adaptive-focus--multiple {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dashboard-adaptive-card {
+    --adaptive-accent: #dce8f1;
+    --adaptive-ink: #426482;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    padding: 14px 17px;
+    border-radius: var(--dashboard-ui-radius, 14px);
+    background: var(--dashboard-ui-surface, var(--color-bg-card, #fdfbf8));
+    container-type: inline-size;
+}
+
+.dashboard-adaptive-card:has(.dashboard-adaptive-metric) {
+    grid-template-columns: minmax(0, 1fr) minmax(90px, 112px);
+}
+
+.dashboard-adaptive-card[data-adaptive-focus="philanthropist"] {
+    --adaptive-accent: #dcece1;
+    --adaptive-ink: #386e58;
+}
+
+.dashboard-adaptive-card[data-adaptive-focus="socializer"] {
+    --adaptive-accent: #dceaf5;
+    --adaptive-ink: #426482;
+}
+
+.dashboard-adaptive-card[data-adaptive-focus="free_spirit"] {
+    --adaptive-accent: #ece3f4;
+    --adaptive-ink: #725b89;
+}
+
+.dashboard-adaptive-card[data-adaptive-focus="achiever"] {
+    --adaptive-accent: #faedce;
+    --adaptive-ink: #896322;
+}
+
+.dashboard-adaptive-card[data-adaptive-focus="player"] {
+    --adaptive-accent: #f3e0e6;
+    --adaptive-ink: #875969;
+}
+
+.dashboard-adaptive-card[data-adaptive-focus="disruptor"] {
+    --adaptive-accent: #e3e7ed;
+    --adaptive-ink: #566578;
+}
+
+.dashboard-adaptive-content {
+    min-width: 0;
+    display: grid;
+    gap: 9px;
+    align-content: center;
+}
+
+.dashboard-adaptive-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.dashboard-adaptive-heading h2 {
+    font: 600 14px/1.35 var(--font-ui, sans-serif);
+    color: var(--color-text-main);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-adaptive-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--adaptive-accent);
+    color: var(--adaptive-ink);
+}
+
+.dashboard-adaptive-icon .aurora-icon {
+    width: 19px;
+    height: 19px;
+}
+
+.dashboard-adaptive-copy {
+    min-width: 0;
+    display: grid;
+    gap: 3px;
+}
+
+.dashboard-adaptive-subject {
+    font: 600 12px/1.4 var(--font-ui, sans-serif);
+    overflow-wrap: anywhere;
+}
+
+.dashboard-adaptive-copy p {
+    margin: 0;
+    color: var(--dashboard-ui-muted, var(--color-text-muted, #756c72));
+    font: 400 12px/1.5 var(--font-ui, sans-serif);
+}
+
+.dashboard-adaptive-metric {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 4px;
+    min-width: 0;
+    text-align: center;
+}
+
+.dashboard-adaptive-metric small {
+    color: var(--color-text-muted, #756c72);
+    font-size: 10px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-adaptive-number {
+    font: 600 25px/1.2 var(--font-mono, monospace);
+    color: var(--adaptive-ink);
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+
+.dashboard-adaptive-ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 84px;
+    max-width: 100%;
+    aspect-ratio: 1;
+}
+
+.dashboard-adaptive-ring svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.dashboard-adaptive-ring circle {
+    fill: none;
+    stroke-width: 8;
+}
+
+.dashboard-adaptive-ring-track {
+    stroke: var(--dashboard-ui-rule, #e5e0db);
+}
+
+.dashboard-adaptive-ring-fill {
+    stroke: var(--adaptive-ink);
+    stroke-linecap: round;
+    opacity: .76;
+}
+
+.dashboard-adaptive-ring strong {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--color-text-main, #28232c);
+    font: 600 20px/1 var(--font-mono, monospace);
+    white-space: nowrap;
+}
+
+.dashboard-adaptive-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.dashboard-adaptive-actions .dashboard-adaptive-action {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 6px 11px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--adaptive-accent);
+    color: var(--adaptive-ink);
+    font: 500 12px/1.35 var(--font-ui, sans-serif);
+    text-decoration: none;
+    transition: background-color .15s;
+    max-width: 100%;
+}
+
+.dashboard-adaptive-actions .dashboard-adaptive-action:hover {
+    background: color-mix(in srgb, var(--adaptive-accent) 87%, var(--adaptive-ink));
+    color: var(--adaptive-ink);
+    text-decoration: none;
+}
+
+.dashboard-adaptive-action .aurora-icon {
+    flex: none;
+    width: 14px;
+    height: 14px;
+}
+
+.dashboard-adaptive-action:focus-visible {
+    outline: 2px solid var(--adaptive-ink);
+    outline-offset: 3px;
+}
+
+.dashboard-adaptive-focus--subtle .dashboard-adaptive-card {
+    padding: 12px 14px;
+    gap: 10px;
+}
+
+.dashboard-adaptive-focus--subtle .dashboard-adaptive-content {
+    gap: 7px;
+}
+
+.dashboard-adaptive-focus--subtle .dashboard-adaptive-ring {
+    width: 68px;
+}
+
+.dashboard-adaptive-focus--subtle .dashboard-adaptive-ring strong {
+    font-size: 17px;
+}
+
+.dashboard-adaptive-focus--subtle .dashboard-adaptive-number {
+    font-size: 21px;
+}
+
+.dashboard-adaptive-focus--multiple>.dashboard-adaptive-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 700px) {
+    .dashboard-adaptive-focus--multiple {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@container (max-width: 300px) {
+    .dashboard-adaptive-content {
+        grid-column: 1 / -1;
+    }
+
+    .dashboard-adaptive-metric {
+        grid-column: 1 / -1;
+        grid-auto-flow: column;
+        justify-content: start;
+        align-items: center;
+        text-align: left;
+        gap: 10px;
+    }
+
+    .dashboard-adaptive-ring {
+        width: 64px;
+    }
+
+    .dashboard-adaptive-ring strong {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 510px) {
+    .dashboard-ui-primary-grid--adaptive .dashboard-ui-area-grid {
+        gap: 9px;
+    }
+
+    .dashboard-ui-primary-grid--adaptive .dashboard-ui-areas .dashboard-ui-area {
+        padding: 11px 12px;
+        column-gap: 6px;
+    }
+
+    .dashboard-adaptive-card {
+        padding: 12px;
+        gap: 10px;
+    }
+}
+
+
+.dashboard-ui-content {
+    --dashboard-card-shadow: 0 2px 6px rgba(49, 39, 32, .045), 0 8px 24px rgba(49, 39, 32, .085);
+    --dashboard-card-shadow-hover: 0 3px 8px rgba(49, 39, 32, .055), 0 10px 26px rgba(49, 39, 32, .11);
+}
+
+.aurora-app .dashboard-ui-content .dashboard-ui-card,
+.aurora-app .dashboard-ui-content .dashboard-ui-areas .dashboard-ui-area,
+.aurora-app .dashboard-ui-content .dashboard-adaptive-card {
+    box-shadow: var(--dashboard-card-shadow);
+}
+
+.aurora-app .dashboard-ui-content .dashboard-ui-areas .dashboard-ui-area {
+    transition: background-color var(--transition-fast, .15s), box-shadow var(--transition-fast, .15s);
+}
+
+.aurora-app .dashboard-ui-content .dashboard-ui-areas .dashboard-ui-area:hover {
+    box-shadow: var(--dashboard-card-shadow-hover);
+    transform: none;
+}
+
+.dashboard-ui-primary-grid--adaptive+.dashboard-ui-content-grid {
+    margin-top: 24px;
+}
+
+@media (max-width: 510px) {
+    .dashboard-ui-primary-grid--adaptive+.dashboard-ui-content-grid {
+        margin-top: 18px;
+    }
+}
+
+body.aurora-app:has(.dashboard-ui-shell) {
+    background-color: var(--color-bg-page, #f8f7f3);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 17 17'%3E%3Ccircle cx='8.5' cy='8.5' r='1.05' fill='%2346414b' fill-opacity='.35'/%3E%3C/svg%3E");
+    background-size: var(--dot-spacing, 17px) var(--dot-spacing, 17px);
+    background-repeat: repeat;
+    background-attachment: fixed;
+    background-position: 0 0;
+}
+
+body.aurora-app:not([data-gamification="hidden"]) .dashboard-ui-primary-grid--adaptive .dashboard-ui-companion .aurora-mascot-stack.aurora-mascot-room-link {
+    align-self: stretch;
+    height: auto;
+    min-height: 225px;
+}
+
+@media (min-width: 1021px) {
+    body.aurora-app:not([data-gamification="hidden"]) .dashboard-ui-primary-grid--adaptive:has(.dashboard-adaptive-focus > .dashboard-adaptive-card:nth-child(3)) .dashboard-ui-companion .aurora-mascot-stack.aurora-mascot-room-link {
+        min-height: 250px;
+    }
+
+    body.aurora-app:not([data-gamification="hidden"]) .dashboard-ui-primary-grid--adaptive:has(.dashboard-adaptive-focus > .dashboard-adaptive-card:nth-child(3)) .dashboard-ui-companion .aurora-mascot-room-link>.aurora-mascot-layer {
+        width: min(92%, 240px);
+    }
+}
+
+.dashboard-ui-content .dashboard-ui-area-grid>.dashboard-ui-area:last-child:nth-child(odd),
+.dashboard-ui-content .dashboard-ui-area-grid>.dashboard-ui-empty:only-child {
+    grid-column: 1 / -1;
+}

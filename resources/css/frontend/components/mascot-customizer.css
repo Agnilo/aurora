@@ -679,7 +679,7 @@
 .dashboard-ui-companion .aurora-mascot-room-link>.aurora-mascot-layer {
     inset: auto;
     left: 50%;
-    bottom: 10px;
+    bottom: 20px;
     width: min(92%, 207px);
     height: auto;
     aspect-ratio: 1;
@@ -691,7 +691,7 @@
     content: '';
     position: absolute;
     left: 50%;
-    bottom: 13px;
+    bottom: 23px;
     width: 62px;
     height: 8px;
     transform: translateX(-50%);

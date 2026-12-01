@@ -13,7 +13,7 @@ class AdaptiveGamificationService
     {
     }
 
-    public static function focusTypes(array $scores, string $level, ?string $override = null): array
+    public static function focusTypes(array $scores, string $level, ?string $override = null, int $maxDominantTypes = 2): array
     {
         if (!in_array($level, [UserPreference::GAMIFICATION_SUBTLE, UserPreference::GAMIFICATION_PROMINENT], true)) {
             return [];
@@ -36,7 +36,7 @@ class AdaptiveGamificationService
         $highest = max($scores);
         $dominant = array_values(array_filter($types, fn($type) => $scores[$type] === $highest));
 
-        return count($dominant) <= 2 ? $dominant : [];
+        return count($dominant) <= $maxDominantTypes ? $dominant : [];
     }
 
     public function dashboardFocus(User $user, iterable $activeGoals, iterable $categoryLevels): array

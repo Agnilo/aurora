@@ -1,9 +1,9 @@
 @php
     $active = app(\App\Services\Preferences\SurveyPreferencesService::class)->resolve($user);
     $activeCategories = app(\App\Services\Preferences\CategoryVisibilityService::class)->categories($user);
-    $gameLevel = $active['gamification_level'];
-    $override = $preferences?->player_type_override;
-    $types = \App\Services\Preferences\AdaptiveGamificationService::focusTypes($assessment?->profile_scores ?? [], $gameLevel, $override);
+    $layout = app(\App\Services\Preferences\DashboardPersonalizationService::class)->forUser($user);
+    $gameLevel = $layout['level'];
+    $types = $layout['types'];
     $rows = [
         'gamification_level' => t('profile_settings.option_' . $gameLevel),
         'xp_mode' => t('profile_settings.option_' . $active['xp_mode']),
@@ -37,20 +37,28 @@
         </div>
         <div>
             <dt>{{ t('personalization_active.adaptive_feedback') }}</dt>
-            <dd>{{ t('profile_settings.option_' . ($gameLevel === 'prominent' && $types ? 'show' : 'hide')) }}</dd>
+            <dd>{{ t('profile_settings.option_' . ($gameLevel === 'prominent' && $types && count($types) <= 2 ? 'show' : 'hide')) }}
+            </dd>
         </div>
     </dl>
     @if($gameLevel === 'hidden')
         <p>{{ t('personalization_active.hidden_note') }}</p>
     @elseif($types)
-        <h4>{{ t('personalization_active.recommendations') }}</h4>
+        <h4>{{ t('adaptive_dashboard.profile_title') }}</h4>
         <ul class="pr-active-personalization-recommendations">
             @foreach($types as $type)
                 <li><x-lucide-info width="15" height="15" aria-hidden="true" />
-                    <span>{{ t('personalization_active.recommendation_' . $type) }}</span></li>
+                    <span>{{ t('adaptive_dashboard.profile_' . $type) }}</span>
+                </li>
             @endforeach
         </ul>
-        <p>{{ t('personalization_active.conditional_note') }}</p>
+        @if($layout['priority'])
+            <p>{{ t('adaptive_dashboard.priority_note') }}:
+                {{ collect($layout['priority'])->map(fn($panel) => t('adaptive_dashboard.panel_' . $panel))->join(', ') }}.</p>
+        @else
+            <p>{{ t('adaptive_dashboard.subtle_note') }}</p>
+        @endif
+        <p>{{ t('adaptive_dashboard.conditional_note') }}</p>
     @elseif($assessment)
         <p>{{ t('personalization_active.tie_note') }}</p>
     @endif

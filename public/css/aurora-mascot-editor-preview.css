@@ -1,0 +1,7 @@
+.mascot-customizer .mascot-room-stage .mascot-customizer-preview:has(> [data-mascot-layer="background"])>.aurora-mascot-layer:not([data-mascot-layer="background"]) {
+    inset: auto;
+    left: 15%;
+    bottom: 12%;
+    width: 70%;
+    height: 70%;
+}
