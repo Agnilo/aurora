@@ -1,0 +1,270 @@
+<?php
+
+namespace App\Services\Admin;
+
+use App\Models\Localization\Translation;
+use App\Models\MascotItem;
+use App\Services\{MascotAssetUploadService, MascotHairColors, MascotService};
+use Illuminate\Support\Facades\{DB, File};
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+
+class MascotItemAdminService
+{
+    public const SLOTS = [
+        'hair' => ['hair-back', 'hair-front'],
+        'outfit' => ['outfit'],
+        'top' => ['top'],
+        'bottom' => ['bottom'],
+        'shoes' => ['shoes'],
+        'body' => ['body'],
+        'accessory' => ['accessory'],
+        'background' => ['background'],
+        'eye_color' => ['eyes'],
+        'expression' => ['expression'],
+        'blush' => ['blush'],
+    ];
+
+    public function __construct(private readonly MascotAssetUploadService $assets, private readonly MascotService $mascot)
+    {
+    }
+
+    public function listing(array $filters)
+    {
+        return MascotItem::query()->whereIn('slot', array_keys(self::SLOTS))
+            ->when(!empty($filters['slot']), fn($q) => $q->where('slot', $filters['slot']))
+            ->when(!empty($filters['status']), fn($q) => $q->where('active', $filters['status'] === 'published'))
+            ->orderBy('slot')->orderBy('sort_order')->orderBy('id')
+            ->paginate((int) ($filters['per_page'] ?? 24))->withQueryString();
+    }
+
+    public function formData(MascotItem $item): array
+    {
+        $names = [];
+        if ($item->exists) {
+            [$group, $key] = explode('.', $item->translation_key, 2);
+            $names = Translation::where('group', $group)->where('key', $key)->pluck('value', 'language_code')->all();
+        }
+        $catalog = $this->mascot->catalog();
+        $defaults = config('mascot.defaults');
+        $fixed = [];
+        $current = array_map(fn($path) => asset($path), $item->layers ?? []);
+        $isDefault = $item->exists && $item->key === ($defaults[$item->slot] ?? null);
+        return compact('item', 'names', 'catalog', 'defaults', 'fixed', 'current', 'isDefault');
+    }
+
+    public function applyAction(array $ids, string $action, ?int $price): void
+    {
+        DB::transaction(function () use ($ids, $action, $price) {
+            $items = MascotItem::query()->whereIn('id', $ids)->whereIn('slot', array_keys(self::SLOTS))->orderBy('id')->lockForUpdate()->get();
+            if ($items->count() !== count($ids)) {
+                throw ValidationException::withMessages(['ids' => t('mascot.admin.invalid_value')]);
+            }
+            foreach ($items as $item) {
+                if ($action === 'delete' && $this->isDefault($item)) {
+                    throw ValidationException::withMessages(['ids' => t('mascot.admin.default_protected')]);
+                }
+                if ($action !== 'delete') {
+                    $active = match ($action) { 'publish' => true, 'draft' => false, default => (bool) $item->active};
+                    $this->validateChange($item, $active, $action === 'price' ? $price : (int) $item->price);
+                    if ($action === 'publish' && !$this->hasValidLayers($item)) {
+                        throw ValidationException::withMessages(['ids' => t('mascot.admin.invalid_png')]);
+                    }
+                }
+            }
+            if ($action === 'delete') {
+                if ($this->usedItemIds($items) !== []) {
+                    throw ValidationException::withMessages(['ids' => t('mascot.admin.delete_used')]);
+                }
+                foreach ($items as $item)
+                    $item->delete();
+                return;
+            }
+            if ($action === 'draft' || ($action === 'price' && $price > 0)) {
+                $this->grantSavedFreeItems($items->filter(fn($item) => $item->active && (int) $item->price === 0));
+            }
+            foreach ($items as $item) {
+                if ($action === 'price')
+                    $item->price = $price;
+                else
+                    $item->active = $action === 'publish';
+                $item->save();
+            }
+        }, 3);
+    }
+
+    private function isDefault(MascotItem $item): bool
+    {
+        return $item->exists && $item->key === config('mascot.defaults.' . $item->slot);
+    }
+
+    private function validateChange(MascotItem $item, bool $active, int $price): void
+    {
+        if ($this->isDefault($item) && !$active) {
+            throw ValidationException::withMessages(['active' => t('mascot.admin.default_protected')]);
+        }
+        if ($this->isDefault($item) && $price !== 0) {
+            throw ValidationException::withMessages(['price' => t('mascot.admin.free_locked')]);
+        }
+        if ($item->slot === 'body' && $price !== 0) {
+            throw ValidationException::withMessages(['price' => t('mascot.admin.skin_free')]);
+        }
+    }
+
+    private function hasValidLayers(MascotItem $item): bool
+    {
+        $layers = $item->layers ?? [];
+        if (count($layers) !== count(self::SLOTS[$item->slot]))
+            return false;
+        foreach (self::SLOTS[$item->slot] as $layer) {
+            $path = $layers[$layer] ?? null;
+            if (!is_string($path) || !preg_match('~^images/mascot/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.png$~D', $path))
+                return false;
+            $size = @getimagesize(public_path($path));
+            if (!$size || $size[2] !== IMAGETYPE_PNG || [$size[0], $size[1]] !== config('mascot.canvas'))
+                return false;
+        }
+        return true;
+    }
+
+    public function usedItemIds($items): array
+    {
+        if ($items->isEmpty())
+            return [];
+        $used = array_fill_keys(DB::table('user_mascot_items')->whereIn('mascot_item_id', $items->pluck('id'))
+            ->distinct()->pluck('mascot_item_id')->all(), true);
+        $bySlot = [];
+        foreach ($items as $item)
+            $bySlot[$item->slot][$item->key] = $item->id;
+        if (count($used) < $items->count()) {
+            DB::table('user_mascots')->select(['id', 'selection'])->chunkById(200, function ($rows) use ($bySlot, $items, &$used) {
+                foreach ($rows as $row) {
+                    $selection = json_decode($row->selection, true);
+                    if (!is_array($selection))
+                        continue;
+                    foreach ($bySlot as $slot => $keys) {
+                        $key = $selection[$slot] ?? null;
+                        if (is_string($key) && isset($keys[$key]))
+                            $used[$keys[$key]] = true;
+                    }
+                    if (count($used) === $items->count())
+                        return false;
+                }
+            });
+        }
+        return array_map('intval', array_keys($used));
+    }
+
+    private function grantSavedFreeItems($items): void
+    {
+        if ($items->isEmpty())
+            return;
+        $now = now();
+        DB::table('user_mascots')->select(['id', 'user_id', 'selection'])->chunkById(200, function ($rows) use ($items, $now) {
+            foreach ($rows as $row) {
+                $selection = json_decode($row->selection, true);
+                foreach ($items as $item) {
+                    if (($selection[$item->slot] ?? null) !== $item->key)
+                        continue;
+                    DB::table('user_mascot_items')->insertOrIgnore([
+                        'user_id' => $row->user_id,
+                        'mascot_item_id' => $item->id,
+                        'price_paid' => 0,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ]);
+                }
+            }
+        });
+    }
+
+    public function save(MascotItem $item, array $data): void
+    {
+        $slot = $data['slot'];
+        if ($slot === 'body' && (int) $data['price'] !== 0) {
+            throw ValidationException::withMessages(['price' => t('mascot.admin.skin_free')]);
+        }
+        if ($item->exists && $slot === 'accessory' && $item->key === 'none' && isset($data['accessory'])) {
+            throw ValidationException::withMessages(['accessory' => t('mascot.admin.none_locked')]);
+        }
+        if ($item->exists && $slot === 'blush' && $item->key === 'none' && isset($data['blush'])) {
+            throw ValidationException::withMessages(['blush' => t('mascot.admin.none_blush_locked')]);
+        }
+        $existing = $item->layers ?? [];
+        foreach (self::SLOTS[$slot] as $layer) {
+            if (!isset($data[$layer]) && (!isset($existing[$layer]) || !is_file(public_path($existing[$layer])))) {
+                throw ValidationException::withMessages([$layer => t('mascot.admin.required_png')]);
+            }
+        }
+        $newPaths = [];
+        $colorPaths = [];
+        if ($slot === 'hair') {
+            $baseColor = $data['hair_base_color'];
+            if (isset(($item->hair_colors ?? [])[$baseColor])) {
+                throw ValidationException::withMessages(['hair_base_color' => t('mascot.hair_color.base_conflict')]);
+            }
+            foreach (array_keys(MascotHairColors::PALETTE) as $color) {
+                $hasBack = isset($data['hair-color-' . $color . '-back']);
+                $hasFront = isset($data['hair-color-' . $color . '-front']);
+                if (($color === $baseColor && ($hasBack || $hasFront)) || ($hasBack !== $hasFront)) {
+                    throw ValidationException::withMessages(['hair_colors' => t('mascot.hair_color.pair_required')]);
+                }
+            }
+        }
+        try {
+            foreach (self::SLOTS[$slot] as $layer) {
+                if (isset($data[$layer]))
+                    $newPaths[$layer] = $this->assets->store($data[$layer], $layer);
+            }
+            if ($slot === 'hair') {
+                foreach (array_keys(MascotHairColors::PALETTE) as $color) {
+                    foreach (['back', 'front'] as $side) {
+                        $field = 'hair-color-' . $color . '-' . $side;
+                        if (isset($data[$field]))
+                            $colorPaths[$color]['hair-' . $side] = $this->assets->store($data[$field], $field);
+                    }
+                }
+            }
+            DB::transaction(function () use ($item, $data, $slot, $newPaths, $colorPaths) {
+                $record = $item->exists ? MascotItem::query()->lockForUpdate()->findOrFail($item->id) : $item;
+                $record->slot = $slot;
+                $this->validateChange($record, (bool) $data['active'], (int) $data['price']);
+                if ($record->exists && $record->active && (int) $record->price === 0 && (!$data['active'] || (int) $data['price'] > 0)) {
+                    $this->grantSavedFreeItems(collect([$record]));
+                }
+                $key = $record->exists ? $record->key : 'item-' . Str::uuid();
+                $translationKey = $record->exists ? $record->translation_key : 'mascot.option.' . $slot . '.' . $key;
+                $layers = array_replace($record->layers ?? [], $newPaths);
+                if ($slot === 'hair') {
+                    if (isset(($record->hair_colors ?? [])[$data['hair_base_color']])) {
+                        throw ValidationException::withMessages(['hair_base_color' => t('mascot.hair_color.base_conflict')]);
+                    }
+                    $record->hair_base_color = $data['hair_base_color'];
+                    $record->hair_colors = array_replace($record->hair_colors ?? [], $colorPaths);
+                }
+                $record->fill([
+                    'slot' => $slot,
+                    'key' => $key,
+                    'translation_key' => $translationKey,
+                    'layers' => array_intersect_key($layers, array_flip(self::SLOTS[$slot])),
+                    'price' => (int) $data['price'],
+                    'sort_order' => (int) $data['sort_order'],
+                    'active' => (bool) $data['active'],
+                ])->save();
+                [$group, $nameKey] = explode('.', $translationKey, 2);
+                foreach (['lt', 'en'] as $lang) {
+                    Translation::updateOrCreate(['group' => $group, 'key' => $nameKey, 'language_code' => $lang], ['value' => $data['name_' . $lang]]);
+                }
+            });
+        } catch (\Throwable $error) {
+            foreach ($newPaths as $path)
+                File::delete(public_path($path));
+            foreach ($colorPaths as $layers) {
+                foreach ($layers as $path)
+                    File::delete(public_path($path));
+            }
+            throw $error;
+        }
+        app('translation')->flushCache();
+    }
+}

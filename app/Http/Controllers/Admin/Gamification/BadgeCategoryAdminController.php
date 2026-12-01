@@ -4,18 +4,14 @@ namespace App\Http\Controllers\Admin\Gamification;
 
 use App\Http\Controllers\Controller;
 use App\Models\BadgeCategory;
-use App\Models\Localization\Translation;
-use App\Models\Localization\Language;
+use App\Services\Admin\GamificationCatalogAdminService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 class BadgeCategoryAdminController extends Controller
 {
     public function index($locale)
     {
-        return view('admin.gamification.badge-categories.index', [
-            'categories' => BadgeCategory::orderBy('id')->get(),
-        ]);
+        return view('admin.gamification.badge-categories.index', ['categories' => BadgeCategory::orderBy('id')->get()]);
     }
 
     public function create($locale)
@@ -23,129 +19,33 @@ class BadgeCategoryAdminController extends Controller
         return view('admin.gamification.badge-categories.create');
     }
 
-    public function store($locale, Request $request)
+    public function store($locale, Request $request, GamificationCatalogAdminService $service)
     {
-        $data = $this->validated($request);
-
-        $key = Str::slug($data['label'], '_');
-        \Illuminate\Support\Facades\Validator::make(['key' => $key], ['key' => 'required|string|max:255|unique:badge_categories,key'])->validate();
-        $translationKey = "badge_category.$key";
-
-        $category = BadgeCategory::create([
-            'key' => $key,
-            'label' => $translationKey,
-            'active' => $data['active'],
-        ]);
-
-        Translation::create([
-            'group' => 'gamification',
-            'key' => $translationKey,
-            'language_code' => $locale,
-            'value' => $data['label'],
-        ]);
-
-        $defaultLocale = config('app.fallback_locale', 'lt');
-
-        if ($locale === $defaultLocale) {
-            $languages = Language::where('is_active', true)->pluck('code');
-
-            foreach ($languages as $lang) {
-                if ($lang === $defaultLocale) {
-                    continue;
-                }
-
-                Translation::firstOrCreate(
-                    [
-                        'group' => 'gamification',
-                        'key' => $translationKey,
-                        'language_code' => $lang,
-                    ],
-                    [
-                        'value' => $data['label'],
-                    ]
-                );
-            }
-        }
-
-        return redirect()
-            ->route('admin.gamification.badge-categories.index', $locale)
-            ->with('success', t('admin.badge_category_created'));
+        $service->saveBadgeCategory($this->validated($request), $locale);
+        return redirect()->route('admin.gamification.badge-categories.index', $locale)->with('success', t('admin.badge_category_created'));
     }
 
     public function edit($locale, BadgeCategory $badgeCategory)
     {
-        return view('admin.gamification.badge-categories.edit', [
-            'category' => $badgeCategory,
-        ]);
+        return view('admin.gamification.badge-categories.edit', ['category' => $badgeCategory]);
     }
 
-    public function update($locale, Request $request, BadgeCategory $badgeCategory)
+    public function update($locale, Request $request, BadgeCategory $badgeCategory, GamificationCatalogAdminService $service)
     {
-        $data = $this->validated($request);
-
-        $badgeCategory->update([
-            'active' => $data['active'],
-        ]);
-
-        $translationKey = $badgeCategory->label;
-        $defaultLocale = config('app.fallback_locale', 'lt');
-
-        Translation::updateOrCreate(
-            [
-                'group' => 'gamification',
-                'key' => $translationKey,
-                'language_code' => $locale,
-            ],
-            [
-                'value' => $data['label'],
-            ]
-        );
-
-        if ($locale === $defaultLocale) {
-            $languages = Language::where('is_active', true)->pluck('code');
-
-            foreach ($languages as $lang) {
-                if ($lang === $defaultLocale) {
-                    continue;
-                }
-
-                Translation::firstOrCreate(
-                    [
-                        'group' => 'gamification',
-                        'key' => $translationKey,
-                        'language_code' => $lang,
-                    ],
-                    [
-                        'value' => $data['label'],
-                    ]
-                );
-            }
-        }
-
-        app('translation')->flushCache();
-
-        return redirect()
-            ->route('admin.gamification.badge-categories.index', $locale)
-            ->with('success', t('admin.badge_category_updated'));
+        $service->saveBadgeCategory($this->validated($request), $locale, $badgeCategory);
+        return redirect()->route('admin.gamification.badge-categories.index', $locale)->with('success', t('admin.badge_category_updated'));
     }
 
-    public function destroy($locale, BadgeCategory $badgeCategory)
+    public function destroy($locale, BadgeCategory $badgeCategory, GamificationCatalogAdminService $service)
     {
-        if ($badgeCategory->badges()->exists()) {
+        if (!$service->deleteBadgeCategory($badgeCategory)) {
             return back()->with('error', t('admin.category_has_badges'));
         }
-
-        $badgeCategory->delete();
-
         return back()->with('success', t('admin.badge_category_deleted'));
     }
 
     private function validated(Request $request): array
     {
-        return $request->validate([
-            'label' => 'required|string|max:255',
-            'active' => 'required|boolean',
-        ]);
+        return $request->validate(['label' => 'required|string|max:255', 'active' => 'required|boolean']);
     }
-
 }
