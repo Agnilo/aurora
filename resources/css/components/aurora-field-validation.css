@@ -52,3 +52,55 @@
 .aurora-validation-summary li+li {
     margin-top: .2rem;
 }
+
+/* Keep ordinary field rows aligned, even when only one field has an error. */
+.pl-form .pl-fields,
+.goal-form :is(.gf-grid, .gf-milestone-fields),
+.profile-page .pr-form-grid {
+    align-items: start;
+}
+
+:is(.pl-editor label, .goal-form .gf-field, .auth-field, .pr-field):has(> :is(input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="reset"]), select, textarea, .pr-input-prefix, .aurora-rte):not([hidden])) {
+    align-content: start;
+    align-self: start;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* The field layout already has a gap; don't add a second margin to errors. */
+:is(.pl-editor label, .goal-form .gf-field, .auth-field, .pr-field)> :is(.aurora-field-error, .auth-error, .gf-error, .pr-error) {
+    margin: 0;
+    min-block-size: 1.45em;
+    font-size: .8125rem;
+    line-height: 1.45;
+    font-weight: 400;
+}
+
+/* A blank, non-interactive line takes exactly the same space as a one-line
+   error. It remains in place before validation and after an error is cleared.
+   Hidden/conditional fields and checkbox/radio-only labels are excluded. */
+:is(.pl-editor label, .goal-form .gf-field, .auth-field, .pr-field):has(> :is(input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="reset"]), select, textarea, .pr-input-prefix, .aurora-rte):not([hidden])):not(:has(> :is(.aurora-field-error, .auth-error, .gf-error, .pr-error, .invalid-feedback, .text-danger, .text-red-600):not([hidden]):not(:empty)))::after {
+    content: '';
+    display: block;
+    font-size: .8125rem;
+    line-height: 1.45;
+    min-block-size: 1.45em;
+    margin: 0;
+    grid-column: 1 / -1;
+    pointer-events: none;
+}
+
+/* Standard administration fields use a block layout instead of a field grid. */
+.mb-3:has(> label):has(> :is(.form-control, .form-select, .input-group):not([hidden])):not(:has(> :is(.aurora-field-error, .invalid-feedback, .text-danger, .text-red-600):not([hidden]):not(:empty)))::after {
+    content: '';
+    display: block;
+    font-size: .8125rem;
+    line-height: 1.45;
+    min-block-size: 1.45em;
+    margin-top: .35rem;
+    pointer-events: none;
+}
+
+.mb-3>.aurora-field-error {
+    min-block-size: 1.45em;
+}
