@@ -15,3 +15,5 @@ import './goal-form.js';
 import './goal-task-actions.js';
 import './mascot-editor.js';
 import './profile-avatar.js';
+import './onboarding-wizard.js';
+import './motivation-offer.js';
