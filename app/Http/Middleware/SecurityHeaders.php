@@ -15,6 +15,10 @@ class SecurityHeaders
         $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
 
+        if ($request->hasSession() && $request->user()) {
+            $response->headers->set('Cache-Control', 'private, no-store');
+        }
+
         return $response;
     }
 }

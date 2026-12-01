@@ -5,6 +5,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use App\Http\Middleware\SetAppLocale;
 use App\Http\Middleware\SyncStreak;
+use App\Http\Middleware\LocalizeValidation;
 use App\Providers\TranslationServiceProvider;
 use Spatie\Permission\Middleware\RoleMiddleware;
 use Spatie\Permission\Middleware\PermissionMiddleware;
@@ -40,6 +41,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->web(append: [
+            LocalizeValidation::class,
             SyncStreak::class,
             \App\Http\Middleware\EnsureOnboardingCompleted::class,
         ]);

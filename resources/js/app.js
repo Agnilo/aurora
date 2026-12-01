@@ -4,6 +4,7 @@ import './aurora-rich-text-editor.js';
 import './aurora-goal-settings.js';
 import './aurora-progress-only.js';
 import './aurora-system-toasts.js';
+import './aurora-form-validation.js';
 import './aurora-quantity.js';
 import './aurora-notifications.js';
 import './aurora-focus.js';

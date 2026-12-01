@@ -1,0 +1,54 @@
+/* Field-level validation is shared by the portal, auth and administration. */
+.aurora-field-error,
+.aurora-validation-summary {
+    color: #a63e4b;
+    font-size: .8125rem;
+    font-weight: 400;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.aurora-field-error {
+    display: block;
+    margin: .35rem 0 0;
+    text-align: start;
+    min-width: 0;
+    width: 100%;
+    grid-column: 1 / -1;
+    flex-basis: 100%;
+}
+
+.aurora-field-error>span {
+    display: block;
+}
+
+.aurora-field-error[hidden],
+.aurora-validation-summary[hidden] {
+    display: none !important;
+}
+
+:is(input, select, textarea, [contenteditable="true"])[aria-invalid="true"] {
+    border-color: #b95763 !important;
+}
+
+:is(input[type="checkbox"], input[type="radio"])[aria-invalid="true"] {
+    outline: 1px solid #b95763;
+    outline-offset: 2px;
+}
+
+.aurora-validation-summary {
+    border: 1px solid #e6b7bd;
+    background: #fff3f4;
+    border-radius: .55rem;
+    margin: 0 0 1rem;
+    padding: .65rem .85rem;
+}
+
+.aurora-validation-summary ul {
+    margin: 0;
+    padding-inline-start: 1.1rem;
+}
+
+.aurora-validation-summary li+li {
+    margin-top: .2rem;
+}

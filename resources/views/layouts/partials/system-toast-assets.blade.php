@@ -9,3 +9,5 @@
 <template id="aurora-toast-icon-error"><x-lucide-circle-alert aria-hidden="true" /></template>
 <template id="aurora-toast-icon-info"><x-lucide-info aria-hidden="true" /></template>
 <template id="aurora-toast-icon-close"><x-lucide-x aria-hidden="true" /></template>
+<meta name="aurora-validation"
+    content="{{ json_encode(app(\App\Services\ValidationLocalization::class)->browser(), JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) }}">

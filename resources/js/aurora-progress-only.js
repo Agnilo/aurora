@@ -24,7 +24,7 @@
                     input.value = points;
                     input.defaultValue = points;
                 }
-                if (!input.checkValidity()) return;
+                if (!input.validity.valid) return;
                 field.hidden = true;
             }
         });

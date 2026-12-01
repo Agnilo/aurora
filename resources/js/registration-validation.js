@@ -17,10 +17,18 @@
             box.id = `${name}-error`;
             inputs[name].closest('.auth-field').append(box);
         }
+        box.classList.add('aurora-field-error');
         box.setAttribute('aria-live', 'polite');
         boxes[name] = box;
-        inputs[name].setAttribute('aria-describedby', `${name === 'password' ? 'password-hint ' : ''}${box.id}`);
-        if (box.textContent.trim()) touched.add(name);
+        const described = new Set((inputs[name].getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
+        described.add(box.id);
+        inputs[name].setAttribute('aria-describedby', [...described].join(' '));
+        if (box.textContent.trim()) {
+            touched.add(name);
+            serverErrors.set(name, box.children.length
+                ? [...box.children].map(node => node.textContent.trim()).filter(Boolean)
+                : [box.textContent.trim()]);
+        } else box.hidden = true;
     }
     const text = key => messages[key];
     function errors(name) {
@@ -51,10 +59,8 @@
     function show(name, list) {
         const box = boxes[name];
         box.replaceChildren();
-        for (const message of list) {
+        for (const message of [...new Set(list)].filter(Boolean)) {
             const item = document.createElement('span');
-            item.className = 'auth-error';
-            item.style.display = 'block';
             item.textContent = message;
             box.append(item);
         }
@@ -82,14 +88,29 @@
         });
     }
     function announce(message) {
-        if (message) {
-            document.dispatchEvent(new CustomEvent('aurora:toast', { detail: { type: 'error', message } }));
+        if (message) document.dispatchEvent(new CustomEvent('aurora:toast', { detail: { type: 'error', message } }));
+    }
+    let formError = null;
+    function showFormErrors(list) {
+        if (!list.length) { formError?.remove(); formError = null; return; }
+        if (!formError) {
+            formError = document.createElement('div');
+            formError.className = 'aurora-validation-summary';
+            formError.setAttribute('role', 'alert');
+            form.prepend(formError);
         }
+        const items = document.createElement('ul');
+        for (const message of [...new Set(list)]) {
+            const li = document.createElement('li');
+            li.textContent = message;
+            items.append(li);
+        }
+        formError.replaceChildren(items);
     }
     form.addEventListener('submit', async event => {
         event.preventDefault();
         if (pending || Date.now() < cooldown) return;
-        announce('');
+        showFormErrors([]);
         let valid = true;
         for (const name of names) {
             touched.add(name);
@@ -121,9 +142,12 @@
                 for (const name of names) {
                     const list = Array.isArray(data.errors[name]) ? data.errors[name].filter(item => typeof item === 'string') : [];
                     if (list.length) { serverErrors.set(name, list); fieldFound = true; }
+                    else serverErrors.delete(name);
                     show(name, list);
                 }
-                if (!fieldFound) announce(text('register_request_failed'));
+                const other = Object.entries(data.errors).filter(([key]) => !names.includes(key))
+                    .flatMap(([, value]) => Array.isArray(value) ? value.filter(item => typeof item === 'string') : []);
+                showFormErrors(other.length ? other : fieldFound ? [] : [text('register_request_failed')]);
                 names.map(name => inputs[name]).find(input => input.getAttribute('aria-invalid') === 'true')?.focus();
             } else if (response.status === 419 || response.status === 409) {
                 announce(text('register_session_expired'));

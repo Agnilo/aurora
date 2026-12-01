@@ -20,20 +20,30 @@ class TranslationService
         [$group, $key] = $this->splitKey($fullKey);
 
         $cached = $this->cachedTranslations();
-
         $value = $cached[$this->locale][$group][$key] ?? null;
 
         if (!$value && $this->locale !== $this->fallback) {
             $value = $cached[$this->fallback][$group][$key] ?? null;
         }
 
-        if (!$value) return $fullKey;
+        if (!$value)
+            return $fullKey;
 
         foreach ($replace as $k => $v) {
-            $value = str_replace(':'.$k, $v, $value);
+            $value = str_replace(':' . $k, $v, $value);
         }
 
         return $value;
+    }
+
+    /** Bulk access to a DB translation group, with the same fallback as get(). */
+    public function group(string $group): array
+    {
+        $cached = $this->cachedTranslations();
+        $fallback = array_filter($cached[$this->fallback][$group] ?? []);
+        $local = array_filter($cached[$this->locale][$group] ?? []);
+
+        return array_replace($fallback, $local);
     }
 
     protected function splitKey(string $fullKey)

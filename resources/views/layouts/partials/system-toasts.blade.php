@@ -32,13 +32,22 @@
     $completionNotices = session('completion_notice');
     $completionNotices = is_array($completionNotices) && array_key_exists('kind', $completionNotices)
         ? [$completionNotices] : (array) $completionNotices;
-
-    $validationMessages = [];
-    foreach (($errors ?? new \Illuminate\Support\ViewErrorBag())->getBags() as $bag) {
-        $validationMessages = array_merge($validationMessages, $bag->all());
-    }
-    $addSystemToast('error', $validationMessages, 0);
+    $validationBags = ($errors ?? new \Illuminate\Support\ViewErrorBag())->getBags();
 @endphp
+{{-- Keep keyed errors separate from system notifications. JS places them next to the controls. --}}
+@if (collect($validationBags)->contains(fn($bag) => $bag->any()))
+    <div id="aurora-validation-summary" class="aurora-validation-summary" role="alert">
+        <ul>
+            @foreach ($validationBags as $bagName => $bag)
+                @foreach ($bag->getMessages() as $field => $messages)
+                    @foreach (array_unique($messages) as $message)
+                        <li data-validation-key="{{ $field }}" data-validation-bag="{{ $bagName }}">{{ $message }}</li>
+                    @endforeach
+                @endforeach
+            @endforeach
+        </ul>
+    </div>
+@endif
 <div id="aurora-system-toasts" class="aurora-system-toasts" role="region" aria-label="{{ t('system.toast_region') }}"
     data-close-label="{{ t('system.toast_close') }}"
     data-completion-notices="{{ json_encode($completionNotices, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) }}">

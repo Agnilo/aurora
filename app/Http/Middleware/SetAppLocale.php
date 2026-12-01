@@ -12,18 +12,23 @@ class SetAppLocale
 {
     public function handle($request, Closure $next): Response
     {
+        if ($request->is('up')) {
+            return $next($request);
+        }
+
         $available = config('app.available_locales', ['en', 'lt']);
         $first = $request->segment(1);
 
-        // Jei URL prasideda locale → nustatom locale ir tęsiam
-        if (in_array($first, $available)) {
+        if (in_array($first, $available, true)) {
             App::setLocale($first);
             Session::put('locale', $first);
             return $next($request);
         }
 
-        // Jei URL neturi locale → pridėti jį prie viešo URL
         $locale = Session::get('locale', config('app.locale'));
+        if (!in_array($locale, $available, true)) {
+            $locale = $available[0] ?? 'lt';
+        }
 
         return redirect('/' . $locale . $request->getRequestUri());
     }
