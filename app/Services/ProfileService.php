@@ -48,7 +48,7 @@ class ProfileService
             }
             $user->save();
 
-            $details = $user->details ?: new UserDetails();
+            $details = $user->details;
             $details->user_id = $user->id;
             foreach (['birthdate', 'gender', 'description', 'handle'] as $field) {
                 $details->$field = ($data[$field] ?? null) ?: null;

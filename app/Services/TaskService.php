@@ -64,7 +64,7 @@ class TaskService
             PointsService::syncUserGamification($user);
             $task->refresh()->load('status', 'milestone', 'goal');
             $user->load('gameDetails', 'categoryLevels');
-            $key = 'lookup.tasks.status.' . Str::slug($task->status?->name ?? '', '_');
+            $key = 'lookup.tasks.status.' . Str::slug($task->status->name ?? '', '_');
             $coinsEarned = max(0, (int) $user->gameDetails->coins - $balanceBefore);
             return [
                 'success' => true,

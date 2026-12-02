@@ -83,7 +83,7 @@ class PointsService
                     ['level' => 1, 'xp' => 0, 'xp_next' => 100]
                 );
 
-                $totalXp = max(0, (int) ($categoryTotals->get($categoryId)?->total_xp ?? 0));
+                $totalXp = max(0, (int) ($categoryTotals->get($categoryId)->total_xp ?? 0));
                 $retainedLevel = max(1, (int) $categoryLevel->getRawOriginal('level'));
                 $level = 1;
                 $levelStartXp = 0;

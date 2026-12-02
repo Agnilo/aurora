@@ -28,7 +28,7 @@ class HabitService
             $user = $habit->user;
             $entry = $habit->completions()->where('period_start', $habit->period())->first();
             $wasDone = (bool) $entry?->completed_at;
-            $progress = (int) ($entry?->quantity_progress ?? 0);
+            $progress = (int) ($entry->quantity_progress ?? 0);
             if ($quantitative) {
                 $progress = ActivityQuantity::next($progress, (int) $habit->quantity_target, (int) $habit->quantity_step, $direction);
                 $completed = $progress >= (int) $habit->quantity_target;

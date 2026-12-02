@@ -14,7 +14,7 @@ class GamificationCatalogAdminService
     {
         DB::transaction(function () use ($data, $locale, $bonus) {
             $context = BonusContext::findOrFail($data['bonus_context_id']);
-            $key = $bonus?->key ?? ($context->key . '_' . Str::slug($data['label'], '_'));
+            $key = $bonus->key ?? ($context->key . '_' . Str::slug($data['label'], '_'));
             if ($context->key === 'streak') {
                 if (!isset($data['streak_days'])) {
                     throw ValidationException::withMessages(['streak_days' => t('security.streak_days_required')]);

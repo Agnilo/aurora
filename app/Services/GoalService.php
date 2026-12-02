@@ -118,14 +118,14 @@ class GoalService
                 }
 
                 $priorityId = $systemXp
-                    ? ($tData['priority_id'] ?? $previousTask?->priority_id
+                    ? ($tData['priority_id'] ?? $previousTask->priority_id
                         ?? ($newCompleted && $previousTask?->completed_at ? null : TaskPriority::where('name', 'Medium')->value('id')))
                     : $previousTask?->priority_id;
                 $points = $systemXp
                     ? ($previousTask?->completed_at && $newCompleted
                         ? $previousTask->points
                         : $this->taskXp->pointsForPriority((int) $priorityId))
-                    : ($tData['points'] ?? $previousTask?->points ?? 0);
+                    : ($tData['points'] ?? $previousTask->points ?? 0);
                 if ($previousTask?->completed_at && $newCompleted)
                     $points = $previousTask->points;
                 $manualPoints = $systemXp ? $previousTask?->manual_points : $points;
@@ -143,7 +143,7 @@ class GoalService
                     ]
                 );
 
-                $task->completed_at = $newCompleted ? ($previousTask?->completed_at ?? now()) : null;
+                $task->completed_at = $newCompleted ? ($previousTask->completed_at ?? now()) : null;
                 $task->save();
                 $task->refresh();
                 $task->loadMissing(['priority', 'status']);

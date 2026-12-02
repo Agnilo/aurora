@@ -147,7 +147,7 @@ class PlanningCalendarService
 
     private function event(string $type, $record, $category, string $state, string $url, ?string $detail = null, bool $weekly = false): array
     {
-        $color = $category?->color ?? '';
+        $color = $category->color ?? '';
         return [
             'id' => $record->id,
             'type' => $type,

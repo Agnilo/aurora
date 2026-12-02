@@ -66,6 +66,7 @@ class DashboardPersonalizationService
                 'player' => $this->player($user),
                 'disruptor' => $this->routine($metrics),
                 'socializer', 'philanthropist' => $this->community($user, $type, $categories, $community),
+                default => throw new \LogicException('Unknown player type.'),
             };
             $card['type'] = $type;
             $card['actions'] = array_values(array_filter($card['actions'], fn($action) => Route::has($action['route'])));
@@ -112,7 +113,7 @@ class DashboardPersonalizationService
             $this->action('customize', 'mascot.edit'),
             $this->action('open_badges', 'profile.badges'),
         ]);
-        $card['value'] = (string) max(0, (int) ($game?->coins ?? 0));
+        $card['value'] = (string) max(0, (int) ($game->coins ?? 0));
         $card['metric'] = 'coins';
         return $card;
     }
@@ -133,6 +134,7 @@ class DashboardPersonalizationService
         return $card;
     }
 
+    /** @param-out array $community */
     private function community(User $user, string $type, $categories, ?array &$community): array
     {
         if ($community === null) {

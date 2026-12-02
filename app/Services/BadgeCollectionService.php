@@ -22,8 +22,8 @@ class BadgeCollectionService
             'habit' => HabitCompletion::query()->whereNotNull('completed_at')->whereHas('habit', fn($q) => $q->where('user_id', $user->id))->count(),
             'milestones' => $user->milestones()->where('milestones.is_completed', true)->count(),
             'goals' => $user->goals()->where('is_completed', true)->count(),
-            'streak' => (int) ($game?->streak_best ?? 0),
-            'level' => (int) ($game?->level ?? 1),
+            'streak' => (int) ($game->streak_best ?? 0),
+            'level' => (int) ($game->level ?? 1),
         ];
         $events = [
             'motivation_completed' => $user->assessments()->whereNotNull('completed_at')->whereNotNull('scoring_version')->whereNotNull('profile_scores')->exists(),
@@ -46,7 +46,7 @@ class BadgeCollectionService
                     'badge' => $badge,
                     'category' => $category,
                     'earned' => $award !== null,
-                    'awarded_at' => $award?->pivot?->awarded_at,
+                    'awarded_at' => $award?->pivot?->getAttribute('awarded_at'),
                     'required' => $required,
                     'current' => $required === null ? 0 : min($current, $required),
                     'image' => $badge->icon_path && Storage::disk('public')->exists($badge->icon_path) ? asset('storage/' . $badge->icon_path) : null,

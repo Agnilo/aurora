@@ -59,11 +59,12 @@ class AdaptiveGamificationService
         foreach ($types as $type) {
             $item = match ($type) {
                 'achiever' => $this->achievement($goals),
-                'player' => $this->item('player', 'badge-cent', 'mascot.edit', [], ['coins' => (int) ($user->gameDetails?->coins ?? 0)]),
+                'player' => $this->item('player', 'badge-cent', 'mascot.edit', [], ['coins' => (int) ($user->gameDetails->coins ?? 0)]),
                 'socializer' => $this->item('socializer', 'users', 'leaderboard.index'),
                 'free_spirit' => $this->freedom($goals),
                 'philanthropist' => $this->community($levels),
                 'disruptor' => $this->item('disruptor', 'repeat-2', 'plans.index', ['tab' => 'habits']),
+                default => throw new \LogicException('Unknown player type.'),
             };
 
             if ($item !== null) {

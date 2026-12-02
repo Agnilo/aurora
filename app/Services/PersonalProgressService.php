@@ -65,7 +65,7 @@ class PersonalProgressService
             return [
                 'category' => $category,
                 'activities' => (int) ($taskCategories[$category->id] ?? 0) + (int) ($habitCategories[$category->id] ?? 0),
-                'progress' => (float) ($categoryLevels->get($category->id)?->progress_percent ?? 0),
+                'progress' => (float) ($categoryLevels->get($category->id)->progress_percent ?? 0),
                 'color' => $color,
             ];
         });

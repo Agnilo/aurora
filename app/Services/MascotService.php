@@ -13,7 +13,8 @@ class MascotService
 {
     public function forUser(User $user): array
     {
-        $selection = UserMascot::where('user_id', $user->getKey())->first()?->selection ?? [];
+        $mascot = UserMascot::where('user_id', $user->getKey())->first();
+        $selection = $mascot?->getAttribute('selection');
         $selection = $this->normalize(is_array($selection) ? $selection : []);
         $catalog = $this->catalog($user);
         foreach ($catalog as $slot => $options) {
@@ -53,7 +54,7 @@ class MascotService
         };
         if (!$expected)
             return false;
-        $layers = $item->layers;
+        $layers = $item->getAttribute('layers');
         if (!is_array($layers) || count($layers) !== count($expected))
             return false;
         foreach ($expected as $layer) {

@@ -48,7 +48,7 @@ class FocusHistoryService
                     fputcsv($file, [
                         CarbonImmutable::createFromTimestamp($session->finished_epoch, FocusTimerService::ZONE)->format('Y-m-d H:i:s'),
                         $safe($session->task_title ?? t('focus.free')),
-                        $safe($session->category?->translated_name ?? ''),
+                        $safe($session->category->translated_name ?? ''),
                         $session->elapsed_seconds,
                         t('focus.' . $session->status),
                     ], ',', '"', '');

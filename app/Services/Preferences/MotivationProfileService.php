@@ -63,6 +63,6 @@ class MotivationProfileService
 
     public function scores(User $user): array
     {
-        return $this->active($user)?->profile_scores ?? [];
+        return $this->active($user)->profile_scores ?? [];
     }
 }

@@ -96,7 +96,7 @@ class HabitCalendarService
     private function cell(Habit $habit, ?HabitCompletion $entry, ?string $first, ?string $last, string $today, bool $actionable): array
     {
         $target = max(0, (int) $habit->quantity_target);
-        $progress = max(0, (int) ($entry?->quantity_progress ?? 0));
+        $progress = max(0, (int) ($entry->quantity_progress ?? 0));
         $state = match (true) {
             (bool) $entry?->completed_at => 'done',
             $progress > 0 => 'partial',

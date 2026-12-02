@@ -143,7 +143,7 @@ class NotificationCenter
         }
         if (in_array($notification->type, ['badge', 'streak_badge'], true)) {
             $badge = Badge::find($data['badge_id'] ?? null);
-            $name = $badge?->translated_name ?? $name;
+            $name = $badge->translated_name ?? $name;
         }
         $type = $notification->type === 'streak_badge' ? 'badge' : $notification->type;
         $type = in_array($type, ['task_tomorrow', 'task_today', 'task_overdue', 'habit_due', 'badge', 'level', 'goal', 'milestone', 'motivation', 'system'], true) ? $type : 'system';

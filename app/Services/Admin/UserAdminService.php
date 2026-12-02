@@ -67,6 +67,7 @@ class UserAdminService
             $preferences->priority_category_ids = match ($data['priority_mode']) {
                 'survey' => null, 'none' => [],
                 'custom' => array_values(array_map('intval', $data['priority_category_ids'])),
+                default => throw new \InvalidArgumentException('Invalid priority mode.'),
             };
             $preferences->active_assessment_id = $data['active_assessment_id'] ?? null;
             $preferences->confirmed_at = $preferences->gamification_level !== null

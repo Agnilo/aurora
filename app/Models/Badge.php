@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  * @property array<string, mixed>|null $condition
  * @property-read string $translated_name
  * @property-read string $translated_description
+ * @property-read \Illuminate\Database\Eloquent\Relations\Pivot|null $pivot
  */
 class Badge extends Model
 {

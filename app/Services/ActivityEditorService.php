@@ -167,6 +167,6 @@ class ActivityEditorService
         if ($locked) {
             return [];
         }
-        return ['goal_id' => $goal?->id, 'category_id' => $goal?->category_id ?? $data['category_id']];
+        return ['goal_id' => $goal?->id, 'category_id' => $goal->category_id ?? $data['category_id']];
     }
 }

@@ -95,7 +95,7 @@ class TaskXpService
     public function pointsForPriority(int $priorityId): int
     {
         $priority = TaskPriority::find($priorityId);
-        $level = strtolower($priority?->name ?? '');
+        $level = strtolower($priority->name ?? '');
 
         if (!in_array($level, ['low', 'medium', 'high'], true)) {
             throw ValidationException::withMessages(['milestones' => t('goals.choose_difficulty')]);
@@ -108,6 +108,6 @@ class TaskXpService
             return 0;
         }
 
-        return max(0, (int) ($rule?->xp ?? $defaults[$level]));
+        return max(0, (int) ($rule->xp ?? $defaults[$level]));
     }
 }
