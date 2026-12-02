@@ -3,9 +3,10 @@
     data-refresh="{{ route('notifications.refresh', ['locale' => app()->getLocale()]) }}" data-csrf="{{ csrf_token() }}"
     data-error="{{ t('notifications.load_error') }}" data-label="{{ t('notifications.title') }}">
     <button class="aurora-inbox-bell" type="button" id="aurora-inbox-toggle" data-bs-toggle="dropdown"
-        data-bs-auto-close="outside" aria-expanded="false" aria-label="{{ t('notifications.title') }}">
+        data-bs-auto-close="outside" aria-expanded="false">
+        <span class="visually-hidden" data-inbox-accessible-name>{{ t('notifications.title') }}</span>
         <x-lucide-bell width="21" height="21" aria-hidden="true" />
-        <span class="aurora-inbox-count" data-inbox-count hidden></span>
+        <span class="aurora-inbox-count" data-inbox-count aria-hidden="true" hidden></span>
     </button>
     <div class="dropdown-menu dropdown-menu-end aurora-inbox-menu" aria-labelledby="aurora-inbox-toggle">
         <div class="aurora-inbox-heading">

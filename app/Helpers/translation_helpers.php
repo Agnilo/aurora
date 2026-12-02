@@ -2,7 +2,7 @@
 use App\Services\TranslationService;
 
 if (! function_exists('t')) {
-    function t(string $key, $replace = [], ?string $fallback = null)
+    function t(string $key, mixed $replace = [], ?string $fallback = null): string
     {
 
         if ($replace === null) {

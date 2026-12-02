@@ -31,7 +31,7 @@ class MascotController extends Controller
         return $catalog;
     }
 
-    public function edit(Request $request, MascotService $mascot)
+    public function edit(Request $request, MascotService $mascot): \Illuminate\Contracts\View\View
     {
         $user = $request->user();
         $freeOnly = $this->freeOnly($user);
@@ -54,7 +54,7 @@ class MascotController extends Controller
         return view('mascot.edit', compact('selection', 'catalog', 'defaults', 'ready', 'balance'));
     }
 
-    public function update(Request $request, MascotService $mascot)
+    public function update(Request $request, MascotService $mascot): \Illuminate\Http\RedirectResponse
     {
         $user = $request->user();
         $freeOnly = $this->freeOnly($user);

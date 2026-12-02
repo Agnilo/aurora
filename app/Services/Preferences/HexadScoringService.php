@@ -23,6 +23,10 @@ class HexadScoringService
         'hexad_d4' => 'disruptor',
     ];
 
+    /**
+     * @param array<array-key, mixed> $answers
+     * @return array{scoring_version: string, profile_scores: array<string, int>, dominant_player_types: list<string>, normalized_answers: array<string, int>}
+     */
     public function score(array $answers): array
     {
         if (array_diff(array_keys($answers), array_keys(self::ITEMS))) {

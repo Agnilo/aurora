@@ -56,6 +56,9 @@ class UserAssessment extends Model
         ];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function effectiveSurveyPreferences(): array
     {
         $recommendations = $this->recommended_preferences;

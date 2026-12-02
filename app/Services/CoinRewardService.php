@@ -10,6 +10,9 @@ class CoinRewardService
 {
     public const ACTIVITY_TYPES = ['task_completed', 'habit_completed', 'milestone_completed', 'goal_completed'];
 
+    /**
+     * @return array<string, int>
+     */
     public static function settings(): array
     {
         return DB::table('coin_reward_settings')->pluck('coins', 'key')->map(fn($value) => (int) $value)->all();

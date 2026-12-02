@@ -13,6 +13,10 @@ use Illuminate\Support\Collection;
 
 class DashboardService
 {
+    /**
+     * @param list<int> $visibleCategoryIds
+     * @return array<string, mixed>
+     */
     public function build(User $user, array $visibleCategoryIds, string $filter, ?string $requestedWeek, StreakVisibilityService $streakVisibility): array
     {
         app(TaskXpService::class)->syncOpenTasks($user);
@@ -155,6 +159,11 @@ class DashboardService
         );
     }
 
+    /**
+     * @param Collection<int, Habit> $activeHabits
+     * @param list<int>|null $visibleCategoryIds
+     * @return array<string, array<string, mixed>>
+     */
     private function activityDays(User $user, Collection $activeHabits, Carbon $start, Carbon $until, ?array $visibleCategoryIds): array
     {
         $days = [];

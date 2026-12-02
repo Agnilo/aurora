@@ -9,35 +9,35 @@ use Illuminate\Http\Request;
 
 class LanguageController extends Controller
 {
-    public function index()
+    public function index(): \Illuminate\Contracts\View\View
     {
         $languages = Language::orderByDesc('is_default')->orderBy('code')->get();
         return view('admin.languages.index', compact('languages'));
     }
 
-    public function create()
+    public function create(): \Illuminate\Contracts\View\View
     {
         return view('admin.languages.create');
     }
 
-    public function store(Request $request, $locale)
+    public function store(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
         app(LanguageAdminService::class)->save(new Language(), $this->validated($request));
         return redirect()->route('admin.languages.index', $locale)->with('success', t('admin.language_created'));
     }
 
-    public function edit($locale, Language $language)
+    public function edit(string $locale, Language $language): \Illuminate\Contracts\View\View
     {
         return view('admin.languages.edit', compact('language'));
     }
 
-    public function update(Request $request, $locale, Language $language)
+    public function update(Request $request, string $locale, Language $language): \Illuminate\Http\RedirectResponse
     {
         app(LanguageAdminService::class)->save($language, $this->validated($request, $language));
         return redirect()->route('admin.languages.index', $locale)->with('success', t('admin.language_updated'));
     }
 
-    public function destroy($locale, Language $language)
+    public function destroy(string $locale, Language $language): \Illuminate\Http\RedirectResponse
     {
         if (!app(LanguageAdminService::class)->delete($language)) {
             return back()->with('error', t('admin.consistency.cannot_delete_default_language'));
@@ -45,6 +45,9 @@ class LanguageController extends Controller
         return back()->with('success', t('admin.language_deleted'));
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function validated(Request $request, ?Language $language = null): array
     {
         return $request->validate([

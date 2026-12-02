@@ -16,18 +16,18 @@ class TranslationGroupController extends Controller
     {
     }
 
-    public function index()
+    public function index(): \Illuminate\Contracts\View\View
     {
         $groups = TranslationGroup::orderBy('name')->get();
         return view('admin.translation-groups.index', compact('groups'));
     }
 
-    public function create()
+    public function create(): \Illuminate\Contracts\View\View
     {
         return view('admin.translation-groups.create');
     }
 
-    public function store(Request $request, $locale)
+    public function store(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
         $validated = $request->validate([
             'name' => 'required|string|max:100|unique:translation_groups,name',
@@ -47,12 +47,12 @@ class TranslationGroupController extends Controller
             ->with('success', t('admin.group_created'));
     }
 
-    public function edit($locale, TranslationGroup $translation_group)
+    public function edit(string $locale, TranslationGroup $translation_group): \Illuminate\Contracts\View\View
     {
         return view('admin.translation-groups.edit', ['group' => $translation_group]);
     }
 
-    public function update(Request $request, $locale, TranslationGroup $translation_group)
+    public function update(Request $request, string $locale, TranslationGroup $translation_group): \Illuminate\Http\RedirectResponse
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100', Rule::unique('translation_groups', 'name')->ignore($translation_group->id)],
@@ -64,7 +64,7 @@ class TranslationGroupController extends Controller
             ->with('success', t('admin.group_updated'));
     }
 
-    public function destroy($locale, TranslationGroup $translation_group)
+    public function destroy(string $locale, TranslationGroup $translation_group): \Illuminate\Http\RedirectResponse
     {
         $this->service->delete($translation_group);
         return redirect()->route('admin.translation-groups.index', $locale)

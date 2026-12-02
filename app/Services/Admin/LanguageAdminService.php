@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\DB;
 
 class LanguageAdminService
 {
+    /**
+     * @param array<string, mixed> $data
+     */
     public function save(Language $language, array $data): void
     {
         $data['is_active'] = !empty($data['is_active']);

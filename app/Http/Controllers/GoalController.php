@@ -22,7 +22,7 @@ use App\Services\TaskXpService;
 
 class GoalController extends Controller
 {
-    public function index($locale, Request $request)
+    public function index(string $locale, Request $request): \Illuminate\Contracts\View\View|string
     {
         $request->validate(['category' => 'nullable|integer|exists:categories,id', 'status' => 'sometimes|string|in:active,planned,completed,all', 'page' => 'sometimes|integer|min:1|max:1000000']);
         app(TaskXpService::class)->syncOpenTasks($request->user());
@@ -85,12 +85,12 @@ class GoalController extends Controller
         ]);
     }
 
-    public function create($locale)
+    public function create(string $locale): \Illuminate\Contracts\View\View
     {
         return view('goals.create', $this->formData(auth()->user()));
     }
 
-    public function store(Request $request, $locale)
+    public function store(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
         $taskXp = app(TaskXpService::class);
         $systemXp = $taskXp->mode($request->user()) === UserPreference::XP_SYSTEM;
@@ -135,7 +135,7 @@ class GoalController extends Controller
             ->with('success', t('goals.created'));
     }
 
-    public function show(string $locale, Goal $goal)
+    public function show(string $locale, Goal $goal): \Illuminate\Contracts\View\View
     {
         if ($goal->user_id !== auth()->id()) {
             abort(403);
@@ -157,7 +157,7 @@ class GoalController extends Controller
         return view('goals.show', compact('goal', 'milestonesCount', 'tasksCount', 'doneTasksCount', 'progressPercent'));
     }
 
-    public function edit($locale, $id)
+    public function edit(string $locale, int|string $id): \Illuminate\Contracts\View\View
     {
         $user = auth()->user();
         app(TaskXpService::class)->syncOpenTasks($user);
@@ -165,7 +165,10 @@ class GoalController extends Controller
         return view('goals.edit', ['goal' => $goal] + $this->formData($user));
     }
 
-    private function formData($user): array
+    /**
+     * @return array<string, mixed>
+     */
+    private function formData(\App\Models\User $user): array
     {
         $xpMode = app(TaskXpService::class)->mode($user);
         $statuses = GoalStatus::orderBy('order')->get();
@@ -180,7 +183,7 @@ class GoalController extends Controller
         return compact('statuses', 'priorities', 'types', 'categories', 'taskStatuses', 'taskTypes', 'taskPriorities', 'taskCategories', 'xpMode');
     }
 
-    public function update(Request $request, $locale, $id)
+    public function update(Request $request, string $locale, int|string $id): \Illuminate\Http\RedirectResponse
     {
         app(GoalService::class)->update(
             $request->user(),
@@ -192,6 +195,9 @@ class GoalController extends Controller
             ->with('success', t('goals.updated'));
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function validateUpdate(Request $request, Goal $goal, bool $systemXp): array
     {
         $validated = $request->validate([
@@ -261,7 +267,7 @@ class GoalController extends Controller
         return $validated;
     }
 
-    public function destroy($locale, $id)
+    public function destroy(string $locale, int|string $id): \Illuminate\Http\RedirectResponse
     {
         app(GoalService::class)->delete(auth()->user(), $id);
         return redirect()->route('goals.index', ['locale' => $locale])

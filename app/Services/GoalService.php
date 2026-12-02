@@ -16,6 +16,9 @@ class GoalService
     {
     }
 
+    /**
+     * @param array<string, mixed> $validated
+     */
     public function create(array $validated, bool $systemXp): Goal
     {
         if (!empty($validated['tags'])) {
@@ -53,12 +56,12 @@ class GoalService
      * Validate against the owned, locked goal inside the transaction, before writing.
      * The caller supplies validation so this service does not depend on HTTP requests.
      *
-     * @param callable(Goal, bool): array $validate
+     * @param callable(Goal, bool): array<string, mixed> $validate
      */
-    public function update(User $owner, $id, callable $validate): void
+    public function update(User $owner, int|string $id, callable $validate): void
     {
         DB::transaction(function () use ($owner, $id, $validate) {
-            $goal = $owner->goals()->with('milestones.tasks')->lockForUpdate()->findOrFail($id);
+            $goal = $owner->goals()->with('milestones.tasks')->lockForUpdate()->whereKey($id)->firstOrFail();
             $user = $goal->user;
             $systemXp = $this->taskXp->mode($user) === UserPreference::XP_SYSTEM;
             $oldCategory = $goal->category_id;
@@ -86,6 +89,9 @@ class GoalService
         }, 3);
     }
 
+    /**
+     * @param array<array-key, array<string, mixed>> $milestones
+     */
     private function syncMilestones(Goal $goal, array $milestones, bool $systemXp): void
     {
         $existingMilestones = $goal->milestones()->pluck('id')->toArray();
@@ -105,11 +111,11 @@ class GoalService
 
             foreach (($mData['tasks'] ?? []) as $tData) {
                 $previousTask = !empty($tData['id'])
-                    ? $milestone->tasks()->lockForUpdate()->find($tData['id'])
+                    ? $milestone->tasks()->lockForUpdate()->find((int) $tData['id'])
                     : null;
 
                 $status = !empty($tData['status_id'])
-                    ? TaskStatus::find($tData['status_id'])
+                    ? TaskStatus::find((int) $tData['status_id'])
                     : null;
                 $newCompleted = $status && strtolower($status->name) === 'completed';
                 if ($previousTask?->quantity_target) {
@@ -182,6 +188,9 @@ class GoalService
         }
     }
 
+    /**
+     * @param int|string|null $newCategory
+     */
     private function syncCategory(Goal $goal, $newCategory): void
     {
         $goal->habits()->update(['category_id' => $newCategory]);
@@ -201,10 +210,10 @@ class GoalService
             ->update(['category_id' => $goal->category_id]);
     }
 
-    public function delete(User $owner, $id): void
+    public function delete(User $owner, int|string $id): void
     {
         DB::transaction(function () use ($owner, $id) {
-            $goal = $owner->goals()->with('milestones.tasks')->findOrFail($id);
+            $goal = $owner->goals()->with('milestones.tasks')->whereKey($id)->firstOrFail();
             $user = $goal->user;
 
             PointsLog::where('goal_id', $goal->id)

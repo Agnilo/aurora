@@ -36,12 +36,18 @@ class LookupAdminService
 
     public const ICONS = ['heart', 'star', 'sun', 'moon', 'check', 'x', 'alert-circle', 'smile', 'calendar', 'clock', 'flame', 'leaf', 'book', 'flag', 'map-pin', 'target', 'thumbs-up', 'sparkles', 'trophy'];
 
+    /**
+     * @return array<string, mixed>
+     */
     public function resolveBlock(string $section, string $type): array
     {
         abort_unless(isset(self::SECTIONS[$section]['blocks'][$type]), 404);
         return self::SECTIONS[$section]['blocks'][$type] + ['section' => $section, 'type' => $type];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function listing(string $section): array
     {
         abort_unless(isset(self::SECTIONS[$section]), 404);
@@ -58,6 +64,9 @@ class LookupAdminService
         return ['section' => $section, 'blocks' => $blocks, 'sectionsConfig' => self::SECTIONS];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function editData(string $section, string $type, int $id): array
     {
         $def = $this->resolveBlock($section, $type);
@@ -74,6 +83,9 @@ class LookupAdminService
             + ['title' => t($def['title']), 'blockDefinition' => $def, 'iconList' => self::ICONS];
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function create(string $section, string $type, array $data, string $mainValue): void
     {
         $def = $this->resolveBlock($section, $type);
@@ -86,6 +98,9 @@ class LookupAdminService
         app('translation')->flushCache();
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function update(string $section, string $type, int $id, array $data): void
     {
         $def = $this->resolveBlock($section, $type);
@@ -100,6 +115,11 @@ class LookupAdminService
         app('translation')->flushCache();
     }
 
+    /**
+     * @param array<string, mixed> $def
+     * @param array<string, mixed> $data
+     * @return array<string, string|null>
+     */
     private function appearance(array $def, array $data): array
     {
         $result = [];
@@ -116,6 +136,9 @@ class LookupAdminService
         return $result;
     }
 
+    /**
+     * @param array<string, string|null> $values
+     */
     private function saveTranslations(string $key, array $values, bool $updating): void
     {
         foreach (Language::where('is_active', true)->pluck('code') as $code) {
@@ -148,6 +171,9 @@ class LookupAdminService
         app('translation')->flushCache();
     }
 
+    /**
+     * @param array<array-key, array{id: int|string, order: int|string}> $order
+     */
     public function reorder(string $section, string $type, array $order): void
     {
         $def = $this->resolveBlock($section, $type);

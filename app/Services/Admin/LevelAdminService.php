@@ -9,6 +9,10 @@ use Illuminate\Support\Facades\DB;
 
 class LevelAdminService
 {
+    /**
+     * @param array<string, mixed> $data
+     * @return array<string, string>
+     */
     public function save(Level $level, array $data, string $locale): array
     {
         $errors = DB::transaction(function () use ($level, $data, $locale) {

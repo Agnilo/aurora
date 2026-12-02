@@ -8,6 +8,9 @@ use Illuminate\Validation\ValidationException;
 
 class ActivityQuantity
 {
+    /**
+     * @return array{quantity_target: int|null, quantity_unit: string|null, quantity_step: int}|array{}
+     */
     public static function settings(Request $request, Model $record, bool $locked): array
     {
         if (!$request->has('completion_mode') || $locked) {

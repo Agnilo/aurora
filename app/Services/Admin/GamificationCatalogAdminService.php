@@ -10,10 +10,13 @@ use Illuminate\Validation\{Rule, ValidationException};
 
 class GamificationCatalogAdminService
 {
+    /**
+     * @param array<string, mixed> $data
+     */
     public function saveBonus(array $data, string $locale, ?Bonus $bonus = null): void
     {
         DB::transaction(function () use ($data, $locale, $bonus) {
-            $context = BonusContext::findOrFail($data['bonus_context_id']);
+            $context = BonusContext::findOrFail((int) $data['bonus_context_id']);
             $key = $bonus->key ?? ($context->key . '_' . Str::slug($data['label'], '_'));
             if ($context->key === 'streak') {
                 if (!isset($data['streak_days'])) {
@@ -43,6 +46,9 @@ class GamificationCatalogAdminService
         app('translation')->flushCache();
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function saveContext(array $data, string $locale, ?BonusContext $context = null): void
     {
         DB::transaction(function () use ($data, $locale, $context) {
@@ -60,6 +66,9 @@ class GamificationCatalogAdminService
         app('translation')->flushCache();
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function saveBadgeCategory(array $data, string $locale, ?BadgeCategory $category = null): void
     {
         DB::transaction(function () use ($data, $locale, $category) {

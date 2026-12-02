@@ -15,7 +15,8 @@ class TaskStatus extends Model
         'name',
     ];
 
-    public function tasks()
+    /** @return \Illuminate\Database\Eloquent\Relations\HasMany<Task, $this> */
+    public function tasks(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Task::class, 'status_id');
     }

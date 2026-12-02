@@ -15,7 +15,7 @@ class MascotItemAdminController extends Controller
     {
     }
 
-    public function index(Request $request)
+    public function index(Request $request): \Illuminate\Contracts\View\View|\Illuminate\Http\RedirectResponse
     {
         $data = $request->validate([
             'slot' => ['nullable', Rule::in(array_keys(MascotItemAdminService::SLOTS))],
@@ -33,30 +33,30 @@ class MascotItemAdminController extends Controller
         return view('admin.gamification.mascot-items.index', compact('items', 'usedIds'));
     }
 
-    public function create()
+    public function create(): \Illuminate\Contracts\View\View
     {
         $item = new MascotItem(['slot' => 'hair', 'price' => 0, 'active' => false, 'sort_order' => 100]);
         return view('admin.gamification.mascot-items.edit', $this->service->formData($item));
     }
 
-    public function edit(string $locale, MascotItem $mascot_item)
+    public function edit(string $locale, MascotItem $mascot_item): \Illuminate\Contracts\View\View
     {
         abort_unless(isset(MascotItemAdminService::SLOTS[$mascot_item->slot]), 404);
         return view('admin.gamification.mascot-items.edit', $this->service->formData($mascot_item));
     }
 
-    public function store(Request $request)
+    public function store(Request $request): \Illuminate\Http\RedirectResponse
     {
         return $this->save($request, new MascotItem());
     }
 
-    public function update(Request $request, string $locale, MascotItem $mascot_item)
+    public function update(Request $request, string $locale, MascotItem $mascot_item): \Illuminate\Http\RedirectResponse
     {
         abort_unless(isset(MascotItemAdminService::SLOTS[$mascot_item->slot]), 404);
         return $this->save($request, $mascot_item);
     }
 
-    public function bulk(Request $request)
+    public function bulk(Request $request): \Illuminate\Http\RedirectResponse
     {
         $data = $request->validate([
             'ids' => ['required', 'array', 'min:1', 'max:100'],
@@ -68,13 +68,13 @@ class MascotItemAdminController extends Controller
         return back()->with('success', t('mascot.admin.bulk_done') . ' (' . count($data['ids']) . ')');
     }
 
-    public function destroy(string $locale, MascotItem $mascot_item)
+    public function destroy(string $locale, MascotItem $mascot_item): \Illuminate\Http\RedirectResponse
     {
         $this->service->applyAction([$mascot_item->id], 'delete', null);
         return redirect()->route('admin.gamification.mascot-items.index', ['locale' => $locale])->with('success', t('mascot.admin.bulk_done'));
     }
 
-    private function save(Request $request, MascotItem $item)
+    private function save(Request $request, MascotItem $item): \Illuminate\Http\RedirectResponse
     {
         $pngRules = ['nullable', 'file', 'mimetypes:image/png', 'max:5120', 'dimensions:width=1254,height=1254'];
         $rules = [

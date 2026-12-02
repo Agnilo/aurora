@@ -29,6 +29,10 @@ class MascotItemAdminService
     {
     }
 
+    /**
+     * @param array<string, mixed> $filters
+     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator<int, MascotItem>
+     */
     public function listing(array $filters)
     {
         return MascotItem::query()->whereIn('slot', array_keys(self::SLOTS))
@@ -38,6 +42,9 @@ class MascotItemAdminService
             ->paginate((int) ($filters['per_page'] ?? 24))->withQueryString();
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function formData(MascotItem $item): array
     {
         $names = [];
@@ -53,6 +60,9 @@ class MascotItemAdminService
         return compact('item', 'names', 'catalog', 'defaults', 'fixed', 'current', 'isDefault');
     }
 
+    /**
+     * @param array<array-key, int|string> $ids
+     */
     public function applyAction(array $ids, string $action, ?int $price): void
     {
         DB::transaction(function () use ($ids, $action, $price) {
@@ -127,6 +137,10 @@ class MascotItemAdminService
         return true;
     }
 
+    /**
+     * @param \Illuminate\Support\Collection<int, MascotItem> $items
+     * @return list<int>
+     */
     public function usedItemIds($items): array
     {
         if ($items->isEmpty())
@@ -155,6 +169,9 @@ class MascotItemAdminService
         return array_map('intval', array_keys($used));
     }
 
+    /**
+     * @param \Illuminate\Support\Collection<int, MascotItem> $items
+     */
     private function grantSavedFreeItems($items): void
     {
         if ($items->isEmpty())
@@ -178,6 +195,9 @@ class MascotItemAdminService
         });
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function save(MascotItem $item, array $data): void
     {
         $slot = $data['slot'];

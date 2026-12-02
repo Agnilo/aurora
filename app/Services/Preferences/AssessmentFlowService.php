@@ -15,6 +15,9 @@ class AssessmentFlowService
     {
     }
 
+    /**
+     * @return Collection<int, AssessmentQuestion>
+     */
     public function questions(bool $motivationOnly = false): Collection
     {
         return AssessmentQuestion::query()
@@ -25,6 +28,9 @@ class AssessmentFlowService
             ->orderBy('sort_order')->orderBy('id')->get();
     }
 
+    /**
+     * @param array<string, mixed> $answers
+     */
     public function completeOnboarding(User $user, array $answers): UserAssessment
     {
         // Repeated final submissions reuse the existing completed onboarding.
@@ -51,6 +57,9 @@ class AssessmentFlowService
         });
     }
 
+    /**
+     * @return Collection<int, AssessmentQuestion>
+     */
     public function openMotivation(User $user): Collection
     {
         $preference = UserPreference::firstOrCreate(['user_id' => $user->getKey()]);
@@ -62,6 +71,9 @@ class AssessmentFlowService
         return $this->questions(true);
     }
 
+    /**
+     * @param array<string, mixed> $answers
+     */
     public function completeMotivation(User $user, array $answers): UserAssessment
     {
         return DB::transaction(function () use ($user, $answers) {

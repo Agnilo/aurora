@@ -11,6 +11,10 @@ use Illuminate\Validation\ValidationException;
 
 class BadgeAdminService
 {
+    /**
+     * @param array<string, mixed> $filters
+     * @return array<string, mixed>
+     */
     public function indexData(array $filters): array
     {
         $query = $this->filteredQuery($filters);
@@ -23,7 +27,11 @@ class BadgeAdminService
         return compact('badges', 'categories', 'filters', 'protectedCount', 'sort', 'direction');
     }
 
-    private function filteredQuery(array $filters)
+    /**
+     * @return \Illuminate\Database\Eloquent\Builder<Badge>
+     * @param array<string, mixed> $filters
+     */
+    private function filteredQuery(array $filters): \Illuminate\Database\Eloquent\Builder
     {
         $query = Badge::query();
         if (!empty($filters['category']))
@@ -41,6 +49,9 @@ class BadgeAdminService
         return $query;
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function bulk(array $data): int
     {
         return DB::transaction(function () use ($data) {
@@ -67,6 +78,10 @@ class BadgeAdminService
         }, 3);
     }
 
+    /**
+     * @param array<string, mixed> $data
+     * @param array<string, int|string> $condition
+     */
     public function save(Badge $badge, array $data, BadgeCategory $category, array $condition, ?UploadedFile $icon): void
     {
         $attributes = ['name' => $data['name'], 'description' => $data['description'] ?? '', 'condition' => $condition, 'active' => (bool) $data['active']];
@@ -74,8 +89,13 @@ class BadgeAdminService
             $attributes += ['badge_category_id' => $category->id, 'key' => $this->generateKey($data['name']), 'icon_path' => null];
         }
         $badge->fill($attributes);
-        if ($icon)
-            $badge->icon_path = $icon->store('badges', 'public');
+        if ($icon) {
+            $path = $icon->store('badges', 'public');
+            if ($path === false) {
+                throw ValidationException::withMessages(['icon' => t('admin.badge_icon_upload_failed')]);
+            }
+            $badge->icon_path = $path;
+        }
         $badge->save();
     }
 

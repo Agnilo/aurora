@@ -35,6 +35,9 @@ final class ValidationLocalization
         $translator->addLines($lines, $locale);
     }
 
+    /**
+     * @return array{messages: array<string, string|null>, fields: array<string, string|null>}
+     */
     public function browser(): array
     {
         $messages = $fields = [];

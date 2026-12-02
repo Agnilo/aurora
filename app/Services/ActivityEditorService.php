@@ -15,6 +15,9 @@ class ActivityEditorService
     {
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function formData(User $user, Task|Habit $activity): array
     {
         $data = [
@@ -145,6 +148,9 @@ class ActivityEditorService
         });
     }
 
+    /**
+     * @return array{goal_id?: int|null, category_id?: int|string|null}
+     */
     private function assignment(Request $request, ?Task $task = null): array
     {
         $locked = $task && ($task->completed_at || $task->milestone_id);
@@ -159,7 +165,7 @@ class ActivityEditorService
         ]);
         $goal = null;
         if (isset($data['goal_id'])) {
-            $goal = $request->user()->goals()->whereNotNull('category_id')->lockForUpdate()->find($data['goal_id']);
+            $goal = $request->user()->goals()->whereNotNull('category_id')->lockForUpdate()->find((int) $data['goal_id']);
             if (!$goal) {
                 throw ValidationException::withMessages(['goal_id' => t('plans.invalid_linked_goal')]);
             }

@@ -1,7 +1,7 @@
 <?php
 
 if (!function_exists('ar')) {
-    function ar($name, $param = null)
+    function ar(string $name, mixed $param = null): string
     {
         $locale = app()->getLocale();
 

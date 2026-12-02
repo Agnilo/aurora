@@ -5,6 +5,7 @@
     const list = root.querySelector('[data-inbox-list]');
     const count = root.querySelector('[data-inbox-count]');
     const toggle = root.querySelector('#aurora-inbox-toggle');
+    const accessibleName = root.querySelector('[data-inbox-accessible-name]');
     const menu = root.querySelector('.aurora-inbox-menu');
     const account = document.querySelector('.aurora-rail-account');
     const dashboardActions = document.querySelector('.dashboard-ui-topbar .dashboard-ui-topbar-end');
@@ -14,6 +15,7 @@
     const label = document.createElement('span');
     label.className = 'aurora-rail-label aurora-inbox-rail-label';
     label.textContent = root.dataset.label;
+    label.setAttribute('aria-hidden', 'true');
     toggle.insertBefore(label, count);
     toggle.title = root.dataset.label;
 
@@ -66,7 +68,7 @@
             const unread = Number(data.unread) || 0;
             count.hidden = !unread;
             count.textContent = unread > 99 ? '99+' : String(unread);
-            toggle.setAttribute('aria-label', `${root.dataset.label} (${unread})`);
+            if (accessibleName) accessibleName.textContent = `${root.dataset.label} (${unread})`;
             list.innerHTML = data.html;
             const readAll = root.querySelector('form[data-inbox-action] button');
             if (readAll) readAll.disabled = !unread;

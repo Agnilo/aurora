@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  */
 class User extends Authenticatable
 {
+    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable, HasRoles;
 
     /**
@@ -144,7 +145,7 @@ class User extends Authenticatable
 
     public function getTotalXpAttribute(): int
     {
-        return $this->pointsLog()
+        return (int) $this->pointsLog()
             ->whereIn('type', [
                 'task_completed',
                 'habit_completed',

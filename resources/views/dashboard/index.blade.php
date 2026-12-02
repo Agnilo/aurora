@@ -73,7 +73,7 @@
                 </nav>
                 <div class="dropdown">
                     <button class="dashboard-ui-profile" type="button" id="dashboard-ui-user-menu"
-                        data-bs-toggle="dropdown" aria-expanded="false">
+                        data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ $user->name }} | {{ t('app_shell.profile') }}">
                         @if($avatar)<img src="{{ $avatar }}" alt="" />
                         @else <span class="dashboard-ui-avatar-initial"
                         aria-hidden="true">{{ mb_substr($user->name, 0, 1) }}</span>@endif

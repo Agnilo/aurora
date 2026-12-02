@@ -11,7 +11,7 @@ use Illuminate\Validation\ValidationException;
 
 class FocusController extends Controller
 {
-    public function index(Request $request, string $locale, FocusHistoryService $history, CategoryVisibilityService $visibility)
+    public function index(Request $request, string $locale, FocusHistoryService $history, CategoryVisibilityService $visibility): \Illuminate\Http\Response
     {
         $data = $this->filters($request, $visibility);
         return response()->view('focus.index', $history->pageData(
@@ -23,7 +23,7 @@ class FocusController extends Controller
         ))->header('Cache-Control', 'private, no-store');
     }
 
-    public function action(Request $request, string $locale, FocusTimerService $timer)
+    public function action(Request $request, string $locale, FocusTimerService $timer): \Illuminate\Http\JsonResponse
     {
         $data = $request->validate([
             'action' => ['required', Rule::in(['sync', 'start', 'pause', 'resume', 'stop', 'settings'])],
@@ -41,13 +41,16 @@ class FocusController extends Controller
         return response()->json($state)->header('Cache-Control', 'private, no-store');
     }
 
-    public function export(Request $request, string $locale, FocusHistoryService $history, CategoryVisibilityService $visibility)
+    public function export(Request $request, string $locale, FocusHistoryService $history, CategoryVisibilityService $visibility): \Symfony\Component\HttpFoundation\StreamedResponse
     {
         $data = $this->filters($request, $visibility);
         $writer = $history->csvWriter($request->user(), (int) ($data['days'] ?? 14), isset($data['category']) ? (int) $data['category'] : null);
         return response()->streamDownload($writer, 'focus-sessions.csv', ['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'private, no-store']);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function filters(Request $request, CategoryVisibilityService $visibility): array
     {
         $data = $request->validate(['tab' => ['sometimes', Rule::in(['timer', 'sessions'])], 'days' => ['sometimes', 'integer', Rule::in([7, 14, 28])], 'category' => ['nullable', 'integer'], 'page' => ['sometimes', 'integer', 'min:1']]);

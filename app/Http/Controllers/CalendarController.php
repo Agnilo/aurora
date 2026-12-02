@@ -9,7 +9,7 @@ use Illuminate\Validation\Rule;
 
 class CalendarController extends Controller
 {
-    public function index(Request $request, string $locale)
+    public function index(Request $request, string $locale): \Illuminate\Http\Response
     {
         $categories = app(CategoryVisibilityService::class)->categories($request->user());
         $data = $request->validate([

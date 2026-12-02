@@ -1,6 +1,11 @@
 <?php
 
 if (!function_exists('lightenColor')) {
+    /**
+     * @param string $hex
+     * @param int|float $percent
+     * @return string
+     */
     function lightenColor($hex, $percent = 20) {
         $hex = str_replace('#', '', $hex);
 

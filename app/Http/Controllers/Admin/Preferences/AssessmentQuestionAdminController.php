@@ -52,6 +52,7 @@ class AssessmentQuestionAdminController extends Controller
         return redirect()->route('admin.preferences.questions.edit', ['locale' => $locale, 'question' => $question])->with('success', t('preferences.admin.saved'));
     }
 
+    /** @return array<string, string> */
     private function messages(): array
     {
         return [

@@ -59,11 +59,20 @@ class Task extends Model
         });
     }
 
+    /**
+     * @param \Illuminate\Database\Eloquent\Builder<Task> $query
+     * @return \Illuminate\Database\Eloquent\Builder<Task>
+     */
     public function scopeForGoalProgress($query)
     {
         return $query->where(fn($q) => $q->whereNull('archived_at')->orWhereNotNull('completed_at'));
     }
 
+    /**
+     * @param \Illuminate\Database\Eloquent\Builder<Task> $query
+     * @param User $user
+     * @return \Illuminate\Database\Eloquent\Builder<Task>
+     */
     public function scopeOwnedBy($query, $user)
     {
         return $query->where('user_id', $user->id);

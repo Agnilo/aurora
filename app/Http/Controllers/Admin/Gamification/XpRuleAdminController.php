@@ -8,21 +8,21 @@ use Illuminate\Http\Request;
 
 class XpRuleAdminController extends Controller
 {
-    public function index()
+    public function index(): \Illuminate\Contracts\View\View
     {
         return view('admin.gamification.xp-rules.index', [
             'rules' => XpRule::orderBy('key')->get(),
         ]);
     }
 
-    public function edit(string $locale, XpRule $xpRule)
+    public function edit(string $locale, XpRule $xpRule): \Illuminate\Contracts\View\View
     {
         return view('admin.gamification.xp-rules.form', [
             'rule' => $xpRule,
         ]);
     }
 
-    public function update(Request $request, string $locale, XpRule $xpRule)
+    public function update(Request $request, string $locale, XpRule $xpRule): \Illuminate\Http\RedirectResponse
     {
         $validated = $request->validate([
             'label' => 'required|string|max:255',

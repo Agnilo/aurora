@@ -9,7 +9,7 @@ use App\Models\Level;
 
 class GamificationDashboardController extends Controller
 {
-    public function index()
+    public function index(): \Illuminate\Contracts\View\View
     {
         $levelsCount = Level::count();
         $bonusesCount = Bonus::count();

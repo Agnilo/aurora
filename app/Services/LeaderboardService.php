@@ -18,6 +18,9 @@ class LeaderboardService
     ) {
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function pageData(User $viewer, mixed $requestedTab, mixed $requestedMetric): array
     {
         $viewerId = (int) $viewer->id;

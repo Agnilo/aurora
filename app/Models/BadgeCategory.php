@@ -12,7 +12,8 @@ class BadgeCategory extends Model
         'active',
     ];
 
-    public function badges()
+    /** @return \Illuminate\Database\Eloquent\Relations\HasMany<Badge, $this> */
+    public function badges(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(
             Badge::class,

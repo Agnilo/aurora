@@ -13,7 +13,8 @@ class Translation extends Model
         'value',
     ];
 
-    public function language()
+    /** @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Language, $this> */
+    public function language(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Language::class, 'language_code', 'code');
     }

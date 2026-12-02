@@ -13,6 +13,9 @@ use Illuminate\Support\Facades\Storage;
 
 class BadgeCollectionService
 {
+    /**
+     * @return array{collection: \Illuminate\Support\Collection<int, array{badge: Badge, category: string, earned: bool, awarded_at: mixed, required: int|null, current: int, image: string|null}>, categories: array<string, string>, earnedCount: int, totalCount: int}
+     */
     public function forUser(User $user): array
     {
         $earned = $user->badges()->get()->keyBy('id');

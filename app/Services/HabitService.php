@@ -8,16 +8,25 @@ use Illuminate\Support\Facades\DB;
 
 class HabitService
 {
+    /**
+     * @return array{xp: int, level: int|null, badges: list<array{id: int, name: string, description: string, image: string|null}>, coins: int}|null
+     */
     public function complete(Habit $habit, bool $completed): ?array
     {
         return $this->updateCompletion($habit, $completed, null)['reward'];
     }
 
+    /**
+     * @return array{success: true, quantity_progress: int, reload: bool, reward: array{xp: int, level: int|null, badges: list<array{id: int, name: string, description: string, image: string|null}>, coins: int}|null}
+     */
     public function changeQuantity(Habit $habit, string $direction): array
     {
         return $this->updateCompletion($habit, null, $direction);
     }
 
+    /**
+     * @return array{success: true, quantity_progress: int, reload: bool, reward: array{xp: int, level: int|null, badges: list<array{id: int, name: string, description: string, image: string|null}>, coins: int}|null}
+     */
     private function updateCompletion(Habit $habit, ?bool $completed, ?string $direction): array
     {
         return DB::transaction(function () use ($habit, $completed, $direction) {

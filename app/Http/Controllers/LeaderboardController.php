@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class LeaderboardController extends Controller
 {
-    public function index(Request $request, string $locale, LeaderboardService $leaderboard)
+    public function index(Request $request, string $locale, LeaderboardService $leaderboard): \Illuminate\Contracts\View\View
     {
         return view('leaderboard.index', $leaderboard->pageData(
             $request->user(),
@@ -17,7 +17,7 @@ class LeaderboardController extends Controller
         ));
     }
 
-    public function participation(Request $request, string $locale, ProfileService $profile)
+    public function participation(Request $request, string $locale, ProfileService $profile): \Illuminate\Http\RedirectResponse
     {
         $validated = $request->validate(['participate' => ['required', 'boolean']], [
             'participate.required' => t('community.invalid_participation'),

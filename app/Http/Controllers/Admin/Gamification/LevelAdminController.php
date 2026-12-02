@@ -9,18 +9,18 @@ use Illuminate\Http\Request;
 
 class LevelAdminController extends Controller
 {
-    public function index()
+    public function index(): \Illuminate\Contracts\View\View
     {
         $levels = Level::orderBy('level_from')->get();
         return view('admin.gamification.levels.index', compact('levels'));
     }
 
-    public function create($locale)
+    public function create(string $locale): \Illuminate\Contracts\View\View
     {
         return view('admin.gamification.levels.create');
     }
 
-    public function store($locale, Request $request)
+    public function store(string $locale, Request $request): \Illuminate\Http\RedirectResponse
     {
         $errors = app(LevelAdminService::class)->save(new Level(), $this->validated($request), $locale);
         if ($errors)
@@ -28,12 +28,12 @@ class LevelAdminController extends Controller
         return redirect()->route('admin.gamification.levels.index', $locale)->with('success', t('admin.range_created'));
     }
 
-    public function edit($locale, Level $level)
+    public function edit(string $locale, Level $level): \Illuminate\Contracts\View\View
     {
         return view('admin.gamification.levels.edit', compact('level'));
     }
 
-    public function update($locale, Request $request, Level $level)
+    public function update(string $locale, Request $request, Level $level): \Illuminate\Http\RedirectResponse
     {
         $errors = app(LevelAdminService::class)->save($level, $this->validated($request), $locale);
         if ($errors)
@@ -41,13 +41,16 @@ class LevelAdminController extends Controller
         return redirect()->route('admin.gamification.levels.index', $locale)->with('success', t('admin.range_updated'));
     }
 
-    public function destroy($locale, Level $level)
+    public function destroy(string $locale, Level $level): \Illuminate\Http\RedirectResponse
     {
         if (!app(LevelAdminService::class)->delete($level))
             return back()->withErrors(['delete' => t('admin.range_in_use')]);
         return redirect()->route('admin.gamification.levels.index', $locale)->with('success', t('admin.range_deleted'));
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function validated(Request $request): array
     {
         return $request->validate([

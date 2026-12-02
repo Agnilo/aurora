@@ -11,6 +11,10 @@ class HabitCalendarService
     public const MIN_DATE = '1900-01-01';
     public const MAX_DATE = '2100-12-31';
 
+    /**
+     * @param list<int> $visibleCategoryIds
+     * @return array{start: CarbonImmutable, end: CarbonImmutable, days: list<CarbonImmutable>, today: string, selected: string, rows: \Illuminate\Support\Collection<int, array{habit: Habit, weekly: bool, cells: list<array{state: string, quantity: string|null, target: int, progress: int, actionable: bool}>}>, page: int, lastPage: int, previous: string|null, next: string|null}
+     */
     public function build(Request $request, $visibleCategoryIds, string $status): array
     {
         $today = CarbonImmutable::today('Europe/Vilnius');
@@ -62,6 +66,10 @@ class HabitCalendarService
         ];
     }
 
+    /**
+     * @param list<CarbonImmutable> $days
+     * @return array{habit: Habit, weekly: bool, cells: list<array{state: string, quantity: string|null, target: int, progress: int, actionable: bool}>}
+     */
     public function row(Habit $habit, array $days): array
     {
         $today = $habit->today()->toDateString();
@@ -93,6 +101,9 @@ class HabitCalendarService
         return ['habit' => $habit, 'weekly' => $habit->frequency === 'weekly', 'cells' => $cells];
     }
 
+    /**
+     * @return array{state: string, quantity: string|null, target: int, progress: int, actionable: bool}
+     */
     private function cell(Habit $habit, ?HabitCompletion $entry, ?string $first, ?string $last, string $today, bool $actionable): array
     {
         $target = max(0, (int) $habit->quantity_target);

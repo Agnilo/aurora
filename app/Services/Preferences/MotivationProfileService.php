@@ -61,6 +61,9 @@ class MotivationProfileService
             ->first();
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function scores(User $user): array
     {
         return $this->active($user)->profile_scores ?? [];

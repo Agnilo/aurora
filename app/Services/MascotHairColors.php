@@ -18,6 +18,9 @@ class MascotHairColors
         return isset(self::PALETTE[$item->hair_base_color ?? '']) ? $item->hair_base_color : 'pink';
     }
 
+    /**
+     * @return array<string, array<array-key, mixed>>
+     */
     public static function variants(MascotItem $item, callable $validPng): array
     {
         $base = self::base($item);

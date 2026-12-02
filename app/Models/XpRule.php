@@ -17,7 +17,8 @@ class XpRule extends Model
         'active' => 'boolean',
     ];
 
-    public function category()
+    /** @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Category, $this> */
+    public function category(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Category::class);
     }

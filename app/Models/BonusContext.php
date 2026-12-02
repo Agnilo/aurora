@@ -17,7 +17,8 @@ class BonusContext extends Model
         'active' => 'boolean',
     ];
 
-    public function bonuses()
+    /** @return \Illuminate\Database\Eloquent\Relations\HasMany<Bonus, $this> */
+    public function bonuses(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Bonus::class);
     }

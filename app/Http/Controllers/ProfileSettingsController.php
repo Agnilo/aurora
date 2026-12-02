@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 
 class ProfileSettingsController extends Controller
 {
-    public function badges(Request $request, string $locale, BadgeCollectionService $service)
+    public function badges(Request $request, string $locale, BadgeCollectionService $service): \Illuminate\Contracts\View\View|\Illuminate\Http\RedirectResponse
     {
         if (app(MotivationProfileService::class)->gamificationLevel($request->user()) === 'hidden') {
             return redirect()->route('progress.index', ['locale' => $locale]);
@@ -27,7 +27,7 @@ class ProfileSettingsController extends Controller
         return view('profile.badges', $data + compact('category', 'state'));
     }
 
-    public function personalization(Request $request, string $locale, MotivationProfileService $profiles)
+    public function personalization(Request $request, string $locale, MotivationProfileService $profiles): \Illuminate\Contracts\View\View
     {
         $user = $request->user();
         $preferences = $user->preferences;
@@ -36,19 +36,19 @@ class ProfileSettingsController extends Controller
         return view('profile.personalization', compact('user', 'preferences', 'assessment', 'categories'));
     }
 
-    public function savePersonalization(Request $request, string $locale)
+    public function savePersonalization(Request $request, string $locale): never
     {
         abort(403);
     }
 
-    public function privacy(Request $request, ProfileService $profiles)
+    public function privacy(Request $request, ProfileService $profiles): \Illuminate\Contracts\View\View
     {
         $user = $request->user();
         $participates = $profiles->participates($user);
         return view('profile.privacy', compact('user', 'participates'));
     }
 
-    public function savePrivacy(Request $request, string $locale, ProfileService $profiles)
+    public function savePrivacy(Request $request, string $locale, ProfileService $profiles): \Illuminate\Http\RedirectResponse
     {
         $data = $request->validate(['participate' => ['required', 'boolean']], ['participate.required' => t('community.invalid_participation'), 'participate.boolean' => t('community.invalid_participation')]);
         $profiles->setParticipation($request->user(), (bool) $data['participate']);

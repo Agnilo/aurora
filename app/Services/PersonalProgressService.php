@@ -19,6 +19,9 @@ class PersonalProgressService
     ) {
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function pageData(User $user, mixed $requestedPeriod, mixed $date): array
     {
         $now = CarbonImmutable::now(config('app.timezone'));

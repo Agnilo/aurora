@@ -10,7 +10,8 @@ class UserMascotItem extends Model
 
     protected $casts = ['price_paid' => 'integer'];
 
-    public function item()
+    /** @return \Illuminate\Database\Eloquent\Relations\BelongsTo<MascotItem, $this> */
+    public function item(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(MascotItem::class, 'mascot_item_id');
     }

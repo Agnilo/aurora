@@ -20,6 +20,9 @@ final class BadgeRules
         };
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public static function normalize(mixed $condition): array
     {
         if (is_string($condition)) {

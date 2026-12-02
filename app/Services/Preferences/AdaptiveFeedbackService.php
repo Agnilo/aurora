@@ -12,6 +12,10 @@ class AdaptiveFeedbackService
     {
     }
 
+    /**
+     * @param array{xp?: int, coins?: int, level?: int|null, badges?: list<array{name: string, image?: string|null, description?: string, id?: int}>} $reward
+     * @return list<array{kind: string, message: string, title: string, detail: string, amount?: string, image?: string|null, description?: string}>
+     */
     public function completion(User $user, string $activity, array $reward, bool $goalCompleted = false, bool $milestoneCompleted = false): array
     {
         if (!in_array($activity, ['task', 'habit'], true)) {
@@ -54,6 +58,9 @@ class AdaptiveFeedbackService
         return $notices;
     }
 
+    /**
+     * @return array{kind: string, message: string, title: string, detail: string, amount: string, image: string|null, description: string}
+     */
     private static function achievement(string $kind, string $title, string $detail, string $amount = '', ?string $image = null, string $description = ''): array
     {
         return [
@@ -67,6 +74,11 @@ class AdaptiveFeedbackService
         ];
     }
 
+    /**
+     * @param array{xp?: int, coins?: int} $reward
+     * @param list<string> $types
+     * @return ($structured is true ? list<array{kind: string, message: string, title: string, detail: string, amount?: string, image?: string|null, description?: string}> : list<string>)
+     */
     public static function compose(string $activity, array $reward, array $types, bool $goalCompleted, bool $milestoneCompleted, callable $translate, bool $structured = false): array
     {
         if (!in_array($activity, ['task', 'habit'], true)) {
@@ -118,6 +130,9 @@ class AdaptiveFeedbackService
         return $messages;
     }
 
+    /**
+     * @return array{kind: string, message: string, title: string, detail: string, amount: string}
+     */
     private static function rewardNotice(string $kind, int $amount, string $message, callable $translate): array
     {
         $title = trim($translate('gamification.toast_' . $kind . '_title', [], ''));

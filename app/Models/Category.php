@@ -50,6 +50,9 @@ class Category extends Model
             ->where('entity_type', 'categories.category');
     }
 
+    /**
+     * @return string
+     */
     public function translatedName()
     {
         $key = "categories.category.{$this->id}.name";

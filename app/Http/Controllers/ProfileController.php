@@ -23,7 +23,7 @@ class ProfileController extends Controller
         return view('profile.edit', $this->profiles->privatePage($request->user(), 'details'));
     }
 
-    public function update(ProfileUpdateRequest $request, $locale): RedirectResponse
+    public function update(ProfileUpdateRequest $request, string $locale): RedirectResponse
     {
         $this->profiles->update($request->user(), $request->validated());
 
@@ -47,12 +47,12 @@ class ProfileController extends Controller
         return Redirect::to('/');
     }
 
-    public function passwordForm($locale): View
+    public function passwordForm(string $locale): View
     {
         return view('profile.password', $this->profiles->privatePage(auth()->user(), 'password'));
     }
 
-    public function updatePassword(Request $request, $locale): RedirectResponse
+    public function updatePassword(Request $request, string $locale): RedirectResponse
     {
         $validated = $request->validate(
             [
@@ -74,12 +74,12 @@ class ProfileController extends Controller
             ->with('success', t('profile.ui.password_updated'));
     }
 
-    public function avatar()
+    public function avatar(): \Illuminate\Contracts\View\View
     {
         return view('profile.avatar', $this->profiles->privatePage(auth()->user(), 'avatar'));
     }
 
-    public function updateAvatar(Request $request, $locale)
+    public function updateAvatar(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
         $request->validate([
             'avatar' => [
@@ -99,7 +99,7 @@ class ProfileController extends Controller
         return back()->with('success', t($remove ? 'profile.ui.photo_removed' : 'profile.ui.photo_updated'));
     }
 
-    public function updateCover(Request $request)
+    public function updateCover(Request $request): \Illuminate\Http\RedirectResponse
     {
         $request->validate([
             'cover' => 'nullable|image|max:4096'
@@ -109,7 +109,7 @@ class ProfileController extends Controller
         return back()->with('success', t('profile.cover_updated'));
     }
 
-    public function badges($locale, StreakVisibilityService $streakVisibility)
+    public function badges(string $locale, StreakVisibilityService $streakVisibility): \Illuminate\Contracts\View\View
     {
         return view('profile.badges', $this->profiles->privateBadges(auth()->user(), $streakVisibility));
     }

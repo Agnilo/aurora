@@ -8,8 +8,10 @@ use Illuminate\Support\Facades\Cache;
 class TranslationService
 {
     protected string $fallback = 'en';
+    /** @var array<string, array<string, array<string, string|null>>>|null */
     private ?array $translations = null;
 
+    /** @param array<array-key, mixed> $replace Values are converted to strings by the existing replacement logic. */
     public function get(string $fullKey, array $replace = []): string
     {
         [$group, $key] = $this->splitKey($fullKey);
@@ -32,7 +34,10 @@ class TranslationService
         return strtr($value, $replacements);
     }
 
-    /** Bulk access to a DB translation group, with the same fallback as get(). */
+    /**
+     * Bulk access to a DB translation group, with the same fallback as get().
+     * @return array<string, string|null>
+     */
     public function group(string $group): array
     {
         $cached = $this->cachedTranslations();
@@ -48,6 +53,7 @@ class TranslationService
         return $value !== null && trim($value) !== '';
     }
 
+    /** @return array{string, string} */
     protected function splitKey(string $fullKey): array
     {
         $parts = explode('.', $fullKey, 2);
@@ -55,6 +61,7 @@ class TranslationService
         return [$parts[0], $parts[1] ?? $fullKey];
     }
 
+    /** @return array<string, array<string, array<string, string|null>>> */
     protected function cachedTranslations(): array
     {
         return $this->translations ??= Cache::remember('translations.cache', 3600, function () {

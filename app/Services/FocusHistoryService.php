@@ -15,8 +15,13 @@ class FocusHistoryService
     ) {
     }
 
+    /**
+     * @param array<string, mixed> $filters
+     * @return array<string, mixed>
+     */
     public function pageData(User $user, string $locale, int|string $days, ?int $category, array $filters): array
     {
+        $days = (int) $days;
         $state = $this->timer->state($user);
         $categories = $this->visibility->categories($user);
         $tasks = Task::ownedBy($user)->whereIn('category_id', $categories->pluck('id'))
@@ -26,8 +31,9 @@ class FocusHistoryService
         $chart = [];
         for ($i = $days - 1; $i >= 0; $i--) {
             $date = $today->subDays($i);
-            $seconds = (clone $query)->whereBetween('finished_epoch', [$date->timestamp, $date->addDay()->timestamp - 1])->sum('elapsed_seconds');
-            $chart[] = ['label' => $date->locale($locale)->isoFormat('D MMM'), 'seconds' => (int) $seconds];
+            $seconds = (clone $query)->whereBetween('finished_epoch', [$date->timestamp, $date->addDay()->getTimestamp() - 1])->sum('elapsed_seconds');
+            $date->locale($locale);
+            $chart[] = ['label' => $date->isoFormat('D MMM'), 'seconds' => (int) $seconds];
         }
         $history = $query->with('category')->orderByDesc('finished_epoch')->orderByDesc('id')
             ->paginate(20)->appends($filters)->fragment('focus-sessions');
@@ -40,6 +46,9 @@ class FocusHistoryService
         $query = $this->timer->history($user, $days, $category);
         return function () use ($query): void {
             $file = fopen('php://output', 'w');
+            if ($file === false) {
+                throw new \RuntimeException('Unable to open CSV output stream.');
+            }
             try {
                 fwrite($file, "\xEF\xBB\xBF");
                 fputcsv($file, [t('focus.date'), t('focus.task'), t('focus.category'), t('focus.seconds'), t('focus.status')], ',', '"', '');

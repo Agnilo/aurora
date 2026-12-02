@@ -12,7 +12,7 @@ class TaskController extends Controller
     {
     }
 
-    public function create(Request $request, string $locale)
+    public function create(Request $request, string $locale): \Illuminate\Contracts\View\View
     {
         $request->validate(['goal' => 'nullable|integer', 'calendar_date' => 'nullable|date_format:Y-m-d|after_or_equal:1900-01-01|before_or_equal:2100-12-31', 'calendar_view' => 'nullable|in:month,week,day']);
         $task = new Task(['goal_id' => $request->query('goal'), 'scheduled_on' => $request->query('calendar_date')]);
@@ -22,14 +22,14 @@ class TaskController extends Controller
         return view('plans.task-form', $this->editor->formData($request->user(), $task));
     }
 
-    public function edit(Request $request, string $locale, Task $task)
+    public function edit(Request $request, string $locale, Task $task): \Illuminate\Contracts\View\View
     {
         $this->authorizeTask($request, $task);
         app(TaskXpService::class)->syncOpenTasks($request->user());
         return view('plans.task-form', $this->editor->formData($request->user(), $task->fresh()));
     }
 
-    public function store(Request $request, string $locale)
+    public function store(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
         $request->validate(['calendar_date' => 'nullable|date_format:Y-m-d|after_or_equal:1900-01-01|before_or_equal:2100-12-31', 'calendar_view' => 'nullable|in:month,week,day']);
         $task = new Task(['user_id' => $request->user()->id]);
@@ -40,14 +40,14 @@ class TaskController extends Controller
         return redirect()->route('plans.index', ['locale' => $locale, 'tab' => 'tasks'])->with('success', t('plans.saved'));
     }
 
-    public function update(Request $request, string $locale, Task $task)
+    public function update(Request $request, string $locale, Task $task): \Illuminate\Http\RedirectResponse
     {
         $this->authorizeTask($request, $task);
         $this->editor->saveTask($request, $task);
         return redirect()->route('plans.index', ['locale' => $locale, 'tab' => 'tasks'])->with('success', t('plans.saved'));
     }
 
-    public function archive(Request $request, string $locale, Task $task)
+    public function archive(Request $request, string $locale, Task $task): \Illuminate\Http\RedirectResponse
     {
         $this->authorizeTask($request, $task);
         $this->editor->toggleTaskArchive($task);
@@ -59,7 +59,7 @@ class TaskController extends Controller
         abort_unless((int) $task->user_id === (int) $request->user()->id, 403);
     }
 
-    public function toggleComplete(Request $request, string $locale, Task $task)
+    public function toggleComplete(Request $request, string $locale, Task $task): \Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse
     {
         $this->authorizeTask($request, $task);
         $request->validate(['completed' => 'sometimes|boolean', 'direction' => 'sometimes|required|in:increase,decrease']);

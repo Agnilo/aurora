@@ -12,6 +12,10 @@ class TranslationAdminService
 {
     public const PAGE_SIZES = [10, 20, 25, 50, 100, 500, 1000, 2000, 5000];
 
+    /**
+     * @param \Illuminate\Support\Collection<int, string> $languages
+     * @return array<string, mixed>
+     */
     public function indexData($languages, ?string $group, ?string $search, string $sort, string $direction, int $perPage): array
     {
         $pageSizes = self::PAGE_SIZES;
@@ -25,9 +29,9 @@ class TranslationAdminService
             return $item;
         });
         $alphabet = app()->getLocale() === 'lt' ? 'aąbcčdeęėfghiįyjklmnopqrsštuųūvwxzž' : 'abcdefghijklmnopqrstuvwxyz';
-        $weights = array_flip(preg_split('//u', $alphabet, -1, PREG_SPLIT_NO_EMPTY));
+        $weights = array_flip(preg_split('//u', $alphabet, -1, PREG_SPLIT_NO_EMPTY) ?: []);
         $sortLabel = static function ($label) use ($weights) {
-            $chars = preg_split('//u', mb_strtolower($label, 'UTF-8'), -1, PREG_SPLIT_NO_EMPTY);
+            $chars = preg_split('//u', mb_strtolower($label, 'UTF-8'), -1, PREG_SPLIT_NO_EMPTY) ?: [];
             return implode('', array_map(fn($char) => sprintf('%07d', isset($weights[$char]) ? $weights[$char] + 1 : (ctype_space($char) ? 0 : 100 + mb_ord($char, 'UTF-8'))), $chars));
         };
         $groups = $groups->sortBy(fn($item) => $sortLabel($item->display_label), SORT_STRING)->values();
@@ -75,13 +79,16 @@ class TranslationAdminService
                         }
                     })->orderBy('language_code')->get());
             }
-            $rows = $rows->groupBy(fn($translation) => json_encode([$translation->group, $translation->key]));
-            $translations = $pairs->map(fn($pair) => $rows->get(json_encode([$pair->group, $pair->key])))->filter();
+            $rows = $rows->groupBy(fn($translation) => json_encode([$translation->group, $translation->key], JSON_THROW_ON_ERROR));
+            $translations = $pairs->map(fn($pair) => $rows->get(json_encode([$pair->group, $pair->key], JSON_THROW_ON_ERROR)))->filter();
         }
 
         return compact('translations', 'groups', 'group', 'languages', 'keyPage', 'sort', 'direction', 'perPage', 'pageSizes');
     }
 
+    /**
+     * @param array<string, string|null> $values
+     */
     public function validateLanguages(array $values): void
     {
         if (array_diff(array_keys($values), Language::pluck('code')->all())) {
@@ -89,6 +96,9 @@ class TranslationAdminService
         }
     }
 
+    /**
+     * @param array{group: string, key: string, value: array<string, string|null>} $data
+     */
     public function create(array $data): bool
     {
         $this->validateLanguages($data['value']);
@@ -110,6 +120,9 @@ class TranslationAdminService
         return true;
     }
 
+    /**
+     * @param array{group: string, key: string, value: array<string, string|null>} $data
+     */
     public function update(array $data, string $translationGroup, string $translationKey): void
     {
         $this->validateLanguages($data['value']);
@@ -139,6 +152,9 @@ class TranslationAdminService
         app('translation')->flushCache();
     }
 
+    /**
+     * @param list<int|string> $selected
+     */
     public function bulkDelete(array $selected): int
     {
         $count = DB::transaction(function () use ($selected) {
@@ -160,7 +176,10 @@ class TranslationAdminService
         return $count;
     }
 
-    /** Write the CSV to the supplied stream; the caller owns the stream. */
+    /**
+     * Write the CSV to the supplied stream; the caller owns the stream.
+     * @param resource $handle
+     */
     public function export($handle): void
     {
         fputcsv($handle, ['group', 'key', 'language_code', 'value'], ',', '"', '');
@@ -169,6 +188,9 @@ class TranslationAdminService
         }
     }
 
+    /**
+     * @return array{added: int, skipped: int, invalid: int, groups: int}
+     */
     public function import(string $path): array
     {
         $handle = fopen($path, 'r');

@@ -8,6 +8,9 @@ use App\Models\User;
 
 class SurveyPreferencesService
 {
+    /**
+     * @return array<string, mixed>
+     */
     public function latest(User $user): array
     {
         $assessment = $user->assessments()
@@ -37,11 +40,17 @@ class SurveyPreferencesService
         return $this->resolveFields($user, ['gamification_level', 'show_streak'])['show_streak'];
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public function categoryIds(User $user): array
     {
         return $this->resolveFields($user, ['priority_category_ids'])['priority_category_ids'];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function resolve(User $user): array
     {
         return $this->resolveFields($user, [
@@ -52,7 +61,10 @@ class SurveyPreferencesService
         ]);
     }
 
-    /** @param list<'gamification_level'|'xp_mode'|'show_streak'|'priority_category_ids'> $fields */
+    /**
+     * @param list<'gamification_level'|'xp_mode'|'show_streak'|'priority_category_ids'> $fields
+     * @return array<string, mixed>
+     */
     private function resolveFields(User $user, array $fields): array
     {
         $user->loadMissing('preferences');

@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Session;
 
 class SetAppLocale
 {
-    public function handle($request, Closure $next): Response
+    public function handle(Request $request, Closure $next): Response
     {
         if ($request->is('up')) {
             return $next($request);

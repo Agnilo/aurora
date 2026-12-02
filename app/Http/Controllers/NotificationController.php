@@ -22,14 +22,14 @@ class NotificationController extends Controller
         return [$query, $unread, $filter];
     }
 
-    public function index(Request $request)
+    public function index(Request $request): \Illuminate\Contracts\View\View
     {
         [$query, $unread, $filter] = $this->data($request);
         $notifications = $query->paginate(20)->withQueryString();
         return view('notifications.index', compact('notifications', 'unread', 'filter'));
     }
 
-    public function preview(Request $request)
+    public function preview(Request $request): \Illuminate\Http\JsonResponse
     {
         [$query, $unread, $filter] = $this->data($request);
         $notifications = $query->limit(8)->get();
@@ -39,39 +39,39 @@ class NotificationController extends Controller
         ])->header('Cache-Control', 'private, no-store');
     }
 
-    public function refresh(Request $request)
+    public function refresh(Request $request): \Illuminate\Http\JsonResponse
     {
         $this->center->refreshReminders($request->user());
         return $this->preview($request);
     }
 
-    public function readAll(Request $request, string $locale)
+    public function readAll(Request $request, string $locale): \Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse
     {
         $this->center->inbox($request->user())->whereNull('read_at')->update(['read_at' => now()]);
         return $request->expectsJson() ? $this->preview($request) : back();
     }
 
-    public function open(Request $request, string $locale, string $notification)
+    public function open(Request $request, string $locale, string $notification): \Illuminate\Http\RedirectResponse
     {
         $item = $this->center->inbox($request->user())->whereKey($notification)->firstOrFail();
         $item->markAsRead();
         return redirect($this->center->destination($request->user(), $item, $locale));
     }
 
-    public function dismiss(Request $request, string $locale, string $notification)
+    public function dismiss(Request $request, string $locale, string $notification): \Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse
     {
         $item = $this->center->inbox($request->user())->whereKey($notification)->firstOrFail();
         $item->forceFill(['dismissed_at' => now(), 'read_at' => $item->read_at ?? now()])->save();
         return $request->expectsJson() ? $this->preview($request) : back();
     }
 
-    public function settings(Request $request)
+    public function settings(Request $request): \Illuminate\Contracts\View\View
     {
         $settings = $this->center->settings($request->user());
         return view('notifications.settings', compact('settings'));
     }
 
-    public function saveSettings(Request $request, string $locale)
+    public function saveSettings(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
         $rules = array_fill_keys(NotificationCenter::GROUPS, ['required', 'boolean']);
         $settings = $request->validate($rules);

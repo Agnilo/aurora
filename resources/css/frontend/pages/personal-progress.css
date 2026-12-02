@@ -305,7 +305,8 @@
 }
 
 .ap-progress-day.is-future .ap-progress-day-label {
-    opacity: .55;
+    color: #716b71;
+    opacity: 1;
 }
 
 .ap-progress-split {

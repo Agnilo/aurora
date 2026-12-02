@@ -9,23 +9,23 @@ use Illuminate\Http\Request;
 
 class BonusAdminController extends Controller
 {
-    public function index($locale)
+    public function index(string $locale): \Illuminate\Contracts\View\View
     {
         return view('admin.gamification.bonuses.index', ['bonuses' => Bonus::with('bonusContext')->orderBy('id')->get()]);
     }
 
-    public function create($locale)
+    public function create(string $locale): \Illuminate\Contracts\View\View
     {
         return view('admin.gamification.bonuses.create', ['contexts' => BonusContext::where('active', true)->orderBy('label')->get()]);
     }
 
-    public function store($locale, Request $request, GamificationCatalogAdminService $service)
+    public function store(string $locale, Request $request, GamificationCatalogAdminService $service): \Illuminate\Http\RedirectResponse
     {
         $service->saveBonus($this->validated($request, true), $locale);
         return redirect()->route('admin.gamification.bonuses.index', $locale)->with('success', t('admin.bonus_created'));
     }
 
-    public function edit($locale, Bonus $bonus)
+    public function edit(string $locale, Bonus $bonus): \Illuminate\Contracts\View\View
     {
         return view('admin.gamification.bonuses.edit', [
             'bonus' => $bonus->load('bonusContext'),
@@ -33,12 +33,15 @@ class BonusAdminController extends Controller
         ]);
     }
 
-    public function update($locale, Request $request, Bonus $bonus, GamificationCatalogAdminService $service)
+    public function update(string $locale, Request $request, Bonus $bonus, GamificationCatalogAdminService $service): \Illuminate\Http\RedirectResponse
     {
         $service->saveBonus($this->validated($request, false), $locale, $bonus);
         return redirect()->route('admin.gamification.bonuses.index', $locale)->with('success', t('admin.bonus_updated'));
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function validated(Request $request, bool $creating): array
     {
         $rules = [

@@ -12,18 +12,18 @@ use Illuminate\Validation\ValidationException;
 
 class UserAdminController extends Controller
 {
-    public function index()
+    public function index(): \Illuminate\Contracts\View\View
     {
         $users = User::with('roles')->paginate(20);
         return view('admin.users.index', compact('users'));
     }
 
-    public function edit($locale, User $user)
+    public function edit(string $locale, User $user): \Illuminate\Contracts\View\View
     {
         return view('admin.users.edit', app(UserAdminService::class)->editData($user, request()->has('assessment'), request()->integer('assessment')));
     }
 
-    public function update(Request $request, $locale, User $user)
+    public function update(Request $request, string $locale, User $user): \Illuminate\Http\RedirectResponse
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -35,7 +35,7 @@ class UserAdminController extends Controller
         return redirect()->route('admin.users.index', $locale)->with('success', t('dashboard.user_updated'));
     }
 
-    public function updatePreferences(Request $request, string $locale, User $user)
+    public function updatePreferences(Request $request, string $locale, User $user): \Illuminate\Http\RedirectResponse
     {
         $data = $request->validate([
             'answers' => ['required', 'array', 'max:100'],

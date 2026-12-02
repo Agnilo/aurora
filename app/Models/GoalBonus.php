@@ -17,12 +17,14 @@ class GoalBonus extends Model
         'active' => 'boolean',
     ];
 
-    public function goal()
+    /** @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Goal, $this> */
+    public function goal(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Goal::class);
     }
 
-    public function bonus()
+    /** @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Bonus, $this> */
+    public function bonus(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Bonus::class);
     }

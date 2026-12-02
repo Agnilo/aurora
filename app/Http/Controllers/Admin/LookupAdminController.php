@@ -14,13 +14,13 @@ class LookupAdminController extends Controller
     {
     }
 
-    public function index(Request $request)
+    public function index(Request $request): \Illuminate\Contracts\View\View
     {
         $request->validate(['section' => ['sometimes', 'string', Rule::in(array_keys(LookupAdminService::SECTIONS))]]);
         return view('admin.lookups.index', $this->service->listing($request->get('section', 'goals')));
     }
 
-    public function create($locale, string $section, string $type)
+    public function create(string $locale, string $section, string $type): \Illuminate\Contracts\View\View
     {
         $def = $this->service->resolveBlock($section, $type);
         return view('admin.lookups.create', [
@@ -31,7 +31,7 @@ class LookupAdminController extends Controller
         ]);
     }
 
-    public function store(Request $request, $locale, string $section, string $type)
+    public function store(Request $request, string $locale, string $section, string $type): \Illuminate\Http\RedirectResponse
     {
         $this->service->resolveBlock($section, $type);
         $data = $this->validated($request);
@@ -42,25 +42,25 @@ class LookupAdminController extends Controller
         return redirect()->route('admin.lookups.index', ['locale' => $locale, 'section' => $section])->with('success', t('lookup.created'));
     }
 
-    public function edit($locale, string $section, string $type, int $id)
+    public function edit(string $locale, string $section, string $type, int $id): \Illuminate\Contracts\View\View
     {
         return view('admin.lookups.edit', $this->service->editData($section, $type, $id));
     }
 
-    public function update(Request $request, $locale, string $section, string $type, int $id)
+    public function update(Request $request, string $locale, string $section, string $type, int $id): \Illuminate\Http\RedirectResponse
     {
         $this->service->resolveBlock($section, $type);
         $this->service->update($section, $type, $id, $this->validated($request));
         return redirect()->route('admin.lookups.index', ['locale' => $locale, 'section' => $section])->with('success', t('lookup.updated'));
     }
 
-    public function destroy($locale, string $section, string $type, int $id)
+    public function destroy(string $locale, string $section, string $type, int $id): \Illuminate\Http\RedirectResponse
     {
         $this->service->delete($section, $type, $id);
         return redirect()->route('admin.lookups.index', ['locale' => $locale, 'section' => $section])->with('success', t('lookup.deleted'));
     }
 
-    public function reorder(Request $request, $locale, string $section, string $type)
+    public function reorder(Request $request, string $locale, string $section, string $type): \Illuminate\Http\JsonResponse
     {
         $def = $this->service->resolveBlock($section, $type);
         $data = $request->validate([
@@ -73,6 +73,9 @@ class LookupAdminController extends Controller
         return response()->json(['success' => true]);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function validated(Request $request): array
     {
         $languages = Language::where('is_active', true)->pluck('code')->all();

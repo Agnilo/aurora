@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\DB;
 
 class UserAdminService
 {
+    /**
+     * @return array<string, mixed>
+     */
     public function editData(User $user, bool $hasAssessment, int $assessmentId): array
     {
         $roles = Role::orderBy('name')->get();
@@ -32,6 +35,9 @@ class UserAdminService
         ];
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function update(User $user, array $data): void
     {
         DB::transaction(function () use ($user, $data) {
@@ -43,6 +49,9 @@ class UserAdminService
         });
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function updatePreferences(User $user, array $data): void
     {
         DB::transaction(function () use ($user, $data) {
@@ -88,6 +97,9 @@ class UserAdminService
         });
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Preferences\UserAssessment, User>
+     */
     private function completedProfiles(User $user)
     {
         return $user->assessments()->whereNotNull('completed_at')

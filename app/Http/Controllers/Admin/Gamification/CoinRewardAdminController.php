@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 class CoinRewardAdminController extends Controller
 {
-    public function edit(string $locale)
+    public function edit(string $locale): \Illuminate\Contracts\View\View
     {
         return view('admin.gamification.coin-rewards.edit', [
             'settings' => CoinRewardService::settings(),
@@ -17,7 +17,7 @@ class CoinRewardAdminController extends Controller
         ]);
     }
 
-    public function editActivity(string $locale, string $activity)
+    public function editActivity(string $locale, string $activity): \Illuminate\Contracts\View\View
     {
         abort_unless(in_array($activity, CoinRewardService::ACTIVITY_TYPES, true), 404);
         $coins = CoinRewardService::settings()[$activity] ?? null;
@@ -26,7 +26,7 @@ class CoinRewardAdminController extends Controller
         return view('admin.gamification.coin-rewards.form', compact('activity', 'coins'));
     }
 
-    public function updateActivity(Request $request, string $locale, string $activity)
+    public function updateActivity(Request $request, string $locale, string $activity): \Illuminate\Http\RedirectResponse
     {
         abort_unless(in_array($activity, CoinRewardService::ACTIVITY_TYPES, true), 404);
         abort_unless(DB::table('coin_reward_settings')->where('key', $activity)->exists(), 404);
@@ -44,7 +44,7 @@ class CoinRewardAdminController extends Controller
             ->with('success', t('gamification.coin_rewards.saved'));
     }
 
-    public function update(Request $request, string $locale)
+    public function update(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
         $types = CoinRewardService::ACTIVITY_TYPES;
         $rules = ['rewards' => ['required', 'array:' . implode(',', $types)]];

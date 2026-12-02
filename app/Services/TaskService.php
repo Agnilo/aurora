@@ -10,6 +10,9 @@ use Illuminate\Support\Str;
 
 class TaskService
 {
+    /**
+     * @return array<string, mixed>
+     */
     public function toggleComplete(Task $task, int $userId, ?bool $completed = null, ?string $direction = null): array
     {
         return DB::transaction(function () use ($task, $userId, $completed, $direction) {

@@ -9,15 +9,18 @@ class FocusSession extends Model
     protected $fillable = ['user_id', 'task_id', 'category_id', 'task_title', 'mode', 'status', 'active_slot', 'planned_seconds', 'elapsed_seconds', 'running_since', 'started_epoch', 'finished_epoch', 'revision'];
     protected $casts = ['planned_seconds' => 'integer', 'elapsed_seconds' => 'integer', 'running_since' => 'integer', 'started_epoch' => 'integer', 'finished_epoch' => 'integer', 'revision' => 'integer'];
 
-    public function task()
+    /** @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Task, $this> */
+    public function task(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Task::class);
     }
-    public function category()
+    /** @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Category, $this> */
+    public function category(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
-    public function user()
+    /** @return \Illuminate\Database\Eloquent\Relations\BelongsTo<User, $this> */
+    public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(User::class);
     }

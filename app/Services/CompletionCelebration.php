@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\Storage;
 
 class CompletionCelebration
 {
+    /**
+     * @return array{level: int, xp: int, badges: list<int>}
+     */
     public static function snapshot(User $user): array
     {
         $game = $user->gameDetails()->firstOrFail();
@@ -18,6 +21,10 @@ class CompletionCelebration
         ];
     }
 
+    /**
+     * @param array{level: int, xp: int, badges: list<int>} $before
+     * @return array{xp: int, level: int|null, badges: list<array{id: int, name: string, description: string, image: string|null}>}
+     */
     public static function changes(User $user, array $before): array
     {
         $game = $user->gameDetails()->firstOrFail();

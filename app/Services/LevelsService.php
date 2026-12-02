@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\DB;
 
 class LevelsService
 {
+    /**
+     * @return list<int|float>
+     */
     private static function modifiersForRange(int $levelsInRange): array
     {
         if ($levelsInRange <= 1) {

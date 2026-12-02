@@ -4,7 +4,7 @@
 <section class="pl-editor-section aq-fields" data-quantity-fields>
     <h2>{{ t('quantity.mode') }}</h2>
     <label>
-        <select name="completion_mode" data-quantity-mode @disabled($quantityLocked)>
+        <select name="completion_mode" data-quantity-mode aria-label="{{ t('quantity.mode') }}" @disabled($quantityLocked)>
             <option value="checkbox" @selected($quantityMode === 'checkbox')>{{ t('quantity.checkbox') }}</option>
             <option value="quantity" @selected($quantityMode === 'quantity')>{{ t('quantity.quantity') }}</option>
         </select>

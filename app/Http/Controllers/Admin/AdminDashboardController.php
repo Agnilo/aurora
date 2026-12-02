@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class AdminDashboardController extends Controller
 {
-    public function index()
+    public function index(): \Illuminate\Contracts\View\View
     {
         return view('admin.dashboard');
     }

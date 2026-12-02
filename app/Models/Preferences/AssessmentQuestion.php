@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 /**
  * @property list<array<string, mixed>>|null $options
  * @property-read string $translated_text
- * @property-read array $translated_options
+ * @property-read list<array<string, mixed>> $translated_options
  */
 class AssessmentQuestion extends Model
 {
@@ -54,6 +54,9 @@ class AssessmentQuestion extends Model
         return $key ? t($key, (string) $this->text) : (string) $this->text;
     }
 
+    /**
+     * @return list<array<string, mixed>>
+     */
     public function getTranslatedOptionsAttribute(): array
     {
         return array_map(function (array $option): array {

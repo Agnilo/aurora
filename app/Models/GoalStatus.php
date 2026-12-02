@@ -15,7 +15,8 @@ class GoalStatus extends Model
         'name',
     ];
 
-    public function goals()
+    /** @return \Illuminate\Database\Eloquent\Relations\HasMany<Goal, $this> */
+    public function goals(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Goal::class, 'status_id');
     }

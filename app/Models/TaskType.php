@@ -15,7 +15,8 @@ class TaskType extends Model
         'name',
     ];
 
-    public function tasks()
+    /** @return \Illuminate\Database\Eloquent\Relations\HasMany<Task, $this> */
+    public function tasks(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Task::class, 'type_id');
     }

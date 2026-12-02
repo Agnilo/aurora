@@ -20,6 +20,9 @@ class NotificationCenter
     public const GROUPS = ['deadlines', 'habits', 'achievements', 'gamification', 'motivation'];
     private const GAMIFIED = ['badge', 'level', 'streak_badge'];
 
+    /**
+     * @return array{deadlines: bool, habits: bool, achievements: bool, gamification: bool, motivation: bool}
+     */
     public function settings(User $user): array
     {
         $defaults = [
@@ -33,6 +36,9 @@ class NotificationCenter
         return array_replace($defaults, array_intersect_key(json_decode($stored ?? '{}', true) ?: [], $defaults));
     }
 
+    /**
+     * @param array<string, bool> $settings
+     */
     public function saveSettings(User $user, array $settings): void
     {
         DB::table('notification_preferences')->upsert([
@@ -57,6 +63,10 @@ class NotificationCenter
         };
     }
 
+    /**
+     * @param array<string, mixed> $data
+     * @param array<string, bool>|null $settings
+     */
     public function publish(User $user, string $type, string $eventKey, array $data = [], ?array $settings = null): bool
     {
         if (!Schema::hasTable('notifications') || !Schema::hasTable('notification_preferences')) {
@@ -85,7 +95,8 @@ class NotificationCenter
         ]);
     }
 
-    public function inbox(User $user)
+    /** @return \Illuminate\Database\Eloquent\Relations\MorphMany<DatabaseNotification, User> */
+    public function inbox(User $user): \Illuminate\Database\Eloquent\Relations\MorphMany
     {
         $query = $user->notifications()->whereNull('dismissed_at');
         if (app(MotivationProfileService::class)->gamificationLevel($user) === 'hidden') {
@@ -134,6 +145,9 @@ class NotificationCenter
         }
     }
 
+    /**
+     * @return array{title: string, body: string, icon: string, tone: string}
+     */
     public function presentation(DatabaseNotification $notification): array
     {
         $data = $notification->data;

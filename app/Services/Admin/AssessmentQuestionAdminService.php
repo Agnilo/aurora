@@ -12,6 +12,10 @@ use Illuminate\Validation\ValidationException;
 
 class AssessmentQuestionAdminService
 {
+    /**
+     * @param array<string, mixed> $filters
+     * @return array<string, mixed>
+     */
     public function indexData(array $filters): array
     {
         $query = AssessmentQuestion::query()->withCount('answers');
@@ -37,6 +41,9 @@ class AssessmentQuestionAdminService
         ];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function editData(AssessmentQuestion $question): array
     {
         $question->loadCount('answers');
@@ -84,6 +91,9 @@ class AssessmentQuestionAdminService
         DB::afterCommit(fn() => Cache::forget('translations.cache'));
     }
 
+    /**
+     * @return Collection<int, Language>
+     */
     private function languages(AssessmentQuestion $question): Collection
     {
         return Language::query()->where(function ($query) use ($question) {
@@ -91,6 +101,9 @@ class AssessmentQuestionAdminService
         })->orderBy('code')->get();
     }
 
+    /**
+     * @param array<string, string|null> $values
+     */
     private function saveTranslations(string $fullKey, array $values): void
     {
         [$group, $key] = explode('.', $fullKey, 2);

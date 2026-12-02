@@ -13,11 +13,15 @@ class FocusTimerService
     public const MODES = ['work', 'short', 'long'];
     public const ZONE = 'Europe/Vilnius';
 
+    /**
+     * @param array<string, mixed> $command
+     * @return array{now: int, active: array<string, mixed>|null, settings: array<string, mixed>, round: int, next_mode: string, conflict: bool, finished: array<string, mixed>|null, last_work: array<string, mixed>|null, stats: array{today_seconds: int, today_rounds: int, week_seconds: int}}
+     */
     public function state(User $user, array $command = []): array
     {
         return DB::transaction(function () use ($user, $command) {
             User::query()->whereKey($user->id)->lockForUpdate()->firstOrFail();
-            $now = now()->timestamp;
+            $now = now()->getTimestamp();
             $prefs = FocusPreference::firstOrCreate(['user_id' => $user->id]);
             $active = FocusSession::where('user_id', $user->id)->where('active_slot', 1)->lockForUpdate()->first();
             $finished = null;
@@ -44,7 +48,7 @@ class FocusTimerService
                     $visible = app(CategoryVisibilityService::class)->ids($user);
                     if ($mode === 'work') {
                         if (!empty($command['task_id'])) {
-                            $task = Task::ownedBy($user)->whereIn('category_id', $visible)->whereNull('archived_at')->whereNull('completed_at')->find($command['task_id']);
+                            $task = Task::ownedBy($user)->whereIn('category_id', $visible)->whereNull('archived_at')->whereNull('completed_at')->find((int) $command['task_id']);
                             if (!$task)
                                 throw ValidationException::withMessages(['task_id' => t('focus.invalid_task')]);
                             $category = $task->category_id;
@@ -119,6 +123,9 @@ class FocusTimerService
         }
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function payload(FocusSession $session, int $now): array
     {
         $task = $session->task_id ? Task::where('user_id', $session->user_id)->find($session->task_id) : null;
@@ -130,15 +137,19 @@ class FocusTimerService
         ];
     }
 
-    public function history(User $user, int $days, ?int $category = null)
+    /** @return \Illuminate\Database\Eloquent\Builder<FocusSession> */
+    public function history(User $user, int $days, ?int $category = null): \Illuminate\Database\Eloquent\Builder
     {
         $today = CarbonImmutable::today(self::ZONE);
         return FocusSession::where('user_id', $user->id)->where('mode', 'work')
             ->whereIn('status', ['completed', 'stopped'])->where('elapsed_seconds', '>', 0)
-            ->whereBetween('finished_epoch', [$today->subDays($days - 1)->timestamp, $today->addDay()->timestamp - 1])
+            ->whereBetween('finished_epoch', [$today->subDays($days - 1)->timestamp, $today->addDay()->getTimestamp() - 1])
             ->when($category !== null, fn($q) => $q->where('category_id', $category));
     }
 
+    /**
+     * @return array{today_seconds: int, today_rounds: int, week_seconds: int}
+     */
     public function stats(User $user): array
     {
         $today = CarbonImmutable::today(self::ZONE);

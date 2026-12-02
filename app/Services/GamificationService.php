@@ -270,6 +270,9 @@ class GamificationService
         });
     }
 
+    /**
+     * @return array{day: int, coins: int}|null
+     */
     public static function nextStreakReward(int $currentStreak): ?array
     {
         $bonus = Bonus::query()
@@ -294,6 +297,9 @@ class GamificationService
         ];
     }
 
+    /**
+     * @return \App\Models\UserGameDetail
+     */
     private static function game(User $user)
     {
         return $user->gameDetails ?: $user->gameDetails()->create([

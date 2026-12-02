@@ -7,7 +7,7 @@
 @endphp
 <button type="button" popovertarget="{{ $id }}" aria-haspopup="dialog" class="dashboard-day-trigger {{ $week ? 'dashboard-ui-chart-day' : 'dashboard-ui-calendar-day' }}
         {{ !$week && !$day['currentMonth'] ? 'is-outside' : '' }} {{ !$week && $day['today'] ? 'is-today' : '' }}"
-    data-summary="{{ $summary }}" aria-label="{{ $day['heading'] }}: {{ $summary }}" @if(!$week && $day['today'])
+    data-summary="{{ $summary }}" @if(!$week && $day['today'])
     aria-current="date" @endif>
     @if($week)
         <span class="dashboard-ui-chart-count">{{ $day['count'] }}</span>
@@ -23,6 +23,7 @@
             @if($day['completed'])<i class="is-completed"></i>@endif
         </span>
     @endif
+    <span class="visually-hidden">{{ $day['heading'] }}: {{ $summary }}</span>
 </button>
 <div id="{{ $id }}" popover="auto" role="dialog" aria-labelledby="{{ $id }}-heading" class="dashboard-day-popover">
     <header>

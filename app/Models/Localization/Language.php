@@ -18,7 +18,8 @@ class Language extends Model
         'is_active'  => 'boolean',
     ];
 
-    public function translations()
+    /** @return \Illuminate\Database\Eloquent\Relations\HasMany<Translation, $this> */
+    public function translations(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Translation::class, 'language_code', 'code');
     }

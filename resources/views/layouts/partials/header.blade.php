@@ -45,7 +45,7 @@
                 @endphp
                 <div class="dropdown">
                     <button class="app-user" type="button" id="app-user-menu"
-                            data-bs-toggle="dropdown" aria-expanded="false">
+                            data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ Auth::user()->name }} | {{ t('app_shell.profile') }}">
                         @if ($avatar)
                             <img class="app-avatar" src="{{ $avatar }}" alt="">
                         @else

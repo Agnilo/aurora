@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\Storage;
 
 class ProfileService
 {
+    /**
+     * @return array<string, mixed>
+     */
     public function privatePage(User $user, string $activeTab): array
     {
         $game = $user->gameDetails ?? (object) [
@@ -36,6 +39,9 @@ class ProfileService
         return $data;
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function update(User $user, array $data): void
     {
         DB::transaction(function () use ($user, $data) {
@@ -110,6 +116,9 @@ class ProfileService
         }
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function privateBadges(User $user, StreakVisibilityService $streakVisibility): array
     {
         return $this->privatePage($user, 'badges') + [
@@ -120,6 +129,9 @@ class ProfileService
         ];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function publicPage(User $user, StreakVisibilityService $streakVisibility): array
     {
         GamificationService::syncStreakState($user);

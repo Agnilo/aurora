@@ -13,7 +13,7 @@ class HabitController extends Controller
     {
     }
 
-    public function create(Request $request, string $locale)
+    public function create(Request $request, string $locale): \Illuminate\Contracts\View\View
     {
         $this->validateContext($request);
         $habit = $this->editor->newHabit(
@@ -25,14 +25,14 @@ class HabitController extends Controller
         return view('plans.habit-form', $this->editor->formData($request->user(), $habit));
     }
 
-    public function edit(Request $request, string $locale, Habit $habit)
+    public function edit(Request $request, string $locale, Habit $habit): \Illuminate\Contracts\View\View
     {
         $this->authorizeHabit($request, $habit);
         app(TaskXpService::class)->syncOpenTasks($request->user());
         return view('plans.habit-form', $this->editor->formData($request->user(), $habit->fresh()));
     }
 
-    public function store(Request $request, string $locale)
+    public function store(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
         $this->validateContext($request);
         $habit = new Habit(['user_id' => $request->user()->id]);
@@ -46,14 +46,14 @@ class HabitController extends Controller
         return redirect()->route('plans.index', ['locale' => $locale, 'tab' => 'habits'])->with('success', t('plans.saved'));
     }
 
-    public function update(Request $request, string $locale, Habit $habit)
+    public function update(Request $request, string $locale, Habit $habit): \Illuminate\Http\RedirectResponse
     {
         $this->authorizeHabit($request, $habit);
         $this->editor->saveHabit($request, $habit);
         return redirect()->route('plans.index', ['locale' => $locale, 'tab' => 'habits'])->with('success', t('plans.saved'));
     }
 
-    public function complete(Request $request, string $locale, Habit $habit)
+    public function complete(Request $request, string $locale, Habit $habit): \Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse
     {
         $this->authorizeHabit($request, $habit);
         if ($request->has('direction')) {
@@ -81,7 +81,7 @@ class HabitController extends Controller
         return back()->with('completion_notice', $notice);
     }
 
-    public function archive(Request $request, string $locale, Habit $habit)
+    public function archive(Request $request, string $locale, Habit $habit): \Illuminate\Http\RedirectResponse
     {
         $this->authorizeHabit($request, $habit);
         $habit->update(['archived_at' => $habit->archived_at ? null : now()]);

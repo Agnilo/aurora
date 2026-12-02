@@ -7,12 +7,18 @@ use Illuminate\Support\Facades\DB;
 
 class CommunityActivityService
 {
+    /**
+     * @return \Illuminate\Database\Query\Builder
+     */
     public function participants()
     {
         return DB::table('community_participants')->select('user_id');
     }
 
-    /** Counts recorded completions, not awarded XP or logged streaks. */
+    /**
+     * Counts recorded completions, not awarded XP or logged streaks.
+     * @return array<int, array{days: array<string, int>, active_days: int, activities: int}>
+     */
     public function activity(CarbonImmutable $start, CarbonImmutable $end, int $viewerId, bool $includeCommunity): array
     {
         $scope = function ($query, string $owner, string $completed) use ($start, $end, $viewerId, $includeCommunity) {
@@ -52,12 +58,19 @@ class CommunityActivityService
         return $result;
     }
 
+    /**
+     * @return array{days: array<string, int>, active_days: int, activities: int}
+     */
     public static function emptyStats(): array
     {
         return ['days' => [], 'active_days' => 0, 'activities' => 0];
     }
 
-    /** Equal scores share a rank; zero-activity members are not ranked. */
+    /**
+     * Equal scores share a rank; zero-activity members are not ranked.
+     * @param array<int, array{days: array<string, int>, active_days: int, activities: int}> $activity
+     * @return list<array{user_id: int, score: int, stats: array{days: array<string, int>, active_days: int, activities: int}, rank: int}>
+     */
     public static function rank(array $activity, string $metric): array
     {
         $metric = $metric === 'activities' ? 'activities' : 'active_days';

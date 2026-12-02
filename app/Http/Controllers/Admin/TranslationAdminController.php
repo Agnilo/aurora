@@ -16,7 +16,7 @@ class TranslationAdminController extends Controller
     {
     }
 
-    public function index(Request $request)
+    public function index(Request $request): \Illuminate\Contracts\View\View
     {
         $languages = Language::where('is_active', true)->pluck('code');
         $allowedSorts = $languages->map(fn($code) => 'lang_' . $code)->prepend('key')->all();
@@ -38,13 +38,16 @@ class TranslationAdminController extends Controller
         ));
     }
 
-    public function create()
+    public function create(): \Illuminate\Contracts\View\View
     {
         $languages = Language::where('is_active', true)->get();
         $groups = TranslationGroup::orderBy('name')->get();
         return view('admin.translations.create', compact('languages', 'groups'));
     }
 
+    /**
+     * @return array{group: string, key: string, value: array<string, string|null>}
+     */
     private function translationData(Request $request): array
     {
         return $request->validate([
@@ -55,7 +58,7 @@ class TranslationAdminController extends Controller
         ]);
     }
 
-    public function store(Request $request, $locale)
+    public function store(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
         if (!$this->service->create($this->translationData($request))) {
             return back()->withErrors(['group' => t('admin.unknown_group')]);
@@ -63,7 +66,7 @@ class TranslationAdminController extends Controller
         return redirect()->route('admin.translations.index', $locale)->with('success', t('admin.translation_created'));
     }
 
-    public function edit($locale, $translationGroup, $translationKey)
+    public function edit(string $locale, string $translationGroup, string $translationKey): \Illuminate\Contracts\View\View
     {
         $items = Translation::where('group', $translationGroup)->where('key', $translationKey)->get();
         abort_if($items->isEmpty(), 404);
@@ -74,19 +77,19 @@ class TranslationAdminController extends Controller
         return view('admin.translations.edit', compact('translationKey', 'translations', 'languages', 'groups', 'group'));
     }
 
-    public function update(Request $request, $locale, $translationGroup, $translationKey)
+    public function update(Request $request, string $locale, string $translationGroup, string $translationKey): \Illuminate\Http\RedirectResponse
     {
         $this->service->update($this->translationData($request), $translationGroup, $translationKey);
         return redirect()->route('admin.translations.index', ['locale' => $locale])->with('success', t('admin.translation_updated'));
     }
 
-    public function destroy($locale, $translationGroup, $translationKey)
+    public function destroy(string $locale, string $translationGroup, string $translationKey): \Illuminate\Http\RedirectResponse
     {
         $this->service->delete($translationGroup, $translationKey);
         return redirect()->route('admin.translations.index', $locale)->with('success', t('admin.translation_deleted'));
     }
 
-    public function bulkDestroy(Request $request, string $locale)
+    public function bulkDestroy(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
         $request->validate(['selected_json' => 'required|string|max:30000|json']);
         $request->merge(['selected' => json_decode($request->input('selected_json'), true)]);
@@ -105,10 +108,13 @@ class TranslationAdminController extends Controller
             ->with('success', t('admin.bulk_translations_deleted', ['count' => $count]));
     }
 
-    public function export()
+    public function export(): \Symfony\Component\HttpFoundation\StreamedResponse
     {
         return response()->streamDownload(function () {
             $handle = fopen('php://output', 'w');
+            if ($handle === false) {
+                throw new \RuntimeException('Unable to open CSV output stream.');
+            }
             try {
                 $this->service->export($handle);
             } finally {
@@ -117,7 +123,7 @@ class TranslationAdminController extends Controller
         }, 'translations_' . date('Y_m_d') . '.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
-    public function import(Request $request, $locale)
+    public function import(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
         $request->validate(['file' => 'required|file|mimes:csv,txt|max:2048']);
         $summary = $this->service->import($request->file('file')->getRealPath());
