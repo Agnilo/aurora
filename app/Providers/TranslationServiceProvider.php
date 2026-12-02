@@ -2,25 +2,14 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
 use App\Services\TranslationService;
+use Illuminate\Support\ServiceProvider;
 
 class TranslationServiceProvider extends ServiceProvider
 {
-    public function register()
+    public function register(): void
     {
-        $this->app->singleton('translation', function () {
-            return new TranslationService();
-        });
-    }
-
-    public function flushCache()
-    {
-        Cache::forget('translations.cache');
-    }
-
-    public function boot()
-    {
-        //
+        $this->app->scoped(TranslationService::class, fn() => new TranslationService());
+        $this->app->alias(TranslationService::class, 'translation');
     }
 }

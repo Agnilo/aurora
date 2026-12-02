@@ -10,20 +10,17 @@ export default defineConfig({
     plugins: [
         laravel({
             input: [
-                'resources/css/app.css',
                 'resources/css/frontend/app.css',
-                'resources/css/frontend/pages/welcome.css',
-                'resources/css/frontend/pages/auth.css',
-                'resources/css/theme.css',
-                'resources/css/admin/admin.css',
-                'resources/css/admin/layout.css',
-                'resources/css/admin/sidebar.css',
-                'resources/css/admin/dashboard.css',
                 'resources/js/app.js',
+                'resources/css/admin/app.css',
+                'resources/js/admin.js',
+                'resources/css/frontend/auth.css',
+                'resources/js/auth.js',
+                'resources/js/onboarding.js',
+                'resources/css/frontend/welcome.css',
+                'resources/js/aurora-system-toasts.js',
             ],
             refresh: true,
         }),
     ],
 });
-
-

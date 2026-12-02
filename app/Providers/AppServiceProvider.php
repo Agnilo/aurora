@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-use App\Services\TranslationService;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
@@ -12,18 +11,10 @@ use Illuminate\Support\Facades\URL;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        $this->app->scoped(TranslationService::class, fn() => new TranslationService());
-        $this->app->alias(TranslationService::class, 'translation');
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         $this->configureRateLimits();
@@ -40,9 +31,7 @@ class AppServiceProvider extends ServiceProvider
         VerifyEmail::createUrlUsing(function ($user) {
             return URL::temporarySignedRoute(
                 'verification.verify',
-                now()->addMinutes(
-                    config('auth.verification.expire', 60)
-                ),
+                now()->addMinutes(config('auth.verification.expire', 60)),
                 [
                     'locale' => app()->getLocale(),
                     'id' => $user->getKey(),
@@ -59,12 +48,10 @@ class AppServiceProvider extends ServiceProvider
                 $response = function ($request, array $headers) {
                     $seconds = (int) ($headers['Retry-After'] ?? 60);
                     $message = t('security.too_many_attempts', ['seconds' => $seconds]);
-
                     return $request->expectsJson()
                         ? response()->json(['message' => $message], 429, $headers)
                         : response()->view('errors.429', compact('message'), 429, $headers);
                 };
-
                 return [
                     \Illuminate\Cache\RateLimiting\Limit::perMinute($minute)->by($name . ':minute:' . $request->ip())->response($response),
                     \Illuminate\Cache\RateLimiting\Limit::perHour($hour)->by($name . ':hour:' . $request->ip())->response($response),
