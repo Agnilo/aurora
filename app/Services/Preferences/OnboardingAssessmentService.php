@@ -46,6 +46,10 @@ class OnboardingAssessmentService
         ]);
     }
 
+    /**
+     * @param array<array-key, mixed> $answers
+     * @param array<array-key, mixed> $questionOrder
+     */
     public function complete(
         User $user,
         UserAssessment $assessment,
@@ -123,12 +127,18 @@ class OnboardingAssessmentService
         });
     }
 
-    /** Validate without writing any records; also used before guest registration. */
+    /**
+     * Validate without writing any records; also used before guest registration.
+     * @param array<array-key, mixed> $answers
+     */
     public function validateAnswers(array $answers, bool $includeProfile = true): void
     {
         $this->prepareAnswers($answers, $includeProfile);
     }
 
+    /**
+     * @param array<array-key, mixed> $answers
+     */
     public function completeMotivation(User $user, array $answers): UserAssessment
     {
         $profile = $this->scorer->score($answers);
@@ -158,12 +168,18 @@ class OnboardingAssessmentService
         });
     }
 
+    /**
+     * @return Collection<string, AssessmentQuestion>
+     */
     public function adminQuestions(): Collection
     {
         return $this->questions()->filter(fn(AssessmentQuestion $question) =>
             array_key_exists($question->code, HexadScoringService::ITEMS));
     }
 
+    /**
+     * @param array<array-key, mixed> $answers
+     */
     public function reviseActive(User $user, int $id, array $answers): void
     {
         DB::transaction(function () use ($user, $id, $answers) {
@@ -188,6 +204,10 @@ class OnboardingAssessmentService
         });
     }
 
+    /**
+     * @param array<array-key, mixed> $answers
+     * @return array{questions: Collection<string, AssessmentQuestion>, normalized: array<string, string|int|array<int, int|string>>, recommended: array{gamification_level: string, priority_category_ids: list<int>, xp_mode?: string, show_streak: bool}, profile: array{scoring_version: string, profile_scores: array<string, int>, dominant_player_types: list<string>, normalized_answers: array<string, int>}|null}
+     */
     private function prepareAnswers(array $answers, bool $includeProfile): array
     {
         $questions = $this->questions();
@@ -210,7 +230,7 @@ class OnboardingAssessmentService
                 'prominent' => UserPreference::GAMIFICATION_PROMINENT,
                 default => throw new LogicException('Unsupported gamification option.'),
             },
-            'priority_category_ids' => $categoryAnswers === ['none'] ? [] : $categoryAnswers,
+            'priority_category_ids' => array_values(array_filter($categoryAnswers, 'is_int')),
         ];
 
         if ($gamification === 'hidden') {
@@ -243,6 +263,9 @@ class OnboardingAssessmentService
         return compact('questions', 'normalized', 'recommended', 'profile');
     }
 
+    /**
+     * @return Collection<string, AssessmentQuestion>
+     */
     private function questions(): Collection
     {
         $questions = AssessmentQuestion::query()
@@ -274,6 +297,9 @@ class OnboardingAssessmentService
         return $questions;
     }
 
+    /**
+     * @param array<array-key, mixed> $answers
+     */
     private function choice(AssessmentQuestion $question, array $answers): string
     {
         if (!array_key_exists($question->code, $answers)) {
@@ -289,6 +315,10 @@ class OnboardingAssessmentService
         return $value;
     }
 
+    /**
+     * @param array<array-key, mixed> $answers
+     * @return list<int|'none'>
+     */
     private function categories(AssessmentQuestion $question, array $answers): array
     {
         $field = 'answers.' . $question->code;
@@ -333,6 +363,12 @@ class OnboardingAssessmentService
         return $normalized;
     }
 
+    /**
+     * @param array<array-key, mixed> $order
+     * @param Collection<string, AssessmentQuestion> $questions
+     * @param list<string> $answeredCodes
+     * @return array<string, positive-int>
+     */
     private function positions(array $order, Collection $questions, array $answeredCodes): array
     {
         if ($order === []) {

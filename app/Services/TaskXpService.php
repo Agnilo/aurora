@@ -29,6 +29,9 @@ class TaskXpService
                 $priorityId = $defaultPriorityId;
             }
             $priorityId = (int) $priorityId;
+            if ($priorityId < 0) {
+                throw ValidationException::withMessages(['milestones' => t('goals.choose_difficulty')]);
+            }
             $pointsByPriority[$priorityId] ??= $this->pointsForPriority($priorityId);
             return [$priorityId, $pointsByPriority[$priorityId]];
         };
@@ -102,6 +105,9 @@ class TaskXpService
 
     private function applyOpenTaskPoints(Task $task, int $priorityId, int $points): void
     {
+        if ($priorityId < 0) {
+            throw ValidationException::withMessages(['milestones' => t('goals.choose_difficulty')]);
+        }
         if ((int) $task->priority_id !== $priorityId || (int) $task->points !== $points) {
             $task->priority_id = $priorityId;
             $task->points = $points;

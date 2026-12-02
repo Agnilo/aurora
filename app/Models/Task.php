@@ -16,7 +16,9 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  */
 class Task extends Model
 {
-    use HasFactory, HasRichDescription;
+    /** @use HasFactory<\Illuminate\Database\Eloquent\Factories\Factory<self>> */
+    use HasFactory;
+    use HasRichDescription;
 
     protected $fillable = [
         'milestone_id',

@@ -10,7 +10,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Goal extends Model
 {
-    use HasFactory, HasRichDescription;
+    /** @use HasFactory<\Illuminate\Database\Eloquent\Factories\Factory<self>> */
+    use HasFactory;
+    use HasRichDescription;
 
     protected $fillable = [
         'user_id',
@@ -98,7 +100,7 @@ class Goal extends Model
         return $this->hasMany(Milestone::class);
     }
 
-    public function recalculateProgress()
+    public function recalculateProgress(): ?int
     {
         \App\Services\GamificationService::recalcGoalProgress($this);
         return $this->progress;

@@ -5,6 +5,9 @@ namespace App\Models\Preferences;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property string|int|list<int|string>|null $value JSON-cast questionnaire answer.
+ */
 class UserAssessmentAnswer extends Model
 {
     protected $fillable = [

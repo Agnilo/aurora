@@ -49,8 +49,9 @@ class AdaptiveFeedbackService
         if ($activity === 'task' && $goalCompleted) {
             $notices[] = self::achievement('goal', t('celebration.goal_title'), t('adaptive_feedback.goal_completed'));
         }
-        if ((int) ($reward['level'] ?? 0) > 0) {
-            $notices[] = self::achievement('level', t('celebration.level_title'), t('celebration.level_detail', ['level' => $reward['level']]), (string) $reward['level']);
+        $earnedLevel = $reward['level'] ?? 0;
+        if ($earnedLevel > 0) {
+            $notices[] = self::achievement('level', t('celebration.level_title'), t('celebration.level_detail', ['level' => $earnedLevel]), (string) $earnedLevel);
         }
         foreach ($reward['badges'] ?? [] as $badge) {
             $notices[] = self::achievement('badge', t('celebration.badge_title'), $badge['name'], '', $badge['image'] ?? null, $badge['description'] ?? '');

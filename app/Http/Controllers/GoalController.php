@@ -48,7 +48,7 @@ class GoalController extends Controller
             ->whereIn('category_id', $visibleCategoryIds);
 
         if ($request->has('category') && $request->category !== null) {
-            $activeCategory = $categories->find($request->category);
+            $activeCategory = $categories->find((int) $request->category);
             if ($activeCategory) {
                 $baseGoalsQuery->where('category_id', $activeCategory->id);
             }

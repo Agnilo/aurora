@@ -11,6 +11,9 @@ use Illuminate\Validation\ValidationException;
 
 class MascotService
 {
+    /**
+     * @return array<string, string|null>
+     */
     public function forUser(User $user): array
     {
         $mascot = UserMascot::where('user_id', $user->getKey())->first();
@@ -31,6 +34,9 @@ class MascotService
         return $selection;
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Collection<int, MascotItem>
+     */
     private function items()
     {
         return MascotItem::query()->whereIn('slot', ['hair', 'top', 'bottom', 'outfit', 'shoes', 'body', 'accessory', 'background', 'eye_color', 'expression', 'blush'])->orderBy('sort_order')->orderBy('id')->get();
@@ -64,6 +70,10 @@ class MascotService
         return true;
     }
 
+    /**
+     * @param array<array-key, mixed> $selection
+     * @return array<string, string|null>
+     */
     public function normalize(array $selection): array
     {
         $chosen = [];
@@ -86,6 +96,9 @@ class MascotService
         return $chosen;
     }
 
+    /**
+     * @return array<string, array<string, array{id: int, label: string, color: string|null, layers: array<string, string>, price: int, owned: bool, colors?: array<string, array{label: string, color: string, layers: array<string, string>}>}>>
+     */
     public function catalog(?User $user = null): array
     {
         $catalog = ['hair' => [], 'top' => [], 'bottom' => [], 'outfit' => [], 'shoes' => [], 'body' => [], 'accessory' => [], 'background' => [], 'eye_color' => [], 'expression' => [], 'blush' => []];
@@ -112,7 +125,7 @@ class MascotService
                         'layers' => array_map(fn($path) => asset($path), $layers),
                     ];
                 }
-                $catalog['hair'][$item->key]['colors'] = $colors;
+                $catalog[$item->slot][$item->key]['colors'] = $colors;
             }
         }
         if ($user !== null) {
@@ -129,11 +142,17 @@ class MascotService
         return $catalog;
     }
 
+    /**
+     * @return list<string>
+     */
     public function activeSlots(string $mode): array
     {
         return $mode === 'full' ? ['hair', 'outfit', 'shoes', 'body', 'accessory', 'background', 'eye_color', 'expression', 'blush'] : ['hair', 'top', 'bottom', 'shoes', 'body', 'accessory', 'background', 'eye_color', 'expression', 'blush'];
     }
 
+    /**
+     * @param array<array-key, mixed> $selection
+     */
     public function saveSelection(User $user, array $selection, bool $buy, ?int $quotedPrice): void
     {
         DB::transaction(function () use ($user, $selection, $buy, $quotedPrice) {
@@ -189,6 +208,10 @@ class MascotService
         $user->unsetRelation('gameDetails');
     }
 
+    /**
+     * @param array<array-key, mixed> $selection
+     * @return array{mode: string, image: string|null, layers: array<string, string>}
+     */
     public function render(array $selection = [], ?string $pose = null): array
     {
         $fallback = config('mascot.fallback');
@@ -249,6 +272,9 @@ class MascotService
             && $this->dimensions($path) === config('mascot.canvas', [1254, 1254]);
     }
 
+    /**
+     * @return array{int, int}|null
+     */
     private function dimensions(?string $path): ?array
     {
         if (!$path || !is_file(public_path($path)))

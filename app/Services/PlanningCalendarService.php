@@ -11,6 +11,9 @@ class PlanningCalendarService
     public const MIN_DATE = '1900-01-01';
     public const MAX_DATE = '2100-12-31';
 
+    /**
+     * @return array{CarbonImmutable, CarbonImmutable}
+     */
     public function range(CarbonImmutable $date, string $view): array
     {
         return match ($view) {
@@ -20,6 +23,11 @@ class PlanningCalendarService
         };
     }
 
+    /**
+     * @param Collection<array-key, \App\Models\Category> $categories
+     * @param array{date?: string, view?: string, type?: string, status?: string, category?: int|string|null} $filters
+     * @return array{days: array<string, array{date: CarbonImmutable, events: list<array{id: int, type: string, title: string|null, category: string|null, color: string, state: string, url: string, detail: string|null, weekly: bool}>}>, view: string, type: string, category: int|null, status: string, label: string, unscheduled: Collection<int, array{id: int, type: string, title: string|null, category: string|null, color: string, state: string, url: string, detail: string|null, weekly: bool}>, unscheduledCount: int, selected: string, today: string, month: string, previous: string|null, next: string|null}
+     */
     public function build(User $user, Collection $categories, array $filters, string $locale): array
     {
         $today = CarbonImmutable::today('Europe/Vilnius');
@@ -37,8 +45,11 @@ class PlanningCalendarService
             $days[$day->toDateString()] = ['date' => $day, 'events' => []];
         }
         $add = function (string $date, array $event) use (&$days, $status) {
-            if (isset($days[$date]) && ($status === 'all' || ($status === 'done') === ($event['state'] === 'done'))) {
-                $days[$date]['events'][] = $event;
+            // All callers construct events through event().
+            /** @var array{id: int, type: string, title: string|null, category: string|null, color: string, state: string, url: string, detail: string|null, weekly: bool} $calendarEvent */
+            $calendarEvent = $event;
+            if (isset($days[$date]) && ($status === 'all' || ($status === 'done') === ($calendarEvent['state'] === 'done'))) {
+                $days[$date]['events'][] = $calendarEvent;
             }
         };
         $unscheduled = collect();
@@ -116,10 +127,13 @@ class PlanningCalendarService
         unset($day);
         $previous = match ($view) { 'day' => $selected->subDay(), 'week' => $selected->subWeek(), default => $selected->subMonthNoOverflow()};
         $next = match ($view) { 'day' => $selected->addDay(), 'week' => $selected->addWeek(), default => $selected->addMonthNoOverflow()};
+        $selected->locale($locale);
+        $start->locale($locale);
+        $end->locale($locale);
         $label = match ($view) {
-            'day' => $selected->locale($locale)->isoFormat('LL'),
-            'week' => $start->locale($locale)->isoFormat('D MMM YYYY') . ' – ' . $end->locale($locale)->isoFormat('D MMM YYYY'),
-            default => $selected->locale($locale)->isoFormat('MMMM YYYY'),
+            'day' => $selected->isoFormat('LL'),
+            'week' => $start->isoFormat('D MMM YYYY') . ' – ' . $end->isoFormat('D MMM YYYY'),
+            default => $selected->isoFormat('MMMM YYYY'),
         };
         return compact('days', 'view', 'type', 'category', 'status', 'label', 'unscheduled', 'unscheduledCount') + [
             'selected' => $selected->toDateString(),
@@ -135,16 +149,29 @@ class PlanningCalendarService
         return $date < $today ? 'overdue' : ($date === $today ? 'pending' : 'future');
     }
 
+    /**
+     * @param int|null $target
+     * @param int|null $progress
+     * @param string|null $unit
+     */
     private function quantity($target, $progress, $unit): ?string
     {
         return (int) $target > 0 ? trim((int) $progress . '/' . (int) $target . ' ' . $unit) : null;
     }
 
+    /**
+     * @param array{state: string, quantity: string|null, target: int, progress: int, actionable: bool} $cell
+     */
     private function habitQuantity(array $cell, Habit $habit): ?string
     {
         return $cell['quantity'] !== null ? trim($cell['quantity'] . ' ' . $habit->quantity_unit) : null;
     }
 
+    /**
+     * @param Goal|Habit|Milestone|Task $record
+     * @param \App\Models\Category|null $category
+     * @return array{id: int, type: string, title: string|null, category: string|null, color: string, state: string, url: string, detail: string|null, weekly: bool}
+     */
     private function event(string $type, $record, $category, string $state, string $url, ?string $detail = null, bool $weekly = false): array
     {
         $color = $category->color ?? '';

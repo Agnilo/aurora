@@ -64,8 +64,8 @@ class HexadScoringService
 
         $scores = array_fill_keys(array_unique(array_values(self::ITEMS)), 0);
 
-        foreach (self::ITEMS as $code => $dimension) {
-            $scores[$dimension] += $normalized[$code];
+        foreach ($normalized as $code => $value) {
+            $scores[self::ITEMS[$code]] += $value;
         }
 
         return [

@@ -25,6 +25,9 @@ class DashboardPersonalizationService
     {
     }
 
+    /**
+     * @return array{level: string, types: list<string>, priority: list<string>, panels: list<string>}
+     */
     public function forUser(User $user): array
     {
         return self::layout(
@@ -34,6 +37,10 @@ class DashboardPersonalizationService
         );
     }
 
+    /**
+     * @param array<array-key, mixed> $scores
+     * @return array{level: string, types: list<string>, priority: list<string>, panels: list<string>}
+     */
     public static function layout(string $level, array $scores, ?string $override = null): array
     {
         $types = AdaptiveGamificationService::focusTypes($scores, $level, $override, 3);
@@ -49,6 +56,13 @@ class DashboardPersonalizationService
         ];
     }
 
+    /**
+     * @param array{level: string, types: list<string>, priority: list<string>, panels: list<string>} $layout
+     * @param iterable<array-key, Goal> $activeGoals
+     * @param iterable<array-key, \App\Models\CategoryLevel> $categoryLevels
+     * @param array<string, mixed> $metrics
+     * @return list<array{title: string, icon: string, description: string, subject: string|null, value: string|null, metric: string|null, progress: int|null, actions: list<array{label: string, route: string, parameters: array<string, int|string>}>, type?: string}>
+     */
     public function cards(User $user, array $layout, iterable $activeGoals, iterable $categoryLevels, array $metrics): array
     {
         if (!$layout['types'] || !in_array($layout['level'], ['subtle', 'prominent'], true)) {
@@ -56,7 +70,7 @@ class DashboardPersonalizationService
         }
 
         $goals = collect($activeGoals);
-        $categories = collect($categoryLevels)->filter(fn($level) => $level->category);
+        $categories = collect($categoryLevels)->filter(fn($level): bool => $level->category !== null);
         $community = null;
         $cards = [];
         foreach ($layout['types'] as $type) {
@@ -77,6 +91,10 @@ class DashboardPersonalizationService
         return $cards;
     }
 
+    /**
+     * @param \Illuminate\Support\Collection<array-key, Goal> $goals
+     * @return array{title: string, icon: string, description: string, subject: string|null, value: string|null, metric: string|null, progress: int|null, actions: list<array{label: string, route: string, parameters: array<string, int|string>}>, type?: string}
+     */
     private function achiever($goals): array
     {
         $goal = $goals->filter(fn($goal) => (float) $goal->progress > 0 && (float) $goal->progress < 100)
@@ -95,6 +113,10 @@ class DashboardPersonalizationService
         return $card;
     }
 
+    /**
+     * @param \Illuminate\Support\Collection<array-key, Goal> $goals
+     * @return array{title: string, icon: string, description: string, subject: string|null, value: string|null, metric: string|null, progress: int|null, actions: list<array{label: string, route: string, parameters: array<string, int|string>}>, type?: string}
+     */
     private function freedom($goals): array
     {
         $favorite = $goals->first(fn($goal) => (bool) $goal->is_favorite);
@@ -106,6 +128,9 @@ class DashboardPersonalizationService
         return $card;
     }
 
+    /**
+     * @return array{title: string, icon: string, description: string, subject: string|null, value: string|null, metric: string|null, progress: int|null, actions: list<array{label: string, route: string, parameters: array<string, int|string>}>, type?: string}
+     */
     private function player(User $user): array
     {
         $game = $user->gameDetails;
@@ -118,6 +143,10 @@ class DashboardPersonalizationService
         return $card;
     }
 
+    /**
+     * @param array<string, mixed> $metrics
+     * @return array{title: string, icon: string, description: string, subject: string|null, value: string|null, metric: string|null, progress: int|null, actions: list<array{label: string, route: string, parameters: array<string, int|string>}>, type?: string}
+     */
     private function routine(array $metrics): array
     {
         $total = max(0, (int) ($metrics['habit_total'] ?? 0));
@@ -134,7 +163,12 @@ class DashboardPersonalizationService
         return $card;
     }
 
-    /** @param-out array $community */
+    /**
+     * @param \Illuminate\Support\Collection<array-key, \App\Models\CategoryLevel> $categories
+     * @param array{participates: bool, goals?: int, members?: int}|null $community
+     * @param-out array{participates: bool, goals?: int, members?: int} $community
+     * @return array{title: string, icon: string, description: string, subject: string|null, value: string|null, metric: string|null, progress: int|null, actions: list<array{label: string, route: string, parameters: array<string, int|string>}>, type?: string}
+     */
     private function community(User $user, string $type, $categories, ?array &$community): array
     {
         if ($community === null) {
@@ -165,6 +199,10 @@ class DashboardPersonalizationService
         return $card;
     }
 
+    /**
+     * @param list<array{label: string, route: string, parameters: array<string, int|string>}> $actions
+     * @return array{title: string, icon: string, description: string, subject: string|null, value: string|null, metric: string|null, progress: int|null, actions: list<array{label: string, route: string, parameters: array<string, int|string>}>, type?: string}
+     */
     private function card(string $type, string $icon, string $description, array $actions): array
     {
         return [
@@ -179,6 +217,10 @@ class DashboardPersonalizationService
         ];
     }
 
+    /**
+     * @param array<string, int|string> $parameters
+     * @return array{label: string, route: string, parameters: array<string, int|string>}
+     */
     private function action(string $label, string $route, array $parameters = []): array
     {
         return compact('label', 'route', 'parameters');

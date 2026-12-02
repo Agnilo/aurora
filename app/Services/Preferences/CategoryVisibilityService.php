@@ -12,7 +12,7 @@ class CategoryVisibilityService
      */
     public function ids(User $user): array
     {
-        return $this->query($user)->pluck('id')->map(fn($id) => (int) $id)->all();
+        return array_values($this->query($user)->pluck('id')->map(fn($id) => (int) $id)->all());
     }
 
     /**

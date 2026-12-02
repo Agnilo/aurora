@@ -13,6 +13,10 @@ class AdaptiveGamificationService
     {
     }
 
+    /**
+     * @param array<array-key, mixed> $scores
+     * @return list<string>
+     */
     public static function focusTypes(array $scores, string $level, ?string $override = null, int $maxDominantTypes = 2): array
     {
         if (!in_array($level, [UserPreference::GAMIFICATION_SUBTLE, UserPreference::GAMIFICATION_PROMINENT], true)) {
@@ -39,6 +43,11 @@ class AdaptiveGamificationService
         return count($dominant) <= $maxDominantTypes ? $dominant : [];
     }
 
+    /**
+     * @param iterable<array-key, \App\Models\Goal> $activeGoals
+     * @param iterable<array-key, \App\Models\CategoryLevel> $categoryLevels
+     * @return list<array{key: string, icon: string, route: string, parameters: array<string, int|string>, replace: array<string, int|string>, type: string}>
+     */
     public function dashboardFocus(User $user, iterable $activeGoals, iterable $categoryLevels): array
     {
         $level = $this->profiles->gamificationLevel($user);
@@ -75,6 +84,10 @@ class AdaptiveGamificationService
         return $recommendations;
     }
 
+    /**
+     * @param \Illuminate\Support\Collection<array-key, \App\Models\Goal> $goals
+     * @return array{key: string, icon: string, route: string, parameters: array<string, int|string>, replace: array<string, int|string>}
+     */
     private function achievement($goals): array
     {
         $goal = $goals->filter(fn($goal) => (float) $goal->progress > 0 && (float) $goal->progress < 100)
@@ -95,6 +108,10 @@ class AdaptiveGamificationService
         ]);
     }
 
+    /**
+     * @param \Illuminate\Support\Collection<array-key, \App\Models\Goal> $goals
+     * @return array{key: string, icon: string, route: string, parameters: array<string, int|string>, replace: array<string, int|string>}
+     */
     private function freedom($goals): array
     {
         $favorite = $goals->first(fn($goal) => (bool) $goal->is_favorite);
@@ -108,6 +125,10 @@ class AdaptiveGamificationService
         return $this->item('free_spirit', 'star', 'plans.index', ['tab' => 'goals']);
     }
 
+    /**
+     * @param \Illuminate\Support\Collection<array-key, \App\Models\CategoryLevel> $levels
+     * @return array{key: string, icon: string, route: string, parameters: array<string, int|string>, replace: array<string, int|string>}|null
+     */
     private function community($levels): ?array
     {
         $community = $levels->first(fn($level) => $level->category && in_array(
@@ -123,6 +144,11 @@ class AdaptiveGamificationService
         return $this->item('philanthropist', 'users', 'category.show', ['category' => $community->category_id]);
     }
 
+    /**
+     * @param array<string, int|string> $parameters
+     * @param array<string, int|string> $replace
+     * @return array{key: string, icon: string, route: string, parameters: array<string, int|string>, replace: array<string, int|string>}
+     */
     private function item(string $key, string $icon, string $route, array $parameters = [], array $replace = []): array
     {
         return compact('key', 'icon', 'route', 'parameters', 'replace');

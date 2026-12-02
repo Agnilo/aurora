@@ -17,7 +17,7 @@ class CompletionCelebration
         return [
             'level' => max(1, (int) $game->level),
             'xp' => (int) $game->xp,
-            'badges' => $user->badges()->pluck('badges.id')->all(),
+            'badges' => array_values(array_map('intval', $user->badges()->pluck('badges.id')->all())),
         ];
     }
 
@@ -43,7 +43,7 @@ class CompletionCelebration
         return [
             'xp' => max(0, (int) $game->xp - $before['xp']),
             'level' => $level > $before['level'] ? $level : null,
-            'badges' => $badges,
+            'badges' => array_values($badges),
         ];
     }
 }

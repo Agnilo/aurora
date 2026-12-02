@@ -65,6 +65,9 @@ class MascotItemAdminService
      */
     public function applyAction(array $ids, string $action, ?int $price): void
     {
+        if ($action === 'price' && ($price === null || $price < 0 || $price > 1000000)) {
+            throw ValidationException::withMessages(['price' => t('mascot.admin.invalid_value')]);
+        }
         DB::transaction(function () use ($ids, $action, $price) {
             $items = MascotItem::query()->whereIn('id', $ids)->whereIn('slot', array_keys(self::SLOTS))->orderBy('id')->lockForUpdate()->get();
             if ($items->count() !== count($ids)) {
@@ -94,9 +97,9 @@ class MascotItemAdminService
                 $this->grantSavedFreeItems($items->filter(fn($item) => $item->active && (int) $item->price === 0));
             }
             foreach ($items as $item) {
-                if ($action === 'price')
+                if ($action === 'price') {
                     $item->price = $price;
-                else
+                } else
                     $item->active = $action === 'publish';
                 $item->save();
             }

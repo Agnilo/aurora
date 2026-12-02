@@ -68,8 +68,8 @@ class CommunityActivityService
 
     /**
      * Equal scores share a rank; zero-activity members are not ranked.
-     * @param array<int, array{days: array<string, int>, active_days: int, activities: int}> $activity
-     * @return list<array{user_id: int, score: int, stats: array{days: array<string, int>, active_days: int, activities: int}, rank: int}>
+     * @param array<int, array{days: array<string, int>, active_days?: int, activities?: int}> $activity
+     * @return list<array{user_id: int, score: int, stats: array{days: array<string, int>, active_days?: int, activities?: int}, rank: int}>
      */
     public static function rank(array $activity, string $metric): array
     {

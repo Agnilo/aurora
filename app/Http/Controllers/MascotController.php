@@ -17,6 +17,9 @@ class MascotController extends Controller
         return app(MotivationProfileService::class)->gamificationLevel($user) === 'hidden';
     }
 
+    /**
+     * @return array<string, array<string, array{id: int, label: string, color: string|null, layers: array<string, string>, price: int, owned: bool, colors?: array<string, array{label: string, color: string, layers: array<string, string>}>}>>
+     */
     private function editableCatalog(MascotService $mascot, User $user, bool $freeOnly): array
     {
         $catalog = $mascot->catalog($user);

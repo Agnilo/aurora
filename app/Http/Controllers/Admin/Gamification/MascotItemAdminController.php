@@ -29,7 +29,7 @@ class MascotItemAdminController extends Controller
                 ['locale' => app()->getLocale(), 'page' => $items->lastPage()]
             ));
         }
-        $usedIds = $this->service->usedItemIds($items->getCollection());
+        $usedIds = $this->service->usedItemIds(collect($items->items()));
         return view('admin.gamification.mascot-items.index', compact('items', 'usedIds'));
     }
 

@@ -60,7 +60,7 @@ class GamificationService
         $goalTotalTasks += $direct->count();
         $goalDoneTasks += $direct->whereNotNull('completed_at')->count();
 
-        $goal->progress = $goalTotalTasks > 0 ? (int) floor(($goalDoneTasks / $goalTotalTasks) * 100) : 0;
+        $goal->progress = $goalTotalTasks > 0 ? max(0, (int) floor(($goalDoneTasks / $goalTotalTasks) * 100)) : 0;
         $goal->is_completed = ($goal->progress >= 100);
         $goal->save();
     }
@@ -156,10 +156,10 @@ class GamificationService
     {
         $goal->loadMissing('milestones.tasks.priority');
 
-        $parts = $goal->milestones->map(fn($m) => self::calculateMilestoneXp($m));
+        $parts = $goal->milestones->map(fn($m) => (float) self::calculateMilestoneXp($m));
         $direct = $goal->directTasks()->forGoalProgress()->get();
         if ($direct->isNotEmpty()) {
-            $parts->push($direct->avg(fn($task) => PointsService::calculateXp($task)));
+            $parts->push((float) $direct->avg(fn($task) => PointsService::calculateXp($task)));
         }
         if ($parts->isEmpty())
             return 0;

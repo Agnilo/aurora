@@ -116,7 +116,8 @@ class DashboardService
         $weeklyActivity = collect(range(0, 6))->map(function ($offset) use ($weekStart, $weekEntries) {
             $date = $weekStart->copy()->addDays($offset);
             $day = $weekEntries[$date->toDateString()];
-            $day['label'] = mb_strtoupper($date->locale(app()->getLocale())->isoFormat('dd'));
+            $date->locale(app()->getLocale());
+            $day['label'] = mb_strtoupper($date->isoFormat('dd'));
             $day['count'] = $day['completed'];
             return $day;
         });
@@ -125,7 +126,7 @@ class DashboardService
             : $this->activityDays($user, $weeklyHabits, $currentWeekStart, $currentWeekStart->copy()->addWeek(), null);
         $activitiesToday = $currentWeekEntries[$today->toDateString()]['completed'];
         $currentWeeklyTotal = array_sum(array_column($currentWeekEntries, 'completed'));
-        $weeklyTotal = $weeklyActivity->sum('count');
+        $weeklyTotal = $weeklyActivity->sum(fn(array $day): int => (int) $day['count']);
         $weeklyMax = max(1, (int) $weeklyActivity->max('count'));
 
         return compact(
@@ -169,9 +170,10 @@ class DashboardService
         $days = [];
         for ($date = $start->copy(); $date < $until; $date->addDay()) {
             $key = $date->toDateString();
+            $date->locale(app()->getLocale());
             $days[$key] = [
                 'date' => $key,
-                'heading' => $date->locale(app()->getLocale())->isoFormat('LL'),
+                'heading' => $date->isoFormat('LL'),
                 'plannedItems' => [],
                 'doneItems' => [],
             ];
@@ -234,7 +236,7 @@ class DashboardService
         foreach ($days as &$day) {
             $day['plannedItems'] = array_values($day['plannedItems']);
             $day['scheduled'] = count($day['plannedItems']);
-            $day['completed'] = count($day['doneItems']);
+            $day['completed'] = count($day['doneItems'] ?? []);
         }
         return $days;
     }

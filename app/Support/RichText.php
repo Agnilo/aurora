@@ -57,6 +57,9 @@ final class RichText
             : self::renderNodes($nodes);
     }
 
+    /**
+     * @return list<string|array{string, object, array<mixed>}>|null
+     */
     private static function decode(string $value): ?array
     {
         if (!str_starts_with($value, self::PREFIX) || strlen($value) > self::MAX_LENGTH * 4) {
@@ -77,6 +80,10 @@ final class RichText
         return self::cleanNodes($nodes, 0, $count);
     }
 
+    /**
+     * @param list<mixed> $nodes
+     * @return list<string|array{string, object, array<mixed>}>|null
+     */
     private static function cleanNodes(array $nodes, int $depth, int &$count): ?array
     {
         if ($depth > self::MAX_DEPTH) {
@@ -153,6 +160,9 @@ final class RichText
             && filter_var($url, FILTER_VALIDATE_URL) !== false;
     }
 
+    /**
+     * @param list<string|array{string, object, array<mixed>}> $nodes
+     */
     private static function hasContent(array $nodes): bool
     {
         foreach ($nodes as $node) {
@@ -160,14 +170,22 @@ final class RichText
                 if (preg_match('/[^\s\x{00a0}\x{200b}]/u', $node) === 1) {
                     return true;
                 }
-            } elseif (self::hasContent($node[2])) {
-                return true;
+            } else {
+                // cleanNodes() recursively validates every child before traversal.
+                /** @var list<string|array{string, object, array<mixed>}> $children */
+                $children = $node[2];
+                if (self::hasContent($children)) {
+                    return true;
+                }
             }
         }
 
         return false;
     }
 
+    /**
+     * @param list<string|array{string, object, array<mixed>}> $nodes
+     */
     private static function renderNodes(array $nodes): string
     {
         $html = '';
@@ -177,7 +195,10 @@ final class RichText
                 continue;
             }
 
-            [$tag, $attrs, $children] = $node;
+            [$tag, $attrs] = $node;
+            // Children have the same validated structure as their parent list.
+            /** @var list<string|array{string, object, array<mixed>}> $children */
+            $children = $node[2];
             $attrs = (array) $attrs;
             if ($tag === 'br') {
                 $html .= '<br>';

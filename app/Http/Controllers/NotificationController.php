@@ -11,6 +11,9 @@ class NotificationController extends Controller
     {
     }
 
+    /**
+     * @return array{0: \Illuminate\Database\Eloquent\Relations\MorphMany<\Illuminate\Notifications\DatabaseNotification, \App\Models\User>, 1: int, 2: string}
+     */
     private function data(Request $request): array
     {
         $query = $this->center->inbox($request->user());
