@@ -56,7 +56,11 @@
                     @if(request()->routeIs('admin.gamification.levels.*')) aria-current="page" @endif>
                     {{ t('admin.ui.levels') }}
                 </a>
-                <span class="sidebar-sublink disabled" aria-disabled="true">{{ t('admin.ui.xp_rules') }}</span>
+                <a href="{{ route('admin.gamification.xp-rules.index', ['locale' => app()->getLocale()]) }}"
+                    class="sidebar-sublink {{ request()->routeIs('admin.gamification.xp-rules.*') ? 'active' : '' }}"
+                    @if(request()->routeIs('admin.gamification.xp-rules.*')) aria-current="page" @endif>
+                    {{ t('admin.ui.xp_rules') }}
+                </a>
                 <a href="{{ route('admin.gamification.coin-rewards.edit', ['locale' => app()->getLocale()]) }}"
                     class="sidebar-sublink {{ request()->routeIs('admin.gamification.coin-rewards.*') ? 'active' : '' }}"
                     @if(request()->routeIs('admin.gamification.coin-rewards.*')) aria-current="page" @endif>

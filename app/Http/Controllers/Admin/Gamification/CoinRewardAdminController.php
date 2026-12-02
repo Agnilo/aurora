@@ -17,6 +17,33 @@ class CoinRewardAdminController extends Controller
         ]);
     }
 
+    public function editActivity(string $locale, string $activity)
+    {
+        abort_unless(in_array($activity, CoinRewardService::ACTIVITY_TYPES, true), 404);
+        $coins = CoinRewardService::settings()[$activity] ?? null;
+        abort_if($coins === null, 404);
+
+        return view('admin.gamification.coin-rewards.form', compact('activity', 'coins'));
+    }
+
+    public function updateActivity(Request $request, string $locale, string $activity)
+    {
+        abort_unless(in_array($activity, CoinRewardService::ACTIVITY_TYPES, true), 404);
+        abort_unless(DB::table('coin_reward_settings')->where('key', $activity)->exists(), 404);
+
+        $data = $request->validate([
+            'coins' => ['required', 'integer', 'min:0', 'max:10000'],
+        ], ['coins.*' => t('gamification.coin_rewards.invalid')]);
+
+        DB::table('coin_reward_settings')->where('key', $activity)->update([
+            'coins' => (int) $data['coins'],
+            'updated_at' => now(),
+        ]);
+
+        return redirect()->route('admin.gamification.coin-rewards.edit', ['locale' => $locale])
+            ->with('success', t('gamification.coin_rewards.saved'));
+    }
+
     public function update(Request $request, string $locale)
     {
         $types = CoinRewardService::ACTIVITY_TYPES;
