@@ -1,0 +1,1281 @@
+[Wed Dec  2 20:18:38 2026] PHP 8.2.35 Development Server (http://127.0.0.1:18081) started
+[Wed Dec  2 20:18:39 2026] 127.0.0.1:42160 Accepted
+[Wed Dec 2 19:18:39 2026] 127.0.0.1:42160 [GET] URI: /up
+[Wed Dec  2 20:18:40 2026] 127.0.0.1:42160 Closing
+[Wed Dec  2 20:18:40 2026] 127.0.0.1:25410 Accepted
+[Wed Dec  2 20:18:40 2026] 127.0.0.1:25410 [200]: GET /__aurora_e2e_token.txt
+[Wed Dec  2 20:18:40 2026] 127.0.0.1:25410 Closing
+[Wed Dec  2 20:18:41 2026] 127.0.0.1:53493 Accepted
+[Wed Dec 2 19:18:41 2026] 127.0.0.1:53493 [GET] URI: /lt/login
+[Wed Dec  2 20:18:43 2026] 127.0.0.1:53493 Closing
+[Wed Dec  2 20:18:43 2026] 127.0.0.1:64900 Accepted
+[Wed Dec  2 20:18:43 2026] 127.0.0.1:64900 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:18:43 2026] 127.0.0.1:64900 Closing
+[Wed Dec  2 20:18:49 2026] 127.0.0.1:32034 Accepted
+[Wed Dec 2 19:18:49 2026] 127.0.0.1:32034 [GET] URI: /en/login
+[Wed Dec  2 20:18:49 2026] 127.0.0.1:32034 Closing
+[Wed Dec  2 20:18:49 2026] 127.0.0.1:57266 Accepted
+[Wed Dec  2 20:18:49 2026] 127.0.0.1:57266 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:18:49 2026] 127.0.0.1:57266 Closing
+[Wed Dec  2 20:18:49 2026] 127.0.0.1:57272 Accepted
+[Wed Dec 2 19:18:49 2026] 127.0.0.1:57272 [POST] URI: /en/login
+[Wed Dec  2 20:18:50 2026] 127.0.0.1:57272 Closing
+[Wed Dec  2 20:18:50 2026] 127.0.0.1:61990 Accepted
+[Wed Dec 2 19:18:50 2026] 127.0.0.1:61990 [GET] URI: /en/login
+[Wed Dec  2 20:18:51 2026] 127.0.0.1:61990 Closing
+[Wed Dec  2 20:18:51 2026] 127.0.0.1:61991 Accepted
+[Wed Dec  2 20:18:51 2026] 127.0.0.1:61991 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:18:51 2026] 127.0.0.1:61991 Closing
+[Wed Dec  2 20:18:51 2026] 127.0.0.1:61993 Accepted
+[Wed Dec 2 19:18:51 2026] 127.0.0.1:61993 [POST] URI: /en/login
+[Wed Dec  2 20:18:51 2026] 127.0.0.1:61993 Closing
+[Wed Dec  2 20:18:51 2026] 127.0.0.1:26095 Accepted
+[Wed Dec 2 19:18:51 2026] 127.0.0.1:26095 [GET] URI: /en/dashboard
+[Wed Dec  2 20:18:58 2026] 127.0.0.1:26095 Closing
+[Wed Dec  2 20:18:58 2026] 127.0.0.1:11895 Accepted
+[Wed Dec  2 20:18:58 2026] 127.0.0.1:11896 Accepted
+[Wed Dec  2 20:18:58 2026] 127.0.0.1:11895 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:18:58 2026] 127.0.0.1:11896 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:18:58 2026] 127.0.0.1:11896 Closing
+[Wed Dec  2 20:18:58 2026] 127.0.0.1:11895 Closing
+[Wed Dec  2 20:18:58 2026] 127.0.0.1:11898 Accepted
+[Wed Dec  2 20:18:58 2026] 127.0.0.1:11898 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:18:58 2026] 127.0.0.1:11898 Closing
+[Wed Dec  2 20:18:59 2026] 127.0.0.1:11905 Accepted
+[Wed Dec 2 19:18:59 2026] 127.0.0.1:11905 [POST] URI: /en/notifications/refresh
+[Wed Dec  2 20:19:00 2026] 127.0.0.1:11905 Closing
+[Wed Dec  2 20:19:00 2026] 127.0.0.1:11906 Accepted
+[Wed Dec  2 20:19:00 2026] 127.0.0.1:57533 Accepted
+[Wed Dec 2 19:19:00 2026] 127.0.0.1:11906 [POST] URI: /en/focus/action
+[Wed Dec  2 20:19:00 2026] 127.0.0.1:11906 Closing
+[Wed Dec 2 19:19:00 2026] 127.0.0.1:57533 [GET] URI: /lt/login
+[Wed Dec  2 20:19:01 2026] 127.0.0.1:57533 Closing
+[Wed Dec  2 20:19:01 2026] 127.0.0.1:56897 Accepted
+[Wed Dec  2 20:19:01 2026] 127.0.0.1:56897 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:01 2026] 127.0.0.1:56897 Closing
+[Wed Dec  2 20:19:01 2026] 127.0.0.1:56903 Accepted
+[Wed Dec 2 19:19:01 2026] 127.0.0.1:56903 [POST] URI: /lt/login
+[Wed Dec  2 20:19:01 2026] 127.0.0.1:56903 Closing
+[Wed Dec  2 20:19:01 2026] 127.0.0.1:63940 Accepted
+[Wed Dec 2 19:19:01 2026] 127.0.0.1:63940 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:19:02 2026] 127.0.0.1:63940 Closing
+[Wed Dec  2 20:19:02 2026] 127.0.0.1:63941 Accepted
+[Wed Dec 2 19:19:02 2026] 127.0.0.1:63941 [GET] URI: /lt/onboarding
+[Wed Dec  2 20:19:02 2026] 127.0.0.1:63941 Closing
+[Wed Dec  2 20:19:02 2026] 127.0.0.1:63942 Accepted
+[Wed Dec  2 20:19:02 2026] 127.0.0.1:63942 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:02 2026] 127.0.0.1:63943 Accepted
+[Wed Dec  2 20:19:02 2026] 127.0.0.1:63943 [200]: GET /images/welcome/mascot-star2.png
+[Wed Dec  2 20:19:02 2026] 127.0.0.1:63942 Closing
+[Wed Dec  2 20:19:02 2026] 127.0.0.1:63943 Closing
+[Wed Dec  2 20:19:02 2026] 127.0.0.1:40402 Accepted
+[Wed Dec  2 20:19:02 2026] 127.0.0.1:40402 [200]: GET /favicon.ico
+[Wed Dec  2 20:19:02 2026] 127.0.0.1:40402 Closing
+[Wed Dec  2 20:19:02 2026] 127.0.0.1:40403 Accepted
+[Wed Dec 2 19:19:02 2026] 127.0.0.1:40403 [POST] URI: /lt/onboarding
+[Wed Dec  2 20:19:03 2026] 127.0.0.1:40403 Closing
+[Wed Dec  2 20:19:03 2026] 127.0.0.1:40404 Accepted
+[Wed Dec 2 19:19:03 2026] 127.0.0.1:40404 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:19:03 2026] 127.0.0.1:40404 Closing
+[Wed Dec  2 20:19:03 2026] 127.0.0.1:48915 Accepted
+[Wed Dec  2 20:19:03 2026] 127.0.0.1:48916 Accepted
+[Wed Dec  2 20:19:03 2026] 127.0.0.1:48915 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:03 2026] 127.0.0.1:48916 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:03 2026] 127.0.0.1:48916 Closing
+[Wed Dec  2 20:19:03 2026] 127.0.0.1:48915 Closing
+[Wed Dec  2 20:19:03 2026] 127.0.0.1:48918 Accepted
+[Wed Dec  2 20:19:03 2026] 127.0.0.1:48918 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:19:03 2026] 127.0.0.1:48918 Closing
+[Wed Dec  2 20:19:04 2026] 127.0.0.1:48923 Accepted
+[Wed Dec 2 19:19:04 2026] 127.0.0.1:48923 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:04 2026] 127.0.0.1:48923 Closing
+[Wed Dec  2 20:19:04 2026] 127.0.0.1:48924 Accepted
+[Wed Dec  2 20:19:04 2026] 127.0.0.1:48926 Accepted
+[Wed Dec 2 19:19:04 2026] 127.0.0.1:48924 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:04 2026] 127.0.0.1:48924 Closing
+[Wed Dec 2 19:19:04 2026] 127.0.0.1:48926 [GET] URI: /lt/login
+[Wed Dec  2 20:19:05 2026] 127.0.0.1:48926 Closing
+[Wed Dec  2 20:19:05 2026] 127.0.0.1:54215 Accepted
+[Wed Dec  2 20:19:05 2026] 127.0.0.1:54215 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:05 2026] 127.0.0.1:54215 Closing
+[Wed Dec  2 20:19:05 2026] 127.0.0.1:54220 Accepted
+[Wed Dec 2 19:19:05 2026] 127.0.0.1:54220 [POST] URI: /lt/login
+[Wed Dec  2 20:19:05 2026] 127.0.0.1:54220 Closing
+[Wed Dec  2 20:19:05 2026] 127.0.0.1:24997 Accepted
+[Wed Dec 2 19:19:05 2026] 127.0.0.1:24997 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:19:07 2026] 127.0.0.1:24997 Closing
+[Wed Dec  2 20:19:07 2026] 127.0.0.1:8214 Accepted
+[Wed Dec  2 20:19:07 2026] 127.0.0.1:8215 Accepted
+[Wed Dec  2 20:19:07 2026] 127.0.0.1:8214 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:07 2026] 127.0.0.1:8215 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:07 2026] 127.0.0.1:8215 Closing
+[Wed Dec  2 20:19:07 2026] 127.0.0.1:8214 Closing
+[Wed Dec  2 20:19:07 2026] 127.0.0.1:8216 Accepted
+[Wed Dec  2 20:19:07 2026] 127.0.0.1:8216 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:19:07 2026] 127.0.0.1:8216 Closing
+[Wed Dec  2 20:19:07 2026] 127.0.0.1:8222 Accepted
+[Wed Dec 2 19:19:07 2026] 127.0.0.1:8222 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:07 2026] 127.0.0.1:8222 Closing
+[Wed Dec  2 20:19:07 2026] 127.0.0.1:8223 Accepted
+[Wed Dec  2 20:19:07 2026] 127.0.0.1:8224 Accepted
+[Wed Dec 2 19:19:07 2026] 127.0.0.1:8223 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:08 2026] 127.0.0.1:8223 Closing
+[Wed Dec 2 19:19:08 2026] 127.0.0.1:8224 [GET] URI: /lt/plans
+[Wed Dec  2 20:19:09 2026] 127.0.0.1:8224 Closing
+[Wed Dec  2 20:19:09 2026] 127.0.0.1:4307 Accepted
+[Wed Dec  2 20:19:09 2026] 127.0.0.1:4308 Accepted
+[Wed Dec  2 20:19:09 2026] 127.0.0.1:4307 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:09 2026] 127.0.0.1:4308 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:09 2026] 127.0.0.1:4308 Closing
+[Wed Dec  2 20:19:09 2026] 127.0.0.1:4307 Closing
+[Wed Dec  2 20:19:09 2026] 127.0.0.1:4310 Accepted
+[Wed Dec 2 19:19:09 2026] 127.0.0.1:4310 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:09 2026] 127.0.0.1:4310 Closing
+[Wed Dec  2 20:19:09 2026] 127.0.0.1:4311 Accepted
+[Wed Dec  2 20:19:09 2026] 127.0.0.1:4313 Accepted
+[Wed Dec 2 19:19:09 2026] 127.0.0.1:4311 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:09 2026] 127.0.0.1:4311 Closing
+[Wed Dec 2 19:19:09 2026] 127.0.0.1:4313 [GET] URI: /lt/login
+[Wed Dec  2 20:19:10 2026] 127.0.0.1:4313 Closing
+[Wed Dec  2 20:19:10 2026] 127.0.0.1:62602 Accepted
+[Wed Dec  2 20:19:10 2026] 127.0.0.1:62602 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:10 2026] 127.0.0.1:62602 Closing
+[Wed Dec  2 20:19:10 2026] 127.0.0.1:62608 Accepted
+[Wed Dec 2 19:19:10 2026] 127.0.0.1:62608 [POST] URI: /lt/login
+[Wed Dec  2 20:19:11 2026] 127.0.0.1:62608 Closing
+[Wed Dec  2 20:19:11 2026] 127.0.0.1:31000 Accepted
+[Wed Dec 2 19:19:11 2026] 127.0.0.1:31000 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:19:11 2026] 127.0.0.1:31000 Closing
+[Wed Dec  2 20:19:11 2026] 127.0.0.1:31001 Accepted
+[Wed Dec  2 20:19:11 2026] 127.0.0.1:31002 Accepted
+[Wed Dec  2 20:19:11 2026] 127.0.0.1:31001 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:11 2026] 127.0.0.1:31002 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:11 2026] 127.0.0.1:31002 Closing
+[Wed Dec  2 20:19:11 2026] 127.0.0.1:31001 Closing
+[Wed Dec  2 20:19:11 2026] 127.0.0.1:31004 Accepted
+[Wed Dec  2 20:19:11 2026] 127.0.0.1:31004 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:19:11 2026] 127.0.0.1:31004 Closing
+[Wed Dec  2 20:19:11 2026] 127.0.0.1:31009 Accepted
+[Wed Dec 2 19:19:11 2026] 127.0.0.1:31009 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:12 2026] 127.0.0.1:31009 Closing
+[Wed Dec  2 20:19:12 2026] 127.0.0.1:31010 Accepted
+[Wed Dec  2 20:19:12 2026] 127.0.0.1:16479 Accepted
+[Wed Dec 2 19:19:12 2026] 127.0.0.1:31010 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:12 2026] 127.0.0.1:31010 Closing
+[Wed Dec 2 19:19:12 2026] 127.0.0.1:16479 [GET] URI: /lt/tasks/create
+[Wed Dec  2 20:19:13 2026] 127.0.0.1:16479 Closing
+[Wed Dec  2 20:19:13 2026] 127.0.0.1:32146 Accepted
+[Wed Dec  2 20:19:13 2026] 127.0.0.1:32147 Accepted
+[Wed Dec  2 20:19:13 2026] 127.0.0.1:32146 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:13 2026] 127.0.0.1:32147 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:13 2026] 127.0.0.1:32147 Closing
+[Wed Dec  2 20:19:13 2026] 127.0.0.1:32146 Closing
+[Wed Dec  2 20:19:13 2026] 127.0.0.1:32149 Accepted
+[Wed Dec 2 19:19:13 2026] 127.0.0.1:32149 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:13 2026] 127.0.0.1:32149 Closing
+[Wed Dec  2 20:19:13 2026] 127.0.0.1:32150 Accepted
+[Wed Dec  2 20:19:13 2026] 127.0.0.1:32151 Accepted
+[Wed Dec 2 19:19:13 2026] 127.0.0.1:32150 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:14 2026] 127.0.0.1:32150 Closing
+[Wed Dec 2 19:19:14 2026] 127.0.0.1:32151 [POST] URI: /lt/tasks
+[Wed Dec  2 20:19:14 2026] 127.0.0.1:32151 Closing
+[Wed Dec  2 20:19:14 2026] 127.0.0.1:2581 Accepted
+[Wed Dec 2 19:19:14 2026] 127.0.0.1:2581 [GET] URI: /lt/plans
+[Wed Dec  2 20:19:15 2026] 127.0.0.1:2581 Closing
+[Wed Dec  2 20:19:15 2026] 127.0.0.1:23645 Accepted
+[Wed Dec  2 20:19:15 2026] 127.0.0.1:23646 Accepted
+[Wed Dec  2 20:19:15 2026] 127.0.0.1:23645 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:15 2026] 127.0.0.1:23646 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:15 2026] 127.0.0.1:23646 Closing
+[Wed Dec  2 20:19:15 2026] 127.0.0.1:23645 Closing
+[Wed Dec  2 20:19:15 2026] 127.0.0.1:23648 Accepted
+[Wed Dec 2 19:19:15 2026] 127.0.0.1:23648 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:15 2026] 127.0.0.1:23648 Closing
+[Wed Dec  2 20:19:15 2026] 127.0.0.1:23649 Accepted
+[Wed Dec  2 20:19:15 2026] 127.0.0.1:23650 Accepted
+[Wed Dec 2 19:19:15 2026] 127.0.0.1:23649 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:15 2026] 127.0.0.1:23649 Closing
+[Wed Dec 2 19:19:15 2026] 127.0.0.1:23650 [GET] URI: /lt/tasks/6/edit
+[Wed Dec  2 20:19:16 2026] 127.0.0.1:23650 Closing
+[Wed Dec  2 20:19:16 2026] 127.0.0.1:35676 Accepted
+[Wed Dec  2 20:19:16 2026] 127.0.0.1:35677 Accepted
+[Wed Dec  2 20:19:16 2026] 127.0.0.1:35676 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:16 2026] 127.0.0.1:35677 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:16 2026] 127.0.0.1:35677 Closing
+[Wed Dec  2 20:19:16 2026] 127.0.0.1:35676 Closing
+[Wed Dec  2 20:19:16 2026] 127.0.0.1:35679 Accepted
+[Wed Dec 2 19:19:16 2026] 127.0.0.1:35679 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:16 2026] 127.0.0.1:35679 Closing
+[Wed Dec  2 20:19:16 2026] 127.0.0.1:35680 Accepted
+[Wed Dec  2 20:19:16 2026] 127.0.0.1:35681 Accepted
+[Wed Dec 2 19:19:16 2026] 127.0.0.1:35680 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:17 2026] 127.0.0.1:35680 Closing
+[Wed Dec 2 19:19:17 2026] 127.0.0.1:35681 [POST] URI: /lt/tasks/6
+[Wed Dec  2 20:19:17 2026] 127.0.0.1:35681 Closing
+[Wed Dec  2 20:19:17 2026] 127.0.0.1:49223 Accepted
+[Wed Dec 2 19:19:17 2026] 127.0.0.1:49223 [GET] URI: /lt/plans
+[Wed Dec  2 20:19:17 2026] 127.0.0.1:49223 Closing
+[Wed Dec  2 20:19:17 2026] 127.0.0.1:49224 Accepted
+[Wed Dec  2 20:19:17 2026] 127.0.0.1:49225 Accepted
+[Wed Dec  2 20:19:17 2026] 127.0.0.1:49224 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:17 2026] 127.0.0.1:49225 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:17 2026] 127.0.0.1:49225 Closing
+[Wed Dec  2 20:19:17 2026] 127.0.0.1:49224 Closing
+[Wed Dec  2 20:19:17 2026] 127.0.0.1:3407 Accepted
+[Wed Dec 2 19:19:17 2026] 127.0.0.1:3407 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:18 2026] 127.0.0.1:3407 Closing
+[Wed Dec  2 20:19:18 2026] 127.0.0.1:3408 Accepted
+[Wed Dec  2 20:19:18 2026] 127.0.0.1:3409 Accepted
+[Wed Dec 2 19:19:18 2026] 127.0.0.1:3408 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:18 2026] 127.0.0.1:3408 Closing
+[Wed Dec  2 20:19:18 2026] 127.0.0.1:3410 Accepted
+[Wed Dec 2 19:19:18 2026] 127.0.0.1:3409 [GET] URI: /lt/tasks/6/edit
+[Wed Dec  2 20:19:19 2026] 127.0.0.1:3409 Closing
+[Wed Dec 2 19:19:19 2026] 127.0.0.1:3410 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:19:19 2026] 127.0.0.1:3410 Closing
+[Wed Dec  2 20:19:19 2026] 127.0.0.1:10986 Accepted
+[Wed Dec  2 20:19:19 2026] 127.0.0.1:10987 Accepted
+[Wed Dec  2 20:19:19 2026] 127.0.0.1:10986 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:19 2026] 127.0.0.1:10989 Accepted
+[Wed Dec  2 20:19:19 2026] 127.0.0.1:10987 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:19 2026] 127.0.0.1:10990 Accepted
+[Wed Dec 2 19:19:19 2026] 127.0.0.1:10989 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:19 2026] 127.0.0.1:10989 Closing
+[Wed Dec  2 20:19:19 2026] 127.0.0.1:10991 Accepted
+[Wed Dec 2 19:19:19 2026] 127.0.0.1:10990 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:20 2026] 127.0.0.1:10990 Closing
+[Wed Dec  2 20:19:20 2026] 127.0.0.1:10992 Accepted
+[Wed Dec 2 19:19:20 2026] 127.0.0.1:10991 [POST] URI: /lt/tasks/6/archive
+[Wed Dec  2 20:19:20 2026] 127.0.0.1:10991 Closing
+[Wed Dec  2 20:19:20 2026] 127.0.0.1:10987 Closing
+[Wed Dec  2 20:19:20 2026] 127.0.0.1:19809 Accepted
+[Wed Dec 2 19:19:20 2026] 127.0.0.1:10992 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:19:20 2026] 127.0.0.1:10992 Closing
+[Wed Dec 2 19:19:20 2026] 127.0.0.1:19809 [GET] URI: /lt/tasks/6/edit
+[Wed Dec  2 20:19:21 2026] 127.0.0.1:19809 Closing
+[Wed Dec  2 20:19:21 2026] 127.0.0.1:10986 Closing
+[Wed Dec  2 20:19:21 2026] 127.0.0.1:3106 Accepted
+[Wed Dec  2 20:19:21 2026] 127.0.0.1:3107 Accepted
+[Wed Dec  2 20:19:21 2026] 127.0.0.1:3106 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:21 2026] 127.0.0.1:3107 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:21 2026] 127.0.0.1:3107 Closing
+[Wed Dec  2 20:19:21 2026] 127.0.0.1:3106 Closing
+[Wed Dec  2 20:19:21 2026] 127.0.0.1:3109 Accepted
+[Wed Dec 2 19:19:21 2026] 127.0.0.1:3109 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:21 2026] 127.0.0.1:3109 Closing
+[Wed Dec  2 20:19:21 2026] 127.0.0.1:3110 Accepted
+[Wed Dec  2 20:19:21 2026] 127.0.0.1:3111 Accepted
+[Wed Dec 2 19:19:21 2026] 127.0.0.1:3110 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:21 2026] 127.0.0.1:3110 Closing
+[Wed Dec  2 20:19:21 2026] 127.0.0.1:32019 Accepted
+[Wed Dec 2 19:19:21 2026] 127.0.0.1:3111 [GET] URI: /lt/plans
+[Wed Dec  2 20:19:22 2026] 127.0.0.1:3111 Closing
+[Wed Dec 2 19:19:22 2026] 127.0.0.1:32019 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:19:22 2026] 127.0.0.1:32019 Closing
+[Wed Dec  2 20:19:22 2026] 127.0.0.1:30016 Accepted
+[Wed Dec  2 20:19:22 2026] 127.0.0.1:30017 Accepted
+[Wed Dec  2 20:19:22 2026] 127.0.0.1:30016 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:22 2026] 127.0.0.1:30019 Accepted
+[Wed Dec  2 20:19:22 2026] 127.0.0.1:30017 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:22 2026] 127.0.0.1:30020 Accepted
+[Wed Dec 2 19:19:22 2026] 127.0.0.1:30019 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:23 2026] 127.0.0.1:30019 Closing
+[Wed Dec  2 20:19:23 2026] 127.0.0.1:30021 Accepted
+[Wed Dec 2 19:19:23 2026] 127.0.0.1:30020 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:23 2026] 127.0.0.1:30020 Closing
+[Wed Dec  2 20:19:23 2026] 127.0.0.1:8122 Accepted
+[Wed Dec 2 19:19:23 2026] 127.0.0.1:30021 [GET] URI: /lt/plans
+[Wed Dec  2 20:19:23 2026] 127.0.0.1:30021 Closing
+[Wed Dec  2 20:19:23 2026] 127.0.0.1:30017 Closing
+[Wed Dec 2 19:19:23 2026] 127.0.0.1:8122 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:19:24 2026] 127.0.0.1:8122 Closing
+[Wed Dec  2 20:19:24 2026] 127.0.0.1:8123 Accepted
+[Wed Dec  2 20:19:24 2026] 127.0.0.1:30016 Closing
+[Wed Dec  2 20:19:24 2026] 127.0.0.1:8124 Accepted
+[Wed Dec  2 20:19:24 2026] 127.0.0.1:8123 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:24 2026] 127.0.0.1:8126 Accepted
+[Wed Dec  2 20:19:24 2026] 127.0.0.1:8124 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:24 2026] 127.0.0.1:8127 Accepted
+[Wed Dec 2 19:19:24 2026] 127.0.0.1:8126 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:24 2026] 127.0.0.1:8126 Closing
+[Wed Dec  2 20:19:24 2026] 127.0.0.1:8123 Closing
+[Wed Dec  2 20:19:24 2026] 127.0.0.1:25584 Accepted
+[Wed Dec 2 19:19:24 2026] 127.0.0.1:8127 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:24 2026] 127.0.0.1:8127 Closing
+[Wed Dec  2 20:19:24 2026] 127.0.0.1:8124 Closing
+[Wed Dec 2 19:19:24 2026] 127.0.0.1:25584 [GET] URI: /lt/login
+[Wed Dec  2 20:19:25 2026] 127.0.0.1:25584 Closing
+[Wed Dec  2 20:19:25 2026] 127.0.0.1:57848 Accepted
+[Wed Dec  2 20:19:25 2026] 127.0.0.1:57848 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:25 2026] 127.0.0.1:57848 Closing
+[Wed Dec  2 20:19:25 2026] 127.0.0.1:57854 Accepted
+[Wed Dec 2 19:19:25 2026] 127.0.0.1:57854 [POST] URI: /lt/login
+[Wed Dec  2 20:19:25 2026] 127.0.0.1:57854 Closing
+[Wed Dec  2 20:19:25 2026] 127.0.0.1:57855 Accepted
+[Wed Dec 2 19:19:25 2026] 127.0.0.1:57855 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:19:26 2026] 127.0.0.1:57855 Closing
+[Wed Dec  2 20:19:26 2026] 127.0.0.1:10760 Accepted
+[Wed Dec  2 20:19:26 2026] 127.0.0.1:10761 Accepted
+[Wed Dec  2 20:19:26 2026] 127.0.0.1:10760 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:26 2026] 127.0.0.1:10761 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:26 2026] 127.0.0.1:10761 Closing
+[Wed Dec  2 20:19:26 2026] 127.0.0.1:10760 Closing
+[Wed Dec  2 20:19:26 2026] 127.0.0.1:10763 Accepted
+[Wed Dec  2 20:19:26 2026] 127.0.0.1:10763 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:19:26 2026] 127.0.0.1:10763 Closing
+[Wed Dec  2 20:19:26 2026] 127.0.0.1:10768 Accepted
+[Wed Dec 2 19:19:26 2026] 127.0.0.1:10768 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:26 2026] 127.0.0.1:10768 Closing
+[Wed Dec  2 20:19:26 2026] 127.0.0.1:10769 Accepted
+[Wed Dec  2 20:19:26 2026] 127.0.0.1:10770 Accepted
+[Wed Dec 2 19:19:26 2026] 127.0.0.1:10769 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:27 2026] 127.0.0.1:10769 Closing
+[Wed Dec  2 20:19:27 2026] 127.0.0.1:10771 Accepted
+[Wed Dec 2 19:19:27 2026] 127.0.0.1:10770 [GET] URI: /lt/goals/create
+[Wed Dec  2 20:19:28 2026] 127.0.0.1:10770 Closing
+[Wed Dec 2 19:19:28 2026] 127.0.0.1:10771 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:19:28 2026] 127.0.0.1:10771 Closing
+[Wed Dec  2 20:19:28 2026] 127.0.0.1:4877 Accepted
+[Wed Dec  2 20:19:28 2026] 127.0.0.1:4878 Accepted
+[Wed Dec  2 20:19:28 2026] 127.0.0.1:4877 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:28 2026] 127.0.0.1:4880 Accepted
+[Wed Dec  2 20:19:28 2026] 127.0.0.1:4878 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:28 2026] 127.0.0.1:4881 Accepted
+[Wed Dec 2 19:19:28 2026] 127.0.0.1:4880 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:29 2026] 127.0.0.1:4880 Closing
+[Wed Dec  2 20:19:29 2026] 127.0.0.1:4882 Accepted
+[Wed Dec 2 19:19:29 2026] 127.0.0.1:4881 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:29 2026] 127.0.0.1:4881 Closing
+[Wed Dec  2 20:19:29 2026] 127.0.0.1:36758 Accepted
+[Wed Dec 2 19:19:29 2026] 127.0.0.1:4882 [POST] URI: /lt/goals
+[Wed Dec  2 20:19:29 2026] 127.0.0.1:4882 Closing
+[Wed Dec  2 20:19:29 2026] 127.0.0.1:4878 Closing
+[Wed Dec  2 20:19:29 2026] 127.0.0.1:36759 Accepted
+[Wed Dec 2 19:19:29 2026] 127.0.0.1:36758 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:19:30 2026] 127.0.0.1:36758 Closing
+[Wed Dec 2 19:19:30 2026] 127.0.0.1:36759 [GET] URI: /lt/goals/2
+[Wed Dec  2 20:19:31 2026] 127.0.0.1:36759 Closing
+[Wed Dec  2 20:19:31 2026] 127.0.0.1:4877 Closing
+[Wed Dec  2 20:19:31 2026] 127.0.0.1:63042 Accepted
+[Wed Dec  2 20:19:31 2026] 127.0.0.1:63043 Accepted
+[Wed Dec  2 20:19:31 2026] 127.0.0.1:63042 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:31 2026] 127.0.0.1:63043 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:31 2026] 127.0.0.1:63043 Closing
+[Wed Dec  2 20:19:31 2026] 127.0.0.1:63042 Closing
+[Wed Dec  2 20:19:31 2026] 127.0.0.1:63045 Accepted
+[Wed Dec 2 19:19:31 2026] 127.0.0.1:63045 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:31 2026] 127.0.0.1:63045 Closing
+[Wed Dec  2 20:19:31 2026] 127.0.0.1:63046 Accepted
+[Wed Dec  2 20:19:31 2026] 127.0.0.1:63048 Accepted
+[Wed Dec 2 19:19:31 2026] 127.0.0.1:63046 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:32 2026] 127.0.0.1:63046 Closing
+[Wed Dec 2 19:19:32 2026] 127.0.0.1:63048 [GET] URI: /lt/login
+[Wed Dec  2 20:19:32 2026] 127.0.0.1:63048 Closing
+[Wed Dec  2 20:19:32 2026] 127.0.0.1:38951 Accepted
+[Wed Dec  2 20:19:32 2026] 127.0.0.1:38951 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:32 2026] 127.0.0.1:38951 Closing
+[Wed Dec  2 20:19:32 2026] 127.0.0.1:38957 Accepted
+[Wed Dec 2 19:19:32 2026] 127.0.0.1:38957 [POST] URI: /lt/login
+[Wed Dec  2 20:19:33 2026] 127.0.0.1:38957 Closing
+[Wed Dec  2 20:19:33 2026] 127.0.0.1:27672 Accepted
+[Wed Dec 2 19:19:33 2026] 127.0.0.1:27672 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:19:33 2026] 127.0.0.1:27672 Closing
+[Wed Dec  2 20:19:33 2026] 127.0.0.1:27673 Accepted
+[Wed Dec  2 20:19:33 2026] 127.0.0.1:27674 Accepted
+[Wed Dec  2 20:19:33 2026] 127.0.0.1:27673 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:33 2026] 127.0.0.1:27674 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:33 2026] 127.0.0.1:27674 Closing
+[Wed Dec  2 20:19:33 2026] 127.0.0.1:27673 Closing
+[Wed Dec  2 20:19:33 2026] 127.0.0.1:27675 Accepted
+[Wed Dec  2 20:19:33 2026] 127.0.0.1:27675 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:19:33 2026] 127.0.0.1:27675 Closing
+[Wed Dec  2 20:19:33 2026] 127.0.0.1:27681 Accepted
+[Wed Dec 2 19:19:33 2026] 127.0.0.1:27681 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:34 2026] 127.0.0.1:27681 Closing
+[Wed Dec  2 20:19:34 2026] 127.0.0.1:27682 Accepted
+[Wed Dec  2 20:19:34 2026] 127.0.0.1:27683 Accepted
+[Wed Dec 2 19:19:34 2026] 127.0.0.1:27682 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:34 2026] 127.0.0.1:27682 Closing
+[Wed Dec  2 20:19:34 2026] 127.0.0.1:64266 Accepted
+[Wed Dec 2 19:19:34 2026] 127.0.0.1:27683 [GET] URI: /lt/plans
+[Wed Dec  2 20:19:34 2026] 127.0.0.1:27683 Closing
+[Wed Dec 2 19:19:34 2026] 127.0.0.1:64266 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:19:35 2026] 127.0.0.1:64266 Closing
+[Wed Dec  2 20:19:35 2026] 127.0.0.1:64267 Accepted
+[Wed Dec  2 20:19:35 2026] 127.0.0.1:64268 Accepted
+[Wed Dec  2 20:19:35 2026] 127.0.0.1:64267 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:35 2026] 127.0.0.1:64270 Accepted
+[Wed Dec  2 20:19:35 2026] 127.0.0.1:64268 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:35 2026] 127.0.0.1:64271 Accepted
+[Wed Dec 2 19:19:35 2026] 127.0.0.1:64270 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:35 2026] 127.0.0.1:64270 Closing
+[Wed Dec  2 20:19:35 2026] 127.0.0.1:57432 Accepted
+[Wed Dec 2 19:19:35 2026] 127.0.0.1:64271 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:35 2026] 127.0.0.1:64271 Closing
+[Wed Dec  2 20:19:35 2026] 127.0.0.1:57433 Accepted
+[Wed Dec 2 19:19:35 2026] 127.0.0.1:57432 [POST] URI: /lt/tasks/1/toggle-complete
+[Wed Dec  2 20:19:36 2026] 127.0.0.1:57432 Closing
+[Wed Dec  2 20:19:36 2026] 127.0.0.1:64268 Closing
+[Wed Dec 2 19:19:36 2026] 127.0.0.1:57433 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:19:36 2026] 127.0.0.1:57433 Closing
+[Wed Dec  2 20:19:36 2026] 127.0.0.1:13577 Accepted
+[Wed Dec  2 20:19:36 2026] 127.0.0.1:64267 Closing
+[Wed Dec 2 19:19:36 2026] 127.0.0.1:13577 [GET] URI: /lt/plans
+[Wed Dec  2 20:19:37 2026] 127.0.0.1:13577 Closing
+[Wed Dec  2 20:19:37 2026] 127.0.0.1:21990 Accepted
+[Wed Dec  2 20:19:37 2026] 127.0.0.1:21991 Accepted
+[Wed Dec  2 20:19:37 2026] 127.0.0.1:21990 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:37 2026] 127.0.0.1:21991 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:37 2026] 127.0.0.1:21991 Closing
+[Wed Dec  2 20:19:37 2026] 127.0.0.1:21990 Closing
+[Wed Dec  2 20:19:37 2026] 127.0.0.1:21993 Accepted
+[Wed Dec 2 19:19:37 2026] 127.0.0.1:21993 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:37 2026] 127.0.0.1:21993 Closing
+[Wed Dec  2 20:19:37 2026] 127.0.0.1:21994 Accepted
+[Wed Dec  2 20:19:37 2026] 127.0.0.1:21996 Accepted
+[Wed Dec 2 19:19:37 2026] 127.0.0.1:21994 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:37 2026] 127.0.0.1:21994 Closing
+[Wed Dec  2 20:19:37 2026] 127.0.0.1:21997 Accepted
+[Wed Dec 2 19:19:37 2026] 127.0.0.1:21996 [POST] URI: /lt/tasks/1/toggle-complete
+[Wed Dec  2 20:19:38 2026] 127.0.0.1:21996 Closing
+[Wed Dec 2 19:19:38 2026] 127.0.0.1:21997 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:19:38 2026] 127.0.0.1:21997 Closing
+[Wed Dec  2 20:19:38 2026] 127.0.0.1:21750 Accepted
+[Wed Dec 2 19:19:38 2026] 127.0.0.1:21750 [GET] URI: /lt/plans
+[Wed Dec  2 20:19:38 2026] 127.0.0.1:21750 Closing
+[Wed Dec  2 20:19:38 2026] 127.0.0.1:21751 Accepted
+[Wed Dec  2 20:19:38 2026] 127.0.0.1:21752 Accepted
+[Wed Dec  2 20:19:38 2026] 127.0.0.1:21751 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:38 2026] 127.0.0.1:21752 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:38 2026] 127.0.0.1:21752 Closing
+[Wed Dec  2 20:19:38 2026] 127.0.0.1:21751 Closing
+[Wed Dec  2 20:19:39 2026] 127.0.0.1:46311 Accepted
+[Wed Dec 2 19:19:39 2026] 127.0.0.1:46311 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:39 2026] 127.0.0.1:46311 Closing
+[Wed Dec  2 20:19:39 2026] 127.0.0.1:46312 Accepted
+[Wed Dec  2 20:19:39 2026] 127.0.0.1:46313 Accepted
+[Wed Dec 2 19:19:39 2026] 127.0.0.1:46312 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:39 2026] 127.0.0.1:46312 Closing
+[Wed Dec  2 20:19:39 2026] 127.0.0.1:46314 Accepted
+[Wed Dec 2 19:19:39 2026] 127.0.0.1:46313 [POST] URI: /lt/tasks/1/toggle-complete
+[Wed Dec  2 20:19:40 2026] 127.0.0.1:46313 Closing
+[Wed Dec 2 19:19:40 2026] 127.0.0.1:46314 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:19:40 2026] 127.0.0.1:46314 Closing
+[Wed Dec  2 20:19:40 2026] 127.0.0.1:1287 Accepted
+[Wed Dec 2 19:19:40 2026] 127.0.0.1:1287 [GET] URI: /lt/plans
+[Wed Dec  2 20:19:40 2026] 127.0.0.1:1287 Closing
+[Wed Dec  2 20:19:40 2026] 127.0.0.1:1288 Accepted
+[Wed Dec  2 20:19:40 2026] 127.0.0.1:1289 Accepted
+[Wed Dec  2 20:19:40 2026] 127.0.0.1:1288 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:40 2026] 127.0.0.1:1289 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:40 2026] 127.0.0.1:1289 Closing
+[Wed Dec  2 20:19:40 2026] 127.0.0.1:1288 Closing
+[Wed Dec  2 20:19:40 2026] 127.0.0.1:1291 Accepted
+[Wed Dec 2 19:19:40 2026] 127.0.0.1:1291 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:41 2026] 127.0.0.1:1291 Closing
+[Wed Dec  2 20:19:41 2026] 127.0.0.1:1292 Accepted
+[Wed Dec  2 20:19:41 2026] 127.0.0.1:48990 Accepted
+[Wed Dec 2 19:19:41 2026] 127.0.0.1:1292 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:41 2026] 127.0.0.1:1292 Closing
+[Wed Dec 2 19:19:41 2026] 127.0.0.1:48990 [GET] URI: /lt/login
+[Wed Dec  2 20:19:41 2026] 127.0.0.1:48990 Closing
+[Wed Dec  2 20:19:42 2026] 127.0.0.1:48994 Accepted
+[Wed Dec  2 20:19:42 2026] 127.0.0.1:48994 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:42 2026] 127.0.0.1:48994 Closing
+[Wed Dec  2 20:19:42 2026] 127.0.0.1:47904 Accepted
+[Wed Dec 2 19:19:42 2026] 127.0.0.1:47904 [POST] URI: /lt/login
+[Wed Dec  2 20:19:42 2026] 127.0.0.1:47904 Closing
+[Wed Dec  2 20:19:42 2026] 127.0.0.1:47905 Accepted
+[Wed Dec 2 19:19:42 2026] 127.0.0.1:47905 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:19:43 2026] 127.0.0.1:47905 Closing
+[Wed Dec  2 20:19:43 2026] 127.0.0.1:14626 Accepted
+[Wed Dec  2 20:19:43 2026] 127.0.0.1:14627 Accepted
+[Wed Dec  2 20:19:43 2026] 127.0.0.1:14626 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:43 2026] 127.0.0.1:14627 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:43 2026] 127.0.0.1:14627 Closing
+[Wed Dec  2 20:19:43 2026] 127.0.0.1:14626 Closing
+[Wed Dec  2 20:19:43 2026] 127.0.0.1:14629 Accepted
+[Wed Dec  2 20:19:43 2026] 127.0.0.1:14629 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:19:43 2026] 127.0.0.1:14629 Closing
+[Wed Dec  2 20:19:43 2026] 127.0.0.1:14634 Accepted
+[Wed Dec 2 19:19:43 2026] 127.0.0.1:14634 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:43 2026] 127.0.0.1:14634 Closing
+[Wed Dec  2 20:19:43 2026] 127.0.0.1:14635 Accepted
+[Wed Dec  2 20:19:43 2026] 127.0.0.1:14636 Accepted
+[Wed Dec 2 19:19:43 2026] 127.0.0.1:14635 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:44 2026] 127.0.0.1:14635 Closing
+[Wed Dec  2 20:19:44 2026] 127.0.0.1:14637 Accepted
+[Wed Dec 2 19:19:44 2026] 127.0.0.1:14636 [GET] URI: /lt/plans
+[Wed Dec  2 20:19:44 2026] 127.0.0.1:14636 Closing
+[Wed Dec 2 19:19:44 2026] 127.0.0.1:14637 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:19:45 2026] 127.0.0.1:14637 Closing
+[Wed Dec  2 20:19:45 2026] 127.0.0.1:36110 Accepted
+[Wed Dec  2 20:19:45 2026] 127.0.0.1:36111 Accepted
+[Wed Dec  2 20:19:45 2026] 127.0.0.1:36110 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:45 2026] 127.0.0.1:36113 Accepted
+[Wed Dec  2 20:19:45 2026] 127.0.0.1:36111 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:45 2026] 127.0.0.1:36114 Accepted
+[Wed Dec 2 19:19:45 2026] 127.0.0.1:36113 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:45 2026] 127.0.0.1:36113 Closing
+[Wed Dec  2 20:19:45 2026] 127.0.0.1:36115 Accepted
+[Wed Dec 2 19:19:45 2026] 127.0.0.1:36114 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:45 2026] 127.0.0.1:36114 Closing
+[Wed Dec  2 20:19:45 2026] 127.0.0.1:1517 Accepted
+[Wed Dec 2 19:19:45 2026] 127.0.0.1:36115 [POST] URI: /lt/habits/1/complete
+[Wed Dec  2 20:19:46 2026] 127.0.0.1:36115 Closing
+[Wed Dec  2 20:19:46 2026] 127.0.0.1:36111 Closing
+[Wed Dec 2 19:19:46 2026] 127.0.0.1:1517 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:19:46 2026] 127.0.0.1:1517 Closing
+[Wed Dec  2 20:19:46 2026] 127.0.0.1:1261 Accepted
+[Wed Dec  2 20:19:46 2026] 127.0.0.1:36110 Closing
+[Wed Dec 2 19:19:46 2026] 127.0.0.1:1261 [GET] URI: /lt/plans
+[Wed Dec  2 20:19:46 2026] 127.0.0.1:1261 Closing
+[Wed Dec  2 20:19:46 2026] 127.0.0.1:1262 Accepted
+[Wed Dec  2 20:19:46 2026] 127.0.0.1:1262 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:46 2026] 127.0.0.1:1263 Accepted
+[Wed Dec  2 20:19:46 2026] 127.0.0.1:1263 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:46 2026] 127.0.0.1:1263 Closing
+[Wed Dec  2 20:19:46 2026] 127.0.0.1:1262 Closing
+[Wed Dec  2 20:19:47 2026] 127.0.0.1:1265 Accepted
+[Wed Dec 2 19:19:47 2026] 127.0.0.1:1265 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:47 2026] 127.0.0.1:1265 Closing
+[Wed Dec  2 20:19:47 2026] 127.0.0.1:1266 Accepted
+[Wed Dec  2 20:19:47 2026] 127.0.0.1:8731 Accepted
+[Wed Dec 2 19:19:47 2026] 127.0.0.1:1266 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:47 2026] 127.0.0.1:1266 Closing
+[Wed Dec  2 20:19:47 2026] 127.0.0.1:8732 Accepted
+[Wed Dec 2 19:19:47 2026] 127.0.0.1:8731 [POST] URI: /lt/habits/1/complete
+[Wed Dec  2 20:19:48 2026] 127.0.0.1:8731 Closing
+[Wed Dec 2 19:19:48 2026] 127.0.0.1:8732 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:19:48 2026] 127.0.0.1:8732 Closing
+[Wed Dec  2 20:19:48 2026] 127.0.0.1:8733 Accepted
+[Wed Dec 2 19:19:48 2026] 127.0.0.1:8733 [GET] URI: /lt/plans
+[Wed Dec  2 20:19:48 2026] 127.0.0.1:8733 Closing
+[Wed Dec  2 20:19:48 2026] 127.0.0.1:64399 Accepted
+[Wed Dec  2 20:19:48 2026] 127.0.0.1:64399 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:48 2026] 127.0.0.1:64400 Accepted
+[Wed Dec  2 20:19:48 2026] 127.0.0.1:64400 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:48 2026] 127.0.0.1:64400 Closing
+[Wed Dec  2 20:19:48 2026] 127.0.0.1:64399 Closing
+[Wed Dec  2 20:19:49 2026] 127.0.0.1:64402 Accepted
+[Wed Dec 2 19:19:49 2026] 127.0.0.1:64402 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:49 2026] 127.0.0.1:64402 Closing
+[Wed Dec  2 20:19:49 2026] 127.0.0.1:64403 Accepted
+[Wed Dec  2 20:19:49 2026] 127.0.0.1:64404 Accepted
+[Wed Dec 2 19:19:49 2026] 127.0.0.1:64403 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:49 2026] 127.0.0.1:64403 Closing
+[Wed Dec  2 20:19:49 2026] 127.0.0.1:39079 Accepted
+[Wed Dec 2 19:19:49 2026] 127.0.0.1:64404 [POST] URI: /lt/habits/1/complete
+[Wed Dec  2 20:19:50 2026] 127.0.0.1:64404 Closing
+[Wed Dec 2 19:19:50 2026] 127.0.0.1:39079 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:19:50 2026] 127.0.0.1:39079 Closing
+[Wed Dec  2 20:19:50 2026] 127.0.0.1:4056 Accepted
+[Wed Dec 2 19:19:50 2026] 127.0.0.1:4056 [GET] URI: /lt/plans
+[Wed Dec  2 20:19:50 2026] 127.0.0.1:4056 Closing
+[Wed Dec  2 20:19:50 2026] 127.0.0.1:44940 Accepted
+[Wed Dec  2 20:19:50 2026] 127.0.0.1:44941 Accepted
+[Wed Dec  2 20:19:50 2026] 127.0.0.1:44940 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:50 2026] 127.0.0.1:44941 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:50 2026] 127.0.0.1:44941 Closing
+[Wed Dec  2 20:19:50 2026] 127.0.0.1:44940 Closing
+[Wed Dec  2 20:19:50 2026] 127.0.0.1:44943 Accepted
+[Wed Dec 2 19:19:50 2026] 127.0.0.1:44943 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:51 2026] 127.0.0.1:44943 Closing
+[Wed Dec  2 20:19:51 2026] 127.0.0.1:44944 Accepted
+[Wed Dec  2 20:19:51 2026] 127.0.0.1:10086 Accepted
+[Wed Dec 2 19:19:51 2026] 127.0.0.1:44944 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:51 2026] 127.0.0.1:44944 Closing
+[Wed Dec 2 19:19:51 2026] 127.0.0.1:10086 [GET] URI: /lt/login
+[Wed Dec  2 20:19:51 2026] 127.0.0.1:10086 Closing
+[Wed Dec  2 20:19:51 2026] 127.0.0.1:28230 Accepted
+[Wed Dec  2 20:19:51 2026] 127.0.0.1:28230 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:51 2026] 127.0.0.1:28230 Closing
+[Wed Dec  2 20:19:52 2026] 127.0.0.1:30188 Accepted
+[Wed Dec 2 19:19:52 2026] 127.0.0.1:30188 [POST] URI: /lt/login
+[Wed Dec  2 20:19:52 2026] 127.0.0.1:30188 Closing
+[Wed Dec  2 20:19:52 2026] 127.0.0.1:30189 Accepted
+[Wed Dec 2 19:19:52 2026] 127.0.0.1:30189 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:19:53 2026] 127.0.0.1:30189 Closing
+[Wed Dec  2 20:19:53 2026] 127.0.0.1:8831 Accepted
+[Wed Dec  2 20:19:53 2026] 127.0.0.1:8832 Accepted
+[Wed Dec  2 20:19:53 2026] 127.0.0.1:8831 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:53 2026] 127.0.0.1:8832 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:53 2026] 127.0.0.1:8832 Closing
+[Wed Dec  2 20:19:53 2026] 127.0.0.1:8831 Closing
+[Wed Dec  2 20:19:53 2026] 127.0.0.1:8833 Accepted
+[Wed Dec  2 20:19:53 2026] 127.0.0.1:8833 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:19:53 2026] 127.0.0.1:8833 Closing
+[Wed Dec  2 20:19:53 2026] 127.0.0.1:8839 Accepted
+[Wed Dec 2 19:19:53 2026] 127.0.0.1:8839 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:53 2026] 127.0.0.1:8839 Closing
+[Wed Dec  2 20:19:53 2026] 127.0.0.1:8840 Accepted
+[Wed Dec  2 20:19:53 2026] 127.0.0.1:8841 Accepted
+[Wed Dec 2 19:19:53 2026] 127.0.0.1:8840 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:54 2026] 127.0.0.1:8840 Closing
+[Wed Dec  2 20:19:54 2026] 127.0.0.1:8842 Accepted
+[Wed Dec 2 19:19:54 2026] 127.0.0.1:8841 [GET] URI: /lt/plans
+[Wed Dec  2 20:19:54 2026] 127.0.0.1:8841 Closing
+[Wed Dec 2 19:19:54 2026] 127.0.0.1:8842 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:19:54 2026] 127.0.0.1:8842 Closing
+[Wed Dec  2 20:19:54 2026] 127.0.0.1:40337 Accepted
+[Wed Dec  2 20:19:54 2026] 127.0.0.1:40338 Accepted
+[Wed Dec  2 20:19:54 2026] 127.0.0.1:40337 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:54 2026] 127.0.0.1:40340 Accepted
+[Wed Dec  2 20:19:54 2026] 127.0.0.1:40338 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:54 2026] 127.0.0.1:40341 Accepted
+[Wed Dec 2 19:19:54 2026] 127.0.0.1:40340 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:55 2026] 127.0.0.1:40340 Closing
+[Wed Dec  2 20:19:55 2026] 127.0.0.1:40342 Accepted
+[Wed Dec 2 19:19:55 2026] 127.0.0.1:40341 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:55 2026] 127.0.0.1:40341 Closing
+[Wed Dec  2 20:19:55 2026] 127.0.0.1:22393 Accepted
+[Wed Dec 2 19:19:55 2026] 127.0.0.1:40342 [POST] URI: /lt/tasks/2/toggle-complete
+[Wed Dec  2 20:19:55 2026] 127.0.0.1:40342 Closing
+[Wed Dec  2 20:19:55 2026] 127.0.0.1:40338 Closing
+[Wed Dec 2 19:19:55 2026] 127.0.0.1:22393 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:19:56 2026] 127.0.0.1:22393 Closing
+[Wed Dec  2 20:19:56 2026] 127.0.0.1:22394 Accepted
+[Wed Dec  2 20:19:56 2026] 127.0.0.1:40337 Closing
+[Wed Dec 2 19:19:56 2026] 127.0.0.1:22394 [POST] URI: /lt/tasks/2/toggle-complete
+[Wed Dec  2 20:19:56 2026] 127.0.0.1:22394 Closing
+[Wed Dec  2 20:19:56 2026] 127.0.0.1:53880 Accepted
+[Wed Dec 2 19:19:56 2026] 127.0.0.1:53880 [POST] URI: /lt/tasks/2/toggle-complete
+[Wed Dec  2 20:19:57 2026] 127.0.0.1:53880 Closing
+[Wed Dec  2 20:19:57 2026] 127.0.0.1:26120 Accepted
+[Wed Dec 2 19:19:57 2026] 127.0.0.1:26120 [GET] URI: /lt/plans
+[Wed Dec  2 20:19:57 2026] 127.0.0.1:26120 Closing
+[Wed Dec  2 20:19:57 2026] 127.0.0.1:27140 Accepted
+[Wed Dec  2 20:19:57 2026] 127.0.0.1:27141 Accepted
+[Wed Dec  2 20:19:57 2026] 127.0.0.1:27140 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:19:57 2026] 127.0.0.1:27141 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:57 2026] 127.0.0.1:27141 Closing
+[Wed Dec  2 20:19:57 2026] 127.0.0.1:27140 Closing
+[Wed Dec  2 20:19:57 2026] 127.0.0.1:27143 Accepted
+[Wed Dec 2 19:19:57 2026] 127.0.0.1:27143 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:19:58 2026] 127.0.0.1:27143 Closing
+[Wed Dec  2 20:19:58 2026] 127.0.0.1:27144 Accepted
+[Wed Dec  2 20:19:58 2026] 127.0.0.1:27146 Accepted
+[Wed Dec 2 19:19:58 2026] 127.0.0.1:27144 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:19:58 2026] 127.0.0.1:27144 Closing
+[Wed Dec 2 19:19:58 2026] 127.0.0.1:27146 [GET] URI: /lt/login
+[Wed Dec  2 20:19:58 2026] 127.0.0.1:27146 Closing
+[Wed Dec  2 20:19:58 2026] 127.0.0.1:62373 Accepted
+[Wed Dec  2 20:19:58 2026] 127.0.0.1:62373 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:19:58 2026] 127.0.0.1:62373 Closing
+[Wed Dec  2 20:19:59 2026] 127.0.0.1:62379 Accepted
+[Wed Dec 2 19:19:59 2026] 127.0.0.1:62379 [POST] URI: /lt/login
+[Wed Dec  2 20:19:59 2026] 127.0.0.1:62379 Closing
+[Wed Dec  2 20:19:59 2026] 127.0.0.1:19993 Accepted
+[Wed Dec 2 19:19:59 2026] 127.0.0.1:19993 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:20:00 2026] 127.0.0.1:19993 Closing
+[Wed Dec  2 20:20:00 2026] 127.0.0.1:19994 Accepted
+[Wed Dec  2 20:20:00 2026] 127.0.0.1:19995 Accepted
+[Wed Dec  2 20:20:00 2026] 127.0.0.1:19994 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:00 2026] 127.0.0.1:19995 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:00 2026] 127.0.0.1:19995 Closing
+[Wed Dec  2 20:20:00 2026] 127.0.0.1:19994 Closing
+[Wed Dec  2 20:20:00 2026] 127.0.0.1:19997 Accepted
+[Wed Dec  2 20:20:00 2026] 127.0.0.1:19997 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:20:00 2026] 127.0.0.1:19997 Closing
+[Wed Dec  2 20:20:00 2026] 127.0.0.1:2601 Accepted
+[Wed Dec 2 19:20:00 2026] 127.0.0.1:2601 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:00 2026] 127.0.0.1:2601 Closing
+[Wed Dec  2 20:20:00 2026] 127.0.0.1:2602 Accepted
+[Wed Dec  2 20:20:00 2026] 127.0.0.1:2603 Accepted
+[Wed Dec 2 19:20:00 2026] 127.0.0.1:2602 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:00 2026] 127.0.0.1:2602 Closing
+[Wed Dec 2 19:20:00 2026] 127.0.0.1:2603 [GET] URI: /lt/plans
+[Wed Dec  2 20:20:01 2026] 127.0.0.1:2603 Closing
+[Wed Dec  2 20:20:01 2026] 127.0.0.1:16769 Accepted
+[Wed Dec  2 20:20:01 2026] 127.0.0.1:16770 Accepted
+[Wed Dec  2 20:20:01 2026] 127.0.0.1:16769 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:01 2026] 127.0.0.1:16770 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:01 2026] 127.0.0.1:16770 Closing
+[Wed Dec  2 20:20:01 2026] 127.0.0.1:16769 Closing
+[Wed Dec  2 20:20:01 2026] 127.0.0.1:16772 Accepted
+[Wed Dec 2 19:20:01 2026] 127.0.0.1:16772 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:01 2026] 127.0.0.1:16772 Closing
+[Wed Dec  2 20:20:01 2026] 127.0.0.1:16773 Accepted
+[Wed Dec  2 20:20:01 2026] 127.0.0.1:16774 Accepted
+[Wed Dec 2 19:20:01 2026] 127.0.0.1:16773 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:02 2026] 127.0.0.1:16773 Closing
+[Wed Dec 2 19:20:02 2026] 127.0.0.1:16774 [POST] URI: /lt/tasks/3/toggle-complete
+[Wed Dec  2 20:20:02 2026] 127.0.0.1:16774 Closing
+[Wed Dec  2 20:20:02 2026] 127.0.0.1:55295 Accepted
+[Wed Dec 2 19:20:02 2026] 127.0.0.1:55295 [GET] URI: /lt/plans
+[Wed Dec  2 20:20:02 2026] 127.0.0.1:55295 Closing
+[Wed Dec  2 20:20:02 2026] 127.0.0.1:55296 Accepted
+[Wed Dec  2 20:20:02 2026] 127.0.0.1:55297 Accepted
+[Wed Dec  2 20:20:02 2026] 127.0.0.1:55296 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:02 2026] 127.0.0.1:55297 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:02 2026] 127.0.0.1:55297 Closing
+[Wed Dec  2 20:20:02 2026] 127.0.0.1:55296 Closing
+[Wed Dec  2 20:20:02 2026] 127.0.0.1:55299 Accepted
+[Wed Dec 2 19:20:02 2026] 127.0.0.1:55299 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:03 2026] 127.0.0.1:55299 Closing
+[Wed Dec  2 20:20:03 2026] 127.0.0.1:55300 Accepted
+[Wed Dec  2 20:20:03 2026] 127.0.0.1:55302 Accepted
+[Wed Dec 2 19:20:03 2026] 127.0.0.1:55300 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:03 2026] 127.0.0.1:55300 Closing
+[Wed Dec 2 19:20:03 2026] 127.0.0.1:55302 [GET] URI: /lt/login
+[Wed Dec  2 20:20:04 2026] 127.0.0.1:55302 Closing
+[Wed Dec  2 20:20:04 2026] 127.0.0.1:53974 Accepted
+[Wed Dec  2 20:20:04 2026] 127.0.0.1:53974 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:04 2026] 127.0.0.1:53974 Closing
+[Wed Dec  2 20:20:04 2026] 127.0.0.1:16280 Accepted
+[Wed Dec 2 19:20:04 2026] 127.0.0.1:16280 [POST] URI: /lt/login
+[Wed Dec  2 20:20:04 2026] 127.0.0.1:16280 Closing
+[Wed Dec  2 20:20:04 2026] 127.0.0.1:16281 Accepted
+[Wed Dec 2 19:20:04 2026] 127.0.0.1:16281 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:20:05 2026] 127.0.0.1:16281 Closing
+[Wed Dec  2 20:20:05 2026] 127.0.0.1:46171 Accepted
+[Wed Dec  2 20:20:05 2026] 127.0.0.1:46172 Accepted
+[Wed Dec  2 20:20:05 2026] 127.0.0.1:46171 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:05 2026] 127.0.0.1:46172 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:05 2026] 127.0.0.1:46172 Closing
+[Wed Dec  2 20:20:05 2026] 127.0.0.1:46171 Closing
+[Wed Dec  2 20:20:05 2026] 127.0.0.1:46174 Accepted
+[Wed Dec  2 20:20:05 2026] 127.0.0.1:46174 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:20:05 2026] 127.0.0.1:46174 Closing
+[Wed Dec  2 20:20:05 2026] 127.0.0.1:46179 Accepted
+[Wed Dec 2 19:20:05 2026] 127.0.0.1:46179 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:05 2026] 127.0.0.1:46179 Closing
+[Wed Dec  2 20:20:05 2026] 127.0.0.1:46180 Accepted
+[Wed Dec  2 20:20:05 2026] 127.0.0.1:46181 Accepted
+[Wed Dec 2 19:20:05 2026] 127.0.0.1:46180 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:06 2026] 127.0.0.1:46180 Closing
+[Wed Dec 2 19:20:06 2026] 127.0.0.1:46181 [GET] URI: /lt/plans
+[Wed Dec  2 20:20:06 2026] 127.0.0.1:46181 Closing
+[Wed Dec  2 20:20:06 2026] 127.0.0.1:36949 Accepted
+[Wed Dec  2 20:20:06 2026] 127.0.0.1:36950 Accepted
+[Wed Dec  2 20:20:06 2026] 127.0.0.1:36949 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:06 2026] 127.0.0.1:36950 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:06 2026] 127.0.0.1:36950 Closing
+[Wed Dec  2 20:20:06 2026] 127.0.0.1:36949 Closing
+[Wed Dec  2 20:20:06 2026] 127.0.0.1:36952 Accepted
+[Wed Dec 2 19:20:06 2026] 127.0.0.1:36952 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:07 2026] 127.0.0.1:36952 Closing
+[Wed Dec  2 20:20:07 2026] 127.0.0.1:36953 Accepted
+[Wed Dec  2 20:20:07 2026] 127.0.0.1:36954 Accepted
+[Wed Dec 2 19:20:07 2026] 127.0.0.1:36953 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:07 2026] 127.0.0.1:36953 Closing
+[Wed Dec 2 19:20:07 2026] 127.0.0.1:36954 [POST] URI: /lt/tasks/4/toggle-complete
+[Wed Dec  2 20:20:07 2026] 127.0.0.1:36954 Closing
+[Wed Dec  2 20:20:07 2026] 127.0.0.1:34279 Accepted
+[Wed Dec 2 19:20:07 2026] 127.0.0.1:34279 [GET] URI: /lt/plans
+[Wed Dec  2 20:20:08 2026] 127.0.0.1:34279 Closing
+[Wed Dec  2 20:20:08 2026] 127.0.0.1:34280 Accepted
+[Wed Dec  2 20:20:08 2026] 127.0.0.1:34281 Accepted
+[Wed Dec  2 20:20:08 2026] 127.0.0.1:34280 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:08 2026] 127.0.0.1:34281 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:08 2026] 127.0.0.1:34281 Closing
+[Wed Dec  2 20:20:08 2026] 127.0.0.1:34280 Closing
+[Wed Dec  2 20:20:08 2026] 127.0.0.1:34283 Accepted
+[Wed Dec 2 19:20:08 2026] 127.0.0.1:34283 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:08 2026] 127.0.0.1:34283 Closing
+[Wed Dec  2 20:20:08 2026] 127.0.0.1:34284 Accepted
+[Wed Dec 2 19:20:08 2026] 127.0.0.1:34284 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:09 2026] 127.0.0.1:34284 Closing
+[Wed Dec  2 20:20:09 2026] 127.0.0.1:2812 Accepted
+[Wed Dec 2 19:20:09 2026] 127.0.0.1:2812 [GET] URI: /lt/login
+[Wed Dec  2 20:20:09 2026] 127.0.0.1:2812 Closing
+[Wed Dec  2 20:20:09 2026] 127.0.0.1:40213 Accepted
+[Wed Dec  2 20:20:09 2026] 127.0.0.1:40213 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:09 2026] 127.0.0.1:40213 Closing
+[Wed Dec  2 20:20:09 2026] 127.0.0.1:40219 Accepted
+[Wed Dec 2 19:20:09 2026] 127.0.0.1:40219 [POST] URI: /lt/login
+[Wed Dec  2 20:20:10 2026] 127.0.0.1:40219 Closing
+[Wed Dec  2 20:20:10 2026] 127.0.0.1:40220 Accepted
+[Wed Dec 2 19:20:10 2026] 127.0.0.1:40220 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:20:10 2026] 127.0.0.1:40220 Closing
+[Wed Dec  2 20:20:10 2026] 127.0.0.1:37749 Accepted
+[Wed Dec  2 20:20:10 2026] 127.0.0.1:37749 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:10 2026] 127.0.0.1:37750 Accepted
+[Wed Dec  2 20:20:10 2026] 127.0.0.1:37750 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:10 2026] 127.0.0.1:37750 Closing
+[Wed Dec  2 20:20:10 2026] 127.0.0.1:37749 Closing
+[Wed Dec  2 20:20:10 2026] 127.0.0.1:37753 Accepted
+[Wed Dec  2 20:20:10 2026] 127.0.0.1:37753 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:20:10 2026] 127.0.0.1:37753 Closing
+[Wed Dec  2 20:20:10 2026] 127.0.0.1:37758 Accepted
+[Wed Dec 2 19:20:10 2026] 127.0.0.1:37758 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:11 2026] 127.0.0.1:37758 Closing
+[Wed Dec  2 20:20:11 2026] 127.0.0.1:37759 Accepted
+[Wed Dec  2 20:20:11 2026] 127.0.0.1:37760 Accepted
+[Wed Dec 2 19:20:11 2026] 127.0.0.1:37759 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:11 2026] 127.0.0.1:37759 Closing
+[Wed Dec 2 19:20:11 2026] 127.0.0.1:37760 [GET] URI: /lt/calendar
+[Wed Dec  2 20:20:13 2026] 127.0.0.1:37760 Closing
+[Wed Dec  2 20:20:13 2026] 127.0.0.1:18523 Accepted
+[Wed Dec  2 20:20:13 2026] 127.0.0.1:18524 Accepted
+[Wed Dec  2 20:20:13 2026] 127.0.0.1:18523 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:13 2026] 127.0.0.1:18524 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:13 2026] 127.0.0.1:18524 Closing
+[Wed Dec  2 20:20:13 2026] 127.0.0.1:18523 Closing
+[Wed Dec  2 20:20:13 2026] 127.0.0.1:27021 Accepted
+[Wed Dec 2 19:20:13 2026] 127.0.0.1:27021 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:13 2026] 127.0.0.1:27021 Closing
+[Wed Dec  2 20:20:13 2026] 127.0.0.1:27022 Accepted
+[Wed Dec  2 20:20:13 2026] 127.0.0.1:27023 Accepted
+[Wed Dec 2 19:20:13 2026] 127.0.0.1:27022 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:14 2026] 127.0.0.1:27022 Closing
+[Wed Dec 2 19:20:14 2026] 127.0.0.1:27023 [GET] URI: /lt/calendar
+[Wed Dec  2 20:20:14 2026] 127.0.0.1:27023 Closing
+[Wed Dec  2 20:20:14 2026] 127.0.0.1:33437 Accepted
+[Wed Dec 2 19:20:14 2026] 127.0.0.1:33437 [GET] URI: /lt/calendar
+[Wed Dec  2 20:20:14 2026] 127.0.0.1:33437 Closing
+[Wed Dec  2 20:20:15 2026] 127.0.0.1:33439 Accepted
+[Wed Dec 2 19:20:15 2026] 127.0.0.1:33439 [GET] URI: /lt/login
+[Wed Dec  2 20:20:15 2026] 127.0.0.1:33439 Closing
+[Wed Dec  2 20:20:15 2026] 127.0.0.1:20159 Accepted
+[Wed Dec  2 20:20:15 2026] 127.0.0.1:20159 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:15 2026] 127.0.0.1:20159 Closing
+[Wed Dec  2 20:20:15 2026] 127.0.0.1:20165 Accepted
+[Wed Dec 2 19:20:15 2026] 127.0.0.1:20165 [POST] URI: /lt/login
+[Wed Dec  2 20:20:16 2026] 127.0.0.1:20165 Closing
+[Wed Dec  2 20:20:16 2026] 127.0.0.1:20166 Accepted
+[Wed Dec 2 19:20:16 2026] 127.0.0.1:20166 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:20:16 2026] 127.0.0.1:20166 Closing
+[Wed Dec  2 20:20:16 2026] 127.0.0.1:44907 Accepted
+[Wed Dec  2 20:20:16 2026] 127.0.0.1:44908 Accepted
+[Wed Dec  2 20:20:16 2026] 127.0.0.1:44907 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:16 2026] 127.0.0.1:44908 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:16 2026] 127.0.0.1:44908 Closing
+[Wed Dec  2 20:20:16 2026] 127.0.0.1:44907 Closing
+[Wed Dec  2 20:20:16 2026] 127.0.0.1:44910 Accepted
+[Wed Dec  2 20:20:16 2026] 127.0.0.1:44910 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:20:16 2026] 127.0.0.1:44910 Closing
+[Wed Dec  2 20:20:16 2026] 127.0.0.1:44915 Accepted
+[Wed Dec 2 19:20:16 2026] 127.0.0.1:44915 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:17 2026] 127.0.0.1:44915 Closing
+[Wed Dec  2 20:20:17 2026] 127.0.0.1:44916 Accepted
+[Wed Dec  2 20:20:17 2026] 127.0.0.1:44917 Accepted
+[Wed Dec 2 19:20:17 2026] 127.0.0.1:44916 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:17 2026] 127.0.0.1:44916 Closing
+[Wed Dec 2 19:20:17 2026] 127.0.0.1:44917 [GET] URI: /lt/focus
+[Wed Dec  2 20:20:19 2026] 127.0.0.1:44917 Closing
+[Wed Dec  2 20:20:19 2026] 127.0.0.1:41594 Accepted
+[Wed Dec  2 20:20:19 2026] 127.0.0.1:41595 Accepted
+[Wed Dec  2 20:20:19 2026] 127.0.0.1:41594 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:19 2026] 127.0.0.1:41595 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:19 2026] 127.0.0.1:41595 Closing
+[Wed Dec  2 20:20:19 2026] 127.0.0.1:41594 Closing
+[Wed Dec  2 20:20:19 2026] 127.0.0.1:41597 Accepted
+[Wed Dec 2 19:20:19 2026] 127.0.0.1:41597 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:19 2026] 127.0.0.1:41597 Closing
+[Wed Dec  2 20:20:19 2026] 127.0.0.1:41598 Accepted
+[Wed Dec 2 19:20:19 2026] 127.0.0.1:41598 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:19 2026] 127.0.0.1:41598 Closing
+[Wed Dec  2 20:20:19 2026] 127.0.0.1:57124 Accepted
+[Wed Dec 2 19:20:19 2026] 127.0.0.1:57124 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:20 2026] 127.0.0.1:57124 Closing
+[Wed Dec  2 20:20:20 2026] 127.0.0.1:57125 Accepted
+[Wed Dec 2 19:20:20 2026] 127.0.0.1:57125 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:20 2026] 127.0.0.1:57125 Closing
+[Wed Dec  2 20:20:20 2026] 127.0.0.1:62129 Accepted
+[Wed Dec 2 19:20:20 2026] 127.0.0.1:62129 [GET] URI: /lt/focus
+[Wed Dec  2 20:20:21 2026] 127.0.0.1:62129 Closing
+[Wed Dec  2 20:20:21 2026] 127.0.0.1:62130 Accepted
+[Wed Dec  2 20:20:21 2026] 127.0.0.1:62131 Accepted
+[Wed Dec  2 20:20:21 2026] 127.0.0.1:62130 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:21 2026] 127.0.0.1:62131 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:21 2026] 127.0.0.1:62131 Closing
+[Wed Dec  2 20:20:21 2026] 127.0.0.1:62130 Closing
+[Wed Dec  2 20:20:21 2026] 127.0.0.1:62133 Accepted
+[Wed Dec 2 19:20:21 2026] 127.0.0.1:62133 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:21 2026] 127.0.0.1:62133 Closing
+[Wed Dec  2 20:20:21 2026] 127.0.0.1:62134 Accepted
+[Wed Dec 2 19:20:21 2026] 127.0.0.1:62134 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:21 2026] 127.0.0.1:62134 Closing
+[Wed Dec  2 20:20:21 2026] 127.0.0.1:16822 Accepted
+[Wed Dec 2 19:20:21 2026] 127.0.0.1:16822 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:22 2026] 127.0.0.1:16822 Closing
+[Wed Dec  2 20:20:22 2026] 127.0.0.1:16823 Accepted
+[Wed Dec 2 19:20:22 2026] 127.0.0.1:16823 [GET] URI: /lt/focus
+[Wed Dec  2 20:20:22 2026] 127.0.0.1:16823 Closing
+[Wed Dec  2 20:20:22 2026] 127.0.0.1:31529 Accepted
+[Wed Dec 2 19:20:22 2026] 127.0.0.1:31529 [GET] URI: /lt/login
+[Wed Dec  2 20:20:22 2026] 127.0.0.1:31529 Closing
+[Wed Dec  2 20:20:22 2026] 127.0.0.1:49308 Accepted
+[Wed Dec  2 20:20:22 2026] 127.0.0.1:49308 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:22 2026] 127.0.0.1:49308 Closing
+[Wed Dec  2 20:20:23 2026] 127.0.0.1:49313 Accepted
+[Wed Dec 2 19:20:23 2026] 127.0.0.1:49313 [POST] URI: /lt/login
+[Wed Dec  2 20:20:23 2026] 127.0.0.1:49313 Closing
+[Wed Dec  2 20:20:23 2026] 127.0.0.1:35187 Accepted
+[Wed Dec 2 19:20:23 2026] 127.0.0.1:35187 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:20:24 2026] 127.0.0.1:35187 Closing
+[Wed Dec  2 20:20:24 2026] 127.0.0.1:35188 Accepted
+[Wed Dec  2 20:20:24 2026] 127.0.0.1:35189 Accepted
+[Wed Dec  2 20:20:24 2026] 127.0.0.1:35188 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:24 2026] 127.0.0.1:35189 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:24 2026] 127.0.0.1:35189 Closing
+[Wed Dec  2 20:20:24 2026] 127.0.0.1:35188 Closing
+[Wed Dec  2 20:20:24 2026] 127.0.0.1:35191 Accepted
+[Wed Dec  2 20:20:24 2026] 127.0.0.1:35191 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:20:24 2026] 127.0.0.1:35191 Closing
+[Wed Dec  2 20:20:24 2026] 127.0.0.1:35196 Accepted
+[Wed Dec 2 19:20:24 2026] 127.0.0.1:35196 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:24 2026] 127.0.0.1:35196 Closing
+[Wed Dec  2 20:20:24 2026] 127.0.0.1:35197 Accepted
+[Wed Dec  2 20:20:24 2026] 127.0.0.1:35198 Accepted
+[Wed Dec 2 19:20:24 2026] 127.0.0.1:35197 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:25 2026] 127.0.0.1:35197 Closing
+[Wed Dec 2 19:20:25 2026] 127.0.0.1:35198 [GET] URI: /lt/mascot
+[Wed Dec  2 20:20:26 2026] 127.0.0.1:35198 Closing
+[Wed Dec  2 20:20:26 2026] 127.0.0.1:23697 Accepted
+[Wed Dec  2 20:20:26 2026] 127.0.0.1:23698 Accepted
+[Wed Dec  2 20:20:26 2026] 127.0.0.1:23697 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:26 2026] 127.0.0.1:23698 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:26 2026] 127.0.0.1:23699 Accepted
+[Wed Dec  2 20:20:26 2026] 127.0.0.1:23699 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:20:26 2026] 127.0.0.1:23698 Closing
+[Wed Dec  2 20:20:26 2026] 127.0.0.1:23697 Closing
+[Wed Dec  2 20:20:26 2026] 127.0.0.1:23699 Closing
+[Wed Dec  2 20:20:26 2026] 127.0.0.1:23701 Accepted
+[Wed Dec 2 19:20:26 2026] 127.0.0.1:23701 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:26 2026] 127.0.0.1:23701 Closing
+[Wed Dec  2 20:20:26 2026] 127.0.0.1:23702 Accepted
+[Wed Dec  2 20:20:26 2026] 127.0.0.1:45900 Accepted
+[Wed Dec 2 19:20:26 2026] 127.0.0.1:23702 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:27 2026] 127.0.0.1:23702 Closing
+[Wed Dec 2 19:20:27 2026] 127.0.0.1:45900 [POST] URI: /lt/mascot
+[Wed Dec  2 20:20:27 2026] 127.0.0.1:45900 Closing
+[Wed Dec  2 20:20:27 2026] 127.0.0.1:1824 Accepted
+[Wed Dec 2 19:20:27 2026] 127.0.0.1:1824 [GET] URI: /lt/mascot
+[Wed Dec  2 20:20:28 2026] 127.0.0.1:1824 Closing
+[Wed Dec  2 20:20:28 2026] 127.0.0.1:1825 Accepted
+[Wed Dec  2 20:20:28 2026] 127.0.0.1:1826 Accepted
+[Wed Dec  2 20:20:28 2026] 127.0.0.1:1825 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:28 2026] 127.0.0.1:1826 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:28 2026] 127.0.0.1:1826 Closing
+[Wed Dec  2 20:20:28 2026] 127.0.0.1:1825 Closing
+[Wed Dec  2 20:20:28 2026] 127.0.0.1:1827 Accepted
+[Wed Dec  2 20:20:28 2026] 127.0.0.1:1827 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:20:28 2026] 127.0.0.1:1827 Closing
+[Wed Dec  2 20:20:28 2026] 127.0.0.1:1829 Accepted
+[Wed Dec 2 19:20:28 2026] 127.0.0.1:1829 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:28 2026] 127.0.0.1:1829 Closing
+[Wed Dec  2 20:20:28 2026] 127.0.0.1:1830 Accepted
+[Wed Dec  2 20:20:28 2026] 127.0.0.1:1831 Accepted
+[Wed Dec 2 19:20:28 2026] 127.0.0.1:1830 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:28 2026] 127.0.0.1:1830 Closing
+[Wed Dec 2 19:20:28 2026] 127.0.0.1:1831 [POST] URI: /lt/mascot
+[Wed Dec  2 20:20:29 2026] 127.0.0.1:1831 Closing
+[Wed Dec  2 20:20:29 2026] 127.0.0.1:24167 Accepted
+[Wed Dec 2 19:20:29 2026] 127.0.0.1:24167 [GET] URI: /lt/mascot
+[Wed Dec  2 20:20:29 2026] 127.0.0.1:24167 Closing
+[Wed Dec  2 20:20:29 2026] 127.0.0.1:24168 Accepted
+[Wed Dec  2 20:20:29 2026] 127.0.0.1:24169 Accepted
+[Wed Dec  2 20:20:29 2026] 127.0.0.1:24168 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:29 2026] 127.0.0.1:24169 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:29 2026] 127.0.0.1:24169 Closing
+[Wed Dec  2 20:20:29 2026] 127.0.0.1:24170 Accepted
+[Wed Dec  2 20:20:29 2026] 127.0.0.1:24168 Closing
+[Wed Dec  2 20:20:29 2026] 127.0.0.1:24170 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:20:29 2026] 127.0.0.1:24170 Closing
+[Wed Dec  2 20:20:29 2026] 127.0.0.1:45230 Accepted
+[Wed Dec 2 19:20:29 2026] 127.0.0.1:45230 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:30 2026] 127.0.0.1:45230 Closing
+[Wed Dec  2 20:20:30 2026] 127.0.0.1:45231 Accepted
+[Wed Dec  2 20:20:30 2026] 127.0.0.1:45233 Accepted
+[Wed Dec 2 19:20:30 2026] 127.0.0.1:45231 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:30 2026] 127.0.0.1:45231 Closing
+[Wed Dec 2 19:20:30 2026] 127.0.0.1:45233 [GET] URI: /lt/login
+[Wed Dec  2 20:20:30 2026] 127.0.0.1:45233 Closing
+[Wed Dec  2 20:20:30 2026] 127.0.0.1:27979 Accepted
+[Wed Dec  2 20:20:30 2026] 127.0.0.1:27979 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:30 2026] 127.0.0.1:27979 Closing
+[Wed Dec  2 20:20:31 2026] 127.0.0.1:27984 Accepted
+[Wed Dec 2 19:20:31 2026] 127.0.0.1:27984 [POST] URI: /lt/login
+[Wed Dec  2 20:20:31 2026] 127.0.0.1:27984 Closing
+[Wed Dec  2 20:20:31 2026] 127.0.0.1:27985 Accepted
+[Wed Dec 2 19:20:31 2026] 127.0.0.1:27985 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:20:31 2026] 127.0.0.1:27985 Closing
+[Wed Dec  2 20:20:31 2026] 127.0.0.1:64796 Accepted
+[Wed Dec  2 20:20:31 2026] 127.0.0.1:64797 Accepted
+[Wed Dec  2 20:20:31 2026] 127.0.0.1:64796 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:31 2026] 127.0.0.1:64797 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:31 2026] 127.0.0.1:64797 Closing
+[Wed Dec  2 20:20:31 2026] 127.0.0.1:64796 Closing
+[Wed Dec  2 20:20:31 2026] 127.0.0.1:64799 Accepted
+[Wed Dec  2 20:20:31 2026] 127.0.0.1:64799 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:20:31 2026] 127.0.0.1:64799 Closing
+[Wed Dec  2 20:20:32 2026] 127.0.0.1:64804 Accepted
+[Wed Dec 2 19:20:32 2026] 127.0.0.1:64804 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:32 2026] 127.0.0.1:64804 Closing
+[Wed Dec  2 20:20:32 2026] 127.0.0.1:64805 Accepted
+[Wed Dec  2 20:20:32 2026] 127.0.0.1:64806 Accepted
+[Wed Dec 2 19:20:32 2026] 127.0.0.1:64805 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:32 2026] 127.0.0.1:64805 Closing
+[Wed Dec 2 19:20:32 2026] 127.0.0.1:64806 [GET] URI: /lt/mascot
+[Wed Dec  2 20:20:33 2026] 127.0.0.1:64806 Closing
+[Wed Dec  2 20:20:33 2026] 127.0.0.1:33635 Accepted
+[Wed Dec  2 20:20:33 2026] 127.0.0.1:33636 Accepted
+[Wed Dec  2 20:20:33 2026] 127.0.0.1:33635 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:33 2026] 127.0.0.1:33636 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:33 2026] 127.0.0.1:33637 Accepted
+[Wed Dec  2 20:20:33 2026] 127.0.0.1:33636 Closing
+[Wed Dec  2 20:20:33 2026] 127.0.0.1:33635 Closing
+[Wed Dec  2 20:20:33 2026] 127.0.0.1:33637 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:20:33 2026] 127.0.0.1:33637 Closing
+[Wed Dec  2 20:20:33 2026] 127.0.0.1:33639 Accepted
+[Wed Dec 2 19:20:33 2026] 127.0.0.1:33639 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:33 2026] 127.0.0.1:33639 Closing
+[Wed Dec  2 20:20:33 2026] 127.0.0.1:33640 Accepted
+[Wed Dec  2 20:20:33 2026] 127.0.0.1:43718 Accepted
+[Wed Dec 2 19:20:33 2026] 127.0.0.1:33640 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:34 2026] 127.0.0.1:33640 Closing
+[Wed Dec 2 19:20:34 2026] 127.0.0.1:43718 [GET] URI: /lt/login
+[Wed Dec  2 20:20:34 2026] 127.0.0.1:43718 Closing
+[Wed Dec  2 20:20:34 2026] 127.0.0.1:43722 Accepted
+[Wed Dec  2 20:20:34 2026] 127.0.0.1:43722 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:34 2026] 127.0.0.1:43722 Closing
+[Wed Dec  2 20:20:34 2026] 127.0.0.1:49032 Accepted
+[Wed Dec 2 19:20:34 2026] 127.0.0.1:49032 [POST] URI: /lt/login
+[Wed Dec  2 20:20:35 2026] 127.0.0.1:49032 Closing
+[Wed Dec  2 20:20:35 2026] 127.0.0.1:49033 Accepted
+[Wed Dec 2 19:20:35 2026] 127.0.0.1:49033 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:20:35 2026] 127.0.0.1:49033 Closing
+[Wed Dec  2 20:20:35 2026] 127.0.0.1:61740 Accepted
+[Wed Dec  2 20:20:35 2026] 127.0.0.1:61741 Accepted
+[Wed Dec  2 20:20:35 2026] 127.0.0.1:61740 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:35 2026] 127.0.0.1:61741 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:35 2026] 127.0.0.1:61741 Closing
+[Wed Dec  2 20:20:35 2026] 127.0.0.1:61740 Closing
+[Wed Dec  2 20:20:35 2026] 127.0.0.1:61742 Accepted
+[Wed Dec  2 20:20:35 2026] 127.0.0.1:61742 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:20:35 2026] 127.0.0.1:61742 Closing
+[Wed Dec  2 20:20:35 2026] 127.0.0.1:61748 Accepted
+[Wed Dec 2 19:20:35 2026] 127.0.0.1:61748 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:36 2026] 127.0.0.1:61748 Closing
+[Wed Dec  2 20:20:36 2026] 127.0.0.1:61749 Accepted
+[Wed Dec  2 20:20:36 2026] 127.0.0.1:61750 Accepted
+[Wed Dec 2 19:20:36 2026] 127.0.0.1:61749 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:36 2026] 127.0.0.1:61749 Closing
+[Wed Dec  2 20:20:36 2026] 127.0.0.1:61751 Accepted
+[Wed Dec 2 19:20:36 2026] 127.0.0.1:61750 [GET] URI: /lt/plans
+[Wed Dec  2 20:20:36 2026] 127.0.0.1:61750 Closing
+[Wed Dec 2 19:20:36 2026] 127.0.0.1:61751 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:20:37 2026] 127.0.0.1:61751 Closing
+[Wed Dec  2 20:20:37 2026] 127.0.0.1:32536 Accepted
+[Wed Dec  2 20:20:37 2026] 127.0.0.1:32537 Accepted
+[Wed Dec  2 20:20:37 2026] 127.0.0.1:32536 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:37 2026] 127.0.0.1:32539 Accepted
+[Wed Dec  2 20:20:37 2026] 127.0.0.1:32537 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:37 2026] 127.0.0.1:32540 Accepted
+[Wed Dec 2 19:20:37 2026] 127.0.0.1:32539 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:37 2026] 127.0.0.1:32539 Closing
+[Wed Dec  2 20:20:37 2026] 127.0.0.1:32541 Accepted
+[Wed Dec 2 19:20:37 2026] 127.0.0.1:32540 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:37 2026] 127.0.0.1:32540 Closing
+[Wed Dec  2 20:20:37 2026] 127.0.0.1:32542 Accepted
+[Wed Dec 2 19:20:37 2026] 127.0.0.1:32541 [POST] URI: /lt/tasks/5/toggle-complete
+[Wed Dec  2 20:20:38 2026] 127.0.0.1:32541 Closing
+[Wed Dec  2 20:20:38 2026] 127.0.0.1:32537 Closing
+[Wed Dec 2 19:20:38 2026] 127.0.0.1:32542 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:20:38 2026] 127.0.0.1:32542 Closing
+[Wed Dec  2 20:20:38 2026] 127.0.0.1:21243 Accepted
+[Wed Dec  2 20:20:38 2026] 127.0.0.1:32536 Closing
+[Wed Dec 2 19:20:38 2026] 127.0.0.1:21243 [POST] URI: /lt/tasks/1/toggle-complete
+[Wed Dec  2 20:20:38 2026] 127.0.0.1:21243 Closing
+[Wed Dec  2 20:20:38 2026] 127.0.0.1:33066 Accepted
+[Wed Dec 2 19:20:38 2026] 127.0.0.1:33066 [GET] URI: /lt/admin
+[Wed Dec  2 20:20:39 2026] 127.0.0.1:33066 Closing
+[Wed Dec  2 20:20:39 2026] 127.0.0.1:33068 Accepted
+[Wed Dec 2 19:20:39 2026] 127.0.0.1:33068 [GET] URI: /lt/login
+[Wed Dec  2 20:20:39 2026] 127.0.0.1:33068 Closing
+[Wed Dec  2 20:20:39 2026] 127.0.0.1:15539 Accepted
+[Wed Dec  2 20:20:39 2026] 127.0.0.1:15539 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:39 2026] 127.0.0.1:15539 Closing
+[Wed Dec  2 20:20:40 2026] 127.0.0.1:15545 Accepted
+[Wed Dec 2 19:20:40 2026] 127.0.0.1:15545 [POST] URI: /lt/login
+[Wed Dec  2 20:20:40 2026] 127.0.0.1:15545 Closing
+[Wed Dec  2 20:20:40 2026] 127.0.0.1:15546 Accepted
+[Wed Dec 2 19:20:40 2026] 127.0.0.1:15546 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:20:41 2026] 127.0.0.1:15546 Closing
+[Wed Dec  2 20:20:41 2026] 127.0.0.1:17675 Accepted
+[Wed Dec  2 20:20:41 2026] 127.0.0.1:17676 Accepted
+[Wed Dec  2 20:20:41 2026] 127.0.0.1:17675 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:41 2026] 127.0.0.1:17676 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:41 2026] 127.0.0.1:17676 Closing
+[Wed Dec  2 20:20:41 2026] 127.0.0.1:17675 Closing
+[Wed Dec  2 20:20:41 2026] 127.0.0.1:17678 Accepted
+[Wed Dec  2 20:20:41 2026] 127.0.0.1:17678 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:20:41 2026] 127.0.0.1:17678 Closing
+[Wed Dec  2 20:20:41 2026] 127.0.0.1:17684 Accepted
+[Wed Dec 2 19:20:41 2026] 127.0.0.1:17684 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:41 2026] 127.0.0.1:17684 Closing
+[Wed Dec  2 20:20:41 2026] 127.0.0.1:17685 Accepted
+[Wed Dec  2 20:20:41 2026] 127.0.0.1:17686 Accepted
+[Wed Dec 2 19:20:41 2026] 127.0.0.1:17685 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:41 2026] 127.0.0.1:17685 Closing
+[Wed Dec  2 20:20:41 2026] 127.0.0.1:17688 Accepted
+[Wed Dec 2 19:20:41 2026] 127.0.0.1:17686 [GET] URI: /lt/profile/privacy
+[Wed Dec  2 20:20:42 2026] 127.0.0.1:17686 Closing
+[Wed Dec 2 19:20:42 2026] 127.0.0.1:17688 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:20:43 2026] 127.0.0.1:17688 Closing
+[Wed Dec  2 20:20:43 2026] 127.0.0.1:6240 Accepted
+[Wed Dec  2 20:20:43 2026] 127.0.0.1:6241 Accepted
+[Wed Dec  2 20:20:43 2026] 127.0.0.1:6240 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:43 2026] 127.0.0.1:6243 Accepted
+[Wed Dec  2 20:20:43 2026] 127.0.0.1:6241 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:43 2026] 127.0.0.1:6244 Accepted
+[Wed Dec 2 19:20:43 2026] 127.0.0.1:6243 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:43 2026] 127.0.0.1:6243 Closing
+[Wed Dec  2 20:20:43 2026] 127.0.0.1:12869 Accepted
+[Wed Dec 2 19:20:43 2026] 127.0.0.1:6244 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:43 2026] 127.0.0.1:6244 Closing
+[Wed Dec  2 20:20:43 2026] 127.0.0.1:12870 Accepted
+[Wed Dec 2 19:20:43 2026] 127.0.0.1:12869 [POST] URI: /lt/profile/privacy
+[Wed Dec  2 20:20:44 2026] 127.0.0.1:12869 Closing
+[Wed Dec  2 20:20:44 2026] 127.0.0.1:6241 Closing
+[Wed Dec  2 20:20:44 2026] 127.0.0.1:50978 Accepted
+[Wed Dec 2 19:20:44 2026] 127.0.0.1:12870 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:20:44 2026] 127.0.0.1:12870 Closing
+[Wed Dec 2 19:20:44 2026] 127.0.0.1:50978 [GET] URI: /lt/profile/privacy
+[Wed Dec  2 20:20:44 2026] 127.0.0.1:50978 Closing
+[Wed Dec  2 20:20:44 2026] 127.0.0.1:6240 Closing
+[Wed Dec  2 20:20:44 2026] 127.0.0.1:5793 Accepted
+[Wed Dec  2 20:20:44 2026] 127.0.0.1:5794 Accepted
+[Wed Dec  2 20:20:44 2026] 127.0.0.1:5793 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:44 2026] 127.0.0.1:5794 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:44 2026] 127.0.0.1:5794 Closing
+[Wed Dec  2 20:20:44 2026] 127.0.0.1:5793 Closing
+[Wed Dec  2 20:20:44 2026] 127.0.0.1:5796 Accepted
+[Wed Dec 2 19:20:44 2026] 127.0.0.1:5796 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:45 2026] 127.0.0.1:5796 Closing
+[Wed Dec  2 20:20:45 2026] 127.0.0.1:5797 Accepted
+[Wed Dec  2 20:20:45 2026] 127.0.0.1:5798 Accepted
+[Wed Dec 2 19:20:45 2026] 127.0.0.1:5797 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:45 2026] 127.0.0.1:5797 Closing
+[Wed Dec  2 20:20:45 2026] 127.0.0.1:5799 Accepted
+[Wed Dec 2 19:20:45 2026] 127.0.0.1:5798 [POST] URI: /lt/profile/privacy
+[Wed Dec  2 20:20:45 2026] 127.0.0.1:5798 Closing
+[Wed Dec  2 20:20:45 2026] 127.0.0.1:37544 Accepted
+[Wed Dec 2 19:20:45 2026] 127.0.0.1:5799 [GET] URI: /lt/notifications/preview
+[Wed Dec  2 20:20:46 2026] 127.0.0.1:5799 Closing
+[Wed Dec 2 19:20:46 2026] 127.0.0.1:37544 [GET] URI: /lt/profile/privacy
+[Wed Dec  2 20:20:46 2026] 127.0.0.1:37544 Closing
+[Wed Dec  2 20:20:46 2026] 127.0.0.1:37545 Accepted
+[Wed Dec  2 20:20:46 2026] 127.0.0.1:37546 Accepted
+[Wed Dec  2 20:20:46 2026] 127.0.0.1:37545 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:46 2026] 127.0.0.1:37546 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:46 2026] 127.0.0.1:37546 Closing
+[Wed Dec  2 20:20:46 2026] 127.0.0.1:37545 Closing
+[Wed Dec  2 20:20:46 2026] 127.0.0.1:37548 Accepted
+[Wed Dec 2 19:20:46 2026] 127.0.0.1:37548 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:46 2026] 127.0.0.1:37548 Closing
+[Wed Dec  2 20:20:46 2026] 127.0.0.1:37549 Accepted
+[Wed Dec  2 20:20:46 2026] 127.0.0.1:15344 Accepted
+[Wed Dec 2 19:20:46 2026] 127.0.0.1:37549 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:47 2026] 127.0.0.1:37549 Closing
+[Wed Dec 2 19:20:47 2026] 127.0.0.1:15344 [GET] URI: /lt/login
+[Wed Dec  2 20:20:47 2026] 127.0.0.1:15344 Closing
+[Wed Dec  2 20:20:47 2026] 127.0.0.1:15349 Accepted
+[Wed Dec  2 20:20:47 2026] 127.0.0.1:15349 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:47 2026] 127.0.0.1:15349 Closing
+[Wed Dec  2 20:20:47 2026] 127.0.0.1:26347 Accepted
+[Wed Dec 2 19:20:47 2026] 127.0.0.1:26347 [POST] URI: /lt/login
+[Wed Dec  2 20:20:48 2026] 127.0.0.1:26347 Closing
+[Wed Dec  2 20:20:48 2026] 127.0.0.1:26348 Accepted
+[Wed Dec 2 19:20:48 2026] 127.0.0.1:26348 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:20:48 2026] 127.0.0.1:26348 Closing
+[Wed Dec  2 20:20:49 2026] 127.0.0.1:58827 Accepted
+[Wed Dec  2 20:20:49 2026] 127.0.0.1:58828 Accepted
+[Wed Dec  2 20:20:49 2026] 127.0.0.1:58827 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:49 2026] 127.0.0.1:58828 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:49 2026] 127.0.0.1:58828 Closing
+[Wed Dec  2 20:20:49 2026] 127.0.0.1:58827 Closing
+[Wed Dec  2 20:20:49 2026] 127.0.0.1:58830 Accepted
+[Wed Dec  2 20:20:49 2026] 127.0.0.1:58830 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:20:49 2026] 127.0.0.1:58830 Closing
+[Wed Dec  2 20:20:49 2026] 127.0.0.1:58834 Accepted
+[Wed Dec 2 19:20:49 2026] 127.0.0.1:58834 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:49 2026] 127.0.0.1:58834 Closing
+[Wed Dec  2 20:20:49 2026] 127.0.0.1:58835 Accepted
+[Wed Dec  2 20:20:49 2026] 127.0.0.1:58836 Accepted
+[Wed Dec 2 19:20:49 2026] 127.0.0.1:58835 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:49 2026] 127.0.0.1:58835 Closing
+[Wed Dec 2 19:20:49 2026] 127.0.0.1:58836 [GET] URI: /lt/admin/translations
+[Wed Dec  2 20:20:51 2026] 127.0.0.1:58836 Closing
+[Wed Dec  2 20:20:52 2026] 127.0.0.1:40514 Accepted
+[Wed Dec 2 19:20:52 2026] 127.0.0.1:40514 [GET] URI: /lt/login
+[Wed Dec  2 20:20:52 2026] 127.0.0.1:40514 Closing
+[Wed Dec  2 20:20:52 2026] 127.0.0.1:40518 Accepted
+[Wed Dec  2 20:20:52 2026] 127.0.0.1:40518 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:52 2026] 127.0.0.1:40518 Closing
+[Wed Dec  2 20:20:52 2026] 127.0.0.1:20489 Accepted
+[Wed Dec 2 19:20:52 2026] 127.0.0.1:20489 [POST] URI: /lt/login
+[Wed Dec  2 20:20:53 2026] 127.0.0.1:20489 Closing
+[Wed Dec  2 20:20:53 2026] 127.0.0.1:20490 Accepted
+[Wed Dec 2 19:20:53 2026] 127.0.0.1:20490 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:20:53 2026] 127.0.0.1:20490 Closing
+[Wed Dec  2 20:20:53 2026] 127.0.0.1:48781 Accepted
+[Wed Dec  2 20:20:53 2026] 127.0.0.1:48782 Accepted
+[Wed Dec  2 20:20:53 2026] 127.0.0.1:48781 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:53 2026] 127.0.0.1:48782 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:53 2026] 127.0.0.1:48782 Closing
+[Wed Dec  2 20:20:53 2026] 127.0.0.1:48781 Closing
+[Wed Dec  2 20:20:53 2026] 127.0.0.1:48784 Accepted
+[Wed Dec  2 20:20:53 2026] 127.0.0.1:48784 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:20:53 2026] 127.0.0.1:48784 Closing
+[Wed Dec  2 20:20:54 2026] 127.0.0.1:48789 Accepted
+[Wed Dec 2 19:20:54 2026] 127.0.0.1:48789 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:54 2026] 127.0.0.1:48789 Closing
+[Wed Dec  2 20:20:54 2026] 127.0.0.1:48790 Accepted
+[Wed Dec  2 20:20:54 2026] 127.0.0.1:48791 Accepted
+[Wed Dec 2 19:20:54 2026] 127.0.0.1:48790 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:54 2026] 127.0.0.1:48790 Closing
+[Wed Dec 2 19:20:54 2026] 127.0.0.1:48791 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:20:55 2026] 127.0.0.1:48791 Closing
+[Wed Dec  2 20:20:55 2026] 127.0.0.1:61208 Accepted
+[Wed Dec  2 20:20:55 2026] 127.0.0.1:61209 Accepted
+[Wed Dec  2 20:20:55 2026] 127.0.0.1:61208 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:55 2026] 127.0.0.1:61209 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:55 2026] 127.0.0.1:61210 Accepted
+[Wed Dec  2 20:20:55 2026] 127.0.0.1:61209 Closing
+[Wed Dec  2 20:20:55 2026] 127.0.0.1:61210 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:20:55 2026] 127.0.0.1:61208 Closing
+[Wed Dec  2 20:20:55 2026] 127.0.0.1:61210 Closing
+[Wed Dec  2 20:20:55 2026] 127.0.0.1:61212 Accepted
+[Wed Dec 2 19:20:55 2026] 127.0.0.1:61212 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:55 2026] 127.0.0.1:61212 Closing
+[Wed Dec  2 20:20:55 2026] 127.0.0.1:61213 Accepted
+[Wed Dec  2 20:20:55 2026] 127.0.0.1:61214 Accepted
+[Wed Dec 2 19:20:55 2026] 127.0.0.1:61213 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:56 2026] 127.0.0.1:61213 Closing
+[Wed Dec 2 19:20:56 2026] 127.0.0.1:61214 [POST] URI: /lt/motivation/later
+[Wed Dec  2 20:20:56 2026] 127.0.0.1:61214 Closing
+[Wed Dec  2 20:20:56 2026] 127.0.0.1:40701 Accepted
+[Wed Dec 2 19:20:56 2026] 127.0.0.1:40701 [GET] URI: /lt/dashboard
+[Wed Dec  2 20:20:56 2026] 127.0.0.1:40701 Closing
+[Wed Dec  2 20:20:56 2026] 127.0.0.1:59956 Accepted
+[Wed Dec  2 20:20:56 2026] 127.0.0.1:59957 Accepted
+[Wed Dec  2 20:20:56 2026] 127.0.0.1:59956 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:56 2026] 127.0.0.1:59957 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:56 2026] 127.0.0.1:59957 Closing
+[Wed Dec  2 20:20:56 2026] 127.0.0.1:59956 Closing
+[Wed Dec  2 20:20:56 2026] 127.0.0.1:59958 Accepted
+[Wed Dec  2 20:20:56 2026] 127.0.0.1:59958 [200]: GET /images/mascot/e2e-fixtures/layer.png
+[Wed Dec  2 20:20:56 2026] 127.0.0.1:59958 Closing
+[Wed Dec  2 20:20:56 2026] 127.0.0.1:59960 Accepted
+[Wed Dec 2 19:20:56 2026] 127.0.0.1:59960 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:57 2026] 127.0.0.1:59960 Closing
+[Wed Dec  2 20:20:57 2026] 127.0.0.1:59961 Accepted
+[Wed Dec  2 20:20:57 2026] 127.0.0.1:59962 Accepted
+[Wed Dec 2 19:20:57 2026] 127.0.0.1:59961 [POST] URI: /lt/focus/action
+[Wed Dec  2 20:20:57 2026] 127.0.0.1:59961 Closing
+[Wed Dec 2 19:20:57 2026] 127.0.0.1:59962 [GET] URI: /lt/plans
+[Wed Dec  2 20:20:58 2026] 127.0.0.1:59962 Closing
+[Wed Dec  2 20:20:58 2026] 127.0.0.1:37460 Accepted
+[Wed Dec  2 20:20:58 2026] 127.0.0.1:37461 Accepted
+[Wed Dec  2 20:20:58 2026] 127.0.0.1:37460 [200]: GET /images/welcome/eveling-salazar-5uu5Sa--Pcw-unsplash.jpg
+[Wed Dec  2 20:20:58 2026] 127.0.0.1:37461 [200]: GET /images/welcome/wordmark-1024-cropped.png
+[Wed Dec  2 20:20:58 2026] 127.0.0.1:37461 Closing
+[Wed Dec  2 20:20:58 2026] 127.0.0.1:37460 Closing
+[Wed Dec  2 20:20:58 2026] 127.0.0.1:37463 Accepted
+[Wed Dec 2 19:20:58 2026] 127.0.0.1:37463 [POST] URI: /lt/notifications/refresh
+[Wed Dec  2 20:20:58 2026] 127.0.0.1:37463 Closing
+[Wed Dec  2 20:20:58 2026] 127.0.0.1:37464 Accepted
+[Wed Dec 2 19:20:58 2026] 127.0.0.1:37464 [POST] URI: /lt/focus/action

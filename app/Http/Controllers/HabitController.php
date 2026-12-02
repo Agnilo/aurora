@@ -71,7 +71,14 @@ class HabitController extends Controller
         }
         $request->validate(['completed' => 'required|boolean']);
         $reward = app(HabitService::class)->complete($habit, $request->boolean('completed'));
-        return back()->with('completion_notice', $reward === null ? null : app(AdaptiveFeedbackService::class)->completion($request->user(), 'habit', $reward));
+        $notice = $reward === null ? null : app(AdaptiveFeedbackService::class)->completion($request->user(), 'habit', $reward);
+        if ($request->expectsJson()) {
+            if ($request->header('X-Aurora-Plan-Completion') === '1') {
+                $request->session()->flash('completion_notice', $notice);
+            }
+            return response()->json(['success' => true, 'completion_notice' => $notice]);
+        }
+        return back()->with('completion_notice', $notice);
     }
 
     public function archive(Request $request, string $locale, Habit $habit)

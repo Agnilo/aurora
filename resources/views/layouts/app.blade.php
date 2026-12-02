@@ -43,6 +43,7 @@
 
 <body class="aurora-app" data-gamification="{{ $auroraGameMode }}"
     data-default-task-priority="{{ $auroraDefaultPriority }}" data-default-task-points="{{ $auroraDefaultPoints }}"
+    data-plan-save-error="{{ t('dashboard.ui.save_error') }}"
     data-calendar-load-error-message="{{ t('dashboard.ui.calendar_load_error') }}">
 
     @php

@@ -1,13 +1,92 @@
 {
-  "resources/css/app.css": {
-    "file": "assets/app-BkU0uoqB.css",
-    "src": "resources/css/app.css",
+  "_aurora-form-validation-CIDaohN_.css": {
+    "file": "assets/aurora-form-validation-CIDaohN_.css",
+    "src": "_aurora-form-validation-CIDaohN_.css"
+  },
+  "_aurora-form-validation-hOg6ArV9.js": {
+    "file": "assets/aurora-form-validation-hOg6ArV9.js",
+    "name": "aurora-form-validation",
+    "css": [
+      "assets/aurora-form-validation-CIDaohN_.css"
+    ]
+  },
+  "_form-confirmation-CzxODP_P.css": {
+    "file": "assets/form-confirmation-CzxODP_P.css",
+    "src": "_form-confirmation-CzxODP_P.css"
+  },
+  "_form-confirmation-DuO_Qibl.js": {
+    "file": "assets/form-confirmation-DuO_Qibl.js",
+    "name": "form-confirmation",
+    "css": [
+      "assets/form-confirmation-CzxODP_P.css"
+    ]
+  },
+  "resources/css/admin/app.css": {
+    "file": "assets/app-CPhbPWDv.css",
+    "src": "resources/css/admin/app.css",
     "isEntry": true
   },
+  "resources/css/frontend/app.css": {
+    "file": "assets/app-CkYRbGJo.css",
+    "src": "resources/css/frontend/app.css",
+    "isEntry": true
+  },
+  "resources/css/frontend/auth.css": {
+    "file": "assets/auth-DxRxrgx3.css",
+    "src": "resources/css/frontend/auth.css",
+    "isEntry": true
+  },
+  "resources/css/frontend/welcome.css": {
+    "file": "assets/welcome-DfgVXeuN.css",
+    "src": "resources/css/frontend/welcome.css",
+    "isEntry": true
+  },
+  "resources/js/admin.js": {
+    "file": "assets/admin-CijGYahb.js",
+    "name": "admin",
+    "src": "resources/js/admin.js",
+    "isEntry": true,
+    "imports": [
+      "_form-confirmation-DuO_Qibl.js",
+      "_aurora-form-validation-hOg6ArV9.js"
+    ]
+  },
   "resources/js/app.js": {
-    "file": "assets/app-xMTuwNcd.js",
+    "file": "assets/app-CBsY56Cd.js",
     "name": "app",
     "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_form-confirmation-DuO_Qibl.js",
+      "_aurora-form-validation-hOg6ArV9.js",
+      "resources/js/onboarding.js"
+    ],
+    "css": [
+      "assets/app-C2M1M-zH.css"
+    ]
+  },
+  "resources/js/aurora-system-toasts.js": {
+    "file": "assets/aurora-system-toasts-BiPJ1PBd.js",
+    "name": "aurora-system-toasts",
+    "src": "resources/js/aurora-system-toasts.js",
     "isEntry": true
+  },
+  "resources/js/auth.js": {
+    "file": "assets/auth-DFhB0WQs.js",
+    "name": "auth",
+    "src": "resources/js/auth.js",
+    "isEntry": true,
+    "imports": [
+      "_aurora-form-validation-hOg6ArV9.js"
+    ]
+  },
+  "resources/js/onboarding.js": {
+    "file": "assets/onboarding-DK5rDSfZ.js",
+    "name": "onboarding",
+    "src": "resources/js/onboarding.js",
+    "isEntry": true,
+    "imports": [
+      "_aurora-form-validation-hOg6ArV9.js"
+    ]
   }
 }

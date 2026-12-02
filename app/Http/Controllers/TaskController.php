@@ -69,7 +69,12 @@ class TaskController extends Controller
             $request->has('completed') ? $request->boolean('completed') : null,
             $request->has('direction') ? $request->input('direction') : null,
         );
-        if ($request->expectsJson() && $request->has('direction') && ($result['reload'] ?? false)) {
+        if (
+            $request->expectsJson() && (
+                ($request->has('direction') && ($result['reload'] ?? false))
+                || $request->header('X-Aurora-Plan-Completion') === '1'
+            )
+        ) {
             $request->session()->flash('completion_notice', $result['completion_notice']);
         }
         return $request->expectsJson() ? response()->json($result) : back()->with('completion_notice', $result['completion_notice']);

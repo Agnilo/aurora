@@ -9,14 +9,74 @@ document.addEventListener('change', (event) => {
         if (days) days.hidden = event.target.value !== 'daily';
     }
 });
-document.addEventListener('submit', (event) => {
-    if (!event.target.matches('[data-plan-submit]')) return;
-    if (event.target.dataset.busy) { event.preventDefault(); return; }
-    event.target.dataset.busy = '1';
-    event.target.querySelector('button').disabled = true;
+
+// Completion feedback must survive background requests consuming session flash data.
+const pendingPlanCompletions = new Set();
+const completionUrl = form => {
+    if (form.method.toLowerCase() !== 'post' || !form.querySelector('input[name="completed"]')) return null;
+    const url = new URL(form.action, location.href);
+    return url.origin === location.origin && /\/(?:lt|en)\/(?:tasks\/\d+\/toggle-complete|habits\/\d+\/complete)$/.test(url.pathname)
+        ? url.href : null;
+};
+
+function canPersistPlanFeedback() {
+    if (!window.AuroraToast?.persistForReload) return false;
+    try {
+        const key = 'aurora.plan-feedback.probe';
+        sessionStorage.setItem(key, '1');
+        sessionStorage.removeItem(key);
+        return true;
+    } catch { return false; }
+}
+
+document.addEventListener('submit', async (event) => {
+    const form = event.target;
+    if (!form.matches('[data-plan-submit]') || event.defaultPrevented) return;
+    const url = completionUrl(form);
+    if (form.dataset.busy || (url && pendingPlanCompletions.has(url))) { event.preventDefault(); return; }
+    const button = form.querySelector('button');
+    if (!button) return;
+    // Keep ordinary HTML submission when JavaScript storage is unavailable.
+    if (!url || !canPersistPlanFeedback()) {
+        form.dataset.busy = '1';
+        button.disabled = true;
+        return;
+    }
+    event.preventDefault();
+    const data = new FormData(form);
+    const matching = [...document.querySelectorAll('form[data-plan-submit]')].filter(item => completionUrl(item) === url);
+    pendingPlanCompletions.add(url);
+    for (const item of matching) {
+        item.dataset.busy = '1';
+        item.querySelector('button').disabled = true;
+    }
+    let reloading = false;
+    try {
+        const response = await fetch(url, {
+            method: 'POST', credentials: 'same-origin', body: data,
+            headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-Aurora-Plan-Completion': '1' },
+        });
+        if (!response.ok || response.redirected) throw new Error('Completion request failed');
+        const result = await response.json();
+        if (result.success !== true || !Object.hasOwn(result, 'completion_notice')) throw new Error('Invalid completion response');
+        if (result.completion_notice) window.AuroraToast.persistForReload(result.completion_notice, 'completion');
+        reloading = true;
+        window.location.reload();
+    } catch {
+        window.AuroraToast.show(document.body.dataset.planSaveError, 'error');
+    } finally {
+        if (!reloading) {
+            pendingPlanCompletions.delete(url);
+            for (const item of matching) {
+                delete item.dataset.busy;
+                item.querySelector('button').disabled = false;
+            }
+        }
+    }
 });
 window.addEventListener('pageshow', () => {
     document.querySelectorAll('[data-plan-submit]').forEach(form => {
+        if (pendingPlanCompletions.has(completionUrl(form))) return;
         delete form.dataset.busy;
         form.querySelector('button').disabled = false;
     });
