@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -10,7 +9,15 @@ use Spatie\Permission\Traits\HasRoles;
 
 use App\Models\Preferences\UserAssessment;
 use App\Models\Preferences\UserPreference;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
+/**
+ * @property-read UserDetails $details
+ * @property-read int $total_xp
+ */
 class User extends Authenticatable
 {
     use HasFactory, Notifiable, HasRoles;
@@ -18,7 +25,7 @@ class User extends Authenticatable
     /**
      * The attributes that are mass assignable.
      *
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $fillable = [
         'name',
@@ -29,7 +36,7 @@ class User extends Authenticatable
     /**
      * The attributes that should be hidden for serialization.
      *
-     * @var array<int, string>
+     * @var list<string>
      */
     protected $hidden = [
         'password',
@@ -71,31 +78,33 @@ class User extends Authenticatable
                 ]);
             }
         });
-
-
     }
 
-    public function goals()
+    /** @return HasMany<Goal, $this> */
+    public function goals(): HasMany
     {
         return $this->hasMany(Goal::class);
     }
 
-    public function gameDetails()
+    /** @return HasOne<UserGameDetail, $this> */
+    public function gameDetails(): HasOne
     {
         return $this->hasOne(UserGameDetail::class);
     }
 
-    public function categoryLevels()
+    /** @return HasMany<CategoryLevel, $this> */
+    public function categoryLevels(): HasMany
     {
         return $this->hasMany(CategoryLevel::class);
     }
 
-    public function pointsLog()
+    /** @return HasMany<PointsLog, $this> */
+    public function pointsLog(): HasMany
     {
         return $this->hasMany(PointsLog::class);
     }
 
-    public function getDetailsAttribute()
+    public function getDetailsAttribute(): UserDetails
     {
         return $this->detailsRelation ?? new UserDetails([
             'user_id' => $this->id,
@@ -106,31 +115,22 @@ class User extends Authenticatable
         ]);
     }
 
-    public function detailsRelation()
+    /** @return HasOne<UserDetails, $this> */
+    public function detailsRelation(): HasOne
     {
         return $this->hasOne(UserDetails::class);
     }
 
-    public function moodEntries()
-    {
-        return $this->hasMany(MoodEntry::class)->latest();
-    }
-
-    public function badges()
+    /** @return BelongsToMany<Badge, $this> */
+    public function badges(): BelongsToMany
     {
         return $this->belongsToMany(Badge::class)
             ->withPivot('awarded_at')
             ->withTimestamps();
     }
 
-    public function currentLevel()
-    {
-        return Level::where('xp_required', '<=', $this->xp)
-            ->orderByDesc('level')
-            ->first();
-    }
-
-    public function milestones()
+    /** @return HasManyThrough<Milestone, Goal, $this> */
+    public function milestones(): HasManyThrough
     {
         return $this->hasManyThrough(
             Milestone::class,
@@ -155,14 +155,15 @@ class User extends Authenticatable
             ->sum('amount');
     }
 
-    public function assessments(): \Illuminate\Database\Eloquent\Relations\HasMany
+    /** @return HasMany<UserAssessment, $this> */
+    public function assessments(): HasMany
     {
         return $this->hasMany(UserAssessment::class);
     }
 
-    public function preferences(): \Illuminate\Database\Eloquent\Relations\HasOne
+    /** @return HasOne<UserPreference, $this> */
+    public function preferences(): HasOne
     {
         return $this->hasOne(UserPreference::class);
     }
-
 }

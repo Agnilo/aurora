@@ -52,6 +52,7 @@ class SurveyPreferencesService
         ]);
     }
 
+    /** @param list<'gamification_level'|'xp_mode'|'show_streak'|'priority_category_ids'> $fields */
     private function resolveFields(User $user, array $fields): array
     {
         $user->loadMissing('preferences');
@@ -81,6 +82,7 @@ class SurveyPreferencesService
         return $resolved;
     }
 
+    /** @param 'gamification_level'|'xp_mode'|'show_streak'|'priority_category_ids' $field */
     private function valid(string $field, mixed $value): bool
     {
         return match ($field) {

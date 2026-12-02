@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Bonus extends Model
 {
@@ -18,15 +20,17 @@ class Bonus extends Model
 
     protected $casts = [
         'active' => 'boolean',
-        'value'  => 'float',
+        'value' => 'float',
     ];
 
-    public function goals()
+    /** @return HasMany<GoalBonus, $this> */
+    public function goals(): HasMany
     {
         return $this->hasMany(GoalBonus::class);
     }
 
-    public function bonusContext()
+    /** @return BelongsTo<BonusContext, $this> */
+    public function bonusContext(): BelongsTo
     {
         return $this->belongsTo(BonusContext::class, 'bonus_context_id');
     }

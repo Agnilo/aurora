@@ -6,6 +6,16 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property string|null $player_type_override
+ * @property string|null $gamification_level
+ * @property string|null $xp_mode
+ * @property bool|null $show_streak
+ * @property list<int>|null $priority_category_ids
+ * @property int|null $active_assessment_id
+ * @property \Illuminate\Support\Carbon|null $confirmed_at
+ * @property \Illuminate\Support\Carbon|null $motivation_remind_at
+ */
 class UserPreference extends Model
 {
     public const XP_MANUAL = 'manual';
@@ -42,14 +52,15 @@ class UserPreference extends Model
         ];
     }
 
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /** @return BelongsTo<UserAssessment, $this> */
     public function activeAssessment(): BelongsTo
     {
         return $this->belongsTo(UserAssessment::class, 'active_assessment_id');
     }
 }
-

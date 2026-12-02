@@ -62,7 +62,7 @@ class LookupAdminService
     {
         $def = $this->resolveBlock($section, $type);
         $item = DB::table($def['table'])->find($id);
-        abort_unless($item, 404);
+        abort_unless($item instanceof \stdClass, 404);
         $slug = Str::slug($item->name, '_');
         $keyWithoutGroup = "$section.$type.$slug";
         $fullKey = "lookup.$keyWithoutGroup";
@@ -91,7 +91,7 @@ class LookupAdminService
         $def = $this->resolveBlock($section, $type);
         DB::transaction(function () use ($def, $section, $type, $id, $data) {
             $item = DB::table($def['table'])->lockForUpdate()->find($id);
-            abort_unless($item, 404);
+            abort_unless($item instanceof \stdClass, 404);
             $update = $this->appearance($def, $data);
             if ($update)
                 DB::table($def['table'])->where('id', $id)->update($update);
@@ -134,7 +134,7 @@ class LookupAdminService
         $def = $this->resolveBlock($section, $type);
         DB::transaction(function () use ($def, $id, $section, $type) {
             $item = DB::table($def['table'])->lockForUpdate()->find($id);
-            abort_unless($item, 404);
+            abort_unless($item instanceof \stdClass, 404);
             if ($def['table'] === 'categories') {
                 foreach (['goals', 'tasks', 'habits'] as $table) {
                     if (DB::table($table)->where('category_id', $id)->exists()) {

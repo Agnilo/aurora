@@ -14,7 +14,7 @@ class TaskService
     {
         return DB::transaction(function () use ($task, $userId, $completed, $direction) {
             $task = Task::whereKey($task->id)->lockForUpdate()->firstOrFail();
-            abort_if($task->archived_at, 422, t('plans.archived'));
+            abort_if($task->archived_at !== null, 422, t('plans.archived'));
             $user = $task->user;
             abort_unless((int) $task->user_id === $userId, 403);
             $wasDone = (bool) $task->completed_at;

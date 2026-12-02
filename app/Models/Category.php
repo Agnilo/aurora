@@ -6,7 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\Localization\Translation;
 use Illuminate\Support\Str;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property-read string $translated_name
+ * @property-read string|null $image_url
+ */
 class Category extends Model
 {
     use HasFactory;
@@ -20,22 +25,26 @@ class Category extends Model
         'order',
     ];
 
-    public function goals()
+    /** @return HasMany<Goal, $this> */
+    public function goals(): HasMany
     {
         return $this->hasMany(Goal::class);
     }
 
-    public function tasks()
+    /** @return HasMany<Task, $this> */
+    public function tasks(): HasMany
     {
         return $this->hasMany(Task::class);
     }
 
-    public function categoryLevels()
+    /** @return HasMany<CategoryLevel, $this> */
+    public function categoryLevels(): HasMany
     {
         return $this->hasMany(CategoryLevel::class);
     }
 
-    public function translations()
+    /** @return HasMany<Translation, $this> */
+    public function translations(): HasMany
     {
         return $this->hasMany(Translation::class, 'entity_id')
             ->where('entity_type', 'categories.category');

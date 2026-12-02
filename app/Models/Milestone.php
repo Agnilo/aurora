@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Milestone extends Model
 {
@@ -23,12 +25,14 @@ class Milestone extends Model
         'is_completed' => 'boolean',
     ];
 
-    public function goal()
+    /** @return BelongsTo<Goal, $this> */
+    public function goal(): BelongsTo
     {
         return $this->belongsTo(Goal::class);
     }
 
-    public function tasks()
+    /** @return HasMany<Task, $this> */
+    public function tasks(): HasMany
     {
         return $this->hasMany(Task::class);
     }

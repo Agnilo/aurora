@@ -7,6 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property array<string, mixed>|null $recommended_preferences
+ * @property array<string, mixed>|null $applied_preferences
+ * @property array<string, int>|null $profile_scores
+ * @property list<string>|null $dominant_player_types
+ */
 class UserAssessment extends Model
 {
     public const TYPE_ONBOARDING = 'onboarding';
@@ -78,11 +84,13 @@ class UserAssessment extends Model
         return $recommendations;
     }
 
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /** @return HasMany<UserAssessmentAnswer, $this> */
     public function answers(): HasMany
     {
         return $this->hasMany(UserAssessmentAnswer::class);

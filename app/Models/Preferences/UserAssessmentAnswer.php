@@ -24,11 +24,13 @@ class UserAssessmentAnswer extends Model
         ];
     }
 
+    /** @return BelongsTo<UserAssessment, $this> */
     public function userAssessment(): BelongsTo
     {
         return $this->belongsTo(UserAssessment::class);
     }
 
+    /** @return BelongsTo<AssessmentQuestion, $this> */
     public function assessmentQuestion(): BelongsTo
     {
         return $this->belongsTo(AssessmentQuestion::class);

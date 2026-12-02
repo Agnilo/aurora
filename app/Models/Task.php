@@ -5,7 +5,15 @@ namespace App\Models;
 use App\Models\Concerns\HasRichDescription;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
+/**
+ * @property int|null $quantity_target
+ * @property string|null $quantity_unit
+ * @property int $quantity_step
+ * @property int $quantity_progress
+ */
 class Task extends Model
 {
     use HasFactory, HasRichDescription;
@@ -61,41 +69,50 @@ class Task extends Model
         return $query->where('user_id', $user->id);
     }
 
-    public function user()
+    /** @return BelongsTo<User, $this> */
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
-    public function goal()
+
+    /** @return BelongsTo<Goal, $this> */
+    public function goal(): BelongsTo
     {
         return $this->belongsTo(Goal::class);
     }
 
-    public function milestone()
+    /** @return BelongsTo<Milestone, $this> */
+    public function milestone(): BelongsTo
     {
         return $this->belongsTo(Milestone::class);
     }
 
-    public function category()
+    /** @return BelongsTo<Category, $this> */
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
-    public function status()
+    /** @return BelongsTo<TaskStatus, $this> */
+    public function status(): BelongsTo
     {
         return $this->belongsTo(TaskStatus::class, 'status_id');
     }
 
-    public function type()
+    /** @return BelongsTo<TaskType, $this> */
+    public function type(): BelongsTo
     {
         return $this->belongsTo(TaskType::class, 'type_id');
     }
 
-    public function priority()
+    /** @return BelongsTo<TaskPriority, $this> */
+    public function priority(): BelongsTo
     {
         return $this->belongsTo(TaskPriority::class, 'priority_id');
     }
 
-    public function pointsLog()
+    /** @return HasOne<PointsLog, $this> */
+    public function pointsLog(): HasOne
     {
         return $this->hasOne(PointsLog::class);
     }

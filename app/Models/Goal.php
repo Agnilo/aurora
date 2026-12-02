@@ -5,6 +5,8 @@ namespace App\Models;
 use App\Models\Concerns\HasRichDescription;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Goal extends Model
 {
@@ -42,46 +44,56 @@ class Goal extends Model
         'end_date' => 'date',
     ];
 
-    public function user()
+    /** @return BelongsTo<User, $this> */
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    public function category()
+    /** @return BelongsTo<Category, $this> */
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
-    public function priority()
+    /** @return BelongsTo<GoalPriority, $this> */
+    public function priority(): BelongsTo
     {
         return $this->belongsTo(GoalPriority::class, 'priority_id');
     }
 
-    public function status()
+    /** @return BelongsTo<GoalStatus, $this> */
+    public function status(): BelongsTo
     {
         return $this->belongsTo(GoalStatus::class, 'status_id');
     }
 
-    public function type()
+    /** @return BelongsTo<GoalType, $this> */
+    public function type(): BelongsTo
     {
         return $this->belongsTo(GoalType::class, 'type_id');
     }
 
-    public function tasks()
+    /** @return HasMany<Task, $this> */
+    public function tasks(): HasMany
     {
         return $this->hasMany(Task::class);
     }
-    public function directTasks()
+
+    /** @return HasMany<Task, $this> */
+    public function directTasks(): HasMany
     {
         return $this->hasMany(Task::class)->whereNull('milestone_id');
     }
 
-    public function habits()
+    /** @return HasMany<Habit, $this> */
+    public function habits(): HasMany
     {
         return $this->hasMany(Habit::class);
     }
 
-    public function milestones()
+    /** @return HasMany<Milestone, $this> */
+    public function milestones(): HasMany
     {
         return $this->hasMany(Milestone::class);
     }

@@ -6,6 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
+/**
+ * @property list<array<string, mixed>>|null $options
+ * @property-read string $translated_text
+ * @property-read array $translated_options
+ */
 class AssessmentQuestion extends Model
 {
     public const ONBOARDING_V1_PREFIX = 'preferences.onboarding.v1_0';
@@ -33,6 +38,7 @@ class AssessmentQuestion extends Model
         ];
     }
 
+    /** @return HasMany<UserAssessmentAnswer, $this> */
     public function answers(): HasMany
     {
         return $this->hasMany(UserAssessmentAnswer::class);

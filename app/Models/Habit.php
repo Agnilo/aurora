@@ -5,50 +5,75 @@ namespace App\Models;
 use App\Models\Concerns\HasRichDescription;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
+/**
+ * @property int|null $quantity_target
+ * @property string|null $quantity_unit
+ * @property int $quantity_step
+ * @property list<int>|null $weekdays
+ */
 class Habit extends Model
 {
     use HasRichDescription;
 
     protected $guarded = ['id'];
     protected $casts = ['weekdays' => 'array', 'starts_on' => 'date', 'ends_on' => 'date', 'archived_at' => 'datetime'];
-    public function user()
+
+    /** @return BelongsTo<User, $this> */
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
-    public function goal()
+
+    /** @return BelongsTo<Goal, $this> */
+    public function goal(): BelongsTo
     {
         return $this->belongsTo(Goal::class);
     }
-    public function category()
+
+    /** @return BelongsTo<Category, $this> */
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
-    public function priority()
+
+    /** @return BelongsTo<TaskPriority, $this> */
+    public function priority(): BelongsTo
     {
         return $this->belongsTo(TaskPriority::class, 'priority_id');
     }
-    public function completions()
+
+    /** @return HasMany<HabitCompletion, $this> */
+    public function completions(): HasMany
     {
         return $this->hasMany(HabitCompletion::class);
     }
-    public function latestCompletion()
+
+    /** @return HasOne<HabitCompletion, $this> */
+    public function latestCompletion(): HasOne
     {
         return $this->hasOne(HabitCompletion::class)->ofMany('period_start', 'max');
     }
+
     public function getCurrentCompletionAttribute(): ?HabitCompletion
     {
         $entry = $this->latestCompletion;
         return $entry?->period_start->toDateString() === $this->period() ? $entry : null;
     }
+
     public function today(): CarbonImmutable
     {
         return CarbonImmutable::now($this->timezone)->startOfDay();
     }
+
     public function period(): string
     {
         return ($this->frequency === 'weekly' ? $this->today()->startOfWeek(1) : $this->today())->toDateString();
     }
+
     public function dueToday(): bool
     {
         $today = $this->today();
