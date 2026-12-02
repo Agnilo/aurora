@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Services\TranslationService;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
@@ -16,9 +17,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->singleton('translation', function () {
-            return new \App\Services\TranslationService();
-        });
+        $this->app->scoped(TranslationService::class, fn() => new TranslationService());
+        $this->app->alias(TranslationService::class, 'translation');
     }
 
     /**

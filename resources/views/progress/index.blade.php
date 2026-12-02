@@ -86,7 +86,9 @@
                 <div class="ap-progress-chart-scroll">
                     <div class="ap-progress-chart {{ $period === 'month' ? 'is-month' : '' }} aurora-auto-chart">
                         @foreach($days as $day)
-                        @php($dayLabel = $day['date']->format('m.d') . ' | ' . t('progress.tasks') . ': ' . $day['tasks'] . ' | ' . t('progress.habits') . ': ' . $day['habits'])
+                        @php
+                            ($dayLabel = $day['date']->format('m.d') . ' | ' . t('progress.tasks') . ': ' . $day['tasks'] . ' | ' . t('progress.habits') . ': ' . $day['habits'])
+                        @endphp
                         <div class="ap-progress-day {{ $day['future'] ? 'is-future' : '' }}" role="img"
                             title="{{ $dayLabel }}" aria-label="{{ $dayLabel }}">
                             <span

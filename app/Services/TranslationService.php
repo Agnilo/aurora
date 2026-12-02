@@ -7,71 +7,68 @@ use Illuminate\Support\Facades\Cache;
 
 class TranslationService
 {
-    protected string $locale;
     protected string $fallback = 'en';
+    private ?array $translations = null;
 
-    public function __construct()
-    {
-        $this->locale = app()->getLocale();
-    }
-
-    public function get(string $fullKey, array $replace = [])
+    public function get(string $fullKey, array $replace = []): string
     {
         [$group, $key] = $this->splitKey($fullKey);
-
+        $locale = app()->getLocale();
         $cached = $this->cachedTranslations();
-        $value = $cached[$this->locale][$group][$key] ?? null;
+        $value = $cached[$locale][$group][$key] ?? null;
 
-        if (!$value && $this->locale !== $this->fallback) {
+        if (!$this->hasValue($value) && $locale !== $this->fallback) {
             $value = $cached[$this->fallback][$group][$key] ?? null;
         }
-
-        if (!$value)
+        if (!$this->hasValue($value)) {
             return $fullKey;
-
-        foreach ($replace as $k => $v) {
-            $value = str_replace(':' . $k, $v, $value);
         }
 
-        return $value;
+        $replacements = [];
+        foreach ($replace as $name => $replacement) {
+            $replacements[':' . $name] = (string) $replacement;
+        }
+
+        return strtr($value, $replacements);
     }
 
     /** Bulk access to a DB translation group, with the same fallback as get(). */
     public function group(string $group): array
     {
         $cached = $this->cachedTranslations();
-        $fallback = array_filter($cached[$this->fallback][$group] ?? []);
-        $local = array_filter($cached[$this->locale][$group] ?? []);
+        $locale = app()->getLocale();
+        $fallback = array_filter($cached[$this->fallback][$group] ?? [], $this->hasValue(...));
+        $local = array_filter($cached[$locale][$group] ?? [], $this->hasValue(...));
 
         return array_replace($fallback, $local);
     }
 
-    protected function splitKey(string $fullKey)
+    private function hasValue(?string $value): bool
+    {
+        return $value !== null && trim($value) !== '';
+    }
+
+    protected function splitKey(string $fullKey): array
     {
         $parts = explode('.', $fullKey, 2);
 
-        return [
-            $parts[0] ?? 'general',
-            $parts[1] ?? $fullKey
-        ];
+        return [$parts[0], $parts[1] ?? $fullKey];
     }
 
-    protected function cachedTranslations()
+    protected function cachedTranslations(): array
     {
-        return Cache::remember('translations.cache', 3600, function () {
-            $all = Translation::all();
+        return $this->translations ??= Cache::remember('translations.cache', 3600, function () {
             $result = [];
-
-            foreach ($all as $item) {
+            foreach (Translation::query()->get(['language_code', 'group', 'key', 'value']) as $item) {
                 $result[$item->language_code][$item->group][$item->key] = $item->value;
             }
-
             return $result;
         });
     }
 
-    public function flushCache()
+    public function flushCache(): void
     {
         Cache::forget('translations.cache');
+        $this->translations = null;
     }
 }
