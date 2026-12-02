@@ -19,18 +19,37 @@ class TaskXpService
             return;
         }
 
+        // Reuse priority lookups within this reconciliation only. A later call
+        // must read the current rules, including changes made by administrators.
+        $defaultPriorityId = null;
+        $pointsByPriority = [];
+        $resolve = function ($priorityId) use (&$defaultPriorityId, &$pointsByPriority): array {
+            if ($priorityId === null) {
+                $defaultPriorityId ??= TaskPriority::where('name', 'Medium')->value('id');
+                $priorityId = $defaultPriorityId;
+            }
+            $priorityId = (int) $priorityId;
+            $pointsByPriority[$priorityId] ??= $this->pointsForPriority($priorityId);
+            return [$priorityId, $pointsByPriority[$priorityId]];
+        };
+
         foreach (\App\Models\Habit::where('user_id', $user->id)->get() as $habit) {
-            $habit->priority_id ??= TaskPriority::where('name', 'Medium')->value('id');
-            $habit->points = $this->pointsForPriority((int) $habit->priority_id);
+            [$priorityId, $points] = $resolve($habit->priority_id);
+            $habit->priority_id = $priorityId;
+            $habit->points = $points;
             if ($habit->isDirty())
                 $habit->save();
         }
         Task::query()
             ->ownedBy($user)
             ->whereNull('completed_at')
-            ->chunkById(100, function ($tasks) {
+            ->chunkById(100, function ($tasks) use ($resolve) {
                 foreach ($tasks as $task) {
-                    $this->syncOpenTask($task);
+                    if ($task->completed_at !== null) {
+                        continue;
+                    }
+                    [$priorityId, $points] = $resolve($task->priority_id);
+                    $this->applyOpenTaskPoints($task, $priorityId, $points);
                 }
             });
     }
@@ -76,10 +95,14 @@ class TaskXpService
             return;
         }
 
-        $priorityId = $task->priority_id ?? TaskPriority::where('name', 'Medium')->value('id');
-        $points = $this->pointsForPriority((int) $priorityId);
+        $priorityId = (int) ($task->priority_id ?? TaskPriority::where('name', 'Medium')->value('id'));
+        $points = $this->pointsForPriority($priorityId);
+        $this->applyOpenTaskPoints($task, $priorityId, $points);
+    }
 
-        if ((int) $task->priority_id !== (int) $priorityId || (int) $task->points !== $points) {
+    private function applyOpenTaskPoints(Task $task, int $priorityId, int $points): void
+    {
+        if ((int) $task->priority_id !== $priorityId || (int) $task->points !== $points) {
             $task->priority_id = $priorityId;
             $task->points = $points;
             $task->save();

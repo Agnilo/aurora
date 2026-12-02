@@ -20,3 +20,4 @@ yarn-error.log
 /playwright-report/
 /coverage/
 /phpstan-results.txt
+/performance-results.txt
