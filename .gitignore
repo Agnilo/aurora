@@ -21,3 +21,4 @@ yarn-error.log
 /coverage/
 /phpstan-results.txt
 /performance-results.txt
+/performance-results-after.txt
