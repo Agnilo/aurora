@@ -43,11 +43,12 @@ class ProfileSettingsController extends Controller
         abort(403);
     }
 
-    public function privacy(Request $request, ProfileService $profiles): \Illuminate\Contracts\View\View
+    public function privacy(Request $request, ProfileService $profiles, \App\Services\InteractionService $interactions): \Illuminate\Contracts\View\View
     {
         $user = AuthenticatedUser::get($request);
         $participates = $profiles->participates($user);
-        return view('profile.privacy', compact('user', 'participates'));
+        $interactionEnabled = $interactions->enabled($user);
+        return view('profile.privacy', compact('user', 'participates', 'interactionEnabled'));
     }
 
     public function savePrivacy(Request $request, string $locale, ProfileService $profiles): \Illuminate\Http\RedirectResponse

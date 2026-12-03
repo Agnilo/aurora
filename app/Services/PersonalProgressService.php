@@ -26,7 +26,7 @@ class PersonalProgressService
     {
         $now = CarbonImmutable::now(\Illuminate\Support\Facades\Config::string('app.timezone'));
         $today = $now->startOfDay();
-        $period = $requestedPeriod === 'month' ? 'month' : 'week';
+        $period = match ($requestedPeriod) { 'year' => 'year', 'month' => 'month', default => 'week'};
         $anchor = $today;
         if (
             is_string($date) && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $date, $parts)
@@ -37,10 +37,10 @@ class PersonalProgressService
                 $anchor = $candidate;
             }
         }
-        $start = $period === 'month' ? $anchor->startOfMonth() : $anchor->startOfWeek(CarbonImmutable::MONDAY);
-        $end = $period === 'month' ? $start->addMonth() : $start->addWeek();
+        $start = match ($period) { 'year' => $anchor->startOfYear(), 'month' => $anchor->startOfMonth(), default => $anchor->startOfWeek(CarbonImmutable::MONDAY)};
+        $end = match ($period) { 'year' => $start->addYear(), 'month' => $start->addMonth(), default => $start->addWeek()};
         $cutoff = $end->lt($now->addSecond()) ? $end : $now->addSecond();
-        $previous = $period === 'month' ? $start->subMonth() : $start->subWeek();
+        $previous = match ($period) { 'year' => $start->subYear(), 'month' => $start->subMonth(), default => $start->subWeek()};
         $next = $end->lte($today) ? $end : null;
 
         $tasks = DB::table('tasks')->where('tasks.user_id', $user->id)->whereNotNull('tasks.completed_at');
@@ -60,7 +60,7 @@ class PersonalProgressService
         $taskCount = (int) array_sum($taskDays->all());
         $habitCount = (int) array_sum($habitDays->all());
         $activeDays = count(array_filter($days, fn($day) => $day['tasks'] + $day['habits'] > 0));
-        $chartMax = max(1, ...array_map(fn($day) => $day['tasks'] + $day['habits'], $days));
+        // Chart scale is calculated from the displayed day or month buckets below.
 
         /** @var \Illuminate\Support\Collection<int|string, int|string> $taskCategories SQL COUNT grouped by category. */
         $taskCategories = (clone $taskPeriod)->selectRaw('tasks.category_id AS category_id, COUNT(*) AS total')->groupBy('tasks.category_id')->pluck('total', 'category_id');
@@ -99,6 +99,25 @@ class PersonalProgressService
             'milestones' => $user->milestones()->where('milestones.is_completed', true)->count(),
         ];
 
-        return compact('period', 'anchor', 'start', 'end', 'previous', 'next', 'today', 'days', 'taskCount', 'habitCount', 'activeDays', 'chartMax', 'categories', 'history', 'showGame', 'showStreak', 'game', 'xp', 'coins', 'coinHistory', 'totals');
+        $charts = app(ProgressChartsService::class);
+        /** @var array<string, int|float|numeric-string> $xpDays SQL SUM grouped by recorded date. */
+        $xpDays = $showGame ? $user->pointsLog()->where('created_at', '>=', $start)->where('created_at', '<', $cutoff)
+            ->selectRaw('DATE(created_at) AS day, COALESCE(SUM(amount), 0) AS total')->groupByRaw('DATE(created_at)')->pluck('total', 'day')->all() : [];
+        $activityBars = $charts->buckets($days, $xpDays, $period, app()->getLocale());
+        $chartMax = max(1, ...array_map(fn($bucket) => $bucket['tasks'] + $bucket['habits'], $activityBars));
+        $balanceRows = [];
+        foreach ($categories as $row) {
+            $balanceRows[] = ['name' => $row['category']->translated_name, 'activities' => $row['activities']];
+        }
+        $balanceChart = $charts->balance($balanceRows);
+        $goalTotal = $user->goals()->count();
+        $goalChart = [
+            'total' => $goalTotal,
+            'completed' => $totals['goals'],
+            'percent' => $goalTotal > 0 ? min(100, 100 * $totals['goals'] / $goalTotal) : 0,
+        ];
+        $seriesChart = $charts->series($activityBars, $showGame);
+
+        return compact('period', 'anchor', 'start', 'end', 'previous', 'next', 'today', 'days', 'taskCount', 'habitCount', 'activeDays', 'chartMax', 'categories', 'history', 'showGame', 'showStreak', 'game', 'xp', 'coins', 'coinHistory', 'totals', 'activityBars', 'balanceChart', 'goalChart', 'seriesChart');
     }
 }

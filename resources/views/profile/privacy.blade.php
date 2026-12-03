@@ -14,6 +14,23 @@
         </div>
         <div class="pr-actions"><button type="submit" class="pr-button">{{ t('button.save') }}</button></div>
     </form>
+    <section class="pr-settings-section" aria-labelledby="interaction-privacy-title">
+        <h2 class="pr-section-title" id="interaction-privacy-title">{{ t('profile_settings.interaction_title') }}</h2>
+        <form method="POST" action="{{ route('profile.interactions.save', ['locale' => app()->getLocale()]) }}"
+            class="pr-form">
+            @csrf
+            <div class="pr-privacy-choice">
+                <p class="pr-settings-description" id="interaction-privacy-description">
+                    {{ t('profile_settings.interaction_description') }}</p>
+                <label class="pr-switch"><input type="hidden" name="enabled" value="0"><input type="checkbox" role="switch"
+                        name="enabled" value="1" aria-label="{{ t('profile_settings.interaction_title') }}"
+                        aria-describedby="interaction-privacy-description" @checked(old('enabled', $interactionEnabled))></label>
+            </div>
+            @error('enabled')
+            <p class="pr-error">{{ $message }}</p>@enderror
+            <div class="pr-actions"><button type="submit" class="pr-button">{{ t('button.save') }}</button></div>
+        </form>
+    </section>
     <section class="pr-settings-section">
         <h2 class="pr-section-title">{{ t('profile_settings.delete_account') }}</h2>
         <p class="pr-settings-description">{{ t('profile_settings.delete_description') }}</p>

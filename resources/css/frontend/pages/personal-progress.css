@@ -613,3 +613,315 @@
 .ap-progress [data-progress-fragment]:not([data-progress-fragment="toolbar"])[aria-busy="true"] {
     opacity: .65;
 }
+
+/* Personal progress: server-rendered, period-aware insights. */
+.ap-progress .ap-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.ap-progress .ap-insight {
+    min-width: 0;
+}
+
+.ap-progress .ap-balance-layout {
+    display: grid;
+    gap: 14px;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.ap-progress .ap-balance-layout.has-radar {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+}
+
+.ap-progress .ap-radar {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    max-height: 220px;
+    aspect-ratio: 1;
+    margin-inline: auto;
+}
+
+@container (max-width: 600px) {
+    .ap-progress .ap-balance-layout.has-radar {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .ap-progress .ap-radar {
+        max-width: 190px;
+    }
+}
+
+.ap-progress .ap-radar-grid {
+    fill: none;
+    stroke: var(--color-rule-soft);
+    stroke-width: 1.4;
+}
+
+.ap-progress .ap-radar-value {
+    fill: var(--color-lavender);
+    fill-opacity: .38;
+    stroke: var(--color-palette-blue-text);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.ap-progress .ap-radar-label {
+    fill: var(--color-ink);
+    font: 12px var(--font-mono);
+}
+
+.ap-progress .ap-balance-list {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+.ap-progress .ap-balance-row>div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.ap-progress .ap-balance-row strong,
+.ap-progress .ap-goal-legend strong {
+    font: 500 12px var(--font-mono);
+    white-space: nowrap;
+}
+
+.ap-progress .ap-balance-row>div>span {
+    overflow-wrap: anywhere;
+}
+
+.ap-progress .ap-axis-number {
+    color: var(--color-text-muted);
+    font: 11px var(--font-mono);
+}
+
+.ap-progress .ap-balance-row progress {
+    --aurora-meter-fill: var(--ap-blue-ink);
+}
+
+.ap-progress .ap-goal-chart {
+    display: grid;
+    grid-template-columns: minmax(0, 160px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+    margin-top: 18px;
+}
+
+.ap-progress .ap-goal-ring-wrap {
+    position: relative;
+    aspect-ratio: 1;
+}
+
+.ap-progress .ap-goal-ring {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-width: 14;
+}
+
+.ap-progress .ap-goal-ring-track {
+    stroke: var(--color-progress-track);
+}
+
+.ap-progress .ap-goal-ring-value {
+    stroke: var(--ap-mint-ink);
+}
+
+.ap-progress .ap-goal-ring-label {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    gap: 5px;
+}
+
+.ap-progress .ap-goal-ring-label strong {
+    font: 500 25px var(--font-mono);
+}
+
+.ap-progress .ap-goal-ring-label span {
+    font: 12px var(--font-mono);
+    color: var(--color-text-muted);
+}
+
+.ap-progress .ap-goal-legend {
+    display: grid;
+    gap: 13px;
+}
+
+.ap-progress .ap-goal-legend>div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.ap-progress .ap-goal-legend>div>span {
+    flex: 1;
+}
+
+.ap-progress .ap-goal-legend i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex: none;
+}
+
+.ap-progress .ap-goal-done-key {
+    background: var(--ap-mint-ink);
+}
+
+.ap-progress .ap-goal-open-key {
+    background: var(--color-progress-track);
+}
+
+.ap-progress .ap-xp-line {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+}
+
+.ap-progress .ap-xp-line text {
+    fill: var(--color-text-muted);
+    font: 10px var(--font-mono);
+}
+
+.ap-progress .ap-xp-zero {
+    stroke: var(--color-text-muted);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+}
+
+.ap-progress .ap-xp-value {
+    fill: none;
+    stroke: var(--ap-pink-ink);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.ap-progress .ap-xp-marker {
+    fill: var(--ap-pink-ink);
+}
+
+.ap-progress .ap-line-dates {
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 11% 5%;
+    color: var(--color-text-muted);
+    font: 11px var(--font-mono);
+}
+
+.ap-progress .ap-chart-data {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.ap-progress .ap-chart-data summary {
+    cursor: pointer;
+}
+
+.ap-progress .ap-chart-data table {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.ap-progress .ap-chart-data :is(th, td) {
+    text-align: start;
+    padding: 6px;
+    border-bottom: 1px solid var(--color-rule-soft);
+}
+
+.ap-progress .ap-chart-data :is(th, td):last-child {
+    text-align: end;
+}
+
+.ap-progress .ap-heatmap {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 16px;
+}
+
+.ap-progress .ap-heatmap.is-year {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ap-progress .ap-heat-cell {
+    min-width: 0;
+    min-height: 45px;
+    display: grid;
+    place-content: center;
+    gap: 2px;
+    padding: 5px 2px;
+    border-radius: var(--radius-xs);
+    text-align: center;
+    background: var(--color-bg-muted);
+    color: var(--color-ink);
+}
+
+.ap-progress .ap-heat-cell span {
+    font: 10px var(--font-mono);
+    overflow-wrap: anywhere;
+}
+
+.ap-progress .ap-heat-cell strong {
+    font: 500 15px var(--font-mono);
+}
+
+.ap-progress .ap-heat-1 {
+    background: color-mix(in srgb, var(--ap-mint-ink) 12%, var(--color-bg-card));
+}
+
+.ap-progress .ap-heat-2 {
+    background: color-mix(in srgb, var(--ap-mint-ink) 23%, var(--color-bg-card));
+}
+
+.ap-progress .ap-heat-3 {
+    background: color-mix(in srgb, var(--ap-mint-ink) 34%, var(--color-bg-card));
+}
+
+.ap-progress .ap-heat-4 {
+    background: color-mix(in srgb, var(--ap-mint-ink) 45%, var(--color-bg-card));
+}
+
+.ap-progress .ap-heat-cell.is-future {
+    background: transparent;
+    outline: 1px dashed var(--color-rule-soft);
+    outline-offset: -1px;
+}
+
+@container (max-width: 800px) {
+    .ap-progress .ap-chart-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@container (max-width: 420px) {
+    .ap-progress .ap-balance-layout.has-radar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ap-progress .ap-goal-chart {
+        grid-template-columns: minmax(0, 120px) minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .ap-progress .ap-progress-period-controls .ap-progress-tabs a {
+        padding-inline: 10px;
+    }
+}

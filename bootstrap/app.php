@@ -44,6 +44,7 @@ return Application::configure(basePath: dirname(__DIR__))
             LocalizeValidation::class,
             SyncStreak::class,
             \App\Http\Middleware\EnsureOnboardingCompleted::class,
+            \App\Http\Middleware\RecordInteraction::class,
         ]);
     })
     ->withProviders([

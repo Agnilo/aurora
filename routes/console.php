@@ -9,3 +9,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote')->hourly();
 
 Schedule::command('aurora:notifications:refresh')->hourly()->withoutOverlapping();
+Schedule::command('aurora:interactions:prune')->daily()->withoutOverlapping();

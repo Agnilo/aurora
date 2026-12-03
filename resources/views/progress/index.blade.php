@@ -8,7 +8,7 @@
     $periodUrl = fn($p, $d) => route('progress.index', ['locale' => $locale, 'period' => $p, 'date' => $d->toDateString()]);
     $lastDay = $end->subDay();
     $dateFormat = $start->year === $today->year && $lastDay->year === $today->year ? 'm.d' : 'Y.m.d';
-    $periodLabel = $start->locale($locale)->translatedFormat($dateFormat) . ' – ' . $lastDay->locale($locale)->translatedFormat($dateFormat);
+    $periodLabel = $period === 'year' ? $start->format('Y') : $start->locale($locale)->translatedFormat($dateFormat) . ' – ' . $lastDay->locale($locale)->translatedFormat($dateFormat);
     $xpTotal = (int) ($game?->xp ?? 0);
     $xpNext = (int) ($game?->xp_next ?? 0);
     $xpPercent = $xpNext > 0 ? min(100, max(0, $xpTotal / $xpNext * 100)) : 0;
@@ -47,9 +47,9 @@
                     @endif
                 </nav>
                 <nav class="ap-progress-tabs" aria-label="{{ t('progress.period') }}">
-                    @foreach(['week', 'month'] as $option)
+                    @foreach(['week', 'month', 'year'] as $option)
                         <a data-progress-control="{{ $option }}" href="{{ $periodUrl($option, $anchor) }}"
-                            @if($period === $option) aria-current="page" @endif>{{ t('progress.' . $option) }}</a>
+                            @if($period === $option) aria-current="page" @endif>{{ t($option === 'year' ? 'progress.chart_year' : 'progress.' . $option) }}</a>
                     @endforeach
                 </nav>
             </div>
@@ -78,16 +78,16 @@
                     </div>
                 @endif
                 <div class="ap-progress-chart-heading">
-                    <h3>{{ t('progress.daily_activity') }}</h3>
+                    <h3>{{ t($period === 'year' ? 'progress.chart_monthly_activity' : 'progress.daily_activity') }}</h3>
                     <div class="ap-progress-legend"><span><i
                                 class="ap-task-key"></i>{{ t('plans.tasks') }}</span><span><i
                                 class="ap-habit-key"></i>{{ t('plans.habits') }}</span></div>
                 </div>
                 <div class="ap-progress-chart-scroll">
-                    <div class="ap-progress-chart {{ $period === 'month' ? 'is-month' : '' }} aurora-auto-chart">
-                        @foreach($days as $day)
+                    <div class="ap-progress-chart {{ $period !== 'week' ? 'is-month' : '' }} aurora-auto-chart">
+                        @foreach($activityBars as $day)
                         @php
-                            ($dayLabel = $day['date']->format('m.d') . ' | ' . t('progress.tasks') . ': ' . $day['tasks'] . ' | ' . t('progress.habits') . ': ' . $day['habits'])
+                            $dayLabel = $day['fullLabel'] . ' | ' . ($day['future'] ? t('progress.chart_future') : t('progress.tasks') . ': ' . $day['tasks'] . ' | ' . t('progress.habits') . ': ' . $day['habits']);
                         @endphp
                         <div class="ap-progress-day {{ $day['future'] ? 'is-future' : '' }}" role="img"
                             title="{{ $dayLabel }}" aria-label="{{ $dayLabel }}">
@@ -102,7 +102,7 @@
                                 <rect class="ap-progress-bar-habit" x="0" y="{{ 100 - $taskHeight - $habitHeight }}" width="100" height="{{ $habitHeight }}" />
                             </svg>
                             <span
-                                class="ap-progress-day-label">{{ $period === 'month' ? $day['date']->format('j') : $day['date']->format('m.d') }}</span>
+                                class="ap-progress-day-label">{{ $day['label'] }}</span>
                         </div>
                         @endforeach
                     </div>
@@ -123,6 +123,7 @@
             </section>
         </div>
     </section>
+    @include('progress.charts')
     <div class="ap-progress-panel ap-progress-split ap-progress-detail-panel {{ !$showGame ? 'is-single' : '' }}">
         <section class="ap-progress-region ap-progress-categories" data-progress-fragment="categories">
             <h2>{{ t('progress.categories') }}</h2>

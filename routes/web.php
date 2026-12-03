@@ -126,6 +126,8 @@ Route::group([
                 ->name('privacy');
             Route::post('/privacy', [ProfileSettingsController::class, 'savePrivacy'])
                 ->name('privacy.save');
+            Route::post('/privacy/interactions', [\App\Http\Controllers\InteractionPrivacyController::class, 'update'])
+                ->name('interactions.save');
 
         });
     });
