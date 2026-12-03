@@ -97,6 +97,10 @@ Route::group([
         ->middleware('auth')
         ->name('progress.index');
 
+    Route::get('/progress/motivation', [\App\Http\Controllers\MotivationOverviewController::class, 'index'])
+        ->middleware('auth')
+        ->name('progress.motivation');
+
     Route::middleware('auth')->group(function () {
         Route::prefix('profile')->as('profile.')->group(function () {
 

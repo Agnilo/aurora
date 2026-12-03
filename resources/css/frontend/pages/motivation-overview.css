@@ -1,0 +1,221 @@
+/* Motivation overview: shared Aurora card and typography tokens. */
+.am-page .am-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.am-page .am-compare {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.am-page .am-compare>div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.am-page .am-compare select {
+    min-width: 0;
+    max-width: 100%;
+    color: var(--color-ink);
+    background: var(--color-bg-muted);
+    border: 0;
+    border-radius: var(--radius-xs);
+    padding: 8px 12px;
+    font: inherit;
+}
+
+.am-page .am-compare button {
+    border: 0;
+    cursor: pointer;
+    background: var(--color-accent-soft);
+}
+
+.am-page .am-chart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 30px;
+    margin-block: 20px;
+}
+
+.am-page .am-chart-column {
+    min-width: 0;
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+}
+
+.am-page .am-radar {
+    display: block;
+    width: min(100%, 320px);
+    aspect-ratio: 1;
+}
+
+.am-page .am-radar-grid {
+    fill: none;
+    stroke: var(--color-rule-soft);
+    stroke-width: 1.3;
+}
+
+.am-page .am-radar-current {
+    fill: var(--color-lavender);
+    fill-opacity: .38;
+    stroke: var(--ap-blue-ink);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.am-page .am-radar-previous {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-width: 1.7;
+    stroke-dasharray: 4 3;
+}
+
+.am-page .am-radar text {
+    fill: var(--color-ink);
+    font: 11px var(--font-mono);
+}
+
+.am-page .am-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.am-page .am-legend span {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.am-page .am-legend i {
+    width: 18px;
+    border-top: 2px solid var(--ap-blue-ink);
+}
+
+.am-page .am-legend .am-previous-key {
+    border-top: 2px dashed var(--color-text-muted);
+}
+
+.am-page .am-scores {
+    display: grid;
+    gap: 14px;
+}
+
+.am-page .am-score-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.am-page .am-score-top>span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.am-page .am-score-top small {
+    color: var(--color-text-muted);
+    margin-inline-end: 4px;
+    font: 11px var(--font-mono);
+}
+
+.am-page .am-score-top strong {
+    font: 500 13px var(--font-mono);
+    white-space: nowrap;
+}
+
+.am-page .am-dominant {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    margin-inline-start: 4px;
+}
+
+.am-page .am-meter {
+    --aurora-meter-fill: var(--ap-blue-ink);
+    height: 6px;
+    background: var(--color-progress-track);
+    border-radius: var(--radius-pill);
+}
+
+.am-page .am-comparison-value {
+    font-size: 11px;
+}
+
+.am-page .am-mechanisms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.am-page .am-mechanism {
+    min-width: 0;
+    padding: 16px;
+    background: var(--color-bg-muted);
+    border-radius: var(--radius-sm);
+}
+
+.am-page .am-mechanism .am-mechanism-text {
+    color: var(--color-ink);
+    margin-top: 12px;
+}
+
+.am-page .am-empty {
+    padding-block: 12px;
+}
+
+.am-page .am-history {
+    margin-top: 16px;
+}
+
+.am-page .am-history-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: 13px;
+    flex-wrap: wrap;
+}
+
+.am-page .am-history-row+.am-history-row {
+    border-top: 1px solid var(--color-rule-soft);
+}
+
+.am-page .am-history-row time {
+    font: 12px var(--font-mono);
+}
+
+.am-page .am-history-status {
+    margin-inline-start: auto;
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.am-page .am-history-status a {
+    color: var(--color-ink);
+    text-underline-offset: 3px;
+}
+
+@container (max-width: 700px) {
+    .am-page .am-chart-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .am-page .am-radar {
+        width: min(100%, 260px);
+    }
+}

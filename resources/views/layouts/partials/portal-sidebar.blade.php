@@ -70,6 +70,15 @@
                     <span class="aurora-rail-label">{{ t('progress.title') }}</span>
                 </a>
             @endif
+            @if(\Illuminate\Support\Facades\Route::has('progress.motivation'))
+                <a class="aurora-rail-link {{ request()->routeIs('progress.motivation') ? 'is-active' : '' }}"
+                    href="{{ route('progress.motivation', ['locale' => $railLocale]) }}"
+                    aria-label="{{ t('progress.motivation_title') }}" title="{{ t('progress.motivation_title') }}"
+                    @if(request()->routeIs('progress.motivation')) aria-current="page" @endif>
+                    <x-lucide-brain class="aurora-icon" width="21" height="21" aria-hidden="true" focusable="false" />
+                    <span class="aurora-rail-label">{{ t('progress.motivation_title') }}</span>
+                </a>
+            @endif
             <a class="aurora-rail-link {{ $railLeaderboard ? 'is-active' : '' }}"
                 href="{{ route('leaderboard.index', ['locale' => $railLocale]) }}"
                 aria-label="{{ t('community.title') }}" title="{{ t('community.title') }}" @if($railLeaderboard)

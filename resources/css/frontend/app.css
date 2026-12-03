@@ -23,6 +23,7 @@
 @import "./pages/public.css";
 @import "./pages/leaderboard.css";
 @import "./pages/personal-progress.css";
+@import "./pages/motivation-overview.css";
 
 @import "./components/pagination.css";
 @import "./components/skeleton.css";
