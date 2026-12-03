@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\AuthenticatedUser;
+
 use App\Services\FocusHistoryService;
 use App\Services\FocusTimerService;
 use App\Services\Preferences\CategoryVisibilityService;
@@ -15,7 +17,7 @@ class FocusController extends Controller
     {
         $data = $this->filters($request, $visibility);
         return response()->view('focus.index', $history->pageData(
-            $request->user(),
+            AuthenticatedUser::get($request),
             $locale,
             $data['days'] ?? 14,
             isset($data['category']) ? (int) $data['category'] : null,
@@ -37,14 +39,14 @@ class FocusController extends Controller
             'settings.short_minutes' => ['required_if:action,settings', 'integer', 'between:1,60'],
             'settings.long_minutes' => ['required_if:action,settings', 'integer', 'between:1,120'],
         ]);
-        $state = $timer->state($request->user(), $data);
+        $state = $timer->state(AuthenticatedUser::get($request), $data);
         return response()->json($state)->header('Cache-Control', 'private, no-store');
     }
 
     public function export(Request $request, string $locale, FocusHistoryService $history, CategoryVisibilityService $visibility): \Symfony\Component\HttpFoundation\StreamedResponse
     {
         $data = $this->filters($request, $visibility);
-        $writer = $history->csvWriter($request->user(), (int) ($data['days'] ?? 14), isset($data['category']) ? (int) $data['category'] : null);
+        $writer = $history->csvWriter(AuthenticatedUser::get($request), (int) ($data['days'] ?? 14), isset($data['category']) ? (int) $data['category'] : null);
         return response()->streamDownload($writer, 'focus-sessions.csv', ['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'private, no-store']);
     }
 
@@ -54,7 +56,7 @@ class FocusController extends Controller
     private function filters(Request $request, CategoryVisibilityService $visibility): array
     {
         $data = $request->validate(['tab' => ['sometimes', Rule::in(['timer', 'sessions'])], 'days' => ['sometimes', 'integer', Rule::in([7, 14, 28])], 'category' => ['nullable', 'integer'], 'page' => ['sometimes', 'integer', 'min:1']]);
-        if (isset($data['category']) && !in_array((int) $data['category'], $visibility->ids($request->user()), true)) {
+        if (isset($data['category']) && !in_array((int) $data['category'], $visibility->ids(AuthenticatedUser::get($request)), true)) {
             throw ValidationException::withMessages(['category' => t('focus.invalid_category')]);
         }
         return $data;

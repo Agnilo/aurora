@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\AuthenticatedUser;
+
 use App\Services\DashboardService;
 use App\Services\HabitCalendarService;
 use App\Services\Preferences\CategoryVisibilityService;
@@ -23,7 +25,7 @@ class DashboardController extends Controller
             'habit_week.*' => t('plans.calendar_invalid_date'),
             'calendar_page.*' => t('plans.calendar_invalid_page'),
         ]);
-        $user = $request->user();
+        $user = AuthenticatedUser::get($request);
         $visibleCategoryIds = app(CategoryVisibilityService::class)->ids($user);
         $habitRequest = $request->duplicate(array_replace($request->query(), [
             'week' => $request->query('habit_week', today('Europe/Vilnius')->toDateString()),

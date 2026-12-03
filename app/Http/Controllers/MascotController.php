@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\AuthenticatedUser;
+
 use App\Models\User;
 use App\Services\BadgeAwardingService;
 use App\Services\MascotService;
@@ -36,7 +38,7 @@ class MascotController extends Controller
 
     public function edit(Request $request, MascotService $mascot): \Illuminate\Contracts\View\View
     {
-        $user = $request->user();
+        $user = AuthenticatedUser::get($request);
         $freeOnly = $this->freeOnly($user);
         $selection = $mascot->forUser($user);
         $catalog = $this->editableCatalog($mascot, $user, $freeOnly);
@@ -50,7 +52,7 @@ class MascotController extends Controller
         }
         $balance = $freeOnly ? 0 : (int) ($user->gameDetails()->value('coins') ?? 0);
         $ready = $mascot->render($selection)['mode'] === 'layered';
-        foreach ($mascot->activeSlots($selection['clothing_mode']) as $slot) {
+        foreach ($mascot->activeSlots($selection['clothing_mode'] ?? 'separate') as $slot) {
             $options = $catalog[$slot];
             $ready = $ready && isset($options[$selection[$slot] ?? '']) && $options[$selection[$slot]]['owned'];
         }
@@ -59,7 +61,7 @@ class MascotController extends Controller
 
     public function update(Request $request, MascotService $mascot): \Illuminate\Http\RedirectResponse
     {
-        $user = $request->user();
+        $user = AuthenticatedUser::get($request);
         $freeOnly = $this->freeOnly($user);
         abort_if($freeOnly && $request->input('intent') === 'buy', 403);
         $catalog = $this->editableCatalog($mascot, $user, $freeOnly);

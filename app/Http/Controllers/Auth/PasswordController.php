@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Support\AuthenticatedUser;
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,7 +22,7 @@ class PasswordController extends Controller
             'password' => ['bail', 'required', 'string', new \App\Rules\PasswordBytes, new \App\Rules\PasswordRequirements, 'confirmed'],
         ]);
 
-        $request->user()->update([
+        AuthenticatedUser::get($request)->update([
             'password' => Hash::make($validated['password']),
         ]);
 

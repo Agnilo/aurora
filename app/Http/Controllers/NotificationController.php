@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\AuthenticatedUser;
+
 use App\Services\NotificationCenter;
 use Illuminate\Http\Request;
 
@@ -16,7 +18,7 @@ class NotificationController extends Controller
      */
     private function data(Request $request): array
     {
-        $query = $this->center->inbox($request->user());
+        $query = $this->center->inbox(AuthenticatedUser::get($request));
         $unread = (clone $query)->whereNull('read_at')->count();
         $filter = $request->query('filter') === 'unread' ? 'unread' : 'all';
         if ($filter === 'unread') {
@@ -44,33 +46,33 @@ class NotificationController extends Controller
 
     public function refresh(Request $request): \Illuminate\Http\JsonResponse
     {
-        $this->center->refreshReminders($request->user());
+        $this->center->refreshReminders(AuthenticatedUser::get($request));
         return $this->preview($request);
     }
 
     public function readAll(Request $request, string $locale): \Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse
     {
-        $this->center->inbox($request->user())->whereNull('read_at')->update(['read_at' => now()]);
+        $this->center->inbox(AuthenticatedUser::get($request))->whereNull('read_at')->update(['read_at' => now()]);
         return $request->expectsJson() ? $this->preview($request) : back();
     }
 
     public function open(Request $request, string $locale, string $notification): \Illuminate\Http\RedirectResponse
     {
-        $item = $this->center->inbox($request->user())->whereKey($notification)->firstOrFail();
+        $item = $this->center->inbox(AuthenticatedUser::get($request))->whereKey($notification)->firstOrFail();
         $item->markAsRead();
-        return redirect($this->center->destination($request->user(), $item, $locale));
+        return redirect($this->center->destination(AuthenticatedUser::get($request), $item, $locale));
     }
 
     public function dismiss(Request $request, string $locale, string $notification): \Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse
     {
-        $item = $this->center->inbox($request->user())->whereKey($notification)->firstOrFail();
+        $item = $this->center->inbox(AuthenticatedUser::get($request))->whereKey($notification)->firstOrFail();
         $item->forceFill(['dismissed_at' => now(), 'read_at' => $item->read_at ?? now()])->save();
         return $request->expectsJson() ? $this->preview($request) : back();
     }
 
     public function settings(Request $request): \Illuminate\Contracts\View\View
     {
-        $settings = $this->center->settings($request->user());
+        $settings = $this->center->settings(AuthenticatedUser::get($request));
         return view('notifications.settings', compact('settings'));
     }
 
@@ -79,7 +81,7 @@ class NotificationController extends Controller
         $rules = array_fill_keys(NotificationCenter::GROUPS, ['required', 'boolean']);
         $settings = $request->validate($rules);
         $settings = array_map(fn($value) => (bool) $value, $settings);
-        $this->center->saveSettings($request->user(), $settings);
+        $this->center->saveSettings(AuthenticatedUser::get($request), $settings);
         return redirect()->route('notifications.settings', ['locale' => $locale])->with('success', t('notifications.settings_saved'));
     }
 }

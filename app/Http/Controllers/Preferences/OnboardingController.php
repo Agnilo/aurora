@@ -47,7 +47,7 @@ class OnboardingController extends Controller
 
     public function result(Request $request, string $locale, int $assessment): View
     {
-        $record = $request->user()->assessments()
+        $record = \App\Support\AuthenticatedUser::get($request)->assessments()
             ->whereNotNull('completed_at')->findOrFail($assessment);
 
         return view('preferences.result', ['assessment' => $record]);

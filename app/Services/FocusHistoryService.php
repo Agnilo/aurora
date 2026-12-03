@@ -54,8 +54,12 @@ class FocusHistoryService
                 fputcsv($file, [t('focus.date'), t('focus.task'), t('focus.category'), t('focus.seconds'), t('focus.status')], ',', '"', '');
                 $safe = static fn($value) => preg_match('/^[\s\x00-\x1f]*[=+@-]|^[\t\r\n]/u', (string) $value) ? "'" . $value : $value;
                 foreach ($query->with('category')->lazyById(200) as $session) {
+                    $finishedEpoch = $session->finished_epoch;
+                    if ($finishedEpoch === null) {
+                        continue;
+                    }
                     fputcsv($file, [
-                        CarbonImmutable::createFromTimestamp($session->finished_epoch, FocusTimerService::ZONE)->format('Y-m-d H:i:s'),
+                        CarbonImmutable::createFromTimestamp($finishedEpoch, FocusTimerService::ZONE)->format('Y-m-d H:i:s'),
                         $safe($session->task_title ?? t('focus.free')),
                         $safe($session->category->translated_name ?? ''),
                         $session->elapsed_seconds,

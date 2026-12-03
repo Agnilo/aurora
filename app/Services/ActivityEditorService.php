@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Support\AuthenticatedUser;
+
 use App\Models\{Category, Habit, Task, TaskPriority, User};
 use App\Models\Preferences\UserPreference;
 use Illuminate\Http\Request;
@@ -59,10 +61,10 @@ class ActivityEditorService
 
     public function saveTask(Request $request, Task $task): void
     {
-        $system = $this->xp->mode($request->user()) === UserPreference::XP_SYSTEM;
+        $system = $this->xp->mode(AuthenticatedUser::get($request)) === UserPreference::XP_SYSTEM;
         DB::transaction(function () use ($request, $task, $system) {
             if ($task->exists) {
-                $task = Task::ownedBy($request->user())->lockForUpdate()->findOrFail($task->id);
+                $task = Task::ownedBy(AuthenticatedUser::get($request))->lockForUpdate()->findOrFail($task->id);
             }
             $done = (bool) $task->completed_at;
             $data = $request->validate([
@@ -82,16 +84,16 @@ class ActivityEditorService
                 $data['manual_points'] = $system ? $task->manual_points : $data['points'];
             }
             $task->fill($data)->save();
-            foreach (collect([$oldGoal, $task->fresh()->goal])->filter()->unique('id') as $goal) {
+            foreach (collect([$oldGoal, ($task->fresh() ?? throw new \LogicException('Saved task is missing.'))->goal])->filter()->unique('id') as $goal) {
                 GamificationService::recalcGoalAndMilestones($goal);
             }
-            PointsService::syncUserGamification($task->user);
+            PointsService::syncUserGamification($task->user ?? throw new \LogicException('Task owner is missing.'));
         });
     }
 
     public function saveHabit(Request $request, Habit $habit): void
     {
-        $system = $this->xp->mode($request->user()) === UserPreference::XP_SYSTEM;
+        $system = $this->xp->mode(AuthenticatedUser::get($request)) === UserPreference::XP_SYSTEM;
         $data = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string|max:10000',
@@ -103,7 +105,7 @@ class ActivityEditorService
             'ends_on' => ['nullable', 'date_format:Y-m-d', Rule::when(is_string($request->input('starts_on')), 'after_or_equal:starts_on')],
             'points' => [Rule::excludeIf($system), 'required', 'integer', 'min:0', 'max:100000'],
             'priority_id' => [Rule::excludeIf(!$system), 'required', 'integer', Rule::exists('task_priorities', 'id')->whereIn('name', ['Low', 'Medium', 'High'])],
-            'source_task_id' => [Rule::excludeIf($habit->exists), 'nullable', 'integer', Rule::exists('tasks', 'id')->where('user_id', $request->user()->id), 'unique:habits,source_task_id'],
+            'source_task_id' => [Rule::excludeIf($habit->exists), 'nullable', 'integer', Rule::exists('tasks', 'id')->where('user_id', AuthenticatedUser::get($request)->id), 'unique:habits,source_task_id'],
         ]);
         $data['weekdays'] = $data['frequency'] === 'daily' ? array_map('intval', $data['weekdays']) : [];
         if ($data['frequency'] === 'daily' && !$data['weekdays']) {
@@ -111,7 +113,7 @@ class ActivityEditorService
         }
         DB::transaction(function () use ($request, $habit, $data, $system) {
             if ($habit->exists) {
-                $habit = Habit::where('user_id', $request->user()->id)->whereKey($habit->id)->lockForUpdate()->firstOrFail();
+                $habit = Habit::where('user_id', AuthenticatedUser::get($request)->id)->whereKey($habit->id)->lockForUpdate()->firstOrFail();
                 if ($habit->completions()->exists()) {
                     foreach (['frequency', 'weekdays', 'timezone', 'starts_on'] as $field) {
                         $old = $field === 'starts_on' ? $habit->starts_on->toDateString() : $habit->$field;
@@ -127,12 +129,12 @@ class ActivityEditorService
             $data += $this->assignment($request);
             $habit->fill($data)->save();
             if (!empty($data['source_task_id'])) {
-                $task = Task::ownedBy($request->user())->whereKey($data['source_task_id'])->lockForUpdate()->firstOrFail();
+                $task = Task::ownedBy(AuthenticatedUser::get($request))->whereKey($data['source_task_id'])->lockForUpdate()->firstOrFail();
                 $task->update(['archived_at' => now()]);
                 if ($task->goal) {
                     GamificationService::recalcGoalAndMilestones($task->goal);
                 }
-                PointsService::syncUserGamification($habit->user);
+                PointsService::syncUserGamification($habit->user ?? throw new \LogicException('Habit owner is missing.'));
             }
         });
     }
@@ -144,7 +146,7 @@ class ActivityEditorService
             if ($task->goal) {
                 GamificationService::recalcGoalAndMilestones($task->goal);
             }
-            PointsService::syncUserGamification($task->user);
+            PointsService::syncUserGamification($task->user ?? throw new \LogicException('Task owner is missing.'));
         });
     }
 
@@ -165,7 +167,7 @@ class ActivityEditorService
         ]);
         $goal = null;
         if (isset($data['goal_id'])) {
-            $goal = $request->user()->goals()->whereNotNull('category_id')->lockForUpdate()->find((int) $data['goal_id']);
+            $goal = AuthenticatedUser::get($request)->goals()->whereNotNull('category_id')->lockForUpdate()->find((int) $data['goal_id']);
             if (!$goal) {
                 throw ValidationException::withMessages(['goal_id' => t('plans.invalid_linked_goal')]);
             }

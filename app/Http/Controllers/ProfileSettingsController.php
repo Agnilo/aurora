@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\AuthenticatedUser;
+
 use App\Models\Category;
 use App\Services\BadgeCollectionService;
 use App\Services\ProfileService;
@@ -12,10 +14,10 @@ class ProfileSettingsController extends Controller
 {
     public function badges(Request $request, string $locale, BadgeCollectionService $service): \Illuminate\Contracts\View\View|\Illuminate\Http\RedirectResponse
     {
-        if (app(MotivationProfileService::class)->gamificationLevel($request->user()) === 'hidden') {
+        if (app(MotivationProfileService::class)->gamificationLevel(AuthenticatedUser::get($request)) === 'hidden') {
             return redirect()->route('progress.index', ['locale' => $locale]);
         }
-        $data = $service->forUser($request->user());
+        $data = $service->forUser(AuthenticatedUser::get($request));
         $category = $request->query('category', 'all');
         $state = $request->query('state', 'all');
         if (!is_string($category) || !array_key_exists($category, $data['categories']))
@@ -29,7 +31,7 @@ class ProfileSettingsController extends Controller
 
     public function personalization(Request $request, string $locale, MotivationProfileService $profiles): \Illuminate\Contracts\View\View
     {
-        $user = $request->user();
+        $user = AuthenticatedUser::get($request);
         $preferences = $user->preferences;
         $assessment = $profiles->active($user);
         $categories = Category::query()->orderBy('order')->get();
@@ -43,7 +45,7 @@ class ProfileSettingsController extends Controller
 
     public function privacy(Request $request, ProfileService $profiles): \Illuminate\Contracts\View\View
     {
-        $user = $request->user();
+        $user = AuthenticatedUser::get($request);
         $participates = $profiles->participates($user);
         return view('profile.privacy', compact('user', 'participates'));
     }
@@ -51,7 +53,7 @@ class ProfileSettingsController extends Controller
     public function savePrivacy(Request $request, string $locale, ProfileService $profiles): \Illuminate\Http\RedirectResponse
     {
         $data = $request->validate(['participate' => ['required', 'boolean']], ['participate.required' => t('community.invalid_participation'), 'participate.boolean' => t('community.invalid_participation')]);
-        $profiles->setParticipation($request->user(), (bool) $data['participate']);
+        $profiles->setParticipation(AuthenticatedUser::get($request), (bool) $data['participate']);
         return redirect()->route('profile.privacy', ['locale' => $locale])->with('success', t('community.participation_saved'));
     }
 }

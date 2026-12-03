@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\AuthenticatedUser;
+
 use App\Services\Preferences\CategoryVisibilityService;
 
 use App\Models\{Task, Habit};
@@ -22,7 +24,7 @@ class PlansController extends Controller
         $status = $request->query('status', 'active');
         if (!in_array($status, ['active', 'completed', 'archived', 'all'], true))
             $status = 'active';
-        $visibleCategoryIds = app(CategoryVisibilityService::class)->ids($request->user());
+        $visibleCategoryIds = app(CategoryVisibilityService::class)->ids(AuthenticatedUser::get($request));
 
         if ($tab === 'habits') {
             $request->validate([
@@ -39,9 +41,9 @@ class PlansController extends Controller
             }
         }
 
-        app(TaskXpService::class)->syncOpenTasks($request->user());
-        $query = $tab === 'tasks' ? Task::ownedBy($request->user())->with('goal', 'category')
-            : Habit::where('user_id', $request->user()->id)->with('category', 'latestCompletion');
+        app(TaskXpService::class)->syncOpenTasks(AuthenticatedUser::get($request));
+        $query = $tab === 'tasks' ? Task::ownedBy(AuthenticatedUser::get($request))->with('goal', 'category')
+            : Habit::where('user_id', AuthenticatedUser::get($request)->id)->with('category', 'latestCompletion');
         $query->whereIn('category_id', $visibleCategoryIds);
         if ($status === 'archived')
             $query->whereNotNull('archived_at');

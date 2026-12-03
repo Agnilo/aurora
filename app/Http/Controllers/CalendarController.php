@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\AuthenticatedUser;
+
 use App\Services\PlanningCalendarService;
 use App\Services\Preferences\CategoryVisibilityService;
 use Illuminate\Http\Request;
@@ -11,7 +13,7 @@ class CalendarController extends Controller
 {
     public function index(Request $request, string $locale): \Illuminate\Http\Response
     {
-        $categories = app(CategoryVisibilityService::class)->categories($request->user());
+        $categories = app(CategoryVisibilityService::class)->categories(AuthenticatedUser::get($request));
         $data = $request->validate([
             'date' => ['sometimes', 'required', 'date_format:Y-m-d', 'after_or_equal:1900-01-01', 'before_or_equal:2100-12-31'],
             'view' => ['sometimes', 'required', Rule::in(['month', 'week', 'day'])],
@@ -25,7 +27,7 @@ class CalendarController extends Controller
             'category.*' => t('calendar.invalid_filter'),
             'status.*' => t('calendar.invalid_filter'),
         ]);
-        $calendar = app(PlanningCalendarService::class)->build($request->user(), $categories, $data, $locale);
+        $calendar = app(PlanningCalendarService::class)->build(AuthenticatedUser::get($request), $categories, $data, $locale);
         $fragment = $request->header('X-Aurora-Planning-Calendar') === '1';
         return response()->view($fragment ? 'calendar.content' : 'calendar.index', compact('calendar', 'categories'))
             ->header('Cache-Control', 'private, no-store');

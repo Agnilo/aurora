@@ -22,7 +22,7 @@ class TranslationService
         if (!$this->hasValue($value) && $locale !== $this->fallback) {
             $value = $cached[$this->fallback][$group][$key] ?? null;
         }
-        if (!$this->hasValue($value)) {
+        if ($value === null || !$this->hasValue($value)) {
             return $fullKey;
         }
 

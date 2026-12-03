@@ -84,7 +84,7 @@ class OnboardingAssessmentService
 
             // Validation finishes before any draft answers are changed.
             foreach ($normalized as $code => $value) {
-                $questionId = $questions[$code]->getKey();
+                $questionId = $this->requiredQuestion($questions, $code)->getKey();
                 $questionIds[] = $questionId;
                 $record->answers()->updateOrCreate([
                     'assessment_question_id' => $questionId,
@@ -123,7 +123,7 @@ class OnboardingAssessmentService
             }
             $user->unsetRelation('preferences');
 
-            return $record->fresh(['answers.assessmentQuestion']);
+            return $record->fresh(['answers.assessmentQuestion']) ?? throw new LogicException('Completed assessment is missing.');
         });
     }
 
@@ -158,7 +158,7 @@ class OnboardingAssessmentService
             ]);
             foreach ($profile['normalized_answers'] as $code => $value) {
                 $assessment->answers()->create([
-                    'assessment_question_id' => $questions[$code]->getKey(),
+                    'assessment_question_id' => $this->requiredQuestion($questions, $code)->getKey(),
                     'value' => $value,
                     'answered_at' => now(),
                 ]);
@@ -193,7 +193,7 @@ class OnboardingAssessmentService
             $questions = $this->adminQuestions();
             $profile = $this->scorer->score($answers);
             foreach ($profile['normalized_answers'] as $code => $value) {
-                $answer = $record->answers()->firstOrNew(['assessment_question_id' => $questions[$code]->id]);
+                $answer = $record->answers()->firstOrNew(['assessment_question_id' => $this->requiredQuestion($questions, $code)->id]);
                 if (!$answer->exists || $answer->value !== $value) {
                     $answer->fill(['value' => $value, 'answered_at' => now()])->save();
                 }
@@ -217,8 +217,8 @@ class OnboardingAssessmentService
             $this->fail('answers', 'unknown_question');
         }
 
-        $gamification = $this->choice($questions['gamification_level'], $answers);
-        $categoryAnswers = $this->categories($questions['priority_categories'], $answers);
+        $gamification = $this->choice($this->requiredQuestion($questions, 'gamification_level'), $answers);
+        $categoryAnswers = $this->categories($this->requiredQuestion($questions, 'priority_categories'), $answers);
         $normalized = [
             'gamification_level' => $gamification,
             'priority_categories' => $categoryAnswers,
@@ -237,8 +237,8 @@ class OnboardingAssessmentService
             // Hidden fields are not treated as confirmed XP/streak choices.
             $recommended['show_streak'] = false;
         } else {
-            $xpMode = $this->choice($questions['xp_mode'], $answers);
-            $streak = $this->choice($questions['show_streak'], $answers);
+            $xpMode = $this->choice($this->requiredQuestion($questions, 'xp_mode'), $answers);
+            $streak = $this->choice($this->requiredQuestion($questions, 'show_streak'), $answers);
             $normalized['xp_mode'] = $xpMode;
             $normalized['show_streak'] = $streak;
             $recommended['xp_mode'] = match ($xpMode) {
@@ -283,7 +283,7 @@ class OnboardingAssessmentService
         }
 
         foreach (HexadScoringService::ITEMS as $code => $dimension) {
-            $question = $questions[$code];
+            $question = $this->requiredQuestion($questions, $code);
 
             if (
                 $question->profile_dimension !== $dimension
@@ -394,6 +394,14 @@ class OnboardingAssessmentService
         }
 
         return $positions;
+    }
+
+    /**
+     * @param Collection<string, AssessmentQuestion> $questions
+     */
+    private function requiredQuestion(Collection $questions, string $code): AssessmentQuestion
+    {
+        return $questions->get($code) ?? throw new LogicException('The onboarding question catalog is missing or inconsistent: ' . $code);
     }
 
     private function fail(string $field, string $key): never

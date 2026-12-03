@@ -29,7 +29,7 @@ class UserAdminService
             'roles' => $roles,
             'categories' => Category::orderBy('order')->orderBy('id')->get(),
             'assessments' => $assessments,
-            'editable' => $latest && $activeAssessment->is($latest),
+            'editable' => $latest !== null && $activeAssessment?->is($latest) === true,
             'activeAssessment' => $activeAssessment,
             'assessmentQuestions' => $activeAssessment ? app(OnboardingAssessmentService::class)->adminQuestions()->sortBy('sort_order') : collect(),
         ];

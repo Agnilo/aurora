@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Support\AuthenticatedUser;
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,7 +20,7 @@ class EmailVerificationPromptController extends Controller
         //             ? redirect()->intended(route('dashboard', absolute: false))
         //             : view('auth.verify-email');
 
-        if ($request->user()->hasVerifiedEmail()) {
+        if (AuthenticatedUser::get($request)->hasVerifiedEmail()) {
             return redirect()->intended( route('dashboard', ['locale' => app()->getLocale(),]));
         }
 

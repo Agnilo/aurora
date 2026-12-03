@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\AuthenticatedUser;
+
 use App\Models\Habit;
 use App\Services\{ActivityEditorService, TaskXpService, HabitService};
 use App\Services\Preferences\AdaptiveFeedbackService;
@@ -17,25 +19,25 @@ class HabitController extends Controller
     {
         $this->validateContext($request);
         $habit = $this->editor->newHabit(
-            $request->user(),
+            AuthenticatedUser::get($request),
             $request->query('calendar_date'),
             $request->filled('source_task') ? (int) $request->query('source_task') : null,
             $request->filled('goal') ? (int) $request->query('goal') : null,
         );
-        return view('plans.habit-form', $this->editor->formData($request->user(), $habit));
+        return view('plans.habit-form', $this->editor->formData(AuthenticatedUser::get($request), $habit));
     }
 
     public function edit(Request $request, string $locale, Habit $habit): \Illuminate\Contracts\View\View
     {
         $this->authorizeHabit($request, $habit);
-        app(TaskXpService::class)->syncOpenTasks($request->user());
-        return view('plans.habit-form', $this->editor->formData($request->user(), $habit->fresh()));
+        app(TaskXpService::class)->syncOpenTasks(AuthenticatedUser::get($request));
+        return view('plans.habit-form', $this->editor->formData(AuthenticatedUser::get($request), $habit->fresh() ?? abort(404)));
     }
 
     public function store(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
         $this->validateContext($request);
-        $habit = new Habit(['user_id' => $request->user()->id]);
+        $habit = new Habit(['user_id' => AuthenticatedUser::get($request)->id]);
         $this->editor->saveHabit($request, $habit);
         if ($request->filled('calendar_date')) {
             return redirect()->route('calendar.index', ['locale' => $locale, 'date' => $habit->starts_on->toDateString(), 'view' => $request->query('calendar_view', 'day')])->with('success', t('plans.saved'));
@@ -59,7 +61,7 @@ class HabitController extends Controller
         if ($request->has('direction')) {
             $request->validate(['direction' => 'required|in:increase,decrease']);
             $result = app(HabitService::class)->changeQuantity($habit, $request->input('direction'));
-            $notice = $result['reward'] === null ? null : app(AdaptiveFeedbackService::class)->completion($request->user(), 'habit', $result['reward']);
+            $notice = $result['reward'] === null ? null : app(AdaptiveFeedbackService::class)->completion(AuthenticatedUser::get($request), 'habit', $result['reward']);
             if ($request->expectsJson()) {
                 if ($result['reload']) {
                     $request->session()->flash('completion_notice', $notice);
@@ -71,7 +73,7 @@ class HabitController extends Controller
         }
         $request->validate(['completed' => 'required|boolean']);
         $reward = app(HabitService::class)->complete($habit, $request->boolean('completed'));
-        $notice = $reward === null ? null : app(AdaptiveFeedbackService::class)->completion($request->user(), 'habit', $reward);
+        $notice = $reward === null ? null : app(AdaptiveFeedbackService::class)->completion(AuthenticatedUser::get($request), 'habit', $reward);
         if ($request->expectsJson()) {
             if ($request->header('X-Aurora-Plan-Completion') === '1') {
                 $request->session()->flash('completion_notice', $notice);
@@ -90,7 +92,7 @@ class HabitController extends Controller
 
     private function authorizeHabit(Request $request, Habit $habit): void
     {
-        abort_unless((int) $habit->user_id === (int) $request->user()->id, 403);
+        abort_unless((int) $habit->user_id === (int) AuthenticatedUser::get($request)->id, 403);
     }
 
     private function validateContext(Request $request): void

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\AuthenticatedUser;
+
 use App\Http\Requests\ProfileUpdateRequest;
 use App\Services\ProfileService;
 use App\Services\Preferences\StreakVisibilityService;
@@ -20,12 +22,12 @@ class ProfileController extends Controller
 
     public function edit(Request $request): View
     {
-        return view('profile.edit', $this->profiles->privatePage($request->user(), 'details'));
+        return view('profile.edit', $this->profiles->privatePage(AuthenticatedUser::get($request), 'details'));
     }
 
     public function update(ProfileUpdateRequest $request, string $locale): RedirectResponse
     {
-        $this->profiles->update($request->user(), $request->validated());
+        $this->profiles->update(AuthenticatedUser::get($request), $request->validated());
 
         return redirect()
             ->route('profile.edit', ['locale' => $locale])
@@ -38,7 +40,7 @@ class ProfileController extends Controller
             'password' => ['required', 'string', 'max:4096', 'current_password'],
         ]);
 
-        $user = $request->user();
+        $user = AuthenticatedUser::get($request);
         Auth::logout();
         $user->delete();
         $request->session()->invalidate();
@@ -49,7 +51,7 @@ class ProfileController extends Controller
 
     public function passwordForm(string $locale): View
     {
-        return view('profile.password', $this->profiles->privatePage(auth()->user(), 'password'));
+        return view('profile.password', $this->profiles->privatePage(AuthenticatedUser::get(), 'password'));
     }
 
     public function updatePassword(Request $request, string $locale): RedirectResponse
@@ -65,7 +67,7 @@ class ProfileController extends Controller
             ]
         );
 
-        $user = $request->user();
+        $user = AuthenticatedUser::get($request);
         $user->password = Hash::make($validated['password']);
         $user->save();
 
@@ -76,7 +78,7 @@ class ProfileController extends Controller
 
     public function avatar(): \Illuminate\Contracts\View\View
     {
-        return view('profile.avatar', $this->profiles->privatePage(auth()->user(), 'avatar'));
+        return view('profile.avatar', $this->profiles->privatePage(AuthenticatedUser::get(), 'avatar'));
     }
 
     public function updateAvatar(Request $request, string $locale): \Illuminate\Http\RedirectResponse
@@ -94,7 +96,7 @@ class ProfileController extends Controller
         ]);
 
         $remove = $request->boolean('remove_avatar');
-        $this->profiles->updateAvatar($request->user(), $request->file('avatar'), $remove);
+        $this->profiles->updateAvatar(AuthenticatedUser::get($request), $request->file('avatar'), $remove);
 
         return back()->with('success', t($remove ? 'profile.ui.photo_removed' : 'profile.ui.photo_updated'));
     }
@@ -104,13 +106,13 @@ class ProfileController extends Controller
         $request->validate([
             'cover' => 'nullable|image|max:4096'
         ]);
-        $this->profiles->updateCover($request->user(), $request->file('cover'));
+        $this->profiles->updateCover(AuthenticatedUser::get($request), $request->file('cover'));
 
         return back()->with('success', t('profile.cover_updated'));
     }
 
     public function badges(string $locale, StreakVisibilityService $streakVisibility): \Illuminate\Contracts\View\View
     {
-        return view('profile.badges', $this->profiles->privateBadges(auth()->user(), $streakVisibility));
+        return view('profile.badges', $this->profiles->privateBadges(AuthenticatedUser::get(), $streakVisibility));
     }
 }

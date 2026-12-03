@@ -29,11 +29,11 @@ class GamificationService
 
         foreach ($goal->milestones as $milestone) {
             if ($milestone->is_completed && !in_array($milestone->id, $completedMilestones, true)) {
-                CoinRewardService::awardActivity($goal->user, 'milestone_completed', $milestone->id);
+                CoinRewardService::awardActivity($goal->user ?? throw new \LogicException('Goal owner is missing.'), 'milestone_completed', $milestone->id);
             }
         }
         if ($goal->is_completed && !$goalWasCompleted) {
-            CoinRewardService::awardActivity($goal->user, 'goal_completed', $goal->id);
+            CoinRewardService::awardActivity($goal->user ?? throw new \LogicException('Goal owner is missing.'), 'goal_completed', $goal->id);
         }
     }
 
@@ -96,7 +96,7 @@ class GamificationService
             }
 
             if ($shouldHave && (!$log || $xp <= 0)) {
-                BadgeAwardingService::check($goal->user, 'milestones');
+                BadgeAwardingService::check($goal->user ?? throw new \LogicException('Goal owner is missing.'), 'milestones');
             }
         }
     }
@@ -129,7 +129,7 @@ class GamificationService
         }
 
         if ($shouldHave && (!$log || $xp <= 0)) {
-            BadgeAwardingService::check($goal->user, 'goals');
+            BadgeAwardingService::check($goal->user ?? throw new \LogicException('Goal owner is missing.'), 'goals');
         }
     }
 
@@ -145,7 +145,7 @@ class GamificationService
             ->avg();
 
         return BonusService::applyForContext(
-            $milestone->goal->user,
+            ($milestone->goal ?? throw new \LogicException('Milestone goal is missing.'))->user ?? throw new \LogicException('Goal owner is missing.'),
             'milestone_multiplication',
             (float) $avg,
             $milestone
@@ -166,7 +166,7 @@ class GamificationService
         $avg = $parts->avg();
 
         return BonusService::applyForContext(
-            $goal->user,
+            $goal->user ?? throw new \LogicException('Goal owner is missing.'),
             'goal_multiplication',
             (float) $avg,
             $goal

@@ -19,7 +19,7 @@ class SetAppLocale
         $available = config('app.available_locales', ['en', 'lt']);
         $first = $request->segment(1);
 
-        if (in_array($first, $available, true)) {
+        if ($first !== null && in_array($first, $available, true)) {
             App::setLocale($first);
             Session::put('locale', $first);
             return $next($request);

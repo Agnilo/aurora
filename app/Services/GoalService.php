@@ -62,7 +62,7 @@ class GoalService
     {
         DB::transaction(function () use ($owner, $id, $validate) {
             $goal = $owner->goals()->with('milestones.tasks')->lockForUpdate()->whereKey($id)->firstOrFail();
-            $user = $goal->user;
+            $user = $goal->user ?? throw new \LogicException('Goal owner is missing.');
             $systemXp = $this->taskXp->mode($user) === UserPreference::XP_SYSTEM;
             $oldCategory = $goal->category_id;
             $validated = $validate($goal, $systemXp);
@@ -214,7 +214,7 @@ class GoalService
     {
         DB::transaction(function () use ($owner, $id) {
             $goal = $owner->goals()->with('milestones.tasks')->whereKey($id)->firstOrFail();
-            $user = $goal->user;
+            $user = $goal->user ?? throw new \LogicException('Goal owner is missing.');
 
             PointsLog::where('goal_id', $goal->id)
                 ->orWhereIn('milestone_id', $goal->milestones->pluck('id'))

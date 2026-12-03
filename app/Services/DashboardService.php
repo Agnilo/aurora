@@ -91,9 +91,10 @@ class DashboardService
         $categoryLevels = $user->categoryLevels()->whereIn('category_id', $visibleCategoryIds)->with('category')->get();
 
         $currentWeekStart = $today->copy()->startOfWeek(Carbon::MONDAY);
-        $weekStart = $requestedWeek
-            ? Carbon::createFromFormat('!Y-m-d', $requestedWeek, 'Europe/Vilnius')->startOfWeek(Carbon::MONDAY)
-            : $currentWeekStart->copy();
+        $requestedDate = $requestedWeek
+            ? Carbon::createFromFormat('!Y-m-d', $requestedWeek, 'Europe/Vilnius')
+            : null;
+        $weekStart = $requestedDate?->startOfWeek(Carbon::MONDAY) ?? $currentWeekStart->copy();
         if ($weekStart->greaterThan($currentWeekStart) || $weekStart->year < 2000) {
             $weekStart = $currentWeekStart->copy();
         }
@@ -224,11 +225,16 @@ class DashboardService
                 ->orWhere(fn($q) => $q->where('period_start', '>=', $first)->where('period_start', '<', $end)))
             ->get(['habit_id', 'period_start', 'completed_at']);
         foreach ($completions as $entry) {
-            $key = $entry->completed_at->timezone('Europe/Vilnius')->toDateString();
-            if (isset($days[$key])) {
-                $days[$key]['doneItems'][] = ['kind' => 'habit', 'id' => $entry->habit->id, 'title' => $entry->habit->title];
+            $habit = $entry->habit;
+            $completedAt = $entry->completed_at;
+            if ($habit === null || $completedAt === null) {
+                continue;
             }
-            if ($entry->habit->frequency === 'daily') {
+            $key = $completedAt->timezone('Europe/Vilnius')->toDateString();
+            if (isset($days[$key])) {
+                $days[$key]['doneItems'][] = ['kind' => 'habit', 'id' => $habit->id, 'title' => $habit->title];
+            }
+            if ($habit->frequency === 'daily') {
                 unset($days[$entry->period_start->toDateString()]['plannedItems'][$entry->habit_id]);
             }
         }

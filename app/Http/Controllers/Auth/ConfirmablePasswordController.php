@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Support\AuthenticatedUser;
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -28,7 +30,7 @@ class ConfirmablePasswordController extends Controller
 
         if (
             !Auth::guard('web')->validate([
-                'email' => $request->user()->email,
+                'email' => AuthenticatedUser::get($request)->email,
                 'password' => $request->password,
             ])
         ) {

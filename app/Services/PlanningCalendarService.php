@@ -57,7 +57,10 @@ class PlanningCalendarService
         if (in_array($type, ['all', 'task'], true)) {
             $tasks = Task::ownedBy($user)->whereIn('category_id', $ids)->whereNull('archived_at')->with('category');
             foreach ((clone $tasks)->whereDate('scheduled_on', '>=', $from)->whereDate('scheduled_on', '<=', $to)->get() as $task) {
-                $date = $task->scheduled_on->toDateString();
+                $date = $task->scheduled_on?->toDateString();
+                if ($date === null) {
+                    continue;
+                }
                 $state = $task->completed_at ? 'done' : ((int) $task->quantity_progress > 0 ? 'partial' : $this->state($date, $today->toDateString()));
                 $add($date, $this->event('task', $task, $task->category, $state, route('tasks.edit', ['locale' => $locale, 'task' => $task]), $this->quantity($task->quantity_target, $task->quantity_progress, $task->quantity_unit)));
             }
@@ -72,7 +75,10 @@ class PlanningCalendarService
                 ->where(fn($q) => $q->where(fn($q) => $q->whereDate('deadline', '>=', $from)->whereDate('deadline', '<=', $to))
                     ->orWhere(fn($q) => $q->whereNull('deadline')->whereDate('end_date', '>=', $from)->whereDate('end_date', '<=', $to)))->get();
             foreach ($goals as $goal) {
-                $date = ($goal->deadline ?? $goal->end_date)->toDateString();
+                $date = ($goal->deadline ?? $goal->end_date)?->toDateString();
+                if ($date === null) {
+                    continue;
+                }
                 $add($date, $this->event('goal', $goal, $goal->category, $goal->is_completed ? 'done' : $this->state($date, $today->toDateString()), route('goals.show', ['locale' => $locale, 'goal' => $goal])));
             }
         }
@@ -80,8 +86,12 @@ class PlanningCalendarService
             $milestones = Milestone::whereHas('goal', fn($q) => $q->where('user_id', $user->id)->whereIn('category_id', $ids))
                 ->whereDate('deadline', '>=', $from)->whereDate('deadline', '<=', $to)->with('goal.category')->get();
             foreach ($milestones as $milestone) {
-                $date = $milestone->deadline->toDateString();
-                $add($date, $this->event('milestone', $milestone, $milestone->goal->category, $milestone->is_completed ? 'done' : $this->state($date, $today->toDateString()), route('goals.show', ['locale' => $locale, 'goal' => $milestone->goal]), $milestone->goal->title));
+                $date = $milestone->deadline?->toDateString();
+                $goal = $milestone->goal;
+                if ($date === null || $goal === null) {
+                    continue;
+                }
+                $add($date, $this->event('milestone', $milestone, $goal->category, $milestone->is_completed ? 'done' : $this->state($date, $today->toDateString()), route('goals.show', ['locale' => $locale, 'goal' => $goal]), $goal->title));
             }
         }
         if (in_array($type, ['all', 'habit'], true)) {
@@ -122,7 +132,7 @@ class PlanningCalendarService
             }
         }
         foreach ($days as &$day) {
-            usort($day['events'], fn($a, $b) => [$a['state'] === 'done', array_search($a['type'], ['goal', 'milestone', 'task', 'habit'], true), mb_strtolower($a['title']), $a['id']] <=> [$b['state'] === 'done', array_search($b['type'], ['goal', 'milestone', 'task', 'habit'], true), mb_strtolower($b['title']), $b['id']]);
+            usort($day['events'], fn($a, $b) => [$a['state'] === 'done', array_search($a['type'], ['goal', 'milestone', 'task', 'habit'], true), mb_strtolower($a['title'] ?? ''), $a['id']] <=> [$b['state'] === 'done', array_search($b['type'], ['goal', 'milestone', 'task', 'habit'], true), mb_strtolower($b['title'] ?? ''), $b['id']]);
         }
         unset($day);
         $previous = match ($view) { 'day' => $selected->subDay(), 'week' => $selected->subWeek(), default => $selected->subMonthNoOverflow()};

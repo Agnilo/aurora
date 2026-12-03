@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Support\AuthenticatedUser;
+
 use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -28,7 +30,7 @@ class ProfileUpdateRequest extends FormRequest
                 'lowercase',
                 'email',
                 'max:255',
-                Rule::unique(User::class)->ignore($this->user()->id),
+                Rule::unique(User::class)->ignore(AuthenticatedUser::get($this)->id),
             ],
             'birthdate' => ['nullable', 'date', 'before:today'],
             'gender' => ['nullable', Rule::in(['male', 'female', 'other'])],
@@ -38,7 +40,7 @@ class ProfileUpdateRequest extends FormRequest
                 'string',
                 'max:40',
                 'regex:/^[A-Za-z0-9_]+$/',
-                Rule::unique('user_details', 'handle')->ignore($this->user()->id, 'user_id'),
+                Rule::unique('user_details', 'handle')->ignore(AuthenticatedUser::get($this)->id, 'user_id'),
             ],
 
         ];

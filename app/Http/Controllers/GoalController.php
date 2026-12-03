@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\AuthenticatedUser;
+
 use App\Services\Preferences\CategoryVisibilityService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -25,13 +27,13 @@ class GoalController extends Controller
     public function index(string $locale, Request $request): \Illuminate\Contracts\View\View|string
     {
         $request->validate(['category' => 'nullable|integer|exists:categories,id', 'status' => 'sometimes|string|in:active,planned,completed,all', 'page' => 'sometimes|integer|min:1|max:1000000']);
-        app(TaskXpService::class)->syncOpenTasks($request->user());
+        app(TaskXpService::class)->syncOpenTasks(AuthenticatedUser::get($request));
 
-        $user = $request->user();
+        $user = AuthenticatedUser::get($request);
         $categoryVisibility = app(CategoryVisibilityService::class);
         $visibleCategoryIds = $categoryVisibility->ids($user);
         $categories = $categoryVisibility->categories($user);
-        $categoryLevels = auth()->user()
+        $categoryLevels = AuthenticatedUser::get()
             ->categoryLevels()
             ->with('category')
             ->get()
@@ -87,13 +89,13 @@ class GoalController extends Controller
 
     public function create(string $locale): \Illuminate\Contracts\View\View
     {
-        return view('goals.create', $this->formData(auth()->user()));
+        return view('goals.create', $this->formData(AuthenticatedUser::get()));
     }
 
     public function store(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
         $taskXp = app(TaskXpService::class);
-        $systemXp = $taskXp->mode($request->user()) === UserPreference::XP_SYSTEM;
+        $systemXp = $taskXp->mode(AuthenticatedUser::get($request)) === UserPreference::XP_SYSTEM;
 
         $validated = $request->validate([
             'title' => 'required|string|max:255',
@@ -159,7 +161,7 @@ class GoalController extends Controller
 
     public function edit(string $locale, int|string $id): \Illuminate\Contracts\View\View
     {
-        $user = auth()->user();
+        $user = AuthenticatedUser::get();
         app(TaskXpService::class)->syncOpenTasks($user);
         $goal = $user->goals()->with('milestones.tasks')->findOrFail($id);
         return view('goals.edit', ['goal' => $goal] + $this->formData($user));
@@ -186,7 +188,7 @@ class GoalController extends Controller
     public function update(Request $request, string $locale, int|string $id): \Illuminate\Http\RedirectResponse
     {
         app(GoalService::class)->update(
-            $request->user(),
+            AuthenticatedUser::get($request),
             $id,
             fn(Goal $goal, bool $systemXp) => $this->validateUpdate($request, $goal, $systemXp)
         );
@@ -269,7 +271,7 @@ class GoalController extends Controller
 
     public function destroy(string $locale, int|string $id): \Illuminate\Http\RedirectResponse
     {
-        app(GoalService::class)->delete(auth()->user(), $id);
+        app(GoalService::class)->delete(AuthenticatedUser::get(), $id);
         return redirect()->route('goals.index', ['locale' => $locale])
             ->with('success', t('goals.deleted'));
     }

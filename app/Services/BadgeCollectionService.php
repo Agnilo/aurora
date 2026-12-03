@@ -39,7 +39,7 @@ class BadgeCollectionService
             ->whereHas('category', fn($q) => $q->where('active', true)->whereIn('key', BadgeRules::CATEGORIES)
                 ->when(!$showStreak, fn($q) => $q->where('key', '!=', 'streak')))
             ->get()->map(function (Badge $badge) use ($earned, $actual, $events) {
-                $category = $badge->category->key;
+                $category = ($badge->category ?? throw new \LogicException('Badge category is missing.'))->key;
                 $award = $earned->get($badge->id);
                 $required = $category === 'general' ? (BadgeRules::event($badge->condition) ? 1 : null) : BadgeRules::threshold($category, $badge->condition);
                 $current = $category === 'general' ? (int) ($events[BadgeRules::event($badge->condition) ?? ''] ?? false) : ($actual[$category] ?? 0);
@@ -55,7 +55,7 @@ class BadgeCollectionService
                     'image' => $badge->icon_path && Storage::disk('public')->exists($badge->icon_path) ? asset('storage/' . $badge->icon_path) : null,
                 ];
             })->sortBy(fn($row) => [array_search($row['category'], BadgeRules::CATEGORIES, true), $row['required'] ?? PHP_INT_MAX, $row['badge']->id])->values();
-        $categories = $badges->mapWithKeys(fn($row) => [$row['category'] => $row['badge']->category->label])->all();
+        $categories = $badges->mapWithKeys(fn($row) => [$row['category'] => ($row['badge']->category ?? throw new \LogicException('Badge category is missing.'))->label])->all();
         $earnedCount = $badges->where('earned', true)->count();
         $totalCount = $badges->count();
 

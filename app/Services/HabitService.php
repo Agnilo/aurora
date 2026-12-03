@@ -34,11 +34,11 @@ class HabitService
             abort_unless($habit->dueToday(), 422, t('plans.not_due'));
             $quantitative = (int) $habit->quantity_target > 0;
             abort_unless($quantitative === ($direction !== null), 422, t('quantity.use_controls'));
-            $user = $habit->user;
+            $user = $habit->user ?? throw new \LogicException('Habit owner is missing.');
             $entry = $habit->completions()->where('period_start', $habit->period())->first();
             $wasDone = (bool) $entry?->completed_at;
             $progress = (int) ($entry->quantity_progress ?? 0);
-            if ($quantitative) {
+            if ($direction !== null) {
                 $progress = ActivityQuantity::next($progress, (int) $habit->quantity_target, (int) $habit->quantity_step, $direction);
                 $completed = $progress >= (int) $habit->quantity_target;
             }
@@ -60,6 +60,9 @@ class HabitService
             }
             $reward = null;
             if ($completed !== $wasDone) {
+                if ($entry === null) {
+                    throw new \LogicException('Habit completion record is missing during a state change.');
+                }
                 $balanceBefore = CoinRewardService::balanceForUpdate($user);
                 $celebrationBefore = $completed ? CompletionCelebration::snapshot($user) : null;
                 $entry->update(['completed_at' => $completed ? now() : null]);
@@ -79,10 +82,11 @@ class HabitService
                     PointsLog::where('habit_completion_id', $entry->id)->delete();
                 }
                 PointsService::syncUserGamification($user);
-                if ($completed) {
+                if ($celebrationBefore !== null) {
+                    $game = $user->gameDetails ?? throw new \LogicException('Game details are missing after XP reconciliation.');
                     $reward = [
                         ...CompletionCelebration::changes($user, $celebrationBefore),
-                        'coins' => max(0, (int) $user->gameDetails->coins - $balanceBefore),
+                        'coins' => max(0, (int) $game->coins - $balanceBefore),
                     ];
                 }
             }

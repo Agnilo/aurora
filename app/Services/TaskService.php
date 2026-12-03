@@ -18,13 +18,13 @@ class TaskService
         return DB::transaction(function () use ($task, $userId, $completed, $direction) {
             $task = Task::whereKey($task->id)->lockForUpdate()->firstOrFail();
             abort_if($task->archived_at !== null, 422, t('plans.archived'));
-            $user = $task->user;
             abort_unless((int) $task->user_id === $userId, 403);
+            $user = $task->user ?? throw new \LogicException('Task owner is missing.');
             $wasDone = (bool) $task->completed_at;
             $quantitative = (int) $task->quantity_target > 0;
             abort_unless($quantitative === ($direction !== null), 422, t('quantity.use_controls'));
             $progress = (int) $task->quantity_progress;
-            if ($quantitative) {
+            if ($direction !== null) {
                 $progress = ActivityQuantity::next($progress, (int) $task->quantity_target, (int) $task->quantity_step, $direction);
                 $done = $progress >= (int) $task->quantity_target;
                 if ($done === $wasDone) {
@@ -67,11 +67,12 @@ class TaskService
             PointsService::syncUserGamification($user);
             $task->refresh()->load('status', 'milestone', 'goal');
             $user->load('gameDetails', 'categoryLevels');
+            $game = $user->gameDetails ?? throw new \LogicException('Game details are missing after XP reconciliation.');
             $key = 'lookup.tasks.status.' . Str::slug($task->status->name ?? '', '_');
-            $coinsEarned = max(0, (int) $user->gameDetails->coins - $balanceBefore);
+            $coinsEarned = max(0, (int) $game->coins - $balanceBefore);
             return [
                 'success' => true,
-                'completion_notice' => $done && !$wasDone
+                'completion_notice' => $celebrationBefore !== null
                     ? app(AdaptiveFeedbackService::class)->completion(
                         $user,
                         'task',
@@ -94,10 +95,10 @@ class TaskService
                 'status_color' => $task->status?->color,
                 'milestone_progress' => $task->milestone?->progress,
                 'goal_progress' => $task->goal?->progress,
-                'xp' => $user->gameDetails->xp,
-                'xp_next' => $user->gameDetails->xp_next,
-                'level' => $user->gameDetails->level,
-                'coins' => $user->gameDetails->coins,
+                'xp' => $game->xp,
+                'xp_next' => $game->xp_next,
+                'level' => $game->level,
+                'coins' => $game->coins,
                 'category_xp' => $user->categoryLevels->mapWithKeys(fn($level) => [
                     $level->category_id => [
                         'xp' => $level->xp,

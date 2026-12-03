@@ -81,7 +81,7 @@ class LevelsService
         $game->save();
 
         if ($level > $retainedLevel) {
-            $user = $game->user;
+            $user = $game->user ?? throw new \LogicException('Game details owner is missing.');
             for ($reached = $retainedLevel + 1; $reached <= $level; $reached++) {
                 $range = self::rangeForLevel($reached);
                 if ($range) {

@@ -178,7 +178,7 @@ class DashboardPersonalizationService
         $isPhilanthropist = $type === 'philanthropist';
         $actions = [$this->action($isPhilanthropist ? 'shared_progress' : 'open_members', 'leaderboard.index', ['tab' => $isPhilanthropist ? 'overview' : 'members'])];
         if ($isPhilanthropist) {
-            $category = $categories->first(fn($level) => in_array(Str::slug($level->category->name, '_'), ['community', 'bendruomene'], true));
+            $category = $categories->first(fn($level) => $level->category !== null && in_array(Str::slug($level->category->name, '_'), ['community', 'bendruomene'], true));
             if ($category) {
                 array_unshift($actions, $this->action('open_area', 'category.show', ['category' => $category->category_id]));
             }

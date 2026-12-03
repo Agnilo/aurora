@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Support\AuthenticatedUser;
+
 use App\Models\{Habit, HabitCompletion};
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
@@ -27,7 +29,7 @@ class HabitCalendarService
 
         $periodFilter = fn($query) => $query->whereBetween('period_start', [$from, $to]);
         $habits = Habit::query()
-            ->where('user_id', $request->user()->id)
+            ->where('user_id', AuthenticatedUser::get($request)->id)
             ->whereIn('category_id', $visibleCategoryIds)
             ->with(['category', 'completions' => $periodFilter])
             ->where(function ($query) use ($from, $to, $periodFilter) {

@@ -124,7 +124,10 @@ class NotificationCenter
                 ->whereDate('scheduled_on', '<=', $today->copy()->addDay())
                 ->chunkById(100, function ($tasks) use ($user, $dates, $settings) {
                     foreach ($tasks as $task) {
-                        $date = $task->scheduled_on->toDateString();
+                        $date = $task->scheduled_on?->toDateString();
+                        if ($date === null || !isset($dates[$date])) {
+                            continue;
+                        }
                         $this->publish($user, $dates[$date], $task->id . ':' . $date, ['task_id' => $task->id, 'name' => $task->title, 'date' => $date], $settings);
                     }
                 });
@@ -141,7 +144,10 @@ class NotificationCenter
         }
         $remindAt = $user->preferences?->motivation_remind_at;
         if ($settings['motivation'] && $remindAt && $remindAt->lte(now())) {
-            $this->publish($user, 'motivation', $remindAt->toISOString(), [], $settings);
+            $eventKey = $remindAt->toISOString();
+            if ($eventKey !== null) {
+                $this->publish($user, 'motivation', $eventKey, [], $settings);
+            }
         }
     }
 

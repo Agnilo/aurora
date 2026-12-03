@@ -41,7 +41,12 @@ class BonusService
 
     protected static function isBonusActiveForUser(User $user, Bonus $bonus, mixed $subject = null): bool
     {
-        if ($bonus->bonusContext->key !== 'task_multiplication') {
+        $context = $bonus->bonusContext;
+        if ($context === null) {
+            return false;
+        }
+
+        if ($context->key !== 'task_multiplication') {
             return true;
         }
 

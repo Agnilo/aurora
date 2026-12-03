@@ -15,7 +15,7 @@ class PointsService
         $task->loadMissing(['priority', 'user']);
 
         return BonusService::applyForContext(
-            $task->user,
+            $task->user ?? throw new \LogicException('Task owner is missing.'),
             'task_multiplication',
             (int) $task->points,
             $task
@@ -45,7 +45,7 @@ class PointsService
                     'amount' => $xp,
                     'type' => 'task_completed',
                 ]);
-                CoinRewardService::awardActivity($task->user, 'task_completed', $task->id);
+                CoinRewardService::awardActivity($task->user ?? throw new \LogicException('Task owner is missing.'), 'task_completed', $task->id);
             });
             return;
         }
