@@ -52,7 +52,7 @@ class FocusHistoryService
             try {
                 fwrite($file, "\xEF\xBB\xBF");
                 fputcsv($file, [t('focus.date'), t('focus.task'), t('focus.category'), t('focus.seconds'), t('focus.status')], ',', '"', '');
-                $safe = static fn($value) => preg_match('/^[\s\x00-\x1f]*[=+@-]|^[\t\r\n]/u', (string) $value) ? "'" . $value : $value;
+                $safe = static fn(string $value): string => preg_match('/^[\s\x00-\x1f]*[=+@-]|^[\t\r\n]/u', $value) ? "'" . $value : $value;
                 foreach ($query->with('category')->lazyById(200) as $session) {
                     $finishedEpoch = $session->finished_epoch;
                     if ($finishedEpoch === null) {

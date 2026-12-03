@@ -24,7 +24,7 @@ class PersonalProgressService
      */
     public function pageData(User $user, mixed $requestedPeriod, mixed $date): array
     {
-        $now = CarbonImmutable::now(config('app.timezone'));
+        $now = CarbonImmutable::now(\Illuminate\Support\Facades\Config::string('app.timezone'));
         $today = $now->startOfDay();
         $period = $requestedPeriod === 'month' ? 'month' : 'week';
         $anchor = $today;
@@ -48,19 +48,23 @@ class PersonalProgressService
             ->where('habits.user_id', $user->id)->whereNotNull('habit_completions.completed_at');
         $taskPeriod = (clone $tasks)->where('tasks.completed_at', '>=', $start)->where('tasks.completed_at', '<', $cutoff);
         $habitPeriod = (clone $habits)->where('habit_completions.completed_at', '>=', $start)->where('habit_completions.completed_at', '<', $cutoff);
+        /** @var \Illuminate\Support\Collection<string, int|string> $taskDays SQL COUNT grouped by date. */
         $taskDays = (clone $taskPeriod)->selectRaw('DATE(tasks.completed_at) AS day, COUNT(*) AS total')->groupByRaw('DATE(tasks.completed_at)')->pluck('total', 'day');
+        /** @var \Illuminate\Support\Collection<string, int|string> $habitDays SQL COUNT grouped by date. */
         $habitDays = (clone $habitPeriod)->selectRaw('DATE(habit_completions.completed_at) AS day, COUNT(*) AS total')->groupByRaw('DATE(habit_completions.completed_at)')->pluck('total', 'day');
         $days = [];
         for ($day = $start; $day->lt($end); $day = $day->addDay()) {
             $key = $day->toDateString();
             $days[] = ['date' => $day, 'tasks' => (int) ($taskDays[$key] ?? 0), 'habits' => (int) ($habitDays[$key] ?? 0), 'future' => $day->gt($today)];
         }
-        $taskCount = (int) $taskDays->sum();
-        $habitCount = (int) $habitDays->sum();
+        $taskCount = (int) array_sum($taskDays->all());
+        $habitCount = (int) array_sum($habitDays->all());
         $activeDays = count(array_filter($days, fn($day) => $day['tasks'] + $day['habits'] > 0));
         $chartMax = max(1, ...array_map(fn($day) => $day['tasks'] + $day['habits'], $days));
 
+        /** @var \Illuminate\Support\Collection<int|string, int|string> $taskCategories SQL COUNT grouped by category. */
         $taskCategories = (clone $taskPeriod)->selectRaw('tasks.category_id AS category_id, COUNT(*) AS total')->groupBy('tasks.category_id')->pluck('total', 'category_id');
+        /** @var \Illuminate\Support\Collection<int|string, int|string> $habitCategories SQL COUNT grouped by category. */
         $habitCategories = (clone $habitPeriod)->selectRaw('habit_completions.category_id AS category_id, COUNT(*) AS total')->groupBy('habit_completions.category_id')->pluck('total', 'category_id');
         $categoryLevels = $user->categoryLevels()->with('category')->get()->keyBy('category_id');
         $categories = $this->visibility->categories($user)->map(function ($category) use ($taskCategories, $habitCategories, $categoryLevels) {
@@ -80,9 +84,13 @@ class PersonalProgressService
         $showGame = $this->profiles->gamificationLevel($user) !== 'hidden';
         $showStreak = $showGame && $this->streaks->visible($user);
         $game = $showGame ? $user->gameDetails : null;
-        $xp = $showGame ? (int) $user->pointsLog()->where('created_at', '>=', $start)->where('created_at', '<', $cutoff)->sum('amount') : 0;
+        /** @var int|float|numeric-string $xpSum SQL SUM of XP. */
+        $xpSum = $showGame ? $user->pointsLog()->where('created_at', '>=', $start)->where('created_at', '<', $cutoff)->sum('amount') : 0;
+        $xp = (int) $xpSum;
         $coinQuery = UserCoinAward::query()->where('user_id', $user->id)->where('awarded_at', '>=', $start)->where('awarded_at', '<', $cutoff)->where('coins', '>', 0);
-        $coins = $showGame ? (int) (clone $coinQuery)->sum('coins') : 0;
+        /** @var int|float|numeric-string $coinSum SQL SUM of coin awards. */
+        $coinSum = $showGame ? (clone $coinQuery)->sum('coins') : 0;
+        $coins = (int) $coinSum;
         $coinHistory = $showGame ? (clone $coinQuery)->orderByDesc('awarded_at')->orderByDesc('id')->limit(8)->get() : collect();
         $totals = [
             'tasks' => (clone $tasks)->count(),

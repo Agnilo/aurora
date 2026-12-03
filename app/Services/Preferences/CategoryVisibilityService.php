@@ -12,7 +12,9 @@ class CategoryVisibilityService
      */
     public function ids(User $user): array
     {
-        return array_values($this->query($user)->pluck('id')->map(fn($id) => (int) $id)->all());
+        /** @var list<int|string> $ids Category primary keys returned by the query. */
+        $ids = $this->query($user)->pluck('id')->all();
+        return array_map('intval', $ids);
     }
 
     /**

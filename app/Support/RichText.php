@@ -206,17 +206,17 @@ final class RichText
             }
 
             $style = '';
-            if (isset($attrs['color'])) {
+            if (isset($attrs['color']) && is_string($attrs['color'])) {
                 $style .= 'color:' . $attrs['color'] . ';';
             }
-            if (isset($attrs['background'])) {
+            if (isset($attrs['background']) && is_string($attrs['background'])) {
                 $style .= 'background-color:' . $attrs['background'] . ';';
             }
             $html .= '<' . $tag;
             if ($style !== '') {
                 $html .= ' style="' . self::escape($style) . '"';
             }
-            if ($tag === 'a') {
+            if ($tag === 'a' && isset($attrs['href']) && is_string($attrs['href'])) {
                 $html .= ' href="' . self::escape($attrs['href']) . '" target="_blank" rel="noopener noreferrer nofollow"';
             }
             $html .= '>' . self::renderNodes($children) . '</' . $tag . '>';

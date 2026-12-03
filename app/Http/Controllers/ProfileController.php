@@ -27,7 +27,9 @@ class ProfileController extends Controller
 
     public function update(ProfileUpdateRequest $request, string $locale): RedirectResponse
     {
-        $this->profiles->update(AuthenticatedUser::get($request), $request->validated());
+        /** @var array{name: string, email?: string|null, birthdate?: string|int|float|null, gender?: string|null, description?: string|null, handle?: string|null} $data Validated by ProfileUpdateRequest. */
+        $data = $request->validated();
+        $this->profiles->update(AuthenticatedUser::get($request), $data);
 
         return redirect()
             ->route('profile.edit', ['locale' => $locale])

@@ -27,17 +27,29 @@ class SurveyPreferencesService
 
     public function gamificationLevel(User $user): string
     {
-        return $this->resolveFields($user, ['gamification_level'])['gamification_level'];
+        $value = $this->resolveFields($user, ['gamification_level'])['gamification_level'] ?? null;
+        if (!is_string($value)) {
+            throw new \LogicException('Invalid resolved preference: gamification_level.');
+        }
+        return $value;
     }
 
     public function xpMode(User $user): string
     {
-        return $this->resolveFields($user, ['xp_mode'])['xp_mode'];
+        $value = $this->resolveFields($user, ['xp_mode'])['xp_mode'] ?? null;
+        if (!is_string($value)) {
+            throw new \LogicException('Invalid resolved preference: xp_mode.');
+        }
+        return $value;
     }
 
     public function showStreak(User $user): bool
     {
-        return $this->resolveFields($user, ['gamification_level', 'show_streak'])['show_streak'];
+        $value = $this->resolveFields($user, ['gamification_level', 'show_streak'])['show_streak'] ?? null;
+        if (!is_bool($value)) {
+            throw new \LogicException('Invalid resolved preference: show_streak.');
+        }
+        return $value;
     }
 
     /**
@@ -45,7 +57,11 @@ class SurveyPreferencesService
      */
     public function categoryIds(User $user): array
     {
-        return $this->resolveFields($user, ['priority_category_ids'])['priority_category_ids'];
+        $value = $this->resolveFields($user, ['priority_category_ids'])['priority_category_ids'] ?? null;
+        if (!is_array($value)) {
+            throw new \LogicException('Invalid resolved preference: priority_category_ids.');
+        }
+        return $value;
     }
 
     /**

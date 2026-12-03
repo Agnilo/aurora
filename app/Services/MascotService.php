@@ -20,12 +20,13 @@ class MascotService
         $selection = $mascot?->getAttribute('selection');
         $selection = $this->normalize(is_array($selection) ? $selection : []);
         $catalog = $this->catalog($user);
+        $defaults = $this->defaultSelections();
         foreach ($catalog as $slot => $options) {
             if (!($options[$selection[$slot] ?? '']['owned'] ?? false)) {
-                $selection[$slot] = config('mascot.defaults.' . $slot);
+                $selection[$slot] = $defaults[$slot] ?? null;
             }
         }
-        $colors = $catalog['hair'][$selection['hair']]['colors'] ?? [];
+        $colors = $catalog['hair'][$selection['hair'] ?? '']['colors'] ?? [];
         if (!isset($colors[$selection['hair_color'] ?? ''])) {
             $selection['hair_color'] = array_key_first($colors);
         }
@@ -77,18 +78,22 @@ class MascotService
     public function normalize(array $selection): array
     {
         $chosen = [];
-        $items = $this->items()->filter(fn($item) => $this->validItem($item))->groupBy('slot');
-        foreach (config('mascot.defaults', []) as $slot => $default) {
+        $items = $this->items()->filter(fn($item) => $this->validItem($item));
+        foreach ($this->defaultSelections() as $slot => $default) {
             $key = $selection[$slot] ?? $default;
+            if (!is_string($key)) {
+                $chosen[$slot] = $default;
+                continue;
+            }
             if (in_array($slot, ['hair', 'top', 'bottom', 'outfit', 'shoes', 'body', 'accessory', 'background', 'eye_color', 'expression', 'blush'], true)) {
-                $valid = is_string($key) && $items->get($slot, collect())->contains('key', $key);
+                $valid = $items->contains(fn(MascotItem $item) => $item->slot === $slot && $item->key === $key);
             } else {
                 $options = config('mascot.variants.' . $slot, []);
-                $valid = is_string($key) && array_key_exists($key, $options) && $this->validVariant($slot, $options[$key]);
+                $valid = is_array($options) && array_key_exists($key, $options) && $this->validVariant($slot, $options[$key]);
             }
             $chosen[$slot] = $valid ? $key : $default;
         }
-        $hair = $items->get('hair', collect())->firstWhere('key', $chosen['hair']);
+        $hair = $items->first(fn(MascotItem $item) => $item->slot === 'hair' && $item->key === $chosen['hair']);
         $colors = $hair ? MascotHairColors::variants($hair, fn($path) => $this->validPng($path)) : [];
         $color = $selection['hair_color'] ?? null;
         $chosen['hair_color'] = is_string($color) && isset($colors[$color]) ? $color : array_key_first($colors);
@@ -102,7 +107,7 @@ class MascotService
     public function catalog(?User $user = null): array
     {
         $catalog = ['hair' => [], 'top' => [], 'bottom' => [], 'outfit' => [], 'shoes' => [], 'body' => [], 'accessory' => [], 'background' => [], 'eye_color' => [], 'expression' => [], 'blush' => []];
-        $owned = $user ? UserMascotItem::where('user_id', $user->id)->pluck('mascot_item_id')->map(fn($id) => (int) $id)->all() : [];
+        $owned = $user ? UserMascotItem::where('user_id', $user->id)->pluck('mascot_item_id')->map(fn($id): int => is_numeric($id) ? (int) $id : throw new \LogicException('Invalid owned mascot item ID.'))->all() : [];
         foreach ($this->items() as $item) {
             $isOwned = in_array((int) $item->id, $owned, true);
             if ((!$item->active && !$isOwned) || !$this->validItem($item))
@@ -112,7 +117,7 @@ class MascotService
                 'id' => $item->id,
                 'label' => t($item->translation_key),
                 'color' => preg_match('/^#[0-9a-f]{6}$/i', $item->color ?? '') ? $item->color : null,
-                'layers' => array_map(fn($path) => asset($path), $item->layers),
+                'layers' => array_map(fn(string $path): string => asset($path), $this->stringPaths($item->layers)),
                 'price' => $price,
                 'owned' => $price === 0 || $isOwned,
             ];
@@ -122,7 +127,7 @@ class MascotService
                     $colors[$key] = [
                         'label' => t('mascot.hair_color.' . $key),
                         'color' => MascotHairColors::PALETTE[$key],
-                        'layers' => array_map(fn($path) => asset($path), $layers),
+                        'layers' => array_map(fn(string $path): string => asset($path), $this->stringPaths($layers)),
                     ];
                 }
                 $catalog[$item->slot][$item->key]['colors'] = $colors;
@@ -173,7 +178,8 @@ class MascotService
             $active = $this->activeSlots($mode);
             foreach ($active as $slot) {
                 $options = $catalog[$slot];
-                $item = $options[$selection[$slot] ?? ''] ?? null;
+                $key = $selection[$slot] ?? null;
+                $item = is_string($key) ? ($options[$key] ?? null) : null;
                 if (!$item)
                     throw ValidationException::withMessages(['mascot' => t('mascot.invalid')]);
                 if (!$item['owned']) {
@@ -182,7 +188,8 @@ class MascotService
                 }
             }
             $hairColor = $selection['hair_color'] ?? null;
-            if (!is_string($hairColor) || !isset($catalog['hair'][$selection['hair']]['colors'][$hairColor])) {
+            $hairKey = $selection['hair'] ?? null;
+            if (!is_string($hairColor) || !is_string($hairKey) || !isset($catalog['hair'][$hairKey]['colors'][$hairColor])) {
                 throw ValidationException::withMessages(['hair_color' => t('mascot.invalid')]);
             }
             $full = array_replace($this->forUser($user), array_intersect_key($selection, array_flip($active)), ['clothing_mode' => $mode, 'hair_color' => $hairColor]);
@@ -215,7 +222,8 @@ class MascotService
     public function render(array $selection = [], ?string $pose = null): array
     {
         $fallback = config('mascot.fallback');
-        $poses = config('mascot.poses', []);
+        $fallback = is_string($fallback) ? $fallback : null;
+        $poses = $this->stringPaths(config('mascot.poses', []));
         if ($pose !== null && isset($poses[$pose]) && $this->dimensions($poses[$pose])) {
             return ['mode' => 'pose', 'image' => $poses[$pose], 'layers' => []];
         }
@@ -229,36 +237,68 @@ class MascotService
         if (!$hair || !$shoes || !$body || !$accessory || !$this->validItem($hair) || !$this->validItem($shoes) || !$this->validItem($body) || !$this->validItem($accessory))
             return $fallbackResult;
         $background = $items->first(fn($item) => $item->slot === 'background' && $item->key === $chosen['background']);
-        $hairLayers = MascotHairColors::variants($hair, fn($path) => $this->validPng($path))[$chosen['hair_color']] ?? $hair->layers;
+        $hairLayers = $this->stringPaths(MascotHairColors::variants($hair, fn($path) => $this->validPng($path))[$chosen['hair_color'] ?? ''] ?? $hair->layers);
         $layers = [];
         if ($background && $this->validItem($background)) {
-            $layers['background'] = $background->layers['background'];
+            $layers['background'] = $this->stringPaths($background->layers)['background'];
         }
         $layers += [
             'hair-back' => $hairLayers['hair-back'],
-            'body' => $body->layers['body'],
-            'shoes' => $shoes->layers['shoes'],
+            'body' => $this->stringPaths($body->layers)['body'],
+            'shoes' => $this->stringPaths($shoes->layers)['shoes'],
         ];
         $slots = $chosen['clothing_mode'] === 'full' ? ['outfit'] : ['bottom', 'top'];
         foreach ($slots as $slot) {
             $item = $items->first(fn($item) => $item->slot === $slot && $item->key === $chosen[$slot]);
             if (!$item || !$this->validItem($item))
                 return $fallbackResult;
-            $layers[$slot] = $item->layers[$slot];
+            $layers[$slot] = $this->stringPaths($item->layers)[$slot];
         }
         foreach (['blush' => 'blush', 'eye_color' => 'eyes', 'expression' => 'expression'] as $slot => $layer) {
             $item = $items->first(fn($item) => $item->slot === $slot && $item->key === $chosen[$slot]);
             if (!$item || !$this->validItem($item))
                 return $fallbackResult;
-            $layers[$layer] = $item->layers[$layer];
+            $layers[$layer] = $this->stringPaths($item->layers)[$layer];
         }
         $layers['hair-front'] = $hairLayers['hair-front'];
-        $layers['accessory'] = $accessory->layers['accessory'];
+        $layers['accessory'] = $this->stringPaths($accessory->layers)['accessory'];
         foreach ($layers as $path) {
             if (!$this->validPng($path))
                 return ['mode' => 'fallback', 'image' => $this->dimensions($fallback) ? $fallback : null, 'layers' => []];
         }
         return ['mode' => 'layered', 'image' => null, 'layers' => $layers];
+    }
+
+    /** @return array<string, string|null> */
+    private function defaultSelections(): array
+    {
+        $defaults = config('mascot.defaults', []);
+        if (!is_array($defaults)) {
+            throw new \LogicException('Invalid mascot defaults configuration.');
+        }
+        $result = [];
+        foreach ($defaults as $slot => $key) {
+            if (!is_string($slot) || ($key !== null && !is_string($key))) {
+                throw new \LogicException('Invalid mascot default selection.');
+            }
+            $result[$slot] = $key;
+        }
+        return $result;
+    }
+
+    /** @return array<string, string> */
+    private function stringPaths(mixed $paths): array
+    {
+        if (!is_array($paths)) {
+            return [];
+        }
+        $result = [];
+        foreach ($paths as $layer => $path) {
+            if (is_string($layer) && is_string($path)) {
+                $result[$layer] = $path;
+            }
+        }
+        return $result;
     }
 
     private function validVariant(string $slot, mixed $variant): bool

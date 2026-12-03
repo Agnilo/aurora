@@ -78,6 +78,7 @@ class AdaptiveFeedbackService
     /**
      * @param array{xp?: int, coins?: int} $reward
      * @param list<string> $types
+     * @param callable(string, array<string, int>, string): string $translate
      * @return ($structured is true ? list<array{kind: string, message: string, title: string, detail: string, amount?: string, image?: string|null, description?: string}> : list<string>)
      */
     public static function compose(string $activity, array $reward, array $types, bool $goalCompleted, bool $milestoneCompleted, callable $translate, bool $structured = false): array
@@ -132,6 +133,7 @@ class AdaptiveFeedbackService
     }
 
     /**
+     * @param callable(string, array<string, int>, string): string $translate
      * @return array{kind: string, message: string, title: string, detail: string, amount: string}
      */
     private static function rewardNotice(string $kind, int $amount, string $message, callable $translate): array

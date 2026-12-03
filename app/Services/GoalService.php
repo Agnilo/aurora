@@ -10,6 +10,10 @@ use App\Models\User;
 use App\Models\Preferences\UserPreference;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * @phpstan-type GoalTaskInput array{id?: int|string|bool|float|null, title?: string, points?: int|string|bool|float|null, status_id?: int|string|bool|float|null, type_id?: int|string|bool|float|null, priority_id?: int|string|bool|float|null}
+ * @phpstan-type GoalMilestoneInput array{id?: int|string|bool|float|null, title?: string, deadline?: string|null, tasks?: array<array-key, GoalTaskInput>}
+ */
 class GoalService
 {
     public function __construct(private TaskXpService $taskXp)
@@ -21,26 +25,32 @@ class GoalService
      */
     public function create(array $validated, bool $systemXp): Goal
     {
-        if (!empty($validated['tags'])) {
-            $validated['tags'] = array_map('trim', explode(',', $validated['tags']));
+        /** @var string|null $tags Validated goal tags. */
+        $tags = $validated['tags'] ?? null;
+        if (!empty($tags)) {
+            $validated['tags'] = array_map('trim', explode(',', $tags));
         }
 
         return DB::transaction(function () use ($validated, $systemXp) {
             $goal = Goal::create(collect($validated)->except('milestones')->all());
 
-            foreach ($validated['milestones'] ?? [] as $milestoneData) {
+            /** @var array<array-key, GoalMilestoneInput> $milestones Validated nested goal fields. */
+            $milestones = $validated['milestones'] ?? [];
+            foreach ($milestones as $milestoneData) {
                 $milestone = $goal->milestones()->create([
                     'title' => $milestoneData['title'] ?? t('goals.untitled'),
                     'deadline' => $milestoneData['deadline'] ?? null,
                 ]);
 
                 foreach ($milestoneData['tasks'] ?? [] as $taskData) {
+                    $manualPoints = $systemXp ? null : ($taskData['points'] ?? throw new \LogicException('Validated task points are missing.'));
+                    $points = $systemXp
+                        ? $this->taskXp->pointsForPriority((int) ($taskData['priority_id'] ?? throw new \LogicException('Validated task priority is missing.')))
+                        : $manualPoints;
                     $milestone->tasks()->create([
                         'title' => $taskData['title'] ?? '',
-                        'points' => $systemXp
-                            ? $this->taskXp->pointsForPriority((int) $taskData['priority_id'])
-                            : $taskData['points'],
-                        'manual_points' => $systemXp ? null : $taskData['points'],
+                        'points' => $points,
+                        'manual_points' => $manualPoints,
                         'category_id' => $goal->category_id,
                         'status_id' => $taskData['status_id'] ?? null,
                         'type_id' => $taskData['type_id'] ?? null,
@@ -68,14 +78,18 @@ class GoalService
             $validated = $validate($goal, $systemXp);
 
             if (array_key_exists('tags', $validated)) {
-                $validated['tags'] = $validated['tags'] ? array_map('trim', explode(',', $validated['tags'])) : [];
+                /** @var string|null $tags Validated goal tags. */
+                $tags = $validated['tags'];
+                $validated['tags'] = $tags ? array_map('trim', explode(',', $tags)) : [];
             }
 
             $goal->update(collect($validated)->except('milestones')->all());
             $newCategory = $goal->category_id;
             $categoryChanged = ($oldCategory != $newCategory);
 
-            $this->syncMilestones($goal, $validated['milestones'] ?? [], $systemXp);
+            /** @var array<array-key, GoalMilestoneInput> $milestones Validated nested goal fields. */
+            $milestones = $validated['milestones'] ?? [];
+            $this->syncMilestones($goal, $milestones, $systemXp);
 
             if ($categoryChanged) {
                 $this->syncCategory($goal, $newCategory);
@@ -90,10 +104,11 @@ class GoalService
     }
 
     /**
-     * @param array<array-key, array<string, mixed>> $milestones
+     * @param array<array-key, GoalMilestoneInput> $milestones
      */
     private function syncMilestones(Goal $goal, array $milestones, bool $systemXp): void
     {
+        /** @var array<int, int|string> $existingMilestones Database primary keys. */
         $existingMilestones = $goal->milestones()->pluck('id')->toArray();
         $submittedMilestones = [];
 
@@ -106,6 +121,7 @@ class GoalService
                 ]
             );
             $submittedMilestones[] = $milestone->id;
+            /** @var array<int, int|string> $existingTasks Database primary keys. */
             $existingTasks = $milestone->tasks()->pluck('id')->toArray();
             $submittedTasks = [];
 
@@ -125,7 +141,7 @@ class GoalService
 
                 $priorityId = $systemXp
                     ? ($tData['priority_id'] ?? $previousTask->priority_id
-                        ?? ($newCompleted && $previousTask?->completed_at ? null : TaskPriority::where('name', 'Medium')->value('id')))
+                        ?? ($newCompleted && $previousTask?->completed_at ? null : $this->mediumPriorityId()))
                     : $previousTask?->priority_id;
                 $points = $systemXp
                     ? ($previousTask?->completed_at && $newCompleted
@@ -186,6 +202,15 @@ class GoalService
             }
             $goal->milestones()->whereIn('id', $toDeleteMilestones)->delete();
         }
+    }
+
+    private function mediumPriorityId(): int|string|null
+    {
+        $id = TaskPriority::where('name', 'Medium')->value('id');
+        if ($id === null || is_int($id) || is_string($id)) {
+            return $id;
+        }
+        throw new \LogicException('Medium priority ID has an invalid type.');
     }
 
     /**

@@ -24,7 +24,7 @@ class DashboardService
         $user->load('gameDetails');
 
         $today = today('Europe/Vilnius');
-        $storageZone = config('app.timezone');
+        $storageZone = \Illuminate\Support\Facades\Config::string('app.timezone');
         $todayFrom = $today->copy()->setTimezone($storageZone);
         $todayUntil = $today->copy()->addDay()->setTimezone($storageZone);
         $taskQuery = Task::ownedBy($user)
@@ -75,10 +75,10 @@ class DashboardService
             ->with('category')
             ->withCount([
                 'milestones',
-                'tasks as remaining_tasks_count' => fn($query) => $query->whereNull('archived_at')->whereNull('completed_at'),
-                'tasks as visible_tasks_count' => fn($query) => $query->whereNull('archived_at'),
+                'tasks as remaining_tasks_count' => fn(\Illuminate\Database\Eloquent\Builder $query) => $query->whereNull('archived_at')->whereNull('completed_at'),
+                'tasks as visible_tasks_count' => fn(\Illuminate\Database\Eloquent\Builder $query) => $query->whereNull('archived_at'),
                 'milestones as completed_milestones_count' =>
-                    fn($query) => $query->where('is_completed', true),
+                    fn(\Illuminate\Database\Eloquent\Builder $query) => $query->where('is_completed', true),
             ])
             ->orderByDesc('is_important')
             ->orderByDesc('is_favorite')
@@ -127,8 +127,9 @@ class DashboardService
             : $this->activityDays($user, $weeklyHabits, $currentWeekStart, $currentWeekStart->copy()->addWeek(), null);
         $activitiesToday = $currentWeekEntries[$today->toDateString()]['completed'];
         $currentWeeklyTotal = array_sum(array_column($currentWeekEntries, 'completed'));
-        $weeklyTotal = $weeklyActivity->sum(fn(array $day): int => (int) $day['count']);
-        $weeklyMax = max(1, (int) $weeklyActivity->max('count'));
+        $weeklyCounts = array_column($weekEntries, 'completed');
+        $weeklyTotal = array_sum($weeklyCounts);
+        $weeklyMax = max(1, ...$weeklyCounts);
 
         return compact(
             'user',
@@ -164,7 +165,7 @@ class DashboardService
     /**
      * @param Collection<int, Habit> $activeHabits
      * @param list<int>|null $visibleCategoryIds
-     * @return array<string, array<string, mixed>>
+     * @return array<string, array{date: string, heading: string, plannedItems: list<array{kind: string, id: int, title: string|null}>, doneItems: list<array{kind: string, id: int, title: string|null}>, scheduled: int, completed: int}>
      */
     private function activityDays(User $user, Collection $activeHabits, Carbon $start, Carbon $until, ?array $visibleCategoryIds): array
     {
@@ -182,8 +183,8 @@ class DashboardService
 
         $first = $start->toDateString();
         $end = $until->toDateString();
-        $from = $start->copy()->setTimezone(config('app.timezone'));
-        $to = $until->copy()->setTimezone(config('app.timezone'));
+        $from = $start->copy()->setTimezone(\Illuminate\Support\Facades\Config::string('app.timezone'));
+        $to = $until->copy()->setTimezone(\Illuminate\Support\Facades\Config::string('app.timezone'));
         $tasks = Task::ownedBy($user)->when(
             $visibleCategoryIds !== null,
             fn($q) => $q->whereIn('category_id', $visibleCategoryIds)
@@ -211,7 +212,7 @@ class DashboardService
                 $key = $day->toDateString();
                 if ($habit->ends_on && $key > $habit->ends_on->toDateString())
                     break;
-                if (in_array($day->dayOfWeekIso, $habit->weekdays ?? [], true)) {
+                if (isset($days[$key]) && in_array($day->dayOfWeekIso, $habit->weekdays ?? [], true)) {
                     $days[$key]['plannedItems'][$habit->id] = ['kind' => 'habit', 'id' => $habit->id, 'title' => $habit->title];
                 }
             }
@@ -234,16 +235,25 @@ class DashboardService
             if (isset($days[$key])) {
                 $days[$key]['doneItems'][] = ['kind' => 'habit', 'id' => $habit->id, 'title' => $habit->title];
             }
-            if ($habit->frequency === 'daily') {
-                unset($days[$entry->period_start->toDateString()]['plannedItems'][$entry->habit_id]);
+            $periodDate = $entry->period_start->toDateString();
+            if ($habit->frequency === 'daily' && isset($days[$periodDate])) {
+                unset($days[$periodDate]['plannedItems'][$entry->habit_id]);
             }
         }
 
-        foreach ($days as &$day) {
-            $day['plannedItems'] = array_values($day['plannedItems']);
-            $day['scheduled'] = count($day['plannedItems']);
-            $day['completed'] = count($day['doneItems'] ?? []);
+        $result = [];
+        foreach ($days as $key => $day) {
+            $planned = array_values($day['plannedItems']);
+            $done = $day['doneItems'];
+            $result[$key] = [
+                'date' => $day['date'],
+                'heading' => $day['heading'],
+                'plannedItems' => $planned,
+                'doneItems' => $done,
+                'scheduled' => count($planned),
+                'completed' => count($done),
+            ];
         }
-        return $days;
+        return $result;
     }
 }

@@ -21,10 +21,10 @@ class CommunityActivityService
      */
     public function activity(CarbonImmutable $start, CarbonImmutable $end, int $viewerId, bool $includeCommunity): array
     {
-        $scope = function ($query, string $owner, string $completed) use ($start, $end, $viewerId, $includeCommunity) {
+        $scope = function (\Illuminate\Database\Query\Builder $query, string $owner, string $completed) use ($start, $end, $viewerId, $includeCommunity) {
             $query->where($completed, '>=', $start->toDateTimeString())
                 ->where($completed, '<', $end->toDateTimeString())
-                ->where(function ($q) use ($owner, $viewerId, $includeCommunity) {
+                ->where(function (\Illuminate\Database\Query\Builder $q) use ($owner, $viewerId, $includeCommunity) {
                     $q->where($owner, $viewerId);
                     if ($includeCommunity) {
                         $q->orWhereIn($owner, $this->participants());
@@ -45,6 +45,9 @@ class CommunityActivityService
 
         $result = [];
         foreach ($rows as $row) {
+            if (!is_numeric($row->user_id) || !is_string($row->activity_day) || !is_numeric($row->activity_count)) {
+                throw new \LogicException('Invalid community activity aggregate.');
+            }
             $id = (int) $row->user_id;
             $result[$id] ??= self::emptyStats();
             $result[$id]['days'][(string) $row->activity_day] = (int) $row->activity_count;

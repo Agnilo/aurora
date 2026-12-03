@@ -45,7 +45,7 @@ class HabitService
             if (!$entry && ($completed || $progress > 0)) {
                 $xp = app(TaskXpService::class)->mode($user) === UserPreference::XP_SYSTEM
                     ? app(TaskXpService::class)->pointsForPriority((int) ($habit->priority_id
-                        ?? \App\Models\TaskPriority::where('name', 'Medium')->value('id')))
+                        ?? (\App\Models\TaskPriority::where('name', 'Medium')->first()->id ?? null)))
                     : (int) $habit->points;
                 $xp = BonusService::applyForContext($user, 'task_multiplication', $xp, $habit);
                 $entry = $habit->completions()->create([

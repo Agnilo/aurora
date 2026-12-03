@@ -350,7 +350,7 @@ class OnboardingAssessmentService
             $normalized[] = (int) $value;
         }
 
-        $allowed = array_column($question->options ?? [], 'value');
+        $allowed = array_filter(array_column($question->options ?? [], 'value'), static fn(mixed $value): bool => is_int($value) || is_string($value));
 
         if (
             count(array_unique($normalized)) !== count($normalized)

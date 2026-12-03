@@ -81,7 +81,9 @@ class ActivityEditorService
             $oldGoal = $task->goal;
             $data += $this->assignment($request, $task);
             if (!$done) {
-                $data['points'] = $system ? $this->xp->pointsForPriority((int) $data['priority_id']) : $data['points'];
+                $data['points'] = $system
+                    ? $this->xp->pointsForPriority((int) ($data['priority_id'] ?? throw new \LogicException('Validated priority is missing.')))
+                    : ($data['points'] ?? throw new \LogicException('Validated points are missing.'));
                 $data['manual_points'] = $system ? $task->manual_points : $data['points'];
             }
             $task->fill($data)->save();
@@ -110,7 +112,7 @@ class ActivityEditorService
             'source_task_id' => [Rule::excludeIf($habit->exists), 'nullable', 'integer', Rule::exists('tasks', 'id')->where('user_id', AuthenticatedUser::get($request)->id), 'unique:habits,source_task_id'],
         ]);
         $data['weekdays'] = $data['frequency'] === 'daily'
-            ? array_map(static fn(int|string|bool|float $day): int => (int) $day, $data['weekdays'])
+            ? array_map(static fn(int|string|bool|float $day): int => (int) $day, $data['weekdays'] ?? throw new \LogicException('Validated weekdays are missing.'))
             : [];
         if ($data['frequency'] === 'daily' && !$data['weekdays']) {
             throw ValidationException::withMessages(['weekdays' => t('plans.choose_days')]);
@@ -128,7 +130,9 @@ class ActivityEditorService
                 }
             }
             $data += ActivityQuantity::settings($request, $habit, $habit->exists && $habit->completions()->exists());
-            $data['points'] = $system ? $this->xp->pointsForPriority((int) $data['priority_id']) : $data['points'];
+            $data['points'] = $system
+                ? $this->xp->pointsForPriority((int) ($data['priority_id'] ?? throw new \LogicException('Validated priority is missing.')))
+                : ($data['points'] ?? throw new \LogicException('Validated points are missing.'));
             $data['manual_points'] = $system ? $habit->manual_points : $data['points'];
             $data += $this->assignment($request);
             $habit->fill($data)->save();
@@ -180,6 +184,6 @@ class ActivityEditorService
         if ($locked) {
             return [];
         }
-        return ['goal_id' => $goal?->id, 'category_id' => $goal->category_id ?? (int) $data['category_id']];
+        return ['goal_id' => $goal?->id, 'category_id' => $goal->category_id ?? (int) ($data['category_id'] ?? throw new \LogicException('Validated category is missing.'))];
     }
 }

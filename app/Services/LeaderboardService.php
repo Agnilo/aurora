@@ -43,7 +43,7 @@ class LeaderboardService
             $tab = $defaultTab;
         }
         $metric = $requestedMetric === 'activities' ? 'activities' : 'active_days';
-        $now = CarbonImmutable::now(config('app.timezone'));
+        $now = CarbonImmutable::now(\Illuminate\Support\Facades\Config::string('app.timezone'));
         $weekStart = $now->startOfWeek(CarbonImmutable::MONDAY);
         $weekEnd = $weekStart->addDays(6);
         $previousStart = $weekStart->subWeek();

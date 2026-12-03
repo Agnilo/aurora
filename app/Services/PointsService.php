@@ -70,21 +70,29 @@ class PointsService
                 ->groupBy('category_id')
                 ->get();
 
-            LevelsService::syncTotalXp($game, (int) $totals->sum('total_xp'));
+            $sum = $totals->sum('total_xp');
+            if (!is_numeric($sum)) {
+                throw new \LogicException('Invalid total XP aggregate.');
+            }
+            LevelsService::syncTotalXp($game, (int) $sum);
 
             $categoryTotals = $totals->whereNotNull('category_id')->keyBy('category_id');
             $categoryIds = $user->categoryLevels()->pluck('category_id')
                 ->merge($categoryTotals->keys())
                 ->unique();
 
-            foreach (Category::whereIn('id', $categoryIds)->pluck('id') as $categoryId) {
+            /** @var \Illuminate\Support\Collection<int, int|string> $existingCategoryIds Database category IDs. */
+            $existingCategoryIds = Category::whereIn('id', $categoryIds)->pluck('id');
+            foreach ($existingCategoryIds as $categoryId) {
                 $categoryLevel = $user->categoryLevels()->lockForUpdate()->firstOrCreate(
                     ['category_id' => $categoryId],
                     ['level' => 1, 'xp' => 0, 'xp_next' => 100]
                 );
 
                 $totalXp = max(0, (int) ($categoryTotals->get($categoryId)->total_xp ?? 0));
-                $retainedLevel = max(1, (int) $categoryLevel->getRawOriginal('level'));
+                /** @var int|string|null $originalLevel Persisted integer level column. */
+                $originalLevel = $categoryLevel->getRawOriginal('level');
+                $retainedLevel = max(1, (int) $originalLevel);
                 $level = 1;
                 $levelStartXp = 0;
                 $xpForNextLevel = 100;

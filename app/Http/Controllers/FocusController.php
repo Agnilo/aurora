@@ -27,7 +27,7 @@ class FocusController extends Controller
 
     public function action(Request $request, string $locale, FocusTimerService $timer): \Illuminate\Http\JsonResponse
     {
-        /** @var array<string, mixed> $data Validated by the rules below. */
+        /** @var array{action: string, mode?: string, id?: int|string|bool|float, revision?: int|string|bool|float, task_id?: int|string|bool|float|null, category_id?: int|string|bool|float|null, settings?: array<string, mixed>} $data Validated by the rules below. */
         $data = $request->validate([
             'action' => ['required', Rule::in(['sync', 'start', 'pause', 'resume', 'stop', 'settings'])],
             'mode' => ['required_if:action,start', Rule::in(FocusTimerService::MODES)],

@@ -60,7 +60,7 @@ class DashboardPersonalizationService
      * @param array{level: string, types: list<string>, priority: list<string>, panels: list<string>} $layout
      * @param iterable<array-key, Goal> $activeGoals
      * @param iterable<array-key, \App\Models\CategoryLevel> $categoryLevels
-     * @param array<string, mixed> $metrics
+     * @param array{habit_total?: int|string|bool|float|null, habit_done?: int|string|bool|float|null} $metrics
      * @return list<array{title: string, icon: string, description: string, subject: string|null, value: string|null, metric: string|null, progress: int|null, actions: list<array{label: string, route: string, parameters: array<string, int|string>}>, type?: string}>
      */
     public function cards(User $user, array $layout, iterable $activeGoals, iterable $categoryLevels, array $metrics): array
@@ -144,7 +144,7 @@ class DashboardPersonalizationService
     }
 
     /**
-     * @param array<string, mixed> $metrics
+     * @param array{habit_total?: int|string|bool|float|null, habit_done?: int|string|bool|float|null} $metrics
      * @return array{title: string, icon: string, description: string, subject: string|null, value: string|null, metric: string|null, progress: int|null, actions: list<array{label: string, route: string, parameters: array<string, int|string>}>, type?: string}
      */
     private function routine(array $metrics): array

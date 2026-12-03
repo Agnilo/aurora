@@ -23,9 +23,9 @@ class TaskXpService
         // must read the current rules, including changes made by administrators.
         $defaultPriorityId = null;
         $pointsByPriority = [];
-        $resolve = function ($priorityId) use (&$defaultPriorityId, &$pointsByPriority): array {
+        $resolve = function (int|string|null $priorityId) use (&$defaultPriorityId, &$pointsByPriority): array {
             if ($priorityId === null) {
-                $defaultPriorityId ??= TaskPriority::where('name', 'Medium')->value('id');
+                $defaultPriorityId ??= (TaskPriority::where('name', 'Medium')->first()->id ?? null);
                 $priorityId = $defaultPriorityId;
             }
             $priorityId = (int) $priorityId;
@@ -98,7 +98,7 @@ class TaskXpService
             return;
         }
 
-        $priorityId = (int) ($task->priority_id ?? TaskPriority::where('name', 'Medium')->value('id'));
+        $priorityId = (int) ($task->priority_id ?? (TaskPriority::where('name', 'Medium')->first()->id ?? null));
         $points = $this->pointsForPriority($priorityId);
         $this->applyOpenTaskPoints($task, $priorityId, $points);
     }

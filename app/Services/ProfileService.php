@@ -40,7 +40,7 @@ class ProfileService
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array{name: string, email?: string|null, birthdate?: string|int|float|null, gender?: string|null, description?: string|null, handle?: string|null} $data
      */
     public function update(User $user, array $data): void
     {
@@ -56,9 +56,12 @@ class ProfileService
 
             $details = $user->details;
             $details->user_id = $user->id;
-            foreach (['birthdate', 'gender', 'description', 'handle'] as $field) {
-                $details->$field = ($data[$field] ?? null) ?: null;
-            }
+            $details->fill([
+                'birthdate' => ($data['birthdate'] ?? null) ?: null,
+                'gender' => ($data['gender'] ?? null) ?: null,
+                'description' => ($data['description'] ?? null) ?: null,
+                'handle' => ($data['handle'] ?? null) ?: null,
+            ]);
             $details->save();
         });
     }

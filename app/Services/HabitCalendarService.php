@@ -27,7 +27,7 @@ class HabitCalendarService
         $to = $end->toDateString();
         $days = array_map(fn($offset) => $start->addDays($offset), range(0, 6));
 
-        $periodFilter = fn($query) => $query->whereBetween('period_start', [$from, $to]);
+        $periodFilter = fn(\Illuminate\Database\Eloquent\Builder|\Illuminate\Database\Eloquent\Relations\Relation $query) => $query->whereBetween('period_start', [$from, $to]);
         $habits = Habit::query()
             ->where('user_id', AuthenticatedUser::get($request)->id)
             ->whereIn('category_id', $visibleCategoryIds)

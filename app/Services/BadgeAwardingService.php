@@ -86,8 +86,8 @@ class BadgeAwardingService
                 ->whereHas('habit', fn($q) => $q->where('user_id', $user->id))->count(),
             'milestones' => $user->milestones()->where('milestones.is_completed', true)->count(),
             'goals' => $user->goals()->where('is_completed', true)->count(),
-            'streak' => (int) $user->gameDetails()->value('streak_best'),
-            'level' => (int) $user->gameDetails()->value('level'),
+            'streak' => (int) ($user->gameDetails()->first()->streak_best ?? 0),
+            'level' => (int) ($user->gameDetails()->first()->level ?? 0),
             default => 0,
         };
     }

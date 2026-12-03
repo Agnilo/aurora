@@ -33,7 +33,17 @@ class NotificationCenter
             'motivation' => true,
         ];
         $stored = DB::table('notification_preferences')->where('user_id', $user->id)->value('settings');
-        return array_replace($defaults, array_intersect_key(json_decode($stored ?? '{}', true) ?: [], $defaults));
+        $decoded = is_string($stored) ? json_decode($stored, true) : null;
+        if (!is_array($decoded)) {
+            return $defaults;
+        }
+        return [
+            'deadlines' => is_bool($decoded['deadlines'] ?? null) ? $decoded['deadlines'] : $defaults['deadlines'],
+            'habits' => is_bool($decoded['habits'] ?? null) ? $decoded['habits'] : $defaults['habits'],
+            'achievements' => is_bool($decoded['achievements'] ?? null) ? $decoded['achievements'] : $defaults['achievements'],
+            'gamification' => is_bool($decoded['gamification'] ?? null) ? $decoded['gamification'] : $defaults['gamification'],
+            'motivation' => is_bool($decoded['motivation'] ?? null) ? $decoded['motivation'] : $defaults['motivation'],
+        ];
     }
 
     /**
@@ -110,7 +120,7 @@ class NotificationCenter
     public function refreshReminders(User $user): void
     {
         $settings = $this->settings($user);
-        $today = now(config('app.timezone'))->startOfDay();
+        $today = now(\Illuminate\Support\Facades\Config::string('app.timezone'))->startOfDay();
         $dates = [
             $today->copy()->addDay()->toDateString() => 'task_tomorrow',
             $today->toDateString() => 'task_today',
@@ -158,6 +168,7 @@ class NotificationCenter
     {
         $data = $notification->data;
         $name = $data['name'] ?? '';
+        $name = is_string($name) ? $name : (is_scalar($name) ? (string) $name : '');
         if ($notification->type === 'milestone' && trim($name) === '') {
             $name = t('notifications.unnamed_milestone');
         }

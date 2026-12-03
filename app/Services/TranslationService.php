@@ -28,6 +28,9 @@ class TranslationService
 
         $replacements = [];
         foreach ($replace as $name => $replacement) {
+            if ($replacement !== null && !is_scalar($replacement) && !($replacement instanceof \Stringable)) {
+                throw new \InvalidArgumentException('Translation replacements must be scalar, null or stringable.');
+            }
             $replacements[':' . $name] = (string) $replacement;
         }
 

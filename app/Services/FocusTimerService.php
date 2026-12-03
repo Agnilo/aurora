@@ -14,7 +14,7 @@ class FocusTimerService
     public const ZONE = 'Europe/Vilnius';
 
     /**
-     * @param array<string, mixed> $command
+     * @param array{action?: string, mode?: string, id?: int|string|bool|float, revision?: int|string|bool|float, task_id?: int|string|bool|float|null, category_id?: int|string|bool|float|null, settings?: array<string, mixed>} $command
      * @return array{now: int, active: array<string, mixed>|null, settings: array<string, mixed>, round: int, next_mode: string, conflict: bool, finished: array<string, mixed>|null, last_work: array<string, mixed>|null, stats: array{today_seconds: int, today_rounds: int, week_seconds: int}}
      */
     public function state(User $user, array $command = []): array
@@ -37,12 +37,12 @@ class FocusTimerService
                 if ($active)
                     $conflict = true;
                 else
-                    $prefs->update($command['settings']);
+                    $prefs->update($command['settings'] ?? throw new \LogicException('Validated focus settings are missing.'));
             } elseif ($action === 'start') {
                 if ($active) {
                     $conflict = true;
                 } else {
-                    $mode = $command['mode'];
+                    $mode = $command['mode'] ?? throw new \LogicException('Validated focus mode is missing.');
                     $task = null;
                     $category = null;
                     $visible = app(CategoryVisibilityService::class)->ids($user);
@@ -58,7 +58,12 @@ class FocusTimerService
                                 throw ValidationException::withMessages(['category_id' => t('focus.invalid_category')]);
                         }
                     }
-                    $minutes = $prefs->{$mode . '_minutes'};
+                    $minutes = match ($mode) {
+                        'work' => $prefs->work_minutes,
+                        'short' => $prefs->short_minutes,
+                        'long' => $prefs->long_minutes,
+                        default => throw new \LogicException('Invalid focus mode.'),
+                    };
                     $active = FocusSession::create([
                         'user_id' => $user->id,
                         'task_id' => $task?->id,

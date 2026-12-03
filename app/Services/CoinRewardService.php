@@ -15,7 +15,14 @@ class CoinRewardService
      */
     public static function settings(): array
     {
-        return DB::table('coin_reward_settings')->pluck('coins', 'key')->map(fn($value) => (int) $value)->all();
+        $settings = [];
+        foreach (DB::table('coin_reward_settings')->pluck('coins', 'key') as $key => $value) {
+            if (!is_string($key) || !is_numeric($value)) {
+                throw new \LogicException('Invalid coin reward setting.');
+            }
+            $settings[$key] = (int) $value;
+        }
+        return $settings;
     }
 
     public static function balanceForUpdate(User $user): int
@@ -34,6 +41,9 @@ class CoinRewardService
             throw new \LogicException('Missing coin reward setting: ' . $type);
         }
 
+        if (!is_numeric($amount)) {
+            throw new \LogicException('Invalid coin reward setting: ' . $type);
+        }
         return self::awardOnce($user, $type, $id, (int) $amount);
     }
 

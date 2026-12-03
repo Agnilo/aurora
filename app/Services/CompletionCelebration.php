@@ -14,10 +14,12 @@ class CompletionCelebration
     public static function snapshot(User $user): array
     {
         $game = $user->gameDetails()->firstOrFail();
+        /** @var list<int|string> $badgeIds Database badge primary keys. */
+        $badgeIds = $user->badges()->pluck('badges.id')->all();
         return [
             'level' => max(1, (int) $game->level),
             'xp' => (int) $game->xp,
-            'badges' => array_values(array_map('intval', $user->badges()->pluck('badges.id')->all())),
+            'badges' => array_map('intval', $badgeIds),
         ];
     }
 

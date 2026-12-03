@@ -54,7 +54,7 @@ class BonusService
             return false;
         }
 
-        $priority = strtolower(optional($subject->priority)->name ?? 'default');
+        $priority = strtolower($subject->priority->name ?? 'default');
 
         return match (true) {
             str_contains($bonus->key, 'high_priority') => $priority === 'high',

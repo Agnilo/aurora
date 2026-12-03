@@ -52,6 +52,7 @@ class PlanningCalendarService
                 $days[$date]['events'][] = $calendarEvent;
             }
         };
+        /** @var Collection<int, array{id: int, type: string, title: string|null, category: string|null, color: string, state: string, url: string, detail: string|null, weekly: bool}> $unscheduled */
         $unscheduled = collect();
         $unscheduledCount = 0;
         if (in_array($type, ['all', 'task'], true)) {
@@ -99,7 +100,7 @@ class PlanningCalendarService
             $weekEnd = $end->startOfWeek(1)->addDays(6);
             $first = $weekStart->toDateString();
             $last = $weekEnd->toDateString();
-            $period = fn($q) => $q->whereDate('period_start', '>=', $first)->whereDate('period_start', '<=', $last);
+            $period = fn(\Illuminate\Database\Eloquent\Builder|\Illuminate\Database\Eloquent\Relations\Relation $q) => $q->whereDate('period_start', '>=', $first)->whereDate('period_start', '<=', $last);
             $habits = Habit::where('user_id', $user->id)->whereIn('category_id', $ids)->whereNull('archived_at')
                 ->where(fn($q) => $q->where(fn($q) => $q->whereDate('starts_on', '<=', $last)->where(fn($q) => $q->whereNull('ends_on')->orWhereDate('ends_on', '>=', $first)))->orWhereHas('completions', $period))
                 ->with(['category', 'completions' => $period])->get();
