@@ -16,8 +16,9 @@ class LookupAdminController extends Controller
 
     public function index(Request $request): \Illuminate\Contracts\View\View
     {
-        $request->validate(['section' => ['sometimes', 'string', Rule::in(array_keys(LookupAdminService::SECTIONS))]]);
-        return view('admin.lookups.index', $this->service->listing($request->get('section', 'goals')));
+        /** @var array{section?: string} $data */
+        $data = $request->validate(['section' => ['sometimes', 'string', Rule::in(array_keys(LookupAdminService::SECTIONS))]]);
+        return view('admin.lookups.index', $this->service->listing($data['section'] ?? 'goals'));
     }
 
     public function create(string $locale, string $section, string $type): \Illuminate\Contracts\View\View
@@ -63,23 +64,29 @@ class LookupAdminController extends Controller
     public function reorder(Request $request, string $locale, string $section, string $type): \Illuminate\Http\JsonResponse
     {
         $def = $this->service->resolveBlock($section, $type);
+        /** @var array{order: array<array-key, array{id: int|string|bool|float, order: int|string|bool|float}>} $data Validated by the rules below. */
         $data = $request->validate([
             'order' => ['required', 'array', 'max:1000'],
             'order.*' => ['required', 'array:id,order'],
             'order.*.id' => ['required', 'integer', 'distinct', Rule::exists($def['table'], 'id')],
             'order.*.order' => ['required', 'integer', 'min:0', 'max:65535', 'distinct'],
         ]);
-        $this->service->reorder($section, $type, $data['order']);
+        $order = array_map(static fn(array $row): array => [
+            'id' => is_int($row['id']) || is_string($row['id']) ? $row['id'] : (int) $row['id'],
+            'order' => is_int($row['order']) || is_string($row['order']) ? $row['order'] : (int) $row['order'],
+        ], $data['order']);
+        $this->service->reorder($section, $type, $order);
         return response()->json(['success' => true]);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array{value: array<string, string|null>, color?: string|null, color_hex?: string|null, icon?: string|null, icon_custom?: string|null, image?: \Illuminate\Http\UploadedFile|null}
      */
     private function validated(Request $request): array
     {
-        $languages = Language::where('is_active', true)->pluck('code')->all();
-        return $request->validate([
+        $languages = Language::where('is_active', true)->get(['code'])->map(static fn(Language $language): string => $language->code)->all();
+        /** @var array{value: array<string, string|null>, color?: string|null, color_hex?: string|null, icon?: string|null, icon_custom?: string|null, image?: \Illuminate\Http\UploadedFile|null} $data */
+        $data = $request->validate([
             'value' => ['required', 'array:' . implode(',', $languages)],
             'value.*' => ['nullable', 'string', 'max:255'],
             'color' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/D'],
@@ -88,5 +95,6 @@ class LookupAdminController extends Controller
             'icon_custom' => ['required_if:icon,_custom', 'nullable', 'string', 'max:80', 'regex:/^[a-z][a-z0-9-]*$/D'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:2048', 'dimensions:max_width=4096,max_height=4096'],
         ]);
+        return $data;
     }
 }

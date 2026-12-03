@@ -19,14 +19,15 @@ class FocusController extends Controller
         return response()->view('focus.index', $history->pageData(
             AuthenticatedUser::get($request),
             $locale,
-            $data['days'] ?? 14,
+            (int) ($data['days'] ?? 14),
             isset($data['category']) ? (int) $data['category'] : null,
-            $request->only(['days', 'category'])
+            array_intersect_key($data, ['days' => true, 'category' => true])
         ))->header('Cache-Control', 'private, no-store');
     }
 
     public function action(Request $request, string $locale, FocusTimerService $timer): \Illuminate\Http\JsonResponse
     {
+        /** @var array<string, mixed> $data Validated by the rules below. */
         $data = $request->validate([
             'action' => ['required', Rule::in(['sync', 'start', 'pause', 'resume', 'stop', 'settings'])],
             'mode' => ['required_if:action,start', Rule::in(FocusTimerService::MODES)],
@@ -51,10 +52,11 @@ class FocusController extends Controller
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array{tab?: string, days?: int|string|bool|float, category?: int|string|bool|float|null, page?: int|string|bool|float}
      */
     private function filters(Request $request, CategoryVisibilityService $visibility): array
     {
+        /** @var array{tab?: string, days?: int|string|bool|float, category?: int|string|bool|float|null, page?: int|string|bool|float} $data Validated by the rules below. */
         $data = $request->validate(['tab' => ['sometimes', Rule::in(['timer', 'sessions'])], 'days' => ['sometimes', 'integer', Rule::in([7, 14, 28])], 'category' => ['nullable', 'integer'], 'page' => ['sometimes', 'integer', 'min:1']]);
         if (isset($data['category']) && !in_array((int) $data['category'], $visibility->ids(AuthenticatedUser::get($request)), true)) {
             throw ValidationException::withMessages(['category' => t('focus.invalid_category')]);

@@ -37,9 +37,13 @@ class BadgeAdminController extends Controller
 
     public function index(string $locale, Request $request): \Illuminate\Contracts\View\View|\Illuminate\Http\RedirectResponse
     {
+        /** @var array<string, mixed> $filters Validated by the rules below. */
         $filters = $request->validate($this->filterRules(), $this->messages());
         $data = app(BadgeAdminService::class)->indexData($filters);
         $badges = $data['badges'];
+        if (!$badges instanceof \Illuminate\Contracts\Pagination\LengthAwarePaginator) {
+            throw new \LogicException('Badge index requires a length-aware paginator.');
+        }
         if ($badges->currentPage() > $badges->lastPage()) {
             return redirect()->route('admin.gamification.badges.index', array_merge($filters, ['locale' => $locale, 'page' => $badges->lastPage()]));
         }
@@ -48,6 +52,7 @@ class BadgeAdminController extends Controller
 
     public function bulk(string $locale, Request $request): \Illuminate\Http\RedirectResponse
     {
+        /** @var array<string, mixed> $data Validated by the rules below. */
         $data = $request->validate($this->filterRules() + [
             'selection' => ['required', Rule::in(['page', 'filtered'])],
             'expected_count' => ['required_if:selection,filtered', 'integer', 'min:0'],
@@ -98,10 +103,14 @@ class BadgeAdminController extends Controller
      */
     private function validated(Request $request, bool $editing = false): array
     {
-        $request->validate(['badge_category_id' => 'required|integer|exists:badge_categories,id', 'condition' => 'required|array']);
-        $category = BadgeCategory::findOrFail((int) $request->badge_category_id);
+        /** @var array{badge_category_id: int|string|bool|float, condition: array<array-key, mixed>} $categoryInput */
+        $categoryInput = $request->validate(['badge_category_id' => 'required|integer|exists:badge_categories,id', 'condition' => 'required|array']);
+        $category = BadgeCategory::findOrFail((int) $categoryInput['badge_category_id']);
         abort_unless(in_array($category->key, BadgeRules::CATEGORIES, true) && ($editing || $category->active), 422, t('admin.unsupported_badge_category'));
         $key = $category->key === 'general' ? 'event' : BadgeRules::thresholdKey($category->key);
+        if ($key === null) {
+            throw new \LogicException('Unsupported badge threshold category.');
+        }
         $rules = [
             'badge_category_id' => 'required|integer|exists:badge_categories,id',
             'name' => 'required|string|max:255',
@@ -111,6 +120,7 @@ class BadgeAdminController extends Controller
             'condition' => 'required|array',
             'condition.' . $key => $category->key === 'general' ? ['required', Rule::in(BadgeRules::EVENTS)] : ['required', 'integer', 'min:1', 'max:1000000'],
         ];
+        /** @var array{badge_category_id: int|string|bool|float, name: string, active: bool|int|string, description?: string|null, icon?: \Illuminate\Http\UploadedFile|null, condition: array<array-key, mixed>} $data Validated by the rules below. */
         $data = $request->validate($rules, [
             'active.required' => t('badges.admin_invalid'),
             'active.boolean' => t('badges.admin_invalid'),
@@ -121,7 +131,16 @@ class BadgeAdminController extends Controller
             'icon.dimensions' => t('admin.badge_icon_dimensions'),
             'icon.uploaded' => t('admin.badge_icon_upload_failed'),
         ]);
-        $value = $data['condition'][$key];
-        return [$data, $category, [$key => $key === 'event' ? $value : (int) $value]];
+        $value = $data['condition'][$key] ?? null;
+        if ($key === 'event') {
+            if (!is_string($value) || !in_array($value, BadgeRules::EVENTS, true)) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['condition.' . $key => t('badges.admin_invalid')]);
+            }
+            return [$data, $category, [$key => $value]];
+        }
+        if (!is_int($value) && !is_string($value) && !is_bool($value) && !is_float($value)) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['condition.' . $key => t('badges.admin_invalid')]);
+        }
+        return [$data, $category, [$key => (int) $value]];
     }
 }

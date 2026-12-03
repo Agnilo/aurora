@@ -53,6 +53,8 @@ class BonusAdminController extends Controller
         ];
         if ($creating)
             $rules['type'] = 'required|in:flat,multiplier';
-        return $request->validate($rules);
+        /** @var array<string, mixed> $data Laravel validation returns validated input. */
+        $data = $request->validate($rules);
+        return $data;
     }
 }

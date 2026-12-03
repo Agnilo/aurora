@@ -24,7 +24,11 @@ class AssessmentQuestionAdminService
         if (!empty($filters['version']))
             $query->where('questionnaire_version', $filters['version']);
         if (!empty($filters['q'])) {
-            $needle = '%' . $filters['q'] . '%';
+            $search = $filters['q'];
+            if (!is_string($search)) {
+                throw ValidationException::withMessages(['q' => t('preferences.admin.errors.invalid')]);
+            }
+            $needle = '%' . $search . '%';
             $translatedKeys = Translation::query()->where('value', 'like', $needle)->get(['group', 'key'])
                 ->map(fn(Translation $row) => $row->group . '.' . $row->key)->all();
             $query->where(function ($query) use ($needle, $translatedKeys) {
@@ -62,9 +66,13 @@ class AssessmentQuestionAdminService
                 ?? ($language->code === $question->locale ? $question->text : '');
         }
         foreach ($options as &$option) {
+            $labelKey = $option['label_key'] ?? '';
+            if (!is_string($labelKey)) {
+                throw new \LogicException('Expected an assessment option translation key.');
+            }
             $option['texts'] = [];
             foreach ($languages as $language) {
-                $option['texts'][$language->code] = $translations[$option['label_key'] ?? ''][$language->code]
+                $option['texts'][$language->code] = $translations[$labelKey][$language->code]
                     ?? ($language->code === $question->locale ? ($option['label'] ?? '') : '');
             }
         }
@@ -76,15 +84,21 @@ class AssessmentQuestionAdminService
     {
         DB::transaction(function () use ($question, $validate) {
             $record = AssessmentQuestion::query()->whereKey($question->getKey())->lockForUpdate()->firstOrFail();
-            $languages = $this->languages($record)->pluck('code')->all();
+            $languages = $this->languages($record)->map(static fn(Language $language): string => $language->code)->values()->all();
             $options = $record->options ?? [];
             if (!$record->text_key || count(array_filter(array_column($options, 'label_key'))) !== count($options)) {
                 throw ValidationException::withMessages(['question_translations' => t('preferences.admin.errors.missing_keys')]);
             }
+            /** @var array{sort_order: int|string|bool|float, question_translations: array<string, string|null>, option_translations?: array<int, array<string, string|null>>|null} $data Validated by the controller callback. */
             $data = $validate($record, $languages, $options);
             $this->saveTranslations($record->text_key, $data['question_translations']);
             foreach ($options as $index => $option) {
-                $this->saveTranslations($option['label_key'], $data['option_translations'][$index]);
+                $labelKey = $option['label_key'] ?? null;
+                if (!is_string($labelKey) || $labelKey === '') {
+                    throw ValidationException::withMessages(['question_translations' => t('preferences.admin.errors.missing_keys')]);
+                }
+                $values = $data['option_translations'][$index] ?? throw new \LogicException('Missing validated option translations.');
+                $this->saveTranslations($labelKey, $values);
             }
             $record->update(['sort_order' => $data['sort_order']]);
         });

@@ -30,7 +30,8 @@ class NewPasswordController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $request->validate([
+        /** @var array{token: string, email: string, password: string} $validated */
+        $validated = $request->validate([
             'token' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255'],
             'password' => ['bail', 'required', 'string', new \App\Rules\PasswordBytes, 'confirmed', new \App\Rules\PasswordRequirements],
@@ -41,9 +42,9 @@ class NewPasswordController extends Controller
         // database. Otherwise we will parse the error and return the response.
         $status = Password::reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
-            function (User $user) use ($request) {
+            function (User $user) use ($validated) {
                 $user->forceFill([
-                    'password' => Hash::make($request->password),
+                    'password' => Hash::make($validated['password']),
                     'remember_token' => Str::random(60),
                 ])->save();
 
@@ -58,6 +59,10 @@ class NewPasswordController extends Controller
         //             ? redirect()->route('login')->with('status', __($status))
         //             : back()->withInput($request->only('email'))
         //                 ->withErrors(['email' => __($status)]);
+
+        if (!is_string($status)) {
+            throw new \LogicException('The password broker must return a status string.');
+        }
 
         if ($status === Password::PASSWORD_RESET) {
             return redirect()

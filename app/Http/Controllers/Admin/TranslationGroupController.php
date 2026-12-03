@@ -29,6 +29,7 @@ class TranslationGroupController extends Controller
 
     public function store(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
+        /** @var array{name: string} $validated Validated by the rules below. */
         $validated = $request->validate([
             'name' => 'required|string|max:100|unique:translation_groups,name',
         ], [
@@ -54,6 +55,7 @@ class TranslationGroupController extends Controller
 
     public function update(Request $request, string $locale, TranslationGroup $translation_group): \Illuminate\Http\RedirectResponse
     {
+        /** @var array{name: string} $validated Validated by the rules below. */
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100', Rule::unique('translation_groups', 'name')->ignore($translation_group->id)],
         ], [

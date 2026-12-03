@@ -37,7 +37,7 @@ class LookupAdminService
     public const ICONS = ['heart', 'star', 'sun', 'moon', 'check', 'x', 'alert-circle', 'smile', 'calendar', 'clock', 'flame', 'leaf', 'book', 'flag', 'map-pin', 'target', 'thumbs-up', 'sparkles', 'trophy'];
 
     /**
-     * @return array<string, mixed>
+     * @return array{title: string, table: string, order_by: string, has_color: bool, has_icon: bool, has_image: bool, section: string, type: string}
      */
     public function resolveBlock(string $section, string $type): array
     {
@@ -54,7 +54,7 @@ class LookupAdminService
         $blocks = [];
         foreach (self::SECTIONS[$section]['blocks'] as $type => $def) {
             $items = DB::table($def['table'])->orderBy($def['order_by'])->get()->map(function ($row) use ($section, $type) {
-                $slug = Str::slug($row->name, '_');
+                $slug = Str::slug($this->lookupName($row), '_');
                 $key = "lookup.$section.$type.$slug";
                 return ['row' => $row, 'slug' => $slug, 'full_key' => $key, 'label' => t($key)];
             });
@@ -72,7 +72,7 @@ class LookupAdminService
         $def = $this->resolveBlock($section, $type);
         $item = DB::table($def['table'])->find($id);
         abort_unless($item instanceof \stdClass, 404);
-        $slug = Str::slug($item->name, '_');
+        $slug = Str::slug($this->lookupName($item), '_');
         $keyWithoutGroup = "$section.$type.$slug";
         $fullKey = "lookup.$keyWithoutGroup";
         $languages = Language::where('is_active', true)->get();
@@ -84,13 +84,17 @@ class LookupAdminService
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array{value: array<string, string|null>, color?: string|null, color_hex?: string|null, icon?: string|null, icon_custom?: string|null, image?: \Illuminate\Http\UploadedFile|null} $data
      */
     public function create(string $section, string $type, array $data, string $mainValue): void
     {
         $def = $this->resolveBlock($section, $type);
         DB::transaction(function () use ($def, $section, $type, $data, $mainValue) {
-            $insert = ['name' => $mainValue, 'order' => (DB::table($def['table'])->max('order') ?? 0) + 1];
+            $maxOrder = DB::table($def['table'])->max('order') ?? 0;
+            if (!is_numeric($maxOrder)) {
+                throw new \LogicException('Invalid lookup order in the database.');
+            }
+            $insert = ['name' => $mainValue, 'order' => (int) $maxOrder + 1];
             $insert += $this->appearance($def, $data);
             DB::table($def['table'])->insertGetId($insert);
             $this->saveTranslations($section . '.' . $type . '.' . Str::slug($mainValue, '_'), $data['value'], false);
@@ -99,7 +103,7 @@ class LookupAdminService
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array{value: array<string, string|null>, color?: string|null, color_hex?: string|null, icon?: string|null, icon_custom?: string|null, image?: \Illuminate\Http\UploadedFile|null} $data
      */
     public function update(string $section, string $type, int $id, array $data): void
     {
@@ -110,14 +114,14 @@ class LookupAdminService
             $update = $this->appearance($def, $data);
             if ($update)
                 DB::table($def['table'])->where('id', $id)->update($update);
-            $this->saveTranslations($section . '.' . $type . '.' . Str::slug($item->name, '_'), $data['value'], true);
+            $this->saveTranslations($section . '.' . $type . '.' . Str::slug($this->lookupName($item), '_'), $data['value'], true);
         });
         app('translation')->flushCache();
     }
 
     /**
      * @param array<string, mixed> $def
-     * @param array<string, mixed> $data
+     * @param array{value: array<string, string|null>, color?: string|null, color_hex?: string|null, icon?: string|null, icon_custom?: string|null, image?: \Illuminate\Http\UploadedFile|null} $data
      * @return array<string, string|null>
      */
     private function appearance(array $def, array $data): array
@@ -141,7 +145,8 @@ class LookupAdminService
      */
     private function saveTranslations(string $key, array $values, bool $updating): void
     {
-        foreach (Language::where('is_active', true)->pluck('code') as $code) {
+        foreach (Language::where('is_active', true)->get(['code']) as $language) {
+            $code = $language->code;
             $value = $values[$code] ?? null;
             $identity = ['group' => 'lookup', 'key' => $key, 'language_code' => $code];
             if ($updating && ($value === null || $value === '')) {
@@ -150,6 +155,15 @@ class LookupAdminService
                 Translation::updateOrCreate($identity, ['value' => $value]);
             }
         }
+    }
+
+    private function lookupName(\stdClass $row): string
+    {
+        $name = $row->name ?? null;
+        if (!is_string($name)) {
+            throw new \LogicException('Invalid lookup name in the database.');
+        }
+        return $name;
     }
 
     public function delete(string $section, string $type, int $id): void
@@ -166,7 +180,7 @@ class LookupAdminService
                 }
             }
             DB::table($def['table'])->where('id', $id)->delete();
-            Translation::where('group', 'lookup')->where('key', "$section.$type." . Str::slug($item->name, '_'))->delete();
+            Translation::where('group', 'lookup')->where('key', "$section.$type." . Str::slug($this->lookupName($item), '_'))->delete();
         }, 3);
         app('translation')->flushCache();
     }

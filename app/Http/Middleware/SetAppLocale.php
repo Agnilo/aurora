@@ -10,12 +10,14 @@ use Illuminate\Support\Facades\Session;
 
 class SetAppLocale
 {
+    /** @param Closure(Request): Response $next */
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->is('up')) {
             return $next($request);
         }
 
+        /** @var list<string> $available Configured in config/app.php. */
         $available = config('app.available_locales', ['en', 'lt']);
         $first = $request->segment(1);
 
@@ -26,7 +28,7 @@ class SetAppLocale
         }
 
         $locale = Session::get('locale', config('app.locale'));
-        if (!in_array($locale, $available, true)) {
+        if (!is_string($locale) || !in_array($locale, $available, true)) {
             $locale = $available[0] ?? 'lt';
         }
 

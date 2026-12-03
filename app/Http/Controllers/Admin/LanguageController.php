@@ -50,11 +50,13 @@ class LanguageController extends Controller
      */
     private function validated(Request $request, ?Language $language = null): array
     {
-        return $request->validate([
+        /** @var array<string, mixed> $data Laravel validation returns validated input. */
+        $data = $request->validate([
             'code' => 'required|string|max:8|regex:/^[a-z]{2,3}(?:-[A-Za-z]{2})?$/D|unique:languages,code' . ($language ? ',' . $language->id : ''),
             'name' => 'required|string|max:255',
             'is_default' => 'nullable|boolean',
             'is_active' => 'nullable|boolean',
         ]);
+        return $data;
     }
 }

@@ -25,6 +25,7 @@ class UserAdminController extends Controller
 
     public function update(Request $request, string $locale, User $user): \Illuminate\Http\RedirectResponse
     {
+        /** @var array{name: string, email: string, roles?: array<array-key, string>} $data Validated by the rules below. */
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
@@ -37,6 +38,7 @@ class UserAdminController extends Controller
 
     public function updatePreferences(Request $request, string $locale, User $user): \Illuminate\Http\RedirectResponse
     {
+        /** @var array{answers: array<array-key, mixed>, player_type_override?: string, gamification_level: string, xp_mode: string, show_streak: string, priority_mode: string, priority_category_ids?: array<array-key, int|string|bool|float>, active_assessment_id: int|string|bool|float} $data */
         $data = $request->validate([
             'answers' => ['required', 'array', 'max:100'],
             'player_type_override' => ['sometimes', 'required', 'string', Rule::in(array_merge(['survey'], UserAssessment::PLAYER_TYPES))],
@@ -50,7 +52,7 @@ class UserAdminController extends Controller
                 'required',
                 'integer',
                 Rule::exists('user_assessments', 'id')->where(
-                    fn($query) => $query->where('user_id', $user->id)->whereNotNull('completed_at')->whereNotNull('scoring_version')->whereNotNull('profile_scores')
+                    fn(\Illuminate\Database\Query\Builder $query) => $query->where('user_id', $user->id)->whereNotNull('completed_at')->whereNotNull('scoring_version')->whereNotNull('profile_scores')
                 )
             ],
         ]);

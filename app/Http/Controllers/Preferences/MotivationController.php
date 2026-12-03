@@ -23,6 +23,7 @@ class MotivationController extends Controller
 
     public function store(Request $request, string $locale, AssessmentFlowService $flow): RedirectResponse
     {
+        /** @var array{answers: array<array-key, mixed>} $data Validated by the rules below. */
         $data = $request->validate(['answers' => ['required', 'array', 'max:100']]);
         $assessment = $flow->completeMotivation(AuthenticatedUser::get($request), $data['answers']);
 

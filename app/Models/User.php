@@ -59,7 +59,7 @@ class User extends Authenticatable
 
     protected static function booted()
     {
-        static::created(function ($user) {
+        static::created(function (User $user) {
             $user->gameDetails()->create([
                 'level' => 1,
                 'xp' => 0,

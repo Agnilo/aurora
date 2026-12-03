@@ -41,6 +41,8 @@ class BonusContextAdminController extends Controller
      */
     private function validated(Request $request): array
     {
-        return $request->validate(['label' => 'required|string|max:255', 'description' => 'nullable|string|max:500', 'active' => 'required|boolean']);
+        /** @var array<string, mixed> $data Laravel validation returns validated input. */
+        $data = $request->validate(['label' => 'required|string|max:255', 'description' => 'nullable|string|max:500', 'active' => 'required|boolean']);
+        return $data;
     }
 }

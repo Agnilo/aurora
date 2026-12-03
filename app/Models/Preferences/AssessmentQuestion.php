@@ -60,18 +60,19 @@ class AssessmentQuestion extends Model
     public function getTranslatedOptionsAttribute(): array
     {
         return array_map(function (array $option): array {
-            $label = (string) ($option['label'] ?? '');
+            $rawLabel = $option['label'] ?? '';
+            $label = is_scalar($rawLabel) ? (string) $rawLabel : '';
             $key = $option['label_key'] ?? null;
-            if (!$key && $this->usesOnboardingV1() && isset($option['value'])) {
-                $value = $option['value'];
+            $value = $option['value'] ?? null;
+            if (!$key && $this->usesOnboardingV1() && is_scalar($value)) {
                 $key = match (true) {
-                    $this->answer_type === 'likert' => self::ONBOARDING_V1_PREFIX . '.likert.' . $value,
+                    $this->answer_type === 'likert' => self::ONBOARDING_V1_PREFIX . '.likert.' . (string) $value,
                     $this->code === 'priority_categories' && is_numeric($value) =>
                         'lookup.categories.category.' . Str::slug($label, '_'),
-                    default => self::ONBOARDING_V1_PREFIX . '.options.' . $this->code . '.' . $value,
+                    default => self::ONBOARDING_V1_PREFIX . '.options.' . $this->code . '.' . (string) $value,
                 };
             }
-            if ($key) {
+            if (is_string($key) && $key) {
                 $option['label'] = t($key, $label);
             }
 

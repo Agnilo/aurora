@@ -67,6 +67,7 @@ class ActivityEditorService
                 $task = Task::ownedBy(AuthenticatedUser::get($request))->lockForUpdate()->findOrFail($task->id);
             }
             $done = (bool) $task->completed_at;
+            /** @var array{title: string, description?: string|null, scheduled_on?: string|null, is_favorite?: bool|0|1|'0'|'1', is_important?: bool|0|1|'0'|'1', points?: int|string|bool|float, priority_id?: int|string|bool|float} $data Validated task fields. */
             $data = $request->validate([
                 'title' => 'required|string|max:255',
                 'description' => 'nullable|string|max:10000',
@@ -94,6 +95,7 @@ class ActivityEditorService
     public function saveHabit(Request $request, Habit $habit): void
     {
         $system = $this->xp->mode(AuthenticatedUser::get($request)) === UserPreference::XP_SYSTEM;
+        /** @var array{title: string, description?: string|null, frequency: 'daily'|'weekly', weekdays?: array<array-key, int|string|bool|float>, timezone: string, starts_on: string, ends_on?: string|null, points?: int|string|bool|float, priority_id?: int|string|bool|float, source_task_id?: int|string|bool|float|null} $data Validated habit fields. */
         $data = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string|max:10000',
@@ -107,7 +109,9 @@ class ActivityEditorService
             'priority_id' => [Rule::excludeIf(!$system), 'required', 'integer', Rule::exists('task_priorities', 'id')->whereIn('name', ['Low', 'Medium', 'High'])],
             'source_task_id' => [Rule::excludeIf($habit->exists), 'nullable', 'integer', Rule::exists('tasks', 'id')->where('user_id', AuthenticatedUser::get($request)->id), 'unique:habits,source_task_id'],
         ]);
-        $data['weekdays'] = $data['frequency'] === 'daily' ? array_map('intval', $data['weekdays']) : [];
+        $data['weekdays'] = $data['frequency'] === 'daily'
+            ? array_map(static fn(int|string|bool|float $day): int => (int) $day, $data['weekdays'])
+            : [];
         if ($data['frequency'] === 'daily' && !$data['weekdays']) {
             throw ValidationException::withMessages(['weekdays' => t('plans.choose_days')]);
         }
@@ -156,6 +160,7 @@ class ActivityEditorService
     private function assignment(Request $request, ?Task $task = null): array
     {
         $locked = $task && ($task->completed_at || $task->milestone_id);
+        /** @var array{goal_id?: int|string|bool|float|null, category_id?: int|string|bool|float} $data Validated assignment fields. */
         $data = $request->validate([
             'goal_id' => ['nullable', 'integer'],
             'category_id' => [
@@ -175,6 +180,6 @@ class ActivityEditorService
         if ($locked) {
             return [];
         }
-        return ['goal_id' => $goal?->id, 'category_id' => $goal->category_id ?? $data['category_id']];
+        return ['goal_id' => $goal?->id, 'category_id' => $goal->category_id ?? (int) $data['category_id']];
     }
 }

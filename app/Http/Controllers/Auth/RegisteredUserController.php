@@ -28,13 +28,15 @@ class RegisteredUserController extends Controller
 
     public function store(Request $request, OnboardingAssessmentService $service): RedirectResponse|\Illuminate\Http\JsonResponse
     {
-        if (!$this->hasOnboarding($request)) {
+        $answers = $request->session()->get('onboarding.pending.answers');
+        if (!$this->hasOnboarding($request) || !is_array($answers)) {
             if ($request->expectsJson()) {
                 return response()->json(['message' => t('security.register_session_expired')], 409);
             }
             return redirect()->route('preferences.onboarding.create', ['locale' => app()->getLocale()]);
         }
 
+        /** @var array{name: string, email: string, password: string, password_confirmation: string} $validated Validated by the rules below. */
         $validated = $request->validate([
             'name' => ['bail', 'required', 'string', 'max:255'],
             'email' => ['bail', 'required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
@@ -56,7 +58,7 @@ class RegisteredUserController extends Controller
             'password_confirmation.string' => t('security.register_password_invalid'),
             'password_confirmation.same' => t('security.register_password_mismatch'),
         ]);
-        $answers = $request->session()->get('onboarding.pending.answers');
+        // The pending answers were checked before validation.
 
         try {
             $service->validateAnswers($answers, false);

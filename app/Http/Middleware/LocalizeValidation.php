@@ -9,6 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class LocalizeValidation
 {
+    /** @param Closure(Request): Response $next */
     public function handle(Request $request, Closure $next): Response
     {
         // No translation lookup for ordinary read-only pages without input.

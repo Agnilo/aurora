@@ -29,7 +29,7 @@ class AssessmentFlowService
     }
 
     /**
-     * @param array<string, mixed> $answers
+     * @param array<array-key, mixed> $answers
      */
     public function completeOnboarding(User $user, array $answers): UserAssessment
     {
@@ -72,7 +72,7 @@ class AssessmentFlowService
     }
 
     /**
-     * @param array<string, mixed> $answers
+     * @param array<array-key, mixed> $answers
      */
     public function completeMotivation(User $user, array $answers): UserAssessment
     {

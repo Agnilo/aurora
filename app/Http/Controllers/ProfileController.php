@@ -56,6 +56,7 @@ class ProfileController extends Controller
 
     public function updatePassword(Request $request, string $locale): RedirectResponse
     {
+        /** @var array{current_password: string, password: string} $validated Validated by the rules below. */
         $validated = $request->validate(
             [
                 'current_password' => ['required', 'string', 'max:4096', 'current_password'],

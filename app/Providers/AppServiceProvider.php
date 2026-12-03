@@ -18,9 +18,14 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureRateLimits();
-        App::setLocale(Session::get('locale', config('app.locale')));
+        $configuredLocale = config('app.locale');
+        $locale = Session::get('locale', $configuredLocale);
+        App::setLocale(is_string($locale) ? $locale : (is_string($configuredLocale) ? $configuredLocale : 'lt'));
 
-        ResetPassword::createUrlUsing(function ($user, string $token) {
+        ResetPassword::createUrlUsing(function (mixed $user, string $token) {
+            if (!$user instanceof \App\Models\User) {
+                throw new \LogicException('Password reset requires an Aurora user.');
+            }
             return route('password.reset', [
                 'locale' => app()->getLocale(),
                 'token' => $token,
@@ -28,14 +33,15 @@ class AppServiceProvider extends ServiceProvider
             ]);
         });
 
-        VerifyEmail::createUrlUsing(function ($user) {
+        VerifyEmail::createUrlUsing(function (\App\Models\User $user) {
+            $expire = config('auth.verification.expire', 60);
             return URL::temporarySignedRoute(
                 'verification.verify',
-                now()->addMinutes(config('auth.verification.expire', 60)),
+                now()->addMinutes(is_numeric($expire) ? (float) $expire : 60),
                 [
                     'locale' => app()->getLocale(),
                     'id' => $user->getKey(),
-                    'hash' => sha1($user->getEmailForVerification()),
+                    'hash' => sha1($user->email),
                 ]
             );
         });
@@ -44,9 +50,10 @@ class AppServiceProvider extends ServiceProvider
     private function configureRateLimits(): void
     {
         foreach (['registration' => [5, 20], 'login-ip' => [30, 300], 'recovery' => [5, 20], 'survey' => [20, 120], 'password-check' => [10, 60]] as $name => [$minute, $hour]) {
-            \Illuminate\Support\Facades\RateLimiter::for($name, function ($request) use ($name, $minute, $hour) {
-                $response = function ($request, array $headers) {
-                    $seconds = (int) ($headers['Retry-After'] ?? 60);
+            \Illuminate\Support\Facades\RateLimiter::for($name, function (\Illuminate\Http\Request $request) use ($name, $minute, $hour) {
+                $response = function (\Illuminate\Http\Request $request, array $headers) {
+                    $retryAfter = $headers['Retry-After'] ?? 60;
+                    $seconds = is_numeric($retryAfter) ? (int) $retryAfter : 60;
                     $message = t('security.too_many_attempts', ['seconds' => $seconds]);
                     return $request->expectsJson()
                         ? response()->json(['message' => $message], 429, $headers)

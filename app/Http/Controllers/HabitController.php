@@ -60,7 +60,7 @@ class HabitController extends Controller
         $this->authorizeHabit($request, $habit);
         if ($request->has('direction')) {
             $request->validate(['direction' => 'required|in:increase,decrease']);
-            $result = app(HabitService::class)->changeQuantity($habit, $request->input('direction'));
+            $result = app(HabitService::class)->changeQuantity($habit, $request->string('direction')->toString());
             $notice = $result['reward'] === null ? null : app(AdaptiveFeedbackService::class)->completion(AuthenticatedUser::get($request), 'habit', $result['reward']);
             if ($request->expectsJson()) {
                 if ($result['reload']) {

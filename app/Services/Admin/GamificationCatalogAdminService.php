@@ -16,13 +16,19 @@ class GamificationCatalogAdminService
     public function saveBonus(array $data, string $locale, ?Bonus $bonus = null): void
     {
         DB::transaction(function () use ($data, $locale, $bonus) {
-            $context = BonusContext::findOrFail((int) $data['bonus_context_id']);
-            $key = $bonus->key ?? ($context->key . '_' . Str::slug($data['label'], '_'));
+            $contextId = $data['bonus_context_id'] ?? null;
+            $label = $data['label'] ?? null;
+            if (!is_scalar($contextId) || !is_string($label)) {
+                throw new \LogicException('Expected validated bonus context and label.');
+            }
+            $context = BonusContext::findOrFail((int) $contextId);
+            $key = $bonus->key ?? ($context->key . '_' . Str::slug($label, '_'));
             if ($context->key === 'streak') {
-                if (!isset($data['streak_days'])) {
+                $streakDays = $data['streak_days'] ?? null;
+                if (!is_scalar($streakDays)) {
                     throw ValidationException::withMessages(['streak_days' => t('security.streak_days_required')]);
                 }
-                $key = 'streak_' . $data['streak_days'];
+                $key = 'streak_' . (string) $streakDays;
             }
             $unique = Rule::unique('bonuses', 'key');
             if ($bonus)
@@ -41,7 +47,7 @@ class GamificationCatalogAdminService
             } else {
                 Bonus::create($attributes + ['type' => $data['type']]);
             }
-            $this->saveLabel('bonus.' . $key, $locale, $data['label'], !$bonus);
+            $this->saveLabel('bonus.' . $key, $locale, $label, !$bonus);
         });
         app('translation')->flushCache();
     }
@@ -52,16 +58,20 @@ class GamificationCatalogAdminService
     public function saveContext(array $data, string $locale, ?BonusContext $context = null): void
     {
         DB::transaction(function () use ($data, $locale, $context) {
+            $label = $data['label'] ?? null;
+            if (!is_string($label)) {
+                throw new \LogicException('Expected validated bonus context label.');
+            }
             $attributes = ['description' => $data['description'] ?? null, 'active' => $data['active']];
             if ($context) {
                 $context->update($attributes);
                 $key = $context->label;
             } else {
-                $key = Str::slug($data['label'], '_');
+                $key = Str::slug($label, '_');
                 Validator::make(['key' => $key], ['key' => 'required|string|max:255|unique:bonus_contexts,key'])->validate();
                 BonusContext::create($attributes + ['key' => $key, 'label' => $key]);
             }
-            $this->saveLabel($key, $locale, $data['label'], !$context);
+            $this->saveLabel($key, $locale, $label, !$context);
         });
         app('translation')->flushCache();
     }
@@ -72,16 +82,20 @@ class GamificationCatalogAdminService
     public function saveBadgeCategory(array $data, string $locale, ?BadgeCategory $category = null): void
     {
         DB::transaction(function () use ($data, $locale, $category) {
+            $label = $data['label'] ?? null;
+            if (!is_string($label)) {
+                throw new \LogicException('Expected validated badge category label.');
+            }
             if ($category) {
                 $category->update(['active' => $data['active']]);
                 $translationKey = $category->label;
             } else {
-                $key = Str::slug($data['label'], '_');
+                $key = Str::slug($label, '_');
                 Validator::make(['key' => $key], ['key' => 'required|string|max:255|unique:badge_categories,key'])->validate();
                 $translationKey = 'badge_category.' . $key;
                 BadgeCategory::create(['key' => $key, 'label' => $translationKey, 'active' => $data['active']]);
             }
-            $this->saveLabel($translationKey, $locale, $data['label'], !$category);
+            $this->saveLabel($translationKey, $locale, $label, !$category);
         });
         app('translation')->flushCache();
     }

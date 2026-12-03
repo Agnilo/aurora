@@ -53,12 +53,14 @@ class LevelAdminController extends Controller
      */
     private function validated(Request $request): array
     {
-        return $request->validate([
+        /** @var array<string, mixed> $data Laravel validation returns validated input. */
+        $data = $request->validate([
             'level_from' => 'required|integer|min:1|max:10000',
             'level_to' => 'required|integer|gte:level_from|max:10000',
             'xp_required' => 'required|integer|min:0|max:100000000',
             'reward_coins' => 'required|integer|min:0|max:100000000',
             'title' => 'required|string|max:255',
         ]);
+        return $data;
     }
 }

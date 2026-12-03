@@ -25,16 +25,17 @@ class TranslationAdminService
             ->whereIn('key', $groups->map(fn($item) => $item->key . '.group')->all())
             ->pluck('value', 'key');
         $groups = $groups->map(function ($item) use ($groupLabels) {
-            $item->display_label = $groupLabels->get($item->key . '.group') ?? $item->name;
+            $label = $groupLabels->get($item->key . '.group');
+            $item->display_label = is_string($label) ? $label : $item->name;
             return $item;
         });
         $alphabet = app()->getLocale() === 'lt' ? 'aąbcčdeęėfghiįyjklmnopqrsštuųūvwxzž' : 'abcdefghijklmnopqrstuvwxyz';
         $weights = array_flip(preg_split('//u', $alphabet, -1, PREG_SPLIT_NO_EMPTY) ?: []);
-        $sortLabel = static function ($label) use ($weights) {
+        $sortLabel = static function (string $label) use ($weights) {
             $chars = preg_split('//u', mb_strtolower($label, 'UTF-8'), -1, PREG_SPLIT_NO_EMPTY) ?: [];
             return implode('', array_map(fn($char) => sprintf('%07d', isset($weights[$char]) ? $weights[$char] + 1 : (ctype_space($char) ? 0 : 100 + mb_ord($char, 'UTF-8'))), $chars));
         };
-        $groups = $groups->sortBy(fn($item) => $sortLabel($item->display_label), SORT_STRING)->values();
+        $groups = $groups->sortBy(fn($item) => $sortLabel($item->display_label ?? $item->name), SORT_STRING)->values();
 
         $query = Translation::query()
             ->when($group, fn($q) => $q->where('group', $group))
@@ -68,6 +69,7 @@ class TranslationAdminService
         $pairs = $keyPage->getCollection();
         $translations = collect();
         if ($pairs->isNotEmpty()) {
+            /** @var \Illuminate\Support\Collection<int, Translation> $rows */
             $rows = collect();
             foreach ($pairs->chunk(200) as $chunk) {
                 $rows = $rows->concat(Translation::query()
@@ -79,8 +81,8 @@ class TranslationAdminService
                         }
                     })->orderBy('language_code')->get());
             }
-            $rows = $rows->groupBy(fn($translation) => json_encode([$translation->group, $translation->key], JSON_THROW_ON_ERROR));
-            $translations = $pairs->map(fn($pair) => $rows->get(json_encode([$pair->group, $pair->key], JSON_THROW_ON_ERROR)))->filter();
+            $groupedRows = $rows->groupBy(fn(Translation $translation) => json_encode([$translation->group, $translation->key], JSON_THROW_ON_ERROR));
+            $translations = $pairs->map(fn($pair) => $groupedRows->get(json_encode([$pair->group, $pair->key], JSON_THROW_ON_ERROR)))->filter();
         }
 
         return compact('translations', 'groups', 'group', 'languages', 'keyPage', 'sort', 'direction', 'perPage', 'pageSizes');
@@ -91,7 +93,8 @@ class TranslationAdminService
      */
     public function validateLanguages(array $values): void
     {
-        if (array_diff(array_keys($values), Language::pluck('code')->all())) {
+        $codes = Language::query()->get(['code'])->map(static fn(Language $language): string => $language->code)->all();
+        if (array_diff(array_keys($values), $codes)) {
             throw ValidationException::withMessages(['value' => t('admin.unknown_language')]);
         }
     }
@@ -158,6 +161,7 @@ class TranslationAdminService
     public function bulkDelete(array $selected): int
     {
         $count = DB::transaction(function () use ($selected) {
+            /** @var \Illuminate\Support\Collection<int, Translation> $pairs */
             $pairs = collect();
             foreach (array_chunk($selected, 200) as $ids) {
                 $pairs = $pairs->concat(Translation::whereIn('id', $ids)->get(['group', 'key']));

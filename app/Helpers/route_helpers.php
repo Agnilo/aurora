@@ -15,7 +15,7 @@ if (!function_exists('ar')) {
             $paramNames = [];
         }
 
-        if ($param !== null && isset($paramNames[1])) {
+        if ($param !== null && is_string($paramNames[1] ?? null)) {
             $data[$paramNames[1]] = $param;
         }
 

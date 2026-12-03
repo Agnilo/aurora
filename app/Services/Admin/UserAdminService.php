@@ -36,7 +36,7 @@ class UserAdminService
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array{name: string, email: string, roles?: array<array-key, string>} $data
      */
     public function update(User $user, array $data): void
     {
@@ -50,7 +50,7 @@ class UserAdminService
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array{answers: array<array-key, mixed>, player_type_override?: string, gamification_level: string, xp_mode: string, show_streak: string, priority_mode: string, priority_category_ids?: array<array-key, int|string|bool|float>, active_assessment_id: int|string|bool|float} $data
      */
     public function updatePreferences(User $user, array $data): void
     {
@@ -75,10 +75,10 @@ class UserAdminService
             };
             $preferences->priority_category_ids = match ($data['priority_mode']) {
                 'survey' => null, 'none' => [],
-                'custom' => array_values(array_map('intval', $data['priority_category_ids'])),
+                'custom' => array_values(array_map(static fn(int|string|bool|float $id): int => (int) $id, $data['priority_category_ids'] ?? throw new \LogicException('Missing validated priority categories.'))),
                 default => throw new \InvalidArgumentException('Invalid priority mode.'),
             };
-            $preferences->active_assessment_id = $data['active_assessment_id'] ?? null;
+            $preferences->active_assessment_id = (int) $data['active_assessment_id'];
             $preferences->confirmed_at = $preferences->gamification_level !== null
                 || $preferences->xp_mode !== null || $preferences->show_streak !== null
                 || $preferences->priority_category_ids !== null || $preferences->player_type_override !== null ? now() : null;

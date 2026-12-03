@@ -69,7 +69,7 @@ class TaskController extends Controller
             $task,
             (int) AuthenticatedUser::get($request)->id,
             $request->has('completed') ? $request->boolean('completed') : null,
-            $request->has('direction') ? $request->input('direction') : null,
+            $request->has('direction') ? $request->string('direction')->toString() : null,
         );
         if (
             $request->expectsJson() && (

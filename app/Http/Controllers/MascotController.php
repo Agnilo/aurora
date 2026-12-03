@@ -42,6 +42,7 @@ class MascotController extends Controller
         $freeOnly = $this->freeOnly($user);
         $selection = $mascot->forUser($user);
         $catalog = $this->editableCatalog($mascot, $user, $freeOnly);
+        /** @var array<string, string|null> $defaults Defined in config/mascot.php. */
         $defaults = config('mascot.defaults', []);
         if ($freeOnly) {
             foreach ($catalog as $slot => $options) {
@@ -50,7 +51,7 @@ class MascotController extends Controller
                 }
             }
         }
-        $balance = $freeOnly ? 0 : (int) ($user->gameDetails()->value('coins') ?? 0);
+        $balance = $freeOnly ? 0 : (int) ($user->gameDetails()->first(['coins'])->coins ?? 0);
         $ready = $mascot->render($selection)['mode'] === 'layered';
         foreach ($mascot->activeSlots($selection['clothing_mode'] ?? 'separate') as $slot) {
             $options = $catalog[$slot];
@@ -66,7 +67,7 @@ class MascotController extends Controller
         abort_if($freeOnly && $request->input('intent') === 'buy', 403);
         $catalog = $this->editableCatalog($mascot, $user, $freeOnly);
         $request->validate(['clothing_mode' => ['required', Rule::in(['separate', 'full'])]]);
-        $mode = $request->input('clothing_mode');
+        $mode = $request->string('clothing_mode')->toString();
         $rules = ['intent' => ['required', Rule::in($freeOnly ? ['save'] : ['save', 'buy'])], 'quoted_price' => ['nullable', 'integer', 'min:0']];
         foreach ($mascot->activeSlots($mode) as $slot) {
             $options = $catalog[$slot];
@@ -82,7 +83,11 @@ class MascotController extends Controller
         ])->validate();
         $selection = array_intersect_key($data, $catalog) + ['clothing_mode' => $mode, 'hair_color' => $data['hair_color']];
         $buy = !$freeOnly && $data['intent'] === 'buy';
-        $mascot->saveSelection($user, $selection, $buy, isset($data['quoted_price']) ? (int) $data['quoted_price'] : null);
+        $quotedPrice = $data['quoted_price'] ?? null;
+        if ($quotedPrice !== null && !is_scalar($quotedPrice)) {
+            throw new \LogicException('Validated mascot price must be scalar.');
+        }
+        $mascot->saveSelection($user, $selection, $buy, $quotedPrice !== null ? (int) $quotedPrice : null);
         BadgeAwardingService::check($user, 'general');
         return redirect()->route('mascot.edit', ['locale' => app()->getLocale()])->with('mascot_saved', true);
     }

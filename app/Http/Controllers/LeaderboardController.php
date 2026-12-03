@@ -21,6 +21,7 @@ class LeaderboardController extends Controller
 
     public function participation(Request $request, string $locale, ProfileService $profile): \Illuminate\Http\RedirectResponse
     {
+        /** @var array{participate: bool|0|1|'0'|'1'} $validated Validated by the rules below. */
         $validated = $request->validate(['participate' => ['required', 'boolean']], [
             'participate.required' => t('community.invalid_participation'),
             'participate.boolean' => t('community.invalid_participation'),

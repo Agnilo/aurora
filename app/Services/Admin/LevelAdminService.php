@@ -32,7 +32,11 @@ class LevelAdminService
             }
             $attributes = array_intersect_key($data, array_flip(['level_from', 'level_to', 'xp_required', 'reward_coins']));
             if (!$editing) {
-                $attributes['translation_key'] = 'level.' . $data['level_from'];
+                $levelFrom = $data['level_from'] ?? null;
+                if (!is_scalar($levelFrom)) {
+                    throw new \LogicException('Expected validated starting level.');
+                }
+                $attributes['translation_key'] = 'level.' . (string) $levelFrom;
             }
             $level->fill($attributes)->save();
             $identity = ['group' => 'gamification', 'key' => $level->translation_key, 'language_code' => $locale];

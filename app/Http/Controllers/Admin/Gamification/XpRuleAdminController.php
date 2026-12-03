@@ -24,6 +24,7 @@ class XpRuleAdminController extends Controller
 
     public function update(Request $request, string $locale, XpRule $xpRule): \Illuminate\Http\RedirectResponse
     {
+        /** @var array<string, mixed> $validated Validated by the rules below. */
         $validated = $request->validate([
             'label' => 'required|string|max:255',
             'xp' => 'required|integer|min:0|max:100000',

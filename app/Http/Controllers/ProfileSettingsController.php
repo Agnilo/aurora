@@ -52,6 +52,7 @@ class ProfileSettingsController extends Controller
 
     public function savePrivacy(Request $request, string $locale, ProfileService $profiles): \Illuminate\Http\RedirectResponse
     {
+        /** @var array{participate: bool|0|1|'0'|'1'} $data Validated by the rules below. */
         $data = $request->validate(['participate' => ['required', 'boolean']], ['participate.required' => t('community.invalid_participation'), 'participate.boolean' => t('community.invalid_participation')]);
         $profiles->setParticipation(AuthenticatedUser::get($request), (bool) $data['participate']);
         return redirect()->route('profile.privacy', ['locale' => $locale])->with('success', t('community.participation_saved'));

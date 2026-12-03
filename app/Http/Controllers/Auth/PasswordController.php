@@ -17,6 +17,7 @@ class PasswordController extends Controller
      */
     public function update(Request $request): RedirectResponse
     {
+        /** @var array{current_password: string, password: string} $validated Validated by the rules below. */
         $validated = $request->validateWithBag('updatePassword', [
             'current_password' => ['required', 'string', 'max:4096', 'current_password'],
             'password' => ['bail', 'required', 'string', new \App\Rules\PasswordBytes, new \App\Rules\PasswordRequirements, 'confirmed'],

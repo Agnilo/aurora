@@ -25,6 +25,7 @@ class OnboardingController extends Controller
 
     public function store(Request $request, string $locale, OnboardingAssessmentService $service, AssessmentFlowService $flow): RedirectResponse
     {
+        /** @var array{answers: array<array-key, mixed>} $validated Validated by the rules below. */
         $validated = $request->validate([
             'answers' => ['required', 'array', 'max:100'],
         ]);

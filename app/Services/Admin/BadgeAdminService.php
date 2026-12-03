@@ -21,8 +21,12 @@ class BadgeAdminService
         $protectedCount = (clone $query)->whereHas('users')->count();
         $sort = $filters['sort'] ?? 'name';
         $direction = $filters['direction'] ?? 'asc';
+        $perPage = $filters['per_page'] ?? 25;
+        if (!is_string($sort) || !is_string($direction) || !is_scalar($perPage)) {
+            throw ValidationException::withMessages(['sort' => t('badges.admin_invalid')]);
+        }
         $badges = $query->with('category')->withCount('users')->orderBy($sort, $direction)->orderBy('id')
-            ->paginate((int) ($filters['per_page'] ?? 25))->appends($filters);
+            ->paginate((int) $perPage)->appends($filters);
         $categories = BadgeCategory::all()->sortBy(fn($category) => mb_strtolower(t('gamification.' . $category->label)));
         return compact('badges', 'categories', 'filters', 'protectedCount', 'sort', 'direction');
     }
@@ -38,7 +42,11 @@ class BadgeAdminService
             $query->where('badge_category_id', $filters['category']);
         if (!empty($filters['status']))
             $query->where('active', $filters['status'] === 'published');
-        $search = trim($filters['q'] ?? '');
+        $search = $filters['q'] ?? '';
+        if (!is_string($search)) {
+            throw ValidationException::withMessages(['q' => t('badges.admin_invalid')]);
+        }
+        $search = trim($search);
         if ($search !== '') {
             $ids = (clone $query)->get(['id', 'key', 'name'])->filter(
                 fn($badge) =>
@@ -56,13 +64,23 @@ class BadgeAdminService
     {
         return DB::transaction(function () use ($data) {
             $query = $this->filteredQuery($data);
-            if ($data['selection'] === 'page')
-                $query->whereIn('id', $data['ids']);
+            $expectedCount = null;
+            if ($data['selection'] === 'page') {
+                $pageIds = $data['ids'] ?? null;
+                if (!is_array($pageIds)) {
+                    throw ValidationException::withMessages(['ids' => t('badges.admin_invalid')]);
+                }
+                $query->whereIn('id', $pageIds);
+                $expectedCount = count($pageIds);
+            } elseif ($data['selection'] === 'filtered') {
+                $count = $data['expected_count'] ?? null;
+                if (!is_scalar($count)) {
+                    throw ValidationException::withMessages(['ids' => t('badges.admin_invalid')]);
+                }
+                $expectedCount = (int) $count;
+            }
             $selected = $query->orderBy('id')->lockForUpdate()->get();
-            if (
-                $selected->isEmpty() || ($data['selection'] === 'page' && $selected->count() !== count($data['ids']))
-                || ($data['selection'] === 'filtered' && $selected->count() !== (int) $data['expected_count'])
-            ) {
+            if ($selected->isEmpty() || ($expectedCount !== null && $selected->count() !== $expectedCount)) {
                 throw ValidationException::withMessages(['ids' => t('badges.admin_invalid')]);
             }
             $ids = $selected->pluck('id');
@@ -84,9 +102,13 @@ class BadgeAdminService
      */
     public function save(Badge $badge, array $data, BadgeCategory $category, array $condition, ?UploadedFile $icon): void
     {
-        $attributes = ['name' => $data['name'], 'description' => $data['description'] ?? '', 'condition' => $condition, 'active' => (bool) $data['active']];
+        $name = $data['name'] ?? null;
+        if (!is_string($name)) {
+            throw ValidationException::withMessages(['name' => t('badges.admin_invalid')]);
+        }
+        $attributes = ['name' => $name, 'description' => $data['description'] ?? '', 'condition' => $condition, 'active' => (bool) $data['active']];
         if (!$badge->exists) {
-            $attributes += ['badge_category_id' => $category->id, 'key' => $this->generateKey($data['name']), 'icon_path' => null];
+            $attributes += ['badge_category_id' => $category->id, 'key' => $this->generateKey($name), 'icon_path' => null];
         }
         $badge->fill($attributes);
         if ($icon) {

@@ -79,6 +79,7 @@ class NotificationController extends Controller
     public function saveSettings(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
         $rules = array_fill_keys(NotificationCenter::GROUPS, ['required', 'boolean']);
+        /** @var array<string, bool|0|1|'0'|'1'> $settings Validated by the rules below. */
         $settings = $request->validate($rules);
         $settings = array_map(fn($value) => (bool) $value, $settings);
         $this->center->saveSettings(AuthenticatedUser::get($request), $settings);

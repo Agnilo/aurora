@@ -17,6 +17,7 @@ class MascotItemAdminController extends Controller
 
     public function index(Request $request): \Illuminate\Contracts\View\View|\Illuminate\Http\RedirectResponse
     {
+        /** @var array<string, mixed> $data Validated by the rules below. */
         $data = $request->validate([
             'slot' => ['nullable', Rule::in(array_keys(MascotItemAdminService::SLOTS))],
             'status' => ['nullable', Rule::in(['published', 'draft'])],
@@ -58,13 +59,15 @@ class MascotItemAdminController extends Controller
 
     public function bulk(Request $request): \Illuminate\Http\RedirectResponse
     {
+        /** @var array{ids: array<array-key, int|string|bool|float>, action: string, price?: int|string|bool|float} $data Validated by the rules below. */
         $data = $request->validate([
             'ids' => ['required', 'array', 'min:1', 'max:100'],
             'ids.*' => ['required', 'integer', 'distinct', 'exists:mascot_items,id'],
             'action' => ['required', Rule::in(['publish', 'draft', 'price', 'delete'])],
             'price' => ['exclude_unless:action,price', 'required', 'integer', 'between:0,1000000'],
         ], ['required' => t('mascot.admin.required'), 'array' => t('mascot.admin.invalid_value'), 'min' => t('mascot.admin.invalid_value'), 'max' => t('mascot.admin.invalid_value'), 'integer' => t('mascot.admin.invalid_value'), 'distinct' => t('mascot.admin.invalid_value'), 'exists' => t('mascot.admin.invalid_value'), 'in' => t('mascot.admin.invalid_value'), 'between' => t('mascot.admin.invalid_value')]);
-        $this->service->applyAction($data['ids'], $data['action'], isset($data['price']) ? (int) $data['price'] : null);
+        $ids = array_map(static fn(int|string|bool|float $id): int|string => is_int($id) || is_string($id) ? $id : (int) $id, $data['ids']);
+        $this->service->applyAction($ids, $data['action'], isset($data['price']) ? (int) $data['price'] : null);
         return back()->with('success', t('mascot.admin.bulk_done') . ' (' . count($data['ids']) . ')');
     }
 
@@ -95,6 +98,7 @@ class MascotItemAdminController extends Controller
                 $rules['hair-color-' . $color . '-' . $side] = ['exclude_unless:slot,hair', ...$pngRules];
             }
         }
+        /** @var array<string, mixed> $data Validated by the rules below. */
         $data = $request->validate($rules, [
             'required' => t('mascot.admin.required'),
             'max' => t('mascot.admin.invalid_value'),

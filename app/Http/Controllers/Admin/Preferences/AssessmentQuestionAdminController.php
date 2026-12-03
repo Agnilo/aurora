@@ -13,6 +13,7 @@ class AssessmentQuestionAdminController extends Controller
 {
     public function index(Request $request, string $locale): View
     {
+        /** @var array{q?: string|null, type?: string|null, version?: string|null} $filters Validated by the rules below. */
         $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:150'],
             'type' => ['nullable', 'string', 'max:32'],
@@ -29,6 +30,7 @@ class AssessmentQuestionAdminController extends Controller
     public function update(Request $request, string $locale, AssessmentQuestion $question): RedirectResponse
     {
         app(AssessmentQuestionAdminService::class)->update($question, function (AssessmentQuestion $record, array $languages, array $options) use ($request) {
+            /** @var list<string> $languages Language codes supplied by AssessmentQuestionAdminService. */
             $languageRule = 'array:' . implode(',', $languages);
             $rules = [
                 'sort_order' => ['required', 'integer', 'min:0', 'max:65535'],

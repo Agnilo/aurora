@@ -31,6 +31,7 @@ class UserController extends Controller
      */
     public function store(Request $request): \Illuminate\Http\RedirectResponse
     {
+        /** @var array{name: string, email: string, password: string} $validated Validated by the rules below. */
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|lowercase|email|max:255|unique:users,email',
@@ -66,6 +67,7 @@ class UserController extends Controller
      */
     public function update(Request $request, string $locale, User $user): \Illuminate\Http\RedirectResponse
     {
+        /** @var array{name: string, email: string, password?: string|null} $validated Validated by the rules below. */
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|lowercase|email|max:255|unique:users,email,' . $user->id,

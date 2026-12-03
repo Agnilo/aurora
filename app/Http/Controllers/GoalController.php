@@ -50,7 +50,7 @@ class GoalController extends Controller
             ->whereIn('category_id', $visibleCategoryIds);
 
         if ($request->has('category') && $request->category !== null) {
-            $activeCategory = $categories->find((int) $request->category);
+            $activeCategory = $categories->find($request->integer('category'));
             if ($activeCategory) {
                 $baseGoalsQuery->where('category_id', $activeCategory->id);
             }
@@ -97,6 +97,7 @@ class GoalController extends Controller
         $taskXp = app(TaskXpService::class);
         $systemXp = $taskXp->mode(AuthenticatedUser::get($request)) === UserPreference::XP_SYSTEM;
 
+        /** @var array<string, mixed> $validated Validated by the rules below. */
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string|max:10000',
@@ -202,6 +203,7 @@ class GoalController extends Controller
      */
     private function validateUpdate(Request $request, Goal $goal, bool $systemXp): array
     {
+        /** @var array<string, mixed> $validated Validated by the rules below. */
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string|max:10000',
@@ -244,7 +246,9 @@ class GoalController extends Controller
         ]);
 
         // A task must also belong to its submitted milestone, not just this goal.
-        foreach (($validated['milestones'] ?? []) as $mIndex => $milestoneData) {
+        /** @var array<array-key, array{id?: int|string|bool|float|null, tasks?: array<array-key, array{id?: int|string|bool|float|null, priority_id?: int|string|bool|float|null, points?: int|string|bool|float|null}>}> $milestones */
+        $milestones = $validated['milestones'] ?? [];
+        foreach ($milestones as $mIndex => $milestoneData) {
             foreach (($milestoneData['tasks'] ?? []) as $tIndex => $taskData) {
                 if ($systemXp && empty($taskData['id']) && empty($taskData['priority_id'])) {
                     throw ValidationException::withMessages([

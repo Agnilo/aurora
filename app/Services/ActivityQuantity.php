@@ -16,6 +16,7 @@ class ActivityQuantity
         if (!$request->has('completion_mode') || $locked) {
             return [];
         }
+        /** @var array{completion_mode: 'checkbox'}|array{completion_mode: 'quantity', quantity_target: int|string|bool|float, quantity_unit: string, quantity_step: int|string|bool|float} $data Validated conditional quantity fields. */
         $data = $request->validate([
             'completion_mode' => 'required|in:checkbox,quantity',
             'quantity_target' => 'exclude_unless:completion_mode,quantity|required|integer|min:1|max:1000000',

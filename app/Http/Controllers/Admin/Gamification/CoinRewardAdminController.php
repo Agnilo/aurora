@@ -31,6 +31,7 @@ class CoinRewardAdminController extends Controller
         abort_unless(in_array($activity, CoinRewardService::ACTIVITY_TYPES, true), 404);
         abort_unless(DB::table('coin_reward_settings')->where('key', $activity)->exists(), 404);
 
+        /** @var array{coins: int|string|bool|float} $data Validated by the rules below. */
         $data = $request->validate([
             'coins' => ['required', 'integer', 'min:0', 'max:10000'],
         ], ['coins.*' => t('gamification.coin_rewards.invalid')]);
@@ -57,6 +58,7 @@ class CoinRewardAdminController extends Controller
         }
         $messages['rewards.required'] = t('gamification.coin_rewards.invalid');
         $messages['rewards.array'] = t('gamification.coin_rewards.invalid');
+        /** @var array{rewards: array<string, int|string|bool|float>} $data Validated by the rules below. */
         $data = $request->validate($rules, $messages);
 
         DB::transaction(function () use ($data, $types) {

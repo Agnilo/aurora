@@ -38,7 +38,9 @@ class NotificationCenterServiceProvider extends ServiceProvider
             }
         });
         UserGameDetail::updated(function (UserGameDetail $game): void {
-            $old = max(1, (int) $game->getOriginal('level'), (int) $game->getOriginal('max_level'));
+            $oldLevel = $game->getOriginal('level');
+            $oldMaxLevel = $game->getOriginal('max_level');
+            $old = max(1, is_numeric($oldLevel) ? (int) $oldLevel : 0, is_numeric($oldMaxLevel) ? (int) $oldMaxLevel : 0);
             if ($game->wasChanged('level') && $game->level > $old && $game->user) {
                 for ($level = $old + 1; $level <= $game->level; $level++) {
                     app(NotificationCenter::class)->publish($game->user, 'level', (string) $level, ['level' => $level]);
