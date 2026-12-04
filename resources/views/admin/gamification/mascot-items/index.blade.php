@@ -7,6 +7,10 @@
         </div>
         @include('admin.gamification.statistics.mascot')
         <div class="admin-page-actions mb-3">
+            <a class="btn btn-outline-secondary"
+                href="{{ route('admin.gamification.mascot-items.defaults', ['locale' => app()->getLocale()]) }}">
+                <x-lucide-user-round width="16" height="16" aria-hidden="true" /> {{ t('mascot.character.defaults_title') }}
+            </a>
             <a class="btn btn-primary"
                 href="{{ route('admin.gamification.mascot-items.create', ['locale' => app()->getLocale()]) }}">
                 <x-lucide-plus class="aurora-icon" width="16" height="16" aria-hidden="true" /> {{ t('button.add_new') }}
@@ -31,6 +35,17 @@
                     <option value="draft" @selected(request('status') === 'draft')>{{ t('mascot.admin.draft') }}</option>
                 </select>
             </div>
+            <div class="admin-mascot-status-field">
+                <label for="mascot-compatibility-filter" class="form-label">{{ t('mascot.admin.compatibility') }}</label>
+                <select id="mascot-compatibility-filter" name="compatibility" class="form-select">
+                    <option value="">{{ t('mascot.admin.all') }}</option>
+                    @foreach(\App\Models\MascotItem::COMPATIBILITIES as $compatibility)
+                        <option value="{{ $compatibility }}" @selected(request('compatibility') === $compatibility)>
+                            {{ t('mascot.compatibility.' . $compatibility) }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
             <input type="hidden" name="per_page" value="{{ $items->perPage() }}">
             <button class="btn btn-outline-secondary" type="submit">{{ t('mascot.admin.apply_filters') }}</button>
             <a class="btn btn-outline-secondary"
@@ -51,12 +66,22 @@
                     <option value="publish">{{ t('mascot.admin.bulk_publish') }}</option>
                     <option value="draft">{{ t('mascot.admin.bulk_draft') }}</option>
                     <option value="price">{{ t('mascot.admin.bulk_price') }}</option>
+                    <option value="compatibility">{{ t('mascot.admin.bulk_compatibility') }}</option>
                     <option value="delete">{{ t('mascot.admin.delete') }}</option>
                 </select>
                 <div data-bulk-price hidden>
                     <input type="number" class="form-control admin-mascot-number" name="price" min="0" max="1000000"
                         step="1" placeholder="{{ t('mascot.admin.price') }}" aria-label="{{ t('mascot.admin.price') }}"
                         disabled>
+                </div>
+                <div data-bulk-compatibility hidden>
+                    <select class="form-select w-auto" name="compatibility"
+                        aria-label="{{ t('mascot.admin.compatibility') }}" disabled>
+                        <option value="">{{ t('mascot.admin.compatibility') }}</option>
+                        @foreach(\App\Models\MascotItem::COMPATIBILITIES as $compatibility)
+                            <option value="{{ $compatibility }}">{{ t('mascot.compatibility.' . $compatibility) }}</option>
+                        @endforeach
+                    </select>
                 </div>
                 <button class="btn btn-primary" type="submit" data-bulk-submit
                     disabled>{{ t('mascot.admin.apply') }}</button>
@@ -77,17 +102,19 @@
                                     title="{{ t('mascot.admin.select_page') }}"></th>
                             <th scope="col">{{ t('mascot.admin.item') }}</th>
                             <th scope="col">{{ t('mascot.admin.type') }}</th>
+                            <th scope="col">{{ t('mascot.admin.compatibility') }}</th>
                             <th scope="col">{{ t('mascot.admin.price') }}</th>
                             <th scope="col">{{ t('mascot.admin.status') }}</th>
-                            <th scope="col" class="text-end">{{ t('admin.gamification_stats.purchases') }}</th>
-                            <th scope="col" class="text-end">{{ t('admin.gamification_stats.spent') }}</th>
                             <th scope="col" class="text-end">{{ t('admin.consistency.actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
+                        @php
+                            $protectedDefaults = app(\App\Services\Admin\MascotItemAdminService::class)->protectedDefaultKeys();
+                        @endphp
                         @forelse($items as $item)
                             @php
-                                $protected = $item->key === config('mascot.defaults.' . $item->slot);
+                                $protected = isset($protectedDefaults[$item->slot][$item->key]);
                                 $cannotDelete = $protected || in_array((int) $item->id, $usedIds, true);
                                 $deleteReason = $protected ? t('mascot.admin.default_protected') : t('errors.cannot_delete');
                             @endphp
@@ -110,12 +137,11 @@
                                     </div>
                                 </td>
                                 <td>{{ t('mascot.slot.' . $item->slot) }}</td>
+                                <td>{{ t('mascot.compatibility.' . $item->compatibility) }}</td>
                                 <td><span class="admin-mascot-number">{{ $item->price }}</span></td>
                                 <td><span
                                         class="admin-status {{ $item->active ? 'is-active' : 'is-inactive' }}">{{ t($item->active ? 'mascot.admin.published' : 'mascot.admin.draft') }}</span>
                                 </td>
-                                <td class="text-end">{{ $item->paid_purchases_count }}</td>
-                                <td class="text-end">{{ $item->paid_purchases_sum_price_paid ?? 0 }}</td>
                                 <td class="text-end">
                                     <div class="admin-table-actions">
                                         <a class="btn btn-sm btn-outline-primary text-nowrap"
@@ -149,7 +175,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="8" class="admin-empty">{{ t('mascot.admin.empty') }}</td>
+                                <td colspan="9" class="admin-empty">{{ t('mascot.admin.empty') }}</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -160,7 +186,7 @@
             <form method="GET"
                 action="{{ route('admin.gamification.mascot-items.index', ['locale' => app()->getLocale()]) }}"
                 class="admin-no-surface d-flex flex-nowrap align-items-center gap-2 mb-0">
-                @foreach(request()->only('slot', 'status') as $filterName => $filterValue)
+                @foreach(request()->only('slot', 'status', 'compatibility') as $filterName => $filterValue)
                     <input type="hidden" name="{{ $filterName }}" value="{{ $filterValue }}">
                 @endforeach
                 <label for="mascot-page-size" class="small text-nowrap mb-0">{{ t('mascot.admin.per_page') }}</label>

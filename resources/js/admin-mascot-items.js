@@ -7,6 +7,8 @@
     const action = form.querySelector('[data-bulk-action]');
     const priceBox = form.querySelector('[data-bulk-price]');
     const price = priceBox.querySelector('input');
+    const compatibilityBox = form.querySelector('[data-bulk-compatibility]');
+    const compatibility = compatibilityBox.querySelector('select');
     const submit = form.querySelector('[data-bulk-submit]');
     const clear = form.querySelector('[data-clear-selection]');
     const sync = () => {
@@ -17,6 +19,7 @@
         if (selected === 0) {
             action.value = '';
             price.value = '';
+            compatibility.value = '';
         }
         all.checked = selected > 0 && selected === checks.length;
         all.indeterminate = selected > 0 && selected < checks.length;
@@ -25,8 +28,11 @@
         priceBox.hidden = action.value !== 'price';
         price.disabled = priceBox.hidden;
         price.required = !priceBox.hidden;
+        compatibilityBox.hidden = action.value !== 'compatibility';
+        compatibility.disabled = compatibilityBox.hidden;
+        compatibility.required = !compatibilityBox.hidden;
         const blockedDelete = action.value === 'delete' && checks.some(check => check.checked && check.dataset.cannotDelete === 'true');
-        submit.disabled = selected === 0 || !action.value || blockedDelete || (!priceBox.hidden && !price.checkValidity());
+        submit.disabled = selected === 0 || !action.value || blockedDelete || (!priceBox.hidden && !price.checkValidity()) || (!compatibilityBox.hidden && !compatibility.checkValidity());
         form.querySelector('[data-bulk-blocked]').hidden = !blockedDelete;
         clear.disabled = selected === 0;
     };
@@ -35,6 +41,7 @@
     clear.addEventListener('click', () => { for (const check of checks) check.checked = false; sync(); all.focus(); });
     action.addEventListener('change', sync);
     price.addEventListener('input', sync);
+    compatibility.addEventListener('change', sync);
     let submitting = false;
     form.addEventListener('submit', async event => {
         sync();

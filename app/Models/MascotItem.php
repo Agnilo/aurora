@@ -4,9 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+/** @property string $compatibility */
 class MascotItem extends Model
 {
-    protected $fillable = ['slot', 'key', 'translation_key', 'layers', 'hair_base_color', 'hair_colors', 'color', 'price', 'active', 'sort_order'];
+    public const COMPATIBILITIES = ['female', 'male', 'mixed'];
+
+    protected $attributes = ['compatibility' => 'mixed'];
+
+    protected $fillable = ['slot', 'key', 'translation_key', 'layers', 'hair_base_color', 'hair_colors', 'color', 'compatibility', 'price', 'active', 'sort_order'];
 
     protected $casts = ['layers' => 'array', 'hair_colors' => 'array', 'price' => 'integer', 'active' => 'boolean'];
 

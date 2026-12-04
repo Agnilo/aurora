@@ -14,13 +14,21 @@ class MascotService
     /**
      * @return array<string, string|null>
      */
-    public function forUser(User $user): array
+    public function forUser(User $user, ?string $character = null): array
     {
         $mascot = UserMascot::where('user_id', $user->getKey())->first();
         $selection = $mascot?->getAttribute('selection');
-        $selection = $this->normalize(is_array($selection) ? $selection : []);
-        $catalog = $this->catalog($user);
-        $defaults = $this->defaultSelections();
+        $selection = is_array($selection) ? $selection : [];
+        $previous = $this->characterType($selection['character'] ?? null);
+        $character = $this->characterType($character ?? $previous);
+        if ($character !== $previous) {
+            // Preview the target starter; purchases remain in the shared inventory.
+            $selection = [];
+        }
+        $selection['character'] = $character;
+        $selection = $this->normalize($selection);
+        $catalog = $this->catalog($user, $character);
+        $defaults = $this->defaultsForCharacter($character);
         foreach ($catalog as $slot => $options) {
             if (!($options[$selection[$slot] ?? '']['owned'] ?? false)) {
                 $selection[$slot] = $defaults[$slot] ?? null;
@@ -77,9 +85,10 @@ class MascotService
      */
     public function normalize(array $selection): array
     {
-        $chosen = [];
-        $items = $this->items()->filter(fn($item) => $this->validItem($item));
-        foreach ($this->defaultSelections() as $slot => $default) {
+        $character = $this->characterType($selection['character'] ?? null);
+        $chosen = ['character' => $character];
+        $items = $this->items()->filter(fn(MascotItem $item) => $this->compatible($item, $character) && $this->validItem($item));
+        foreach ($this->defaultsForCharacter($character) as $slot => $default) {
             $key = $selection[$slot] ?? $default;
             if (!is_string($key)) {
                 $chosen[$slot] = $default;
@@ -104,11 +113,17 @@ class MascotService
     /**
      * @return array<string, array<string, array{id: int, label: string, color: string|null, layers: array<string, string>, price: int, owned: bool, colors?: array<string, array{label: string, color: string, layers: array<string, string>}>}>>
      */
-    public function catalog(?User $user = null): array
+    public function catalog(?User $user = null, ?string $character = null): array
     {
+        if ($character !== null && !in_array($character, ['female', 'male'], true)) {
+            throw new \InvalidArgumentException('Invalid mascot character type.');
+        }
         $catalog = ['hair' => [], 'top' => [], 'bottom' => [], 'outfit' => [], 'shoes' => [], 'body' => [], 'accessory' => [], 'background' => [], 'eye_color' => [], 'expression' => [], 'blush' => []];
         $owned = $user ? UserMascotItem::where('user_id', $user->id)->pluck('mascot_item_id')->map(fn($id): int => is_numeric($id) ? (int) $id : throw new \LogicException('Invalid owned mascot item ID.'))->all() : [];
         foreach ($this->items() as $item) {
+            if ($character !== null && !in_array($item->compatibility, ['mixed', $character], true)) {
+                continue;
+            }
             $isOwned = in_array((int) $item->id, $owned, true);
             if ((!$item->active && !$isOwned) || !$this->validItem($item))
                 continue;
@@ -162,14 +177,18 @@ class MascotService
     {
         DB::transaction(function () use ($user, $selection, $buy, $quotedPrice) {
             $game = $user->gameDetails()->lockForUpdate()->firstOrFail();
+            $character = $selection['character'] ?? $this->forUser($user)['character'];
+            if (!is_string($character) || !in_array($character, ['female', 'male'], true)) {
+                throw ValidationException::withMessages(['character' => t('mascot.invalid')]);
+            }
             MascotItem::query()->where(function ($query) use ($selection) {
                 foreach ($selection as $slot => $key) {
-                    if (in_array($slot, ['clothing_mode', 'hair_color'], true) || !is_string($key))
+                    if (in_array($slot, ['clothing_mode', 'hair_color', 'character'], true) || !is_string($key))
                         continue;
                     $query->orWhere(fn($pair) => $pair->where('slot', $slot)->where('key', $key));
                 }
             })->orderBy('id')->lockForUpdate()->get();
-            $catalog = $this->catalog($user);
+            $catalog = $this->catalog($user, $character);
             $purchase = [];
             $cost = 0;
             $mode = $selection['clothing_mode'] ?? null;
@@ -192,7 +211,7 @@ class MascotService
             if (!is_string($hairColor) || !is_string($hairKey) || !isset($catalog['hair'][$hairKey]['colors'][$hairColor])) {
                 throw ValidationException::withMessages(['hair_color' => t('mascot.invalid')]);
             }
-            $full = array_replace($this->forUser($user), array_intersect_key($selection, array_flip($active)), ['clothing_mode' => $mode, 'hair_color' => $hairColor]);
+            $full = array_replace($this->forUser($user, $character), array_intersect_key($selection, array_flip($active)), ['character' => $character, 'clothing_mode' => $mode, 'hair_color' => $hairColor]);
             if ($this->render($full)['mode'] !== 'layered') {
                 throw ValidationException::withMessages(['mascot' => t('mascot.unavailable')]);
             }
@@ -221,10 +240,11 @@ class MascotService
      */
     public function render(array $selection = [], ?string $pose = null): array
     {
-        $fallback = config('mascot.fallback');
+        $character = $this->characterType($selection['character'] ?? null);
+        $fallback = $character === 'male' ? config('mascot.male_fallback') : config('mascot.fallback');
         $fallback = is_string($fallback) ? $fallback : null;
         $poses = $this->stringPaths(config('mascot.poses', []));
-        if ($pose !== null && isset($poses[$pose]) && $this->dimensions($poses[$pose])) {
+        if ($character === 'female' && $pose !== null && isset($poses[$pose]) && $this->dimensions($poses[$pose])) {
             return ['mode' => 'pose', 'image' => $poses[$pose], 'layers' => []];
         }
         $chosen = $this->normalize($selection);
@@ -267,6 +287,51 @@ class MascotService
                 return ['mode' => 'fallback', 'image' => $this->dimensions($fallback) ? $fallback : null, 'layers' => []];
         }
         return ['mode' => 'layered', 'image' => null, 'layers' => $layers];
+    }
+
+    private function characterType(mixed $value): string
+    {
+        return $value === 'male' ? 'male' : 'female';
+    }
+
+    private function compatible(MascotItem $item, string $character): bool
+    {
+        return in_array($item->compatibility, ['mixed', $character], true);
+    }
+
+    /** @return array<string, string|null> */
+    public function defaultsForCharacter(string $character): array
+    {
+        $character = $this->characterType($character);
+        $items = $this->items()->filter(fn(MascotItem $item): bool =>
+            $item->active && (int) $item->price === 0 && $this->compatible($item, $character) && $this->validItem($item));
+        $defaults = $this->defaultSelections();
+        $configuredDefaults = config('mascot.character_defaults.' . $character, []);
+        $overrides = is_array($configuredDefaults) ? $configuredDefaults : [];
+        foreach (DB::table('mascot_character_defaults')->where('character', $character)->pluck('item_key', 'slot') as $slot => $key) {
+            if (is_string($slot) && is_string($key)) {
+                $overrides[$slot] = $key;
+            }
+        }
+        foreach ($defaults as $slot => $default) {
+            // Full outfits are optional; the starter uses separate clothing.
+            if ($slot === 'outfit' && $default === null) {
+                continue;
+            }
+            $options = $items->filter(fn(MascotItem $item): bool => $item->slot === $slot);
+            $preferred = $overrides[$slot] ?? null;
+            $configured = is_string($preferred) ? $options->first(fn(MascotItem $item): bool => $item->key === $preferred) : null;
+            $specific = $options->first(fn(MascotItem $item): bool => $item->compatibility === $character);
+            $original = $options->first(fn(MascotItem $item): bool => $item->key === $default);
+            // Prefer a character-specific hairstyle; mixed hair is a valid fallback.
+            if ($character === 'male' && $slot === 'hair') {
+                $item = $configured ?? $specific ?? $options->first();
+            } else {
+                $item = $configured ?? $original ?? $specific ?? $options->first();
+            }
+            $defaults[$slot] = $item?->key;
+        }
+        return $defaults;
     }
 
     /** @return array<string, string|null> */

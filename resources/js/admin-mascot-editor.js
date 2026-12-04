@@ -1,10 +1,12 @@
 (() => {
     const root = document.querySelector('[data-mascot-admin]');
     if (!root) return;
-    const catalog = JSON.parse(root.dataset.catalog);
+    let catalog = JSON.parse(root.dataset.catalog);
     const current = JSON.parse(root.dataset.current);
     const fixed = JSON.parse(root.dataset.fixed);
-    const defaults = JSON.parse(root.dataset.defaults);
+    let defaults = JSON.parse(root.dataset.defaults);
+    const simulatorCharacters = JSON.parse(root.dataset.simulatorCharacters);
+    const characterInputs = [...root.querySelectorAll('[data-simulate-character]')];
     const originalSlot = root.dataset.originalSlot;
     const slot = root.querySelector('#mascot-slot');
     const useUpload = root.querySelector('[data-use-upload]');
@@ -21,7 +23,7 @@
     const invalid = new Set();
     const revisions = new Map();
     const show = () => {
-        const layers = { ...fixed };
+        const layers = characterInputs.length ? {} : { ...fixed };
         const base = root.querySelector('#hair-base-color').value;
         const previewColors = {};
         if (slot.value === 'hair') {
@@ -116,12 +118,36 @@
     mode.addEventListener('change', () => { useUpload.checked = false; show(); });
     useUpload.addEventListener('change', show);
     slot.addEventListener('change', syncSlot);
-    root.querySelector('[data-preview-reset]').addEventListener('click', () => {
-        for (const select of selects) select.value = defaults[select.dataset.simulate] ?? select.options[0]?.value ?? '';
+    const applySimulatorCharacter = () => {
+        const character = characterInputs.find(input => input.checked)?.value || 'female';
+        const preset = simulatorCharacters[character];
+        if (!preset) return;
+        catalog = preset.catalog;
+        defaults = preset.defaults;
+        for (const select of selects) {
+            const type = select.dataset.simulate;
+            const options = catalog[type] || {};
+            select.replaceChildren();
+            for (const [key, option] of Object.entries(options)) {
+                select.add(new Option(option.label, key));
+            }
+            select.disabled = select.options.length === 0;
+            if (Object.hasOwn(options, defaults[type] ?? '')) select.value = defaults[type];
+        }
+        const full = [...mode.options].find(option => option.value === 'full');
+        if (full) full.disabled = !Object.keys(catalog.outfit || {}).length;
         mode.value = 'separate';
+    };
+    for (const input of characterInputs) input.addEventListener('change', () => {
+        applySimulatorCharacter();
+        show();
+    });
+    root.querySelector('[data-preview-reset]').addEventListener('click', () => {
+        applySimulatorCharacter();
         useUpload.checked = false;
         show();
     });
     window.addEventListener('pagehide', () => { for (const url of urls.values()) URL.revokeObjectURL(url); });
+    applySimulatorCharacter();
     syncSlot();
 })();

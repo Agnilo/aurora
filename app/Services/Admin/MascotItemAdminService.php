@@ -43,6 +43,7 @@ class MascotItemAdminService
             ->withCount('paidPurchases')->withSum('paidPurchases', 'price_paid')
             ->when(!empty($filters['slot']), fn($q) => $q->where('slot', $filters['slot']))
             ->when(!empty($filters['status']), fn($q) => $q->where('active', $filters['status'] === 'published'))
+            ->when(!empty($filters['compatibility']), fn($q) => $q->where('compatibility', $filters['compatibility']))
             ->orderBy('slot')->orderBy('sort_order')->orderBy('id')
             ->paginate((int) $perPage)->withQueryString();
     }
@@ -69,30 +70,50 @@ class MascotItemAdminService
             }
             return asset($path);
         }, $item->layers ?? []);
-        $isDefault = $item->exists && $item->key === ($defaults[$item->slot] ?? null);
-        return compact('item', 'names', 'catalog', 'defaults', 'fixed', 'current', 'isDefault');
+        $isDefault = $item->exists && isset($this->protectedDefaultKeys()[$item->slot][$item->key]);
+        $simulatorCharacters = [];
+        foreach (['female', 'male'] as $character) {
+            $simulatorCharacters[$character] = [
+                'catalog' => $this->mascot->catalog(null, $character),
+                'defaults' => $this->mascot->defaultsForCharacter($character),
+            ];
+        }
+        return compact('item', 'names', 'catalog', 'defaults', 'fixed', 'current', 'isDefault') + ['simulatorCharacters' => $simulatorCharacters];
     }
 
     /**
      * @param array<array-key, int|string> $ids
      */
-    public function applyAction(array $ids, string $action, ?int $price): void
+    public function applyAction(array $ids, string $action, ?int $price, ?string $compatibility = null): void
     {
+        if ($action === 'compatibility' && !in_array($compatibility, MascotItem::COMPATIBILITIES, true)) {
+            throw ValidationException::withMessages(['compatibility' => t('mascot.admin.invalid_value')]);
+        }
         if ($action === 'price' && ($price === null || $price < 0 || $price > 1000000)) {
             throw ValidationException::withMessages(['price' => t('mascot.admin.invalid_value')]);
         }
-        DB::transaction(function () use ($ids, $action, $price) {
+        DB::transaction(function () use ($ids, $action, $price, $compatibility) {
             $items = MascotItem::query()->whereIn('id', $ids)->whereIn('slot', array_keys(self::SLOTS))->orderBy('id')->lockForUpdate()->get();
             if ($items->count() !== count($ids)) {
                 throw ValidationException::withMessages(['ids' => t('mascot.admin.invalid_value')]);
             }
+            $protectedDefaults = $this->protectedDefaultKeys();
+            if ($action === 'compatibility') {
+                foreach ($items as $item) {
+                    $this->validateCompatibility($item, $compatibility, $protectedDefaults);
+                }
+                foreach ($items as $item) {
+                    $item->update(['compatibility' => $compatibility]);
+                }
+                return;
+            }
             foreach ($items as $item) {
-                if ($action === 'delete' && $this->isDefault($item)) {
+                if ($action === 'delete' && isset($protectedDefaults[$item->slot][$item->key])) {
                     throw ValidationException::withMessages(['ids' => t('mascot.admin.default_protected')]);
                 }
                 if ($action !== 'delete') {
                     $active = match ($action) { 'publish' => true, 'draft' => false, default => (bool) $item->active};
-                    $this->validateChange($item, $active, $action === 'price' ? $price : (int) $item->price);
+                    $this->validateChange($item, $active, $action === 'price' ? $price : (int) $item->price, $protectedDefaults);
                     if ($action === 'publish' && !$this->hasValidLayers($item)) {
                         throw ValidationException::withMessages(['ids' => t('mascot.admin.invalid_png')]);
                     }
@@ -119,17 +140,42 @@ class MascotItemAdminService
         }, 3);
     }
 
-    private function isDefault(MascotItem $item): bool
+    /** @return array<string, array<string, list<string>>> */
+    public function protectedDefaultKeys(): array
     {
-        return $item->exists && $item->key === config('mascot.defaults.' . $item->slot);
+        $protected = [];
+        foreach (['female', 'male'] as $character) {
+            // Explicit selections remain protected even if an asset is temporarily unavailable.
+            $stored = DB::table('mascot_character_defaults')->where('character', $character)->pluck('item_key', 'slot');
+            $resolved = $this->mascot->defaultsForCharacter($character);
+            foreach ($this->mascot->activeSlots('separate') as $slot) {
+                $keys = [$stored[$slot] ?? null, $resolved[$slot] ?? null];
+                foreach (array_unique(array_filter($keys, 'is_string')) as $key) {
+                    $protected[$slot][$key][] = $character;
+                }
+            }
+        }
+        return $protected;
     }
 
-    private function validateChange(MascotItem $item, bool $active, int $price): void
+    /** @param array<string, array<string, list<string>>> $protectedDefaults */
+    private function validateCompatibility(MascotItem $item, string $compatibility, array $protectedDefaults): void
     {
-        if ($this->isDefault($item) && !$active) {
+        foreach ($protectedDefaults[$item->slot][$item->key] ?? [] as $character) {
+            if ($compatibility !== 'mixed' && $compatibility !== $character) {
+                throw ValidationException::withMessages(['compatibility' => t('mascot.admin.default_protected')]);
+            }
+        }
+    }
+
+    /** @param array<string, array<string, list<string>>> $protectedDefaults */
+    private function validateChange(MascotItem $item, bool $active, int $price, array $protectedDefaults): void
+    {
+        $isDefault = $item->exists && isset($protectedDefaults[$item->slot][$item->key]);
+        if ($isDefault && !$active) {
             throw ValidationException::withMessages(['active' => t('mascot.admin.default_protected')]);
         }
-        if ($this->isDefault($item) && $price !== 0) {
+        if ($isDefault && $price !== 0) {
             throw ValidationException::withMessages(['price' => t('mascot.admin.free_locked')]);
         }
         if ($item->slot === 'body' && $price !== 0) {
@@ -247,6 +293,9 @@ class MascotItemAdminService
         if (!is_string($slot) || !isset(self::SLOTS[$slot])) {
             throw ValidationException::withMessages(['slot' => t('mascot.admin.invalid_value')]);
         }
+        if (array_key_exists('compatibility', $data) && !in_array($data['compatibility'], MascotItem::COMPATIBILITIES, true)) {
+            throw ValidationException::withMessages(['compatibility' => t('mascot.admin.invalid_value')]);
+        }
         $price = $data['price'] ?? null;
         if (!is_scalar($price)) {
             throw ValidationException::withMessages(['price' => t('mascot.admin.invalid_value')]);
@@ -311,7 +360,15 @@ class MascotItemAdminService
             DB::transaction(function () use ($item, $data, $slot, $price, $sortOrder, $baseColor, $newPaths, $colorPaths) {
                 $record = $item->exists ? MascotItem::query()->lockForUpdate()->findOrFail($item->id) : $item;
                 $record->slot = $slot;
-                $this->validateChange($record, (bool) $data['active'], $price);
+                $protectedDefaults = $this->protectedDefaultKeys();
+                $this->validateChange($record, (bool) $data['active'], $price, $protectedDefaults);
+                if ($record->exists) {
+                    $compatibility = $data['compatibility'] ?? $record->compatibility;
+                    if (!is_string($compatibility)) {
+                        throw ValidationException::withMessages(['compatibility' => t('mascot.admin.invalid_value')]);
+                    }
+                    $this->validateCompatibility($record, $compatibility, $protectedDefaults);
+                }
                 if ($record->exists && $record->active && (int) $record->price === 0 && (!$data['active'] || $price > 0)) {
                     $this->grantSavedFreeItems(collect([$record]));
                 }
@@ -330,6 +387,7 @@ class MascotItemAdminService
                     'slot' => $slot,
                     'key' => $key,
                     'translation_key' => $translationKey,
+                    'compatibility' => $data['compatibility'] ?? $record->compatibility,
                     'layers' => array_intersect_key($layers, array_flip(self::SLOTS[$slot])),
                     'price' => $price,
                     'sort_order' => $sortOrder,

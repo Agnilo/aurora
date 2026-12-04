@@ -121,6 +121,74 @@ class MascotPurchaseTest extends AuroraModuleTestCase
         $this->assertArrayNotHasKey('outfit', $separate['layers']);
     }
 
+    public function test_character_switch_preserves_balance_and_purchased_items(): void
+    {
+        $this->purchase();
+        $this->paidHair->update(['compatibility' => 'female']);
+        $boyHair = MascotItem::create([
+            'slot' => 'hair',
+            'key' => 'test_boy',
+            'translation_key' => 'mascot.test.boy',
+            'layers' => $this->paidHair->layers,
+            'hair_base_color' => 'brown',
+            'compatibility' => 'male',
+            'price' => 0,
+            'active' => true,
+            'sort_order' => 10,
+        ]);
+        $preview = $this->mascot->forUser($this->owner, 'male');
+        $this->assertSame('male', $preview['character']);
+        $this->assertSame($boyHair->key, $preview['hair']);
+        $this->assertSame('female', $this->mascot->forUser($this->owner)['character']);
+        $this->assertSame('layered', $this->mascot->render($preview)['mode']);
+        $this->mascot->saveSelection($this->owner, $preview, false, null);
+        $this->assertSame('male', $this->mascot->forUser($this->owner)['character']);
+        $this->assertEquals(20, $this->owner->gameDetails()->value('coins'));
+        $this->assertDatabaseHas('user_mascot_items', ['user_id' => $this->owner->id, 'mascot_item_id' => $this->paidHair->id]);
+        $this->assertArrayNotHasKey($this->paidHair->key, $this->mascot->catalog($this->owner, 'male')['hair']);
+        $this->assertArrayHasKey($this->paidHair->key, $this->mascot->catalog($this->owner, 'female')['hair']);
+        $this->assertArrayHasKey($this->selection['top'], $this->mascot->catalog($this->owner, 'male')['top']);
+    }
+
+    public function test_incompatible_item_is_rejected_before_charging_coins(): void
+    {
+        $this->paidHair->update(['compatibility' => 'female']);
+        try {
+            $this->purchase(['character' => 'male']);
+            $this->fail('Incompatible item accepted.');
+        } catch (ValidationException $error) {
+            $this->assertArrayHasKey('mascot', $error->errors());
+        }
+        $this->assertEquals(50, $this->owner->gameDetails()->value('coins'));
+        $this->assertFalse(UserMascot::where('user_id', $this->owner->id)->exists());
+        $this->assertFalse(UserMascotItem::where('user_id', $this->owner->id)->exists());
+    }
+
+    public function test_character_defaults_override_shared_clothing_on_switch(): void
+    {
+        $this->mascot->saveSelection($this->owner, $this->selection, false, null);
+        $boyTop = MascotItem::create([
+            'slot' => 'top',
+            'key' => 'boy_top',
+            'translation_key' => 'mascot.test.boy_top',
+            'layers' => ['top' => 'images/mascot/test.png'],
+            'compatibility' => 'mixed',
+            'price' => 0,
+            'active' => true,
+            'sort_order' => 1,
+        ]);
+        \Illuminate\Support\Facades\DB::table('mascot_character_defaults')->insert([
+            'character' => 'male',
+            'slot' => 'top',
+            'item_key' => $boyTop->key,
+        ]);
+        $this->assertSame($boyTop->key, $this->mascot->defaultsForCharacter('male')['top']);
+        $this->assertSame($boyTop->key, $this->mascot->forUser($this->owner, 'male')['top']);
+        $this->assertSame($this->selection['top'], $this->mascot->forUser($this->owner)['top']);
+        $boyTop->update(['price' => 5]);
+        $this->assertSame($this->selection['top'], $this->mascot->defaultsForCharacter('male')['top']);
+    }
+
     public function test_catalog_rejects_missing_image_layer(): void
     {
         $this->paidHair->update(['layers' => ['hair-front' => 'images/mascot/test.png', 'hair-back' => 'images/mascot/nonexistent.png']]);
@@ -138,6 +206,83 @@ class MascotPurchaseTest extends AuroraModuleTestCase
         }
         $this->assertNotNull($this->paidHair->fresh());
         $this->assertDatabaseHas('user_mascot_items', ['mascot_item_id' => $this->paidHair->id]);
+    }
+
+    public function test_character_defaults_replace_original_protection_for_both_characters(): void
+    {
+        $admin = app(MascotItemAdminService::class);
+        $original = MascotItem::where('slot', 'top')->where('key', 'test_default')->firstOrFail();
+        $new = MascotItem::create([
+            'slot' => 'top',
+            'key' => 'new_starter_top',
+            'translation_key' => 'mascot.test.new_starter_top',
+            'layers' => $original->layers,
+            'compatibility' => 'mixed',
+            'price' => 0,
+            'active' => true,
+            'sort_order' => 10,
+        ]);
+        foreach (['female', 'male'] as $character) {
+            \Illuminate\Support\Facades\DB::table('mascot_character_defaults')->updateOrInsert(
+                ['character' => $character, 'slot' => 'top'],
+                ['item_key' => $new->key]
+            );
+            $this->assertContains($character, $admin->protectedDefaultKeys()['top'][$new->key]);
+            if ($character === 'female') {
+                $this->assertContains('male', $admin->protectedDefaultKeys()['top'][$original->key]);
+            }
+        }
+        $this->assertArrayNotHasKey($original->key, $admin->protectedDefaultKeys()['top']);
+        $admin->applyAction([$original->id], 'delete', null);
+        $this->assertDatabaseMissing('mascot_items', ['id' => $original->id]);
+        foreach ([['delete', null, null, 'ids'], ['draft', null, null, 'active'], ['price', 5, null, 'price'], ['compatibility', null, 'female', 'compatibility']] as [$action, $price, $compatibility, $field]) {
+            try {
+                $admin->applyAction([$new->id], $action, $price, $compatibility);
+                $this->fail('Protected starter changed: ' . $action);
+            } catch (ValidationException $error) {
+                $this->assertArrayHasKey($field, $error->errors());
+            }
+        }
+        $this->assertDatabaseHas('mascot_items', ['id' => $new->id, 'active' => true, 'price' => 0, 'compatibility' => 'mixed']);
+    }
+
+    public function test_male_only_default_cannot_be_deleted_or_made_female_only(): void
+    {
+        $admin = app(MascotItemAdminService::class);
+        $hair = MascotItem::create([
+            'slot' => 'hair',
+            'key' => 'male_starter_hair',
+            'translation_key' => 'mascot.test.male_starter_hair',
+            'layers' => $this->paidHair->layers,
+            'hair_base_color' => 'brown',
+            'compatibility' => 'male',
+            'price' => 0,
+            'active' => true,
+            'sort_order' => 10,
+        ]);
+        \Illuminate\Support\Facades\DB::table('mascot_character_defaults')->updateOrInsert(
+            ['character' => 'male', 'slot' => 'hair'],
+            ['item_key' => $hair->key]
+        );
+        $this->assertSame(['male'], $admin->protectedDefaultKeys()['hair'][$hair->key]);
+        $this->assertTrue($admin->formData($hair)['isDefault']);
+        try {
+            $admin->save($hair, [
+                'slot' => 'hair',
+                'price' => 0,
+                'sort_order' => 10,
+                'active' => true,
+                'compatibility' => 'female',
+                'hair_base_color' => 'brown',
+                'name_lt' => 'Test',
+                'name_en' => 'Test'
+            ]);
+            $this->fail('Incompatible starter edit accepted.');
+        } catch (ValidationException $error) {
+            $this->assertArrayHasKey('compatibility', $error->errors());
+        }
+        $this->expectException(ValidationException::class);
+        $admin->applyAction([$hair->id], 'delete', null);
     }
 
     public function test_default_item_cannot_be_deleted(): void

@@ -74,6 +74,8 @@ Route::group([
         Route::resource('badges', BadgeAdminController::class)->except(['show']);
         Route::resource('bonus-contexts', BonusContextAdminController::class)->except(['show', 'destroy']);
         Route::resource('badge-categories', BadgeCategoryAdminController::class)->except(['show', 'destroy']);
+        Route::get('mascot-items/defaults', [\App\Http\Controllers\Admin\Gamification\MascotDefaultsController::class, 'edit'])->name('mascot-items.defaults');
+        Route::post('mascot-items/defaults', [\App\Http\Controllers\Admin\Gamification\MascotDefaultsController::class, 'update'])->name('mascot-items.defaults.update');
         Route::post('mascot-items/bulk', [MascotItemAdminController::class, 'bulk'])->name('mascot-items.bulk');
         Route::resource('mascot-items', MascotItemAdminController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
     });

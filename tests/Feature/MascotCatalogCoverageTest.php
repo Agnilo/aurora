@@ -31,6 +31,24 @@ class MascotCatalogCoverageTest extends AuroraModuleTestCase
         $path = 'images/mascot/test.png';
         file_put_contents(public_path($path), base64_decode(self::PNG, true));
         config(['mascot.canvas' => [1, 1]]);
+        // Keep the editable test item separate from the actual starter hairstyles.
+        $starter = MascotItem::create([
+            'slot' => 'hair',
+            'key' => 'catalog_test_starter',
+            'translation_key' => 'mascot.test.catalog_starter',
+            'layers' => ['hair-back' => $path, 'hair-front' => $path],
+            'hair_base_color' => 'pink',
+            'compatibility' => 'mixed',
+            'price' => 0,
+            'active' => true,
+            'sort_order' => 0,
+        ]);
+        foreach (['female', 'male'] as $character) {
+            \Illuminate\Support\Facades\DB::table('mascot_character_defaults')->updateOrInsert(
+                ['character' => $character, 'slot' => 'hair'],
+                ['item_key' => $starter->key]
+            );
+        }
         $this->hair = MascotItem::create(['slot' => 'hair', 'key' => 'coverage_hair', 'translation_key' => 'mascot.coverage.hair', 'layers' => ['hair-back' => $path, 'hair-front' => $path], 'hair_base_color' => 'pink', 'price' => 0, 'active' => true, 'sort_order' => 10]);
         foreach (['lt', 'en'] as $locale)
             Language::updateOrCreate(['code' => $locale], ['name' => $locale, 'is_active' => true, 'is_default' => $locale === 'lt']);
@@ -94,6 +112,37 @@ class MascotCatalogCoverageTest extends AuroraModuleTestCase
         $this->assertSame('hair', $this->hair->fresh()->slot);
     }
 
+    public function test_compatibility_is_editable_filterable_and_validated(): void
+    {
+        $base = '/lt/admin/gamification/mascot-items';
+        $this->assertSame('mixed', $this->hair->fresh()->compatibility);
+        $this->put($base . '/' . $this->hair->id, $this->baseInput(['compatibility' => 'male']))
+            ->assertSessionHasNoErrors()->assertRedirect();
+        $this->assertSame('male', $this->hair->fresh()->compatibility);
+        $this->get($base . '?compatibility=male')->assertOk()->assertViewHas('items', fn($items) => $items->contains('id', $this->hair->id));
+        $this->get($base . '?compatibility=female')->assertOk()->assertViewHas('items', fn($items) => !$items->contains('id', $this->hair->id));
+        $this->putJson($base . '/' . $this->hair->id, $this->baseInput(['compatibility' => 'invalid']))
+            ->assertUnprocessable()->assertJsonValidationErrors('compatibility');
+        $this->postJson($base . '/bulk', ['ids' => [$this->hair->id], 'action' => 'compatibility', 'compatibility' => 'female'])
+            ->assertRedirect();
+        $this->assertSame('female', $this->hair->fresh()->compatibility);
+        $this->postJson($base . '/bulk', ['ids' => [$this->hair->id], 'action' => 'compatibility', 'compatibility' => 'invalid'])
+            ->assertUnprocessable()->assertJsonValidationErrors('compatibility');
+        $this->assertSame('female', $this->hair->fresh()->compatibility);
+    }
+
+    public function test_character_catalog_can_filter_without_changing_existing_catalog(): void
+    {
+        $service = app(\App\Services\MascotService::class);
+        $this->hair->update(['compatibility' => 'male']);
+        $this->assertArrayHasKey($this->hair->key, $service->catalog()['hair']);
+        $this->assertArrayHasKey($this->hair->key, $service->catalog(null, 'male')['hair']);
+        $this->assertArrayNotHasKey($this->hair->key, $service->catalog(null, 'female')['hair']);
+        $this->hair->update(['compatibility' => 'mixed']);
+        $this->assertArrayHasKey($this->hair->key, $service->catalog(null, 'female')['hair']);
+        $this->assertArrayHasKey($this->hair->key, $service->catalog(null, 'male')['hair']);
+    }
+
     public function test_invalid_bulk_publish_is_atomic_even_when_first_item_is_valid(): void
     {
         $this->hair->update(['active' => false]);
@@ -105,7 +154,10 @@ class MascotCatalogCoverageTest extends AuroraModuleTestCase
 
     public function test_default_item_and_body_cannot_be_priced(): void
     {
-        config(['mascot.defaults.hair' => $this->hair->key]);
+        \Illuminate\Support\Facades\DB::table('mascot_character_defaults')->updateOrInsert(
+            ['character' => 'female', 'slot' => 'hair'],
+            ['item_key' => $this->hair->key]
+        );
         $body = MascotItem::create(['slot' => 'body', 'key' => 'coverage_body', 'translation_key' => 'mascot.coverage.body', 'layers' => ['body' => 'images/mascot/test.png'], 'price' => 0, 'active' => true, 'sort_order' => 11]);
         $base = '/lt/admin/gamification/mascot-items/bulk';
         $this->postJson($base, ['ids' => [$this->hair->id], 'action' => 'draft'])->assertUnprocessable()->assertJsonValidationErrors('active');

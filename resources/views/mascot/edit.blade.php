@@ -11,6 +11,16 @@
         <h1>{{ t('mascot.title') }}</h1>
     </div>
     <p class="mascot-description">{{ t('mascot.description') }}</p>
+    <div class="mascot-character-switcher">
+        <span>{{ t('mascot.character.title') }}</span>
+        <div class="mascot-character-options" role="group" aria-label="{{ t('mascot.character.title') }}">
+            @foreach(['female', 'male'] as $type)
+                <a href="{{ route('mascot.edit', ['locale' => app()->getLocale(), 'character' => $type]) }}"
+                    @if($character === $type) aria-current="true" @endif>{{ t('mascot.compatibility.' . $type) }}</a>
+            @endforeach
+        </div>
+        <small>{{ t('mascot.character.preview_note') }}</small>
+    </div>
     @unless($ready)
         <p class="mascot-error" role="alert">{{ t('mascot.unavailable') }}</p>
     @endunless
@@ -71,6 +81,7 @@
             @if($errors->any())
                 <p class="mascot-error" role="alert">{{ $errors->first() }}</p>
             @endif
+            <input type="hidden" name="character" value="{{ $character }}">
             <input type="hidden" name="quoted_price" value="0">
             <input type="hidden" name="clothing_mode" value="{{ $selection['clothing_mode'] }}">
             <div class="mascot-accordion" id="mascot-editor-options" data-mascot-accordion
@@ -136,7 +147,7 @@
                             <div class="mascot-hair-colors" data-hair-colors>
                                 <label for="mascot-hair-color">{{ t('mascot.hair_color.title') }}</label>
                                 <select id="mascot-hair-color" name="hair_color" required>
-                                    @foreach(($options[$selection['hair']]['colors'] ?? []) as $color => $variant)
+                                    @foreach(($options[$selection['hair'] ?? '']['colors'] ?? []) as $color => $variant)
                                         <option value="{{ $color }}" @selected($selection['hair_color'] === $color)>
                                             {{ $variant['label'] }}
                                         </option>

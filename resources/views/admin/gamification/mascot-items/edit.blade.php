@@ -6,6 +6,7 @@
         data-current="{{ json_encode($current, JSON_THROW_ON_ERROR) }}"
         data-fixed="{{ json_encode($fixed, JSON_THROW_ON_ERROR) }}"
         data-defaults="{{ json_encode($defaults, JSON_THROW_ON_ERROR) }}"
+        data-simulator-characters="{{ json_encode($simulatorCharacters, JSON_THROW_ON_ERROR) }}"
         data-original-slot="{{ $item->exists ? $item->slot : '' }}"
         data-current-hair-colors="{{ json_encode(array_map(fn($layers) => array_map(fn($path) => asset($path), $layers), $item->hair_colors ?? []), JSON_THROW_ON_ERROR) }}"
         data-hair-color-labels="{{ json_encode(array_combine(array_keys(\App\Services\MascotHairColors::PALETTE), array_map(fn($key) => t('mascot.hair_color.' . $key), array_keys(\App\Services\MascotHairColors::PALETTE))), JSON_THROW_ON_ERROR) }}"
@@ -25,6 +26,17 @@
         <div class="admin-mascot-editor">
             <section class="admin-game__panel admin-mascot-preview">
                 <h2>{{ t('mascot.admin.simulator') }}</h2>
+                <div class="mb-3">
+                    <span class="form-label d-block" id="simulate-character-label">{{ t('mascot.character.title') }}</span>
+                    <div class="btn-group d-flex" role="group" aria-labelledby="simulate-character-label">
+                        @foreach(['female', 'male'] as $previewCharacter)
+                            <input type="radio" class="btn-check" name="simulate-character" id="simulate-character-{{ $previewCharacter }}"
+                                data-simulate-character value="{{ $previewCharacter }}"
+                                @checked((old('compatibility', $item->compatibility) === 'male' ? 'male' : 'female') === $previewCharacter)>
+                            <label class="btn btn-outline-secondary flex-fill" for="simulate-character-{{ $previewCharacter }}">{{ t('mascot.compatibility.' . $previewCharacter) }}</label>
+                        @endforeach
+                    </div>
+                </div>
                 <div class="admin-mascot-stage" role="img" aria-label="{{ t('mascot.preview') }}">
                     @foreach(['background', 'hair-back', 'body', 'shoes', 'bottom', 'top', 'outfit', 'blush', 'eyes', 'expression', 'hair-front', 'accessory'] as $layer)
                         <img data-preview-layer="{{ $layer }}" @if(isset($fixed[$layer])) src="{{ $fixed[$layer] }}" @else
@@ -76,6 +88,15 @@
                             @endforeach
                         </select>
                         @if($item->exists)<input type="hidden" name="slot" value="{{ $item->slot }}">@endif
+                    </div>
+                    <div>
+                        <label class="form-label" for="mascot-compatibility">{{ t('mascot.admin.compatibility') }}</label>
+                        <select class="form-select" id="mascot-compatibility" name="compatibility" required>
+                            @foreach(\App\Models\MascotItem::COMPATIBILITIES as $compatibility)
+                                <option value="{{ $compatibility }}" @selected(old('compatibility', $item->compatibility) === $compatibility)>{{ t('mascot.compatibility.' . $compatibility) }}</option>
+                            @endforeach
+                        </select>
+                        <p class="admin-mascot-hint mt-2 mb-0">{{ t('mascot.admin.compatibility_hint') }}</p>
                     </div>
                     <div class="admin-mascot-fields-grid">
                         @foreach(['lt', 'en'] as $lang)

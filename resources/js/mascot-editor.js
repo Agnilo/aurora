@@ -207,9 +207,10 @@
     root.querySelector('[data-mascot-reset]')?.addEventListener('click', () => {
         modeInput.value = 'separate';
         for (const input of form.querySelectorAll('input[type="radio"]')) {
-            input.checked = input.value === (defaults[input.name] ?? Object.keys(catalog[input.name] || {})[0]);
+            input.checked = input.value === (defaults[input.name] ?? Object.keys(catalog[input.name] || {}).find(key => catalog[input.name][key].owned));
         }
-        syncHairColors('pink');
+        // Restore the selected hairstyle's base color (first variant).
+        syncHairColors('');
         update();
     });
 })();
