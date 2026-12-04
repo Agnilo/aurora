@@ -113,6 +113,30 @@
                     </div>
                 </section>
             </div>
+            <div class="admin-dashboard-detail-grid">
+                @foreach(['reflections' => 'weekly_factor_', 'interactions' => 'weekly_section_'] as $kind => $prefix)
+                    <section class="admin-panel admin-dashboard-panel" aria-labelledby="admin-aggregate-{{ $kind }}-title">
+                        <header class="admin-section-heading">
+                            <h2 id="admin-aggregate-{{ $kind }}-title">{{ t('admin.dashboard_stats.' . $kind . '_title') }}</h2>
+                            @include('admin.gamification.statistics.info', ['message' => t('admin.dashboard_stats.' . $kind . '_note')])
+                        </header>
+                        @if($aggregate[$kind] !== [])
+                            <div class="admin-dashboard-aggregate-chart">
+                                @foreach($aggregate[$kind] as $key => $count)
+                                    <div class="admin-dashboard-aggregate-row">
+                                        <span>{{ t('progress.' . $prefix . $key) }}</span>
+                                        <strong>{{ number_format($count, 0, ',', ' ') }}</strong>
+                                        <progress value="{{ $count }}" max="{{ max($aggregate[$kind]) }}"
+                                            aria-label="{{ t('progress.' . $prefix . $key) }}"></progress>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @else
+                            <p class="admin-dashboard-empty">{{ t('admin.dashboard_stats.aggregate_empty') }}</p>
+                        @endif
+                    </section>
+                @endforeach
+            </div>
         </div>
     </section>
 @endsection

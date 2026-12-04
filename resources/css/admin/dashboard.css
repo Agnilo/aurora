@@ -240,3 +240,65 @@
         grid-template-columns: minmax(0, 1fr) auto auto;
     }
 }
+
+/* Privacy-filtered aggregate charts, with no synthetic zero rows. */
+.admin-body .admin-dashboard-stats .admin-dashboard-aggregate-chart {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    padding: 4px 18px 22px;
+}
+
+.admin-body .admin-dashboard-aggregate-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 6px 12px;
+    min-width: 0;
+    font-size: 13px;
+}
+
+.admin-body .admin-dashboard-aggregate-row strong {
+    font: 500 13px/1.4 var(--font-mono);
+    text-align: end;
+}
+
+.admin-body .admin-dashboard-aggregate-row progress {
+    grid-column: 1 / -1;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 9px;
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--color-progress-track, #e5e3df);
+    accent-color: #426482;
+}
+
+.admin-body .admin-dashboard-aggregate-row progress::-webkit-progress-bar {
+    background: var(--color-progress-track, #e5e3df);
+}
+
+.admin-body .admin-dashboard-aggregate-row progress::-webkit-progress-value {
+    background: #426482;
+    border-radius: 999px;
+}
+
+.admin-body .admin-dashboard-aggregate-row progress::-moz-progress-bar {
+    background: #426482;
+    border-radius: 999px;
+}
+
+.admin-body [aria-labelledby="admin-aggregate-reflections-title"] .admin-dashboard-aggregate-row progress {
+    accent-color: #386e58;
+}
+
+.admin-body [aria-labelledby="admin-aggregate-reflections-title"] .admin-dashboard-aggregate-row progress::-webkit-progress-value {
+    background: #386e58;
+}
+
+.admin-body [aria-labelledby="admin-aggregate-reflections-title"] .admin-dashboard-aggregate-row progress::-moz-progress-bar {
+    background: #386e58;
+}

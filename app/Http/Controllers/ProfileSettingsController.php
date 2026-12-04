@@ -7,6 +7,7 @@ use App\Support\AuthenticatedUser;
 use App\Models\Category;
 use App\Services\BadgeCollectionService;
 use App\Services\ProfileService;
+use App\Services\AggregateStatisticsConsentService;
 use App\Services\Preferences\MotivationProfileService;
 use Illuminate\Http\Request;
 
@@ -43,12 +44,13 @@ class ProfileSettingsController extends Controller
         abort(403);
     }
 
-    public function privacy(Request $request, ProfileService $profiles, \App\Services\InteractionService $interactions): \Illuminate\Contracts\View\View
+    public function privacy(Request $request, ProfileService $profiles, \App\Services\InteractionService $interactions, AggregateStatisticsConsentService $consent): \Illuminate\Contracts\View\View
     {
         $user = AuthenticatedUser::get($request);
         $participates = $profiles->participates($user);
         $interactionEnabled = $interactions->enabled($user);
-        return view('profile.privacy', compact('user', 'participates', 'interactionEnabled'));
+        $aggregateEnabled = $consent->enabled($user);
+        return view('profile.privacy', compact('user', 'participates', 'interactionEnabled', 'aggregateEnabled'));
     }
 
     public function savePrivacy(Request $request, string $locale, ProfileService $profiles): \Illuminate\Http\RedirectResponse

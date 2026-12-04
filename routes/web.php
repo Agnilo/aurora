@@ -136,6 +136,8 @@ Route::group([
                 ->name('privacy.save');
             Route::post('/privacy/interactions', [\App\Http\Controllers\InteractionPrivacyController::class, 'update'])
                 ->name('interactions.save');
+            Route::post('/privacy/aggregate-statistics', [\App\Http\Controllers\AggregateStatisticsPrivacyController::class, 'update'])
+                ->middleware('throttle:30,1')->name('aggregate-statistics.save');
 
         });
     });
