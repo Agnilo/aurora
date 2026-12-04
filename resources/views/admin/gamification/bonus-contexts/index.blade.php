@@ -4,7 +4,7 @@
     <h1>{{ t('admin.ui.bonus_contexts') }}</h1>
 
     <a href="{{ route('admin.gamification.bonus-contexts.create', app()->getLocale()) }}" class="btn btn-warning mb-3">
-        + {{ t('admin.new_bonus_context') }}
+        + {{ t('button.add_new')}}
     </a>
 
     <table class="table table-sm align-middle">

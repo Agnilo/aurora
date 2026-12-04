@@ -40,7 +40,6 @@ class AdminHttpCoverageTest extends AuroraModuleTestCase
             '/lookups?section=categories',
             '/lookups/tasks/create/priority',
             '/preferences/questions',
-            '/gamification',
             '/gamification/levels',
             '/gamification/levels/create',
             '/gamification/xp-rules',
@@ -63,6 +62,12 @@ class AdminHttpCoverageTest extends AuroraModuleTestCase
     {
         $this->get('/lt/admin' . $path)->assertOk();
         $this->actingAs($this->onboardedUser())->get('/lt/admin' . $path)->assertForbidden();
+    }
+
+    public function test_old_gamification_dashboard_redirects_to_admin_home(): void
+    {
+        $this->get('/lt/admin/gamification')->assertRedirect(route('admin.dashboard', ['locale' => 'lt']));
+        $this->actingAs($this->onboardedUser())->get('/lt/admin/gamification')->assertForbidden();
     }
 
     public function test_language_crud_and_default_protection_over_http(): void

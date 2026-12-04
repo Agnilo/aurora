@@ -8,6 +8,7 @@
 
             </div>
         </header>
+        @include('admin.gamification.statistics.coins')
         <section class="admin-game__panel">
             <div class="table-responsive">
                 <table class="table admin-game__table align-middle mb-0">

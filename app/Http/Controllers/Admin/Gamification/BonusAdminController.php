@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Gamification;
 
 use App\Http\Controllers\Controller;
+use App\Services\Admin\GamificationStatisticsService;
 use App\Models\{Bonus, BonusContext};
 use App\Services\Admin\GamificationCatalogAdminService;
 use Illuminate\Http\Request;
@@ -11,7 +12,7 @@ class BonusAdminController extends Controller
 {
     public function index(string $locale): \Illuminate\Contracts\View\View
     {
-        return view('admin.gamification.bonuses.index', ['bonuses' => Bonus::with('bonusContext')->orderBy('id')->get()]);
+        return view('admin.gamification.bonuses.index', ['bonuses' => Bonus::with('bonusContext')->orderBy('id')->get(), 'stats' => app(GamificationStatisticsService::class)->bonuses()]);
     }
 
     public function create(string $locale): \Illuminate\Contracts\View\View

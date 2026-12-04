@@ -3,6 +3,10 @@
     <div class="admin-page-heading">
         <h1 class="admin-title">{{ t('admin.consistency.bonuses') }}</h1>
     </div>
+    @include('admin.gamification.statistics.bonuses')
+    @if(!$bonuses->contains('active', true))
+        <p class="admin-feature-warning" role="status">{{ t('admin.game_overview.no_active_bonuses') }}</p>
+    @endif
     <div class="admin-page-actions mb-3">
         <a href="{{ route('admin.gamification.bonuses.create', app()->getLocale()) }}" class="btn btn-primary">
             <x-lucide-plus class="aurora-icon" width="16" height="16" aria-hidden="true" /> {{ t('button.add_new') }}

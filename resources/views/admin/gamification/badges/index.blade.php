@@ -14,6 +14,10 @@
         <div class="admin-page-heading">
             <h1 class="admin-title">{{ t('admin.consistency.badges') }}</h1>
         </div>
+        @include('admin.gamification.statistics.badges')
+        @if($stats['badgeCatalogCount'] === 0)
+            <p class="admin-feature-warning" role="status">{{ t('admin.game_overview.no_badges') }}</p>
+        @endif
         <div class="admin-page-actions mb-3">
             <a href="{{ route('admin.gamification.badges.create', ['locale' => $locale]) }}" class="btn btn-primary">
                 <x-lucide-plus class="aurora-icon" width="16" height="16" aria-hidden="true" /> {{ t('button.add_new') }}
@@ -115,7 +119,7 @@
                                 </th>
                             @endforeach
                             <th scope="col">{{ t('admin.consistency.category') }}</th>
-                            @foreach(['active' => 'mascot.admin.status'] as $column => $label)
+                            @foreach(['active' => 'mascot.admin.status', 'users_count' => 'admin.gamification_stats.badge_awards'] as $column => $label)
                                 <th scope="col" @if($sort === $column)
                                 aria-sort="{{ $direction === 'asc' ? 'ascending' : 'descending' }}" @endif>
                                     <a class="text-reset text-decoration-none d-inline-flex align-items-center gap-1"
@@ -158,6 +162,7 @@
                                 <td><span
                                         class="admin-status {{ $badge->active ? 'is-active' : 'is-inactive' }}">{{ t($badge->active ? 'mascot.admin.published' : 'mascot.admin.draft') }}</span>
                                 </td>
+                                <td>{{ $badge->users_count }}</td>
                                 <td class="text-end">
                                     <div class="admin-table-actions">
                                         <a href="{{ route('admin.gamification.badges.edit', ['locale' => $locale, 'badge' => $badge->id]) }}"
@@ -192,7 +197,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="admin-empty">{{ t('admin.consistency.no_records') }}</td>
+                                <td colspan="8" class="admin-empty">{{ t('admin.consistency.no_records') }}</td>
                             </tr>
                         @endforelse
                     </tbody>

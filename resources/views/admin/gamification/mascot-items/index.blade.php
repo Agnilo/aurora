@@ -5,6 +5,7 @@
         <div class="admin-page-heading">
             <h1 class="admin-title">{{ t('mascot.admin.title') }}</h1>
         </div>
+        @include('admin.gamification.statistics.mascot')
         <div class="admin-page-actions mb-3">
             <a class="btn btn-primary"
                 href="{{ route('admin.gamification.mascot-items.create', ['locale' => app()->getLocale()]) }}">
@@ -78,6 +79,8 @@
                             <th scope="col">{{ t('mascot.admin.type') }}</th>
                             <th scope="col">{{ t('mascot.admin.price') }}</th>
                             <th scope="col">{{ t('mascot.admin.status') }}</th>
+                            <th scope="col" class="text-end">{{ t('admin.gamification_stats.purchases') }}</th>
+                            <th scope="col" class="text-end">{{ t('admin.gamification_stats.spent') }}</th>
                             <th scope="col" class="text-end">{{ t('admin.consistency.actions') }}</th>
                         </tr>
                     </thead>
@@ -111,6 +114,8 @@
                                 <td><span
                                         class="admin-status {{ $item->active ? 'is-active' : 'is-inactive' }}">{{ t($item->active ? 'mascot.admin.published' : 'mascot.admin.draft') }}</span>
                                 </td>
+                                <td class="text-end">{{ $item->paid_purchases_count }}</td>
+                                <td class="text-end">{{ $item->paid_purchases_sum_price_paid ?? 0 }}</td>
                                 <td class="text-end">
                                     <div class="admin-table-actions">
                                         <a class="btn btn-sm btn-outline-primary text-nowrap"
@@ -144,7 +149,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="admin-empty">{{ t('mascot.admin.empty') }}</td>
+                                <td colspan="8" class="admin-empty">{{ t('mascot.admin.empty') }}</td>
                             </tr>
                         @endforelse
                     </tbody>

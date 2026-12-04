@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Gamification;
 
 use App\Http\Controllers\Controller;
+use App\Services\Admin\GamificationStatisticsService;
 use App\Models\Badge;
 use App\Models\BadgeCategory;
 use App\Services\Admin\BadgeAdminService;
@@ -47,7 +48,7 @@ class BadgeAdminController extends Controller
         if ($badges->currentPage() > $badges->lastPage()) {
             return redirect()->route('admin.gamification.badges.index', array_merge($filters, ['locale' => $locale, 'page' => $badges->lastPage()]));
         }
-        return view('admin.gamification.badges.index', $data);
+        return view('admin.gamification.badges.index', $data + ['stats' => app(GamificationStatisticsService::class)->badges()]);
     }
 
     public function bulk(string $locale, Request $request): \Illuminate\Http\RedirectResponse

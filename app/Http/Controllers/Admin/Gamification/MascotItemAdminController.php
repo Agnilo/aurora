@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Gamification;
 
 use App\Http\Controllers\Controller;
+use App\Services\Admin\GamificationStatisticsService;
 use App\Models\MascotItem;
 use App\Services\Admin\MascotItemAdminService;
 use App\Services\MascotHairColors;
@@ -31,7 +32,7 @@ class MascotItemAdminController extends Controller
             ));
         }
         $usedIds = $this->service->usedItemIds(collect($items->items()));
-        return view('admin.gamification.mascot-items.index', compact('items', 'usedIds'));
+        return view('admin.gamification.mascot-items.index', compact('items', 'usedIds') + ['stats' => app(GamificationStatisticsService::class)->mascot()]);
     }
 
     public function create(): \Illuminate\Contracts\View\View

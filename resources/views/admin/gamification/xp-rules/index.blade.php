@@ -7,6 +7,7 @@
                 <h1 class="admin-title" id="xp-rules-title">{{ t('admin.ui.xp_rules') }}</h1>
             </div>
         </header>
+        @include('admin.gamification.statistics.xp')
         <section class="admin-game__panel">
             <div class="table-responsive">
                 <table class="table admin-game__table align-middle mb-0">

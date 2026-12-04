@@ -1,0 +1,325 @@
+/* Statistics on feature management screens. Keep the former overview's
+   layout rules from overriding these standalone sections. */
+.admin-body .admin-container .admin-feature-stats.admin-game--stats {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 16px;
+    container-type: inline-size;
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 28px;
+}
+
+.admin-body .admin-container .admin-feature-stats .admin-stats-scope {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+}
+
+.admin-body .admin-feature-stats .admin-feature-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    gap: 16px;
+    margin: 0;
+    align-items: stretch;
+}
+
+.admin-body .admin-feature-stats .admin-feature-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 16px 18px;
+}
+
+.admin-body .admin-feature-stats .admin-feature-metric span {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.admin-body .admin-feature-stats .admin-feature-metric strong {
+    margin-top: auto;
+    font: 600 26px/1.2 var(--font-mono);
+    overflow-wrap: anywhere;
+}
+
+.admin-body .admin-container .admin-feature-stats .admin-feature-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+    min-width: 0;
+}
+
+.admin-body .admin-container .admin-feature-stats .admin-stats-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    align-self: stretch;
+    grid-column: auto;
+    grid-row: auto;
+    min-width: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.admin-body .admin-container .admin-feature-stats .admin-section-heading {
+    flex: none;
+    padding: 16px 18px;
+    margin: 0;
+}
+
+.admin-body .admin-container .admin-feature-stats .admin-section-heading h2 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.35;
+}
+
+.admin-body .admin-container .admin-feature-stats .admin-stats-panel .table-responsive {
+    flex: 0 0 auto;
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    border-radius: 0;
+    overflow-x: auto;
+}
+
+.admin-body .admin-container .admin-feature-stats .admin-stats-panel table.table {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* The old dashboard paired two rankings using 64px rows. Standalone
+   rankings use the natural height of the text instead. */
+.admin-body .admin-container .admin-feature-stats :is([aria-labelledby="admin-badges-title"], [aria-labelledby="admin-mascot-title"]) table.table :is(thead, tbody) tr {
+    height: auto;
+}
+
+.admin-body .admin-container .admin-feature-stats .admin-stats-panel table.table :is(th, td) {
+    padding: 10px 18px !important;
+    line-height: 1.4;
+    vertical-align: middle;
+}
+
+.admin-body .admin-container .admin-feature-stats .admin-stats-panel table.table th.text-end,
+.admin-body .admin-container .admin-feature-stats .admin-stats-panel table.table td.text-end {
+    text-align: end;
+}
+
+.admin-body .admin-container .admin-feature-stats .admin-stats-note {
+    margin: auto 0 0;
+    padding: 12px 18px;
+    line-height: 1.5;
+}
+
+.admin-body .admin-container .admin-feature-stats .admin-stats-levels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    align-self: stretch;
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    padding: 0 18px 18px;
+    max-height: 320px;
+    overflow-y: auto;
+    gap: 14px;
+}
+
+.admin-body .admin-container .admin-feature-stats .admin-stats-level {
+    display: grid;
+    grid-template-columns: minmax(65px, auto) minmax(0, 1fr) minmax(28px, auto);
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    gap: 12px;
+}
+
+.admin-body .admin-container .admin-feature-stats .admin-stats-level progress,
+.admin-body .admin-container .admin-feature-stats .admin-feature-rank progress {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 7px;
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    appearance: none;
+    background: var(--color-progress-track, #e5e3df);
+    overflow: hidden;
+    accent-color: var(--color-palette-blue-text, #426482);
+}
+
+.admin-body .admin-feature-stats :is(.admin-stats-level, .admin-feature-rank) progress::-webkit-progress-bar {
+    background: var(--color-progress-track, #e5e3df);
+    border-radius: 999px;
+}
+
+.admin-body .admin-feature-stats :is(.admin-stats-level, .admin-feature-rank) progress::-webkit-progress-value {
+    background: var(--color-palette-blue-text, #426482);
+    border-radius: 999px;
+}
+
+.admin-body .admin-feature-stats :is(.admin-stats-level, .admin-feature-rank) progress::-moz-progress-bar {
+    background: var(--color-palette-blue-text, #426482);
+    border-radius: 999px;
+}
+
+.admin-body .admin-container .admin-feature-stats .admin-feature-ranking {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+    row-gap: 12px;
+    padding: 0 18px 18px;
+    margin: 0;
+}
+
+.admin-body .admin-container .admin-feature-stats .admin-feature-rank {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.admin-body .admin-feature-stats .admin-feature-rank-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+}
+
+.admin-body .admin-feature-stats .admin-feature-rank-icon img {
+    display: block;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.admin-body .admin-feature-stats .admin-feature-rank-label {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+.admin-body .admin-feature-stats .admin-feature-rank strong {
+    font: 500 13px/1.3 var(--font-mono);
+    text-align: end;
+    min-width: 20px;
+}
+
+.admin-body .admin-feature-stats .admin-feature-note {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.admin-body .admin-feature-warning {
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border: 1px solid var(--color-rule-soft);
+    border-radius: 12px;
+    color: var(--color-text-muted);
+}
+
+/* Use one consistent heading gap on all six management screens. */
+.admin-body .admin-container :is(.admin-page-heading, .admin-game__header):has(+ .admin-feature-stats) {
+    margin-bottom: 16px;
+}
+
+.admin-body .admin-container .admin-game__header:has(+ .admin-feature-stats) .admin-title {
+    margin-bottom: 0;
+}
+
+.admin-body .admin-container h1:has(+ .admin-feature-stats) {
+    margin-bottom: 16px !important;
+}
+
+@container (max-width: 720px) {
+
+    .admin-body .admin-container .admin-feature-stats .admin-feature-panels,
+    .admin-body .admin-container .admin-feature-stats .admin-feature-ranking {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@container (max-width: 400px) {
+    .admin-body .admin-container .admin-feature-stats .admin-stats-panel table.table {
+        min-width: 340px;
+    }
+}
+
+.admin-body .admin-container .admin-feature-stats--xp .admin-feature-metrics {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 320px;
+}
+
+/* Keep calculation notes available without consuming a row of the page. */
+.admin-body .admin-feature-stats .admin-feature-metric-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+}
+
+.admin-body .admin-feature-stats .admin-feature-metric-heading>span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-body .admin-feature-stats .admin-stats-info {
+    display: inline-flex;
+    flex: 0 0 24px;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: -3px -3px -3px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-main, #29262b);
+    cursor: help;
+}
+
+.admin-body .admin-feature-stats .admin-stats-info:hover {
+    background: var(--color-bg-muted, #eae8e4);
+}
+
+.admin-body .admin-feature-stats .admin-stats-info:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.admin-body .admin-stats-tooltip {
+    --bs-tooltip-max-width: min(360px, calc(100vw - 32px));
+    --bs-tooltip-bg: #29262b;
+    --bs-tooltip-color: #fff;
+    --bs-tooltip-opacity: 1;
+    --bs-tooltip-padding-x: 12px;
+    --bs-tooltip-padding-y: 10px;
+}
+
+.admin-body .admin-stats-tooltip .tooltip-inner {
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: start;
+}

@@ -1,10 +1,15 @@
 function initDeleteTooltips() {
     if (!window.bootstrap?.Tooltip) return;
-    document.querySelectorAll('[data-language-delete-info], [data-badge-delete-info], [data-mascot-delete-info], [data-level-delete-info]').forEach(element => {
-        window.bootstrap.Tooltip.getOrCreateInstance(element, {
+    document.querySelectorAll('[data-language-delete-info], [data-badge-delete-info], [data-mascot-delete-info], [data-level-delete-info], [data-admin-stats-info]').forEach(element => {
+        const tooltip = window.bootstrap.Tooltip.getOrCreateInstance(element, {
             container: 'body',
             trigger: 'hover focus',
         });
+        if (element.hasAttribute('data-admin-stats-info')) {
+            element.addEventListener('keydown', event => {
+                if (event.key === 'Escape') tooltip.hide();
+            });
+        }
     });
 }
 

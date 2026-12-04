@@ -13,7 +13,7 @@
                     ['route' => 'admin.lookups.index', 'title' => t('dashboard.lookup_tables'), 'description' => t('admin.ui.card_lookups')],
                     ['route' => 'admin.translation-groups.index', 'title' => t('dashboard.translation_groups'), 'description' => t('admin.ui.card_translation_groups')],
                     ['route' => 'admin.preferences.questions.index', 'title' => t('preferences.admin.nav'), 'description' => t('admin.ui.card_preferences')],
-                    ['route' => 'admin.gamification.dashboard', 'title' => t('admin.ui.gamification'), 'description' => t('admin.ui.card_gamification')],
+                    ['route' => 'admin.gamification.levels.index', 'title' => t('admin.ui.gamification'), 'description' => t('admin.ui.card_gamification')],
                 ] as $item)
                 <a class="admin-card" href="{{ route($item['route'], ['locale' => app()->getLocale()]) }}">
                     <span class="admin-card-top">

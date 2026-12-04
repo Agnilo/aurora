@@ -46,11 +46,6 @@
                 <span class="chevron" aria-hidden="true">▾</span>
             </button>
             <div id="admin-gamification-nav" class="sidebar-submenu {{ $gamificationActive ? 'open' : '' }}">
-                <a href="{{ route('admin.gamification.dashboard', ['locale' => app()->getLocale()]) }}"
-                    class="sidebar-sublink {{ request()->routeIs('admin.gamification.dashboard') ? 'active' : '' }}"
-                    @if(request()->routeIs('admin.gamification.dashboard')) aria-current="page" @endif>
-                    {{ t('dashboard.dashboard') }}
-                </a>
                 <a href="{{ route('admin.gamification.levels.index', ['locale' => app()->getLocale()]) }}"
                     class="sidebar-sublink {{ request()->routeIs('admin.gamification.levels.*') ? 'active' : '' }}"
                     @if(request()->routeIs('admin.gamification.levels.*')) aria-current="page" @endif>

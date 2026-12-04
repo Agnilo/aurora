@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Gamification;
 
 use App\Http\Controllers\Controller;
+use App\Services\Admin\GamificationStatisticsService;
 use App\Models\XpRule;
 use Illuminate\Http\Request;
 
@@ -12,6 +13,7 @@ class XpRuleAdminController extends Controller
     {
         return view('admin.gamification.xp-rules.index', [
             'rules' => XpRule::orderBy('key')->get(),
+            'stats' => app(GamificationStatisticsService::class)->xp(),
         ]);
     }
 

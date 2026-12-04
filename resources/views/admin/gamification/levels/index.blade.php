@@ -7,6 +7,10 @@
         <h1 class="fw-bold mb-4">{{ t('gamification.levels') }}</h1>
 
 
+        @include('admin.gamification.statistics.levels')
+        @if($levels->isEmpty())
+            <p class="admin-feature-warning" role="status">{{ t('admin.game_overview.no_levels') }}</p>
+        @endif
         <a href="{{ route('admin.gamification.levels.create', app()->getLocale()) }}" class="btn btn-primary mb-3">
             + {{ t('button.add_new')}}
         </a>

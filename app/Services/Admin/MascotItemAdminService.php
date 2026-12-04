@@ -40,6 +40,7 @@ class MascotItemAdminService
             throw ValidationException::withMessages(['per_page' => t('mascot.admin.invalid_value')]);
         }
         return MascotItem::query()->whereIn('slot', array_keys(self::SLOTS))
+            ->withCount('paidPurchases')->withSum('paidPurchases', 'price_paid')
             ->when(!empty($filters['slot']), fn($q) => $q->where('slot', $filters['slot']))
             ->when(!empty($filters['status']), fn($q) => $q->where('active', $filters['status'] === 'published'))
             ->orderBy('slot')->orderBy('sort_order')->orderBy('id')

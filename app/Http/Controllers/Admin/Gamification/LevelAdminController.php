@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Gamification;
 
 use App\Http\Controllers\Controller;
+use App\Services\Admin\GamificationStatisticsService;
 use App\Models\Level;
 use App\Services\Admin\LevelAdminService;
 use Illuminate\Http\Request;
@@ -12,7 +13,7 @@ class LevelAdminController extends Controller
     public function index(): \Illuminate\Contracts\View\View
     {
         $levels = Level::orderBy('level_from')->get();
-        return view('admin.gamification.levels.index', compact('levels'));
+        return view('admin.gamification.levels.index', compact('levels') + ['stats' => app(GamificationStatisticsService::class)->levels()]);
     }
 
     public function create(string $locale): \Illuminate\Contracts\View\View

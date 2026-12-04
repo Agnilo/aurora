@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Gamification;
 
 use App\Http\Controllers\Controller;
+use App\Services\Admin\GamificationStatisticsService;
 use App\Services\CoinRewardService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -14,6 +15,7 @@ class CoinRewardAdminController extends Controller
         return view('admin.gamification.coin-rewards.edit', [
             'settings' => CoinRewardService::settings(),
             'types' => CoinRewardService::ACTIVITY_TYPES,
+            'stats' => app(GamificationStatisticsService::class)->coins(),
         ]);
     }
 

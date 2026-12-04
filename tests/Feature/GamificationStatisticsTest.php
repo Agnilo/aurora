@@ -32,5 +32,10 @@ class GamificationStatisticsTest extends AuroraModuleTestCase
         $this->assertNotNull($purchase);
         $this->assertSame('outfit', $purchase->slot);
         $this->assertSame(25, (int) $purchase->spent);
+        $this->assertSame($after['coinsSpent'], $service->coins()['coinsSpent']);
+        $this->assertSame($after['purchaseCount'], $service->mascot()['purchaseCount']);
+        $this->assertSame(1, $paid->paidPurchases()->count());
+        $this->assertEquals(25, $paid->paidPurchases()->sum('price_paid'));
+        $this->assertSame(0, $free->paidPurchases()->count());
     }
 }
