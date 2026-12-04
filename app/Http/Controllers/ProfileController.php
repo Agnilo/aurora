@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Support\AuthenticatedUser;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Services\AccountDeletionService;
 use App\Services\ProfileService;
 use App\Services\Preferences\StreakVisibilityService;
 use Illuminate\Http\RedirectResponse;
@@ -27,7 +28,7 @@ class ProfileController extends Controller
 
     public function update(ProfileUpdateRequest $request, string $locale): RedirectResponse
     {
-        /** @var array{name: string, email?: string|null, birthdate?: string|int|float|null, gender?: string|null, description?: string|null, handle?: string|null} $data Validated by ProfileUpdateRequest. */
+        /** @var array{name: string, email?: string|null, description?: string|null, handle?: string|null} $data Validated by ProfileUpdateRequest. */
         $data = $request->validated();
         $this->profiles->update(AuthenticatedUser::get($request), $data);
 
@@ -36,7 +37,7 @@ class ProfileController extends Controller
             ->with('success', t('profile.updated'));
     }
 
-    public function destroy(Request $request): RedirectResponse
+    public function destroy(Request $request, AccountDeletionService $deletions): RedirectResponse
     {
         $request->validateWithBag('userDeletion', [
             'password' => ['required', 'string', 'max:4096', 'current_password'],
@@ -44,7 +45,7 @@ class ProfileController extends Controller
 
         $user = AuthenticatedUser::get($request);
         Auth::logout();
-        $user->delete();
+        $deletions->delete($user);
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
@@ -104,11 +105,12 @@ class ProfileController extends Controller
         return back()->with('success', t($remove ? 'profile.ui.photo_removed' : 'profile.ui.photo_updated'));
     }
 
-    public function updateCover(Request $request): \Illuminate\Http\RedirectResponse
+    public function updateCover(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
         $request->validate([
             'cover' => 'nullable|image|max:4096'
         ]);
+
         $this->profiles->updateCover(AuthenticatedUser::get($request), $request->file('cover'));
 
         return back()->with('success', t('profile.cover_updated'));

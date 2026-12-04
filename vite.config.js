@@ -10,6 +10,8 @@ export default defineConfig({
     plugins: [
         laravel({
             input: [
+                'resources/css/vendor/fonts.css',
+                'resources/css/vendor/bootstrap.css',
                 'resources/css/frontend/app.css',
                 'resources/js/app.js',
                 'resources/css/admin/app.css',

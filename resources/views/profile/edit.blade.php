@@ -28,26 +28,6 @@
                 @error('email')
                 <p id="pr-email-error" class="pr-error">{{ $message }}</p>@enderror
             </div>
-            <div class="pr-field">
-                <label for="pr-birthdate">{{ t('profile.birthdate') }}</label>
-                <input id="pr-birthdate" type="date" name="birthdate"
-                    value="{{ old('birthdate', $details?->birthdate?->format('Y-m-d')) }}" @error('birthdate')
-                    aria-invalid="true" aria-describedby="pr-birthdate-error" @enderror>
-                @error('birthdate')
-                <p id="pr-birthdate-error" class="pr-error">{{ $message }}</p>@enderror
-            </div>
-            <div class="pr-field">
-                <label for="pr-gender">{{ t('profile.gender') }}</label>
-                <select id="pr-gender" name="gender" @error('gender') aria-invalid="true" aria-describedby="pr-gender-error"
-                @enderror>
-                    <option value="">—</option>
-                    @foreach(['female', 'male', 'other'] as $gender)
-                        <option value="{{ $gender }}" @selected(old('gender', $details?->gender) === $gender)>
-                    {{ t('profile.gender_' . $gender) }}</option>@endforeach
-                </select>
-                @error('gender')
-                <p id="pr-gender-error" class="pr-error">{{ $message }}</p>@enderror
-            </div>
         </div>
         <div class="pr-field">
             <label for="pr-description">{{ t('profile.description') }}</label>

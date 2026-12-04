@@ -7,14 +7,7 @@
     <title>{{ t('admin.portal_title') }}</title>
     <link rel="icon" type="image/x-icon" href="data:,">
     @include('layouts.partials.date-picker-labels')
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    {{-- Bootstrap first, Aurora styles second so theme tokens/overrides take precedence. --}}
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    @vite(['resources/css/admin/app.css', 'resources/js/admin.js'])
+    @vite(['resources/css/vendor/fonts.css', 'resources/css/vendor/bootstrap.css', 'resources/css/admin/app.css', 'resources/js/admin.js'])
     @include('layouts.partials.system-toast-assets')
 </head>
 
@@ -35,10 +28,6 @@
         </main>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.css">
     @yield('scripts')
     @include('layouts.partials.system-toasts')
 </body>

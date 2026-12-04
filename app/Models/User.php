@@ -109,8 +109,6 @@ class User extends Authenticatable
     {
         return $this->detailsRelation ?? new UserDetails([
             'user_id' => $this->id,
-            'birthdate' => null,
-            'gender' => null,
             'description' => null,
             'handle' => null,
         ]);

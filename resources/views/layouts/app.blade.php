@@ -8,8 +8,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('layouts.partials.date-picker-labels')
 
-    {{-- Bootstrap CDN --}}
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <script>
         try {
@@ -19,13 +17,8 @@
             }
         } catch { }
     </script>
-    @vite(['resources/css/frontend/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/vendor/fonts.css', 'resources/css/vendor/bootstrap.css', 'resources/css/frontend/app.css', 'resources/js/app.js'])
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
 
     @php
         $auroraGameMode = auth()->check() ? app(\App\Services\Preferences\MotivationProfileService::class)->gamificationLevel(auth()->user()) : 'subtle';
@@ -70,7 +63,6 @@
     <div class="page-fade-overlay"></div>
 
     {{-- JS failai --}}
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     @include('layouts.partials.system-toasts')
 </body>
 

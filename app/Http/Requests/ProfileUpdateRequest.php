@@ -32,8 +32,6 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore(AuthenticatedUser::get($this)->id),
             ],
-            'birthdate' => ['nullable', 'date', 'before:today'],
-            'gender' => ['nullable', Rule::in(['male', 'female', 'other'])],
             'description' => ['nullable', 'string', 'max:1000'],
             'handle' => [
                 'nullable',
@@ -51,8 +49,6 @@ class ProfileUpdateRequest extends FormRequest
         return [
             'handle.regex' => t('profile.handle_format'),
             'handle.unique' => t('profile.handle_taken'),
-            'gender.in' => t('profile.invalid_gender'),
-            'birthdate.before' => t('profile.birthdate_before_today'),
         ];
     }
 }

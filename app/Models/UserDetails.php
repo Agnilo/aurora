@@ -10,14 +10,11 @@ class UserDetails extends Model
 
     protected $fillable = [
         'user_id',
-        'birthdate',
-        'gender',
         'description',
         'handle',
     ];
 
     protected $casts = [
-        'birthdate' => 'date',
         'hashtags' => 'array',
     ];
 

@@ -10,3 +10,4 @@ Artisan::command('inspire', function () {
 
 Schedule::command('aurora:notifications:refresh')->hourly()->withoutOverlapping();
 Schedule::command('aurora:interactions:prune')->daily()->withoutOverlapping();
+Schedule::command('aurora:accounts:purge-assets')->hourly()->withoutOverlapping();

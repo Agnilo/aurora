@@ -1,3 +1,5 @@
+import './vendor/bootstrap-runtime.js';
+import './vendor/sortable-runtime.js';
 import './aurora-date-picker.js';
 import './aurora-system-toasts.js';
 import './aurora-form-validation.js';

@@ -1,3 +1,4 @@
+import './vendor/bootstrap-runtime.js';
 import './portal-core.js';
 import './aurora-date-picker.js';
 import './aurora-rich-text-editor.js';
