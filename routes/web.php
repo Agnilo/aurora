@@ -101,6 +101,10 @@ Route::group([
         ->middleware('auth')
         ->name('progress.motivation');
 
+    Route::post('/progress/motivation/reflection', [\App\Http\Controllers\MotivationOverviewController::class, 'saveReflection'])
+        ->middleware(['auth', 'throttle:30,1'])
+        ->name('progress.motivation.reflection');
+
     Route::middleware('auth')->group(function () {
         Route::prefix('profile')->as('profile.')->group(function () {
 

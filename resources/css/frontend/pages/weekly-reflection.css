@@ -1,0 +1,133 @@
+/* Weekly reflection: reuse the existing progress page's design tokens. */
+.am-page .am-week-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 20px;
+}
+
+.am-page .am-week-region {
+    min-width: 0;
+}
+
+.am-page .am-week-region+.am-week-region {
+    border-inline-start: 1px solid var(--color-rule-soft);
+    padding-inline-start: 28px;
+}
+
+.am-page .am-week-nav .ap-progress-date {
+    opacity: 1;
+    display: inline-flex;
+}
+
+.am-page .am-week-bars {
+    display: grid;
+    gap: 15px;
+    margin-block: 18px;
+}
+
+.am-page .am-week-bar>div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.am-page .am-week-bar strong {
+    font: 500 14px var(--font-mono);
+}
+
+.am-page .am-week-fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.am-page .am-week-fieldset legend {
+    font-weight: 600;
+    font-size: 14px;
+    margin: 0;
+}
+
+.am-page .am-week-factors {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-block: 16px;
+}
+
+.am-page .am-week-factor {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-muted);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.am-page .am-week-factor:has(input:checked) {
+    background: var(--color-accent-soft);
+}
+
+.am-page .am-week-factor input {
+    flex: 0 0 auto;
+    accent-color: var(--ap-blue-ink);
+}
+
+.am-page .am-week-factor span {
+    overflow-wrap: anywhere;
+}
+
+.am-page .am-week-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.am-page .am-week-actions button {
+    border: 0;
+    cursor: pointer;
+}
+
+.am-page .am-week-save {
+    background: var(--color-accent-soft);
+    font-weight: 600;
+}
+
+.am-page p.am-week-error {
+    color: #a43131;
+}
+
+.am-page p.am-week-empty {
+    padding-block: 15px;
+}
+
+@container (max-width: 760px) {
+    .am-page .am-week-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .am-page .am-week-region+.am-week-region {
+        border-inline-start: 0;
+        border-top: 1px solid var(--color-rule-soft);
+        padding: 20px 0 0;
+    }
+}
+
+@container (max-width: 440px) {
+    .am-page .am-week-factors {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .am-page .am-week-nav {
+        flex-wrap: wrap;
+    }
+}

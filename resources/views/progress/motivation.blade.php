@@ -25,6 +25,7 @@
                 </div>
                 @if($comparisons !== [])
                     <form class="am-compare" method="GET" action="{{ route('progress.motivation', ['locale' => $locale]) }}">
+                            <input type="hidden" name="week" value="{{ $weekly['start'] }}">
                         <label for="am-compare">{{ t('progress.motivation_compare') }}</label>
                         <div>
                             <select id="am-compare" name="compare">
@@ -117,6 +118,7 @@
             </div>
         @endif
     </section>
+    @include('progress.weekly-reflection')
     <section class="ap-progress-panel" aria-labelledby="am-history-title">
         <h2 id="am-history-title">{{ t('progress.motivation_history') }}</h2>
         <p>{{ t('progress.motivation_history_hint') }}</p>
