@@ -13,6 +13,7 @@
                 <table class="table admin-game__table align-middle mb-0">
                     <thead>
                         <tr>
+                            <th scope="col">{{ t('admin.consistency.key') }}</th>
                             <th scope="col">{{ t('gamification.coin_rewards.activity') }}</th>
                             <th scope="col">{{ t('profile.coins') }}</th>
                             <th scope="col" class="text-end">{{ t('admin.consistency.actions') }}</th>
@@ -22,6 +23,7 @@
                         @foreach($types as $type)
                             @if(array_key_exists($type, $settings))
                                 <tr>
+                                    <td><code>{{ $type }}</code></td>
                                     <td>{{ t('gamification.coin_rewards.' . $type) }}</td>
                                     <td>{{ $settings[$type] }}</td>
                                     <td class="text-end">

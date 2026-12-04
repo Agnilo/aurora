@@ -1,28 +1,14 @@
 @extends('layouts.admin')
 
 @section('content')
-    <section class="admin-game" aria-labelledby="admin-game-title">
-        <header class="admin-game__header">
-            <div>
-                <h1 id="admin-game-title" class="admin-title">{{ t('admin.game_overview.title') }}</h1>
-                <p class="admin-subtitle mb-0">{{ t('admin.game_overview.subtitle') }}</p>
-            </div>
-            <div class="admin-game__actions">
-
-                <a class="btn btn-outline-secondary"
-                    href="{{ route('admin.gamification.badges.create', ['locale' => app()->getLocale()]) }}">
-                    <x-lucide-plus class="aurora-icon" width="16" height="16" aria-hidden="true" />
-                    {{ t('admin.game_overview.add_badge') }}
-                </a>
-
-                <a class="btn btn-outline-secondary"
-                    href="{{ route('admin.gamification.bonuses.create', ['locale' => app()->getLocale()]) }}">
-                    <x-lucide-plus class="aurora-icon" width="16" height="16" aria-hidden="true" />
-                    {{ t('admin.game_overview.add_bonus') }}
-                </a>
-            </div>
+    @php
+        $locale = app()->getLocale();
+        $number = fn($value) => number_format($value, 0, ',', ' ');
+    @endphp
+    <section class="admin-game admin-game--stats" aria-labelledby="admin-game-title">
+        <header class="admin-page-heading">
+            <h1 id="admin-game-title" class="admin-title">{{ t('admin.game_overview.title') }}</h1>
         </header>
-
         @if(count($attention) > 0)
             <section class="admin-game__attention" aria-label="{{ t('admin.game_overview.attention_title') }}">
                 <div class="admin-game__attention-heading">
@@ -34,146 +20,157 @@
                     @foreach($attention as $item)
                         <li>
                             <span>{{ t('admin.game_overview.' . $item['key']) }}</span>
-                            <a href="{{ route($item['route'], ['locale' => app()->getLocale()]) }}">
-                                {{ t('admin.game_overview.resolve') }}
-                                <x-lucide-arrow-up-right class="aurora-icon" width="14" height="14" aria-hidden="true" />
-                            </a>
+                            <a href="{{ route($item['route'], ['locale' => $locale]) }}">{{ t('admin.game_overview.resolve') }}</a>
                         </li>
                     @endforeach
                 </ul>
             </section>
         @endif
 
-        <div class="admin-game__layout">
-            <section class="admin-game__panel admin-game__levels" aria-labelledby="admin-game-levels-title">
-                <div class="admin-game__panel-heading">
-                    <div>
-                        <p class="admin-game__kicker">01 / {{ t('admin.game_overview.configuration') }}</p>
-                        <h2 id="admin-game-levels-title">{{ t('admin.game_overview.levels_title') }}</h2>
-                        <p>{{ t('admin.game_overview.levels_description') }}</p>
-                    </div>
-                    <a class="btn btn-outline-secondary btn-sm"
-                        href="{{ route('admin.gamification.levels.index', ['locale' => app()->getLocale()]) }}">
-                        {{ t('admin.game_overview.manage') }}
-                        <x-lucide-arrow-up-right class="aurora-icon" width="14" height="14" aria-hidden="true" />
-                    </a>
+
+        <p class="admin-stats-scope">{{ t('admin.gamification_stats.scope') }}</p>
+        <div class="admin-stats-summary">
+            @foreach(['users' => 'users', 'badgeUsers' => 'badge_users', 'coinsSpent' => 'spent', 'buyers' => 'buyers'] as $metric => $label)
+                <div class="admin-panel admin-stats-metric">
+                    <span>{{ t('admin.gamification_stats.' . $label) }}</span>
+                    <strong>{{ $number($stats[$metric]) }}</strong>
+                    @if(in_array($metric, ['badgeUsers', 'buyers'], true))
+                        <small>{{ $stats['users'] > 0 ? number_format($stats[$metric] / $stats['users'] * 100, 1, ',', ' ') : '0' }}%
+                            | {{ t('admin.gamification_stats.users') }}</small>
+                    @endif
+                </div>
+            @endforeach
+        </div>
+        <div class="admin-stats-grid">
+            <section class="admin-panel admin-stats-panel" aria-labelledby="admin-coins-title">
+                <div class="admin-section-heading">
+                    <h2 id="admin-coins-title">{{ t('profile.coins') }}</h2>
                 </div>
                 <div class="table-responsive">
-                    <table class="table admin-game__table mb-0 align-middle">
+                    <table class="table align-middle mb-0">
                         <thead>
                             <tr>
-                                <th scope="col">{{ t('admin.game_overview.level_range') }}</th>
-                                <th scope="col">{{ t('admin.game_overview.xp_required') }}</th>
-                                <th scope="col">{{ t('admin.game_overview.coins_reward') }}</th>
-                                <th scope="col" class="text-end">{{ t('admin.game_overview.action') }}</th>
+                                <th scope="col">{{ t('admin.gamification_stats.metric') }}</th>
+                                <th scope="col" class="text-end">{{ t('admin.gamification_stats.all_time') }}</th>
+                                <th scope="col" class="text-end">{{ t('admin.gamification_stats.last_30') }}</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @forelse($levels as $level)
+                            @foreach(['awarded' => ['coinsAwarded', 'coinsAwardedRecent'], 'spent' => ['coinsSpent', 'coinsSpentRecent']] as $label => $keys)
                                 <tr>
-                                    <td><strong>{{ $level->level_from }}–{{ $level->level_to ?? '∞' }}</strong></td>
-                                    <td>{{ number_format($level->xp_required, 0, ',', ' ') }} XP</td>
-                                    <td>{{ number_format($level->reward_coins, 0, ',', ' ') }}</td>
-                                    <td class="text-end">
-                                        <a class="btn btn-outline-secondary btn-sm"
-                                            href="{{ route('admin.gamification.levels.edit', ['locale' => app()->getLocale(), 'level' => $level->id]) }}">{{ t('admin.game_overview.edit') }}</a>
-                                    </td>
+                                    <td>{{ t('admin.gamification_stats.' . $label) }}</td>
+                                    <td class="text-end">{{ $number($stats[$keys[0]]) }}</td>
+                                    <td class="text-end">{{ $number($stats[$keys[1]]) }}</td>
+                                </tr>
+                            @endforeach
+                            <tr>
+                                <td>{{ t('admin.gamification_stats.balance') }}</td>
+                                <td class="text-end">{{ $number($stats['coinsBalance']) }}</td>
+                                <td class="text-end">—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="admin-stats-note">{{ t('admin.gamification_stats.coin_note') }}</p>
+            </section>
+            <section class="admin-panel admin-stats-panel" aria-labelledby="admin-levels-title">
+                <div class="admin-section-heading">
+                    <h2 id="admin-levels-title">{{ t('admin.gamification_stats.levels') }}</h2>
+                </div>
+                <div class="admin-stats-levels">
+                    @forelse($stats['levels'] as $row)
+                        <div class="admin-stats-level">
+                            <span>{{ t('admin.gamification_stats.level', ['level' => $row->level]) }}</span>
+                            <progress value="{{ $row->total }}" max="{{ max(1, $stats['gameUsers']) }}"
+                                aria-label="{{ t('admin.gamification_stats.level', ['level' => $row->level]) }}"></progress>
+                            <strong>{{ $number($row->total) }}</strong>
+                        </div>
+                    @empty
+                        <p class="admin-empty">{{ t('admin.consistency.no_records') }}</p>
+                    @endforelse
+                </div>
+                <p class="admin-stats-note">{{ t('admin.gamification_stats.level_note', ['count' => $stats['gameUsers']]) }}
+                </p>
+            </section>
+            <section class="admin-panel admin-stats-panel" aria-labelledby="admin-badges-title">
+                <div class="admin-section-heading">
+                    <h2 id="admin-badges-title">{{ t('admin.game_overview.badges_title') }}</h2>
+                </div>
+                <div class="admin-stats-totals">
+                    <div>
+                        <span>{{ t('admin.gamification_stats.badge_awards') }}</span><strong>{{ $number($stats['badgeAwards']) }}</strong>
+                    </div>
+                    <div>
+                        <span>{{ t('admin.gamification_stats.last_30') }}</span><strong>{{ $number($stats['badgeAwardsRecent']) }}</strong>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">{{ t('admin.consistency.icon') }}</th>
+                                <th scope="col">{{ t('admin.gamification_stats.top_badges') }}</th>
+                                <th scope="col" class="text-end">{{ t('admin.gamification_stats.users') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($stats['topBadges'] as $badge)
+                                <tr>
+                                    <td class="admin-stats-icon">@if($badge->icon_path)<img
+                                        src="{{ asset('storage/' . $badge->icon_path) }}" alt=""
+                                    loading="lazy">@else<x-lucide-award width="24" height="24"
+                                            aria-hidden="true" />@endif</td>
+                                    <td>{{ $badge->translated_name }}<br><code>{{ $badge->key }}</code></td>
+                                    <td class="text-end">{{ $number($badge->users_count) }}</td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="admin-game__empty">{{ t('admin.game_overview.empty_levels') }}</td>
+                                    <td colspan="3" class="admin-empty">{{ t('admin.consistency.no_records') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>
                     </table>
                 </div>
-                <footer class="admin-game__panel-footer">
-                    <span>{{ t('admin.game_overview.levels_total') }}: <strong>{{ $levelsCount }}</strong></span>
-                    <a href="{{ route('admin.gamification.levels.create', ['locale' => app()->getLocale()]) }}">
-                        <x-lucide-plus width="15" height="15" class="aurora-icon" aria-hidden="true" />
-                        {{ t('admin.game_overview.add_level') }}
-                    </a>
-                </footer>
             </section>
-
-            <section class="admin-game__panel admin-game__bonuses" aria-labelledby="admin-game-bonuses-title">
-                <div class="admin-game__panel-heading">
+            <section class="admin-panel admin-stats-panel" aria-labelledby="admin-mascot-title">
+                <div class="admin-section-heading">
+                    <h2 id="admin-mascot-title">{{ t('admin.gamification_stats.mascot') }}</h2>
+                </div>
+                <div class="admin-stats-totals">
                     <div>
-                        <p class="admin-game__kicker">02 / {{ t('admin.game_overview.rewards') }}</p>
-                        <h2 id="admin-game-bonuses-title">{{ t('admin.game_overview.bonuses_title') }}</h2>
-                        <p>{{ t('admin.game_overview.bonuses_description') }}</p>
+                        <span>{{ t('admin.gamification_stats.purchases') }}</span><strong>{{ $number($stats['purchaseCount']) }}</strong>
                     </div>
-                    <a class="btn btn-outline-secondary btn-sm"
-                        href="{{ route('admin.gamification.bonuses.index', ['locale' => app()->getLocale()]) }}">
-                        {{ t('admin.game_overview.manage') }}
-                        <x-lucide-arrow-up-right class="aurora-icon" width="14" height="14" aria-hidden="true" />
-                    </a>
+                    <div>
+                        <span>{{ t('admin.gamification_stats.last_30') }}</span><strong>{{ $number($stats['purchaseCountRecent']) }}</strong>
+                    </div>
                 </div>
-                <div class="admin-game__bonus-list">
-                    @forelse($activeBonuses as $bonus)
-                        <div class="admin-game__bonus-item">
-                            <div class="admin-game__bonus-copy">
-                                <strong>{{ t('gamification.bonus.' . $bonus->key) }}</strong>
-                                <code>{{ $bonus->key }}</code>
-                            </div>
-                            <span class="admin-game__value">
-                                {{ $bonus->type === 'multiplier' ? '×' : '+' }}{{ number_format($bonus->value, ($bonus->value == floor($bonus->value) ? 0 : 2), '.', '') }}{{ $bonus->type === 'multiplier' ? '' : ' XP' }}
-                            </span>
-                        </div>
-                    @empty
-                        <p class="admin-game__empty">{{ t('admin.game_overview.empty_bonuses') }}</p>
-                    @endforelse
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">{{ t('admin.gamification_stats.top_items') }}</th>
+                                <th scope="col">{{ t('mascot.admin.type') }}</th>
+                                <th scope="col" class="text-end">{{ t('admin.gamification_stats.purchases') }}</th>
+                                <th scope="col" class="text-end">{{ t('profile.coins') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($stats['topPurchases'] as $item)
+                                <tr>
+                                    <td>{{ t($item->translation_key) }}</td>
+                                    <td>{{ t('mascot.slot.' . $item->slot) }}</td>
+                                    <td class="text-end">{{ $number($item->total) }}</td>
+                                    <td class="text-end">{{ $number($item->spent) }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4" class="admin-empty">{{ t('admin.consistency.no_records') }}</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
                 </div>
-                <footer class="admin-game__panel-footer">
-                    <span>{{ t('admin.game_overview.active_total') }}: <strong>{{ $activeBonusesCount }}</strong></span>
-                    <a
-                        href="{{ route('admin.gamification.bonus-contexts.index', ['locale' => app()->getLocale()]) }}">{{ t('admin.game_overview.bonus_contexts') }}</a>
-                </footer>
             </section>
         </div>
-
-        <section class="admin-game__panel admin-game__badges" aria-labelledby="admin-game-badges-title">
-            <div class="admin-game__panel-heading">
-                <div>
-                    <p class="admin-game__kicker">03 / {{ t('admin.game_overview.rewards') }}</p>
-                    <h2 id="admin-game-badges-title">{{ t('admin.game_overview.badges_title') }}</h2>
-                    <p>{{ t('admin.game_overview.badges_description') }}</p>
-                </div>
-                <a class="btn btn-outline-secondary btn-sm"
-                    href="{{ route('admin.gamification.badges.index', ['locale' => app()->getLocale()]) }}">
-                    {{ t('admin.game_overview.manage') }}
-                    <x-lucide-arrow-up-right class="aurora-icon" width="14" height="14" aria-hidden="true" />
-                </a>
-            </div>
-            @if($badges->isNotEmpty())
-                <div class="admin-game__badge-grid">
-                    @foreach($badges as $badge)
-                        <a class="admin-game__badge"
-                            href="{{ route('admin.gamification.badges.edit', ['locale' => app()->getLocale(), 'badge' => $badge->id]) }}">
-                            <span class="admin-game__badge-image" aria-hidden="true">
-                                @if($badge->icon_path)
-                                    <img src="{{ asset('storage/' . $badge->icon_path) }}" alt="" loading="lazy" />
-                                @else
-                                    <x-lucide-award class="aurora-icon" width="24" height="24" aria-hidden="true" />
-                                @endif
-                            </span>
-                            <span class="admin-game__badge-copy">
-                                <strong>{{ $badge->translated_name }}</strong>
-                                <small>{{ $badge->key }}</small>
-                            </span>
-                            <x-lucide-arrow-up-right class="aurora-icon admin-game__badge-arrow" width="16" height="16"
-                                aria-hidden="true" />
-                        </a>
-                    @endforeach
-                </div>
-            @else
-                <p class="admin-game__empty">{{ t('admin.game_overview.empty_badges') }}</p>
-            @endif
-            <footer class="admin-game__panel-footer">
-                <span>{{ t('admin.game_overview.badges_total') }}: <strong>{{ $badgesCount }}</strong></span>
-                <a
-                    href="{{ route('admin.gamification.badge-categories.index', ['locale' => app()->getLocale()]) }}">{{ t('admin.game_overview.badge_categories') }}</a>
-            </footer>
-        </section>
     </section>
 @endsection

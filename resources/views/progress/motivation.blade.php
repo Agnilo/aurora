@@ -48,8 +48,11 @@
                         @endforeach
                         @foreach($chart['axes'] as $axis)
                             <line class="am-radar-grid" x1="120" y1="120" x2="{{ $axis['x'] }}" y2="{{ $axis['y'] }}" />
-                            <text x="{{ $axis['lx'] }}" y="{{ $axis['ly'] }}" text-anchor="middle"
-                                dominant-baseline="central">{{ $axis['number'] }}</text>
+                            <g class="am-axis-label" data-adaptive-focus="{{ $rows[$loop->index]['type'] }}">
+                                <circle cx="{{ $axis['lx'] }}" cy="{{ $axis['ly'] }}" r="10" />
+                                <text x="{{ $axis['lx'] }}" y="{{ $axis['ly'] }}" text-anchor="middle"
+                                    dominant-baseline="central">{{ $axis['number'] }}</text>
+                            </g>
                         @endforeach
                         @if($comparison)
                             <polygon class="am-radar-previous" points="{{ $chart['previous'] }}" />
@@ -64,7 +67,7 @@
                 </div>
                 <div class="am-scores">
                     @foreach($rows as $row)
-                        <div class="am-score">
+                        <div class="am-score" data-adaptive-focus="{{ $row['type'] }}">
                             <div class="am-score-top">
                                 <span><small>{{ $row['number'] }}</small>
                                     {{ t('preferences.profile_summary.type.' . $row['type']) }}
@@ -109,7 +112,7 @@
         @else
             <div class="am-mechanisms">
                 @foreach($layout['types'] as $type)
-                    <article class="am-mechanism">
+                    <article class="am-mechanism" data-adaptive-focus="{{ $type }}">
                         <h3>{{ t('preferences.profile_summary.type.' . $type) }}</h3>
                         <p>{{ t('preferences.profile_summary.description.' . $type) }}</p>
                         <p class="am-mechanism-text">{{ t('progress.motivation_mechanism_' . $type) }}</p>

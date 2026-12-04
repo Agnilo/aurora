@@ -252,8 +252,13 @@
     margin-top: 22px;
 }
 
+.admin-body .admin-form-card .form-actions {
+    justify-content: flex-start;
+    gap: 8px;
+}
+
 .admin-body .admin-form-card .form-actions .btn-secondary-action {
-    margin-right: auto;
+    margin-right: 0;
 }
 
 .admin-body .admin-form-card .form-control-color {

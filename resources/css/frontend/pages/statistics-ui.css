@@ -1,0 +1,757 @@
+/* Shared statistics presentation for Personal Progress and Motivation.
+   Layout and data remain in the page styles and server-rendered views. */
+.ap-progress {
+    --ap-stat-soft: color-mix(in srgb, var(--color-bg-muted) 46%, var(--color-bg-card));
+    --ap-stat-grid: color-mix(in srgb, var(--color-ink) 13%, transparent);
+    --ap-stat-blue-soft: color-mix(in srgb, var(--ap-blue-ink) 10%, var(--color-bg-card));
+    --ap-stat-mint-soft: color-mix(in srgb, var(--ap-mint-ink) 10%, var(--color-bg-card));
+    --ap-stat-violet-ink: color-mix(in srgb, #987ab9 70%, var(--color-ink));
+    --ap-stat-violet-soft: color-mix(in srgb, var(--color-lavender) 52%, var(--color-bg-card));
+    --ap-stat-rose-soft: color-mix(in srgb, var(--ap-pink-ink) 10%, var(--color-bg-card));
+    --ap-stat-gold-soft: color-mix(in srgb, var(--ap-gold-meter) 14%, var(--color-bg-card));
+    --ap-stat-gap: 16px;
+    gap: var(--ap-stat-gap);
+}
+
+/* Shared hierarchy: light surfaces, restrained accents, clear numbers. */
+.ap-progress .ap-progress-panel {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    padding: clamp(18px, 2.2vw, 26px);
+    box-shadow: 0 3px 16px rgba(40, 34, 44, .025);
+}
+
+.ap-progress h2 {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -.035em;
+    line-height: 1.3;
+}
+
+.ap-progress h3 {
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.ap-progress p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ap-progress .ap-progress-link {
+    min-height: 38px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    transition: background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.ap-progress .ap-progress-link:hover {
+    background: var(--color-accent-hover);
+    box-shadow: 0 2px 8px rgba(40, 34, 44, .04);
+}
+
+.ap-progress .ap-progress-tabs {
+    background: var(--ap-stat-soft);
+    border-radius: var(--radius-md);
+}
+
+.ap-progress .ap-progress-tabs a[aria-current] {
+    box-shadow: 0 1px 5px rgba(40, 34, 44, .08);
+}
+
+.ap-progress .ap-progress-date {
+    font: 500 12px/1.35 var(--font-ui);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Summary metrics read as small, connected dashboard tiles. */
+.ap-progress .ap-progress-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0 0 14px;
+}
+
+.ap-progress .ap-progress-metrics>div,
+.ap-progress .ap-progress-metrics>div:first-child {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 7px;
+    align-content: start;
+    border: 0;
+    border-radius: var(--radius-md);
+    padding: 12px 10px;
+    background: var(--ap-stat-soft);
+}
+
+.ap-progress .ap-progress-metrics>div:nth-child(1) {
+    background: var(--ap-stat-blue-soft);
+}
+
+.ap-progress .ap-progress-metrics>div:nth-child(2) {
+    background: var(--ap-stat-rose-soft);
+}
+
+.ap-progress .ap-progress-metrics>div:nth-child(3) {
+    background: var(--ap-stat-mint-soft);
+}
+
+.ap-progress .ap-progress-metrics span {
+    font-size: 12px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.ap-progress .ap-progress-metrics strong {
+    grid-column: 1 / -1;
+    font: 600 clamp(19px, 2vw, 26px)/1.2 var(--font-mono);
+    letter-spacing: -.045em;
+    overflow-wrap: anywhere;
+}
+
+.ap-progress .ap-progress-period-rewards {
+    border-top: 0;
+    gap: 8px;
+}
+
+.ap-progress .ap-progress-period-rewards .ap-progress-row {
+    padding: 10px;
+    background: var(--ap-stat-soft);
+    border: 0;
+    border-radius: var(--radius-sm);
+}
+
+.ap-progress .ap-progress-overview {
+    margin-top: 18px;
+    padding-top: 18px;
+}
+
+.ap-progress .ap-progress-chart-heading {
+    border-top: 0;
+    margin-top: 8px;
+    padding-top: 12px;
+}
+
+.ap-progress .ap-progress-day {
+    grid-template-rows: 15px 100px 17px;
+    gap: 7px;
+    font: 11px/1.2 var(--font-ui);
+    font-variant-numeric: tabular-nums;
+}
+
+.ap-progress .ap-progress-day-total {
+    font-weight: 600;
+    color: var(--color-ink);
+}
+
+.ap-progress .ap-progress-bar-track {
+    width: min(100%, 28px);
+    border-radius: 7px;
+    background: var(--ap-stat-soft);
+}
+
+.ap-progress .ap-progress-chart.is-month .ap-progress-bar-track {
+    width: min(100%, 20px);
+}
+
+/* Rewards: XP stays rose, coins stay gold. */
+.ap-progress .ap-progress-period-rewards .ap-progress-row:has(.ap-icon-level) {
+    background: var(--ap-stat-rose-soft);
+}
+
+.ap-progress .ap-progress-period-rewards .ap-progress-row:has(.ap-icon-coin) {
+    background: var(--ap-stat-gold-soft);
+}
+
+/* Chart pair: same proportions, no tall empty cards or oversized SVGs. */
+.ap-progress .ap-chart-grid {
+    gap: var(--ap-stat-gap);
+}
+
+.ap-progress .ap-insight {
+    display: flex;
+    flex-direction: column;
+}
+
+.ap-progress .ap-balance-layout,
+.ap-progress .ap-goal-chart {
+    flex: 1;
+    align-content: center;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.ap-progress .ap-balance-layout.has-radar,
+.ap-progress .ap-goal-chart {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(12px, 2vw, 22px);
+}
+
+.ap-progress .ap-radar,
+.ap-progress .ap-goal-ring-wrap {
+    width: min(100%, 208px);
+    max-width: 208px;
+    max-height: 208px;
+    margin-inline: auto;
+}
+
+.ap-progress .ap-radar-grid,
+.am-page .am-radar-grid {
+    stroke: var(--ap-stat-grid);
+    stroke-width: 1;
+}
+
+/* Balance compares categories, rather than representing one category's colour. */
+.ap-progress .ap-radar-value {
+    fill: var(--color-accent);
+    fill-opacity: .24;
+    stroke: var(--color-accent-text);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+}
+
+.am-page .am-radar-current {
+    fill: var(--color-accent);
+    fill-opacity: .24;
+    stroke: var(--color-accent-text);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+}
+
+.am-page .am-legend .am-current-key {
+    border-color: var(--color-accent-text);
+}
+
+.ap-progress .ap-radar-label,
+.am-page .am-radar text {
+    font: 500 12px var(--font-ui);
+    fill: var(--color-text-muted);
+}
+
+.ap-progress .ap-balance-list,
+.am-page .am-scores,
+.am-page .am-week-bars {
+    gap: 12px;
+}
+
+.ap-progress .ap-balance-row>div,
+.am-page .am-score-top,
+.am-page .am-week-bar>div {
+    margin-bottom: 5px;
+    font-size: 13px;
+    line-height: 1.4;
+    gap: 6px 10px;
+}
+
+.ap-progress .ap-axis-number,
+.am-page .am-score-top small {
+    display: inline-grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    margin-inline-end: 4px;
+    border-radius: 6px;
+    background: var(--ap-stat-soft);
+    color: var(--color-text-muted);
+    font: 500 10px var(--font-mono);
+    vertical-align: 1px;
+}
+
+.ap-progress .ap-balance-row strong,
+.ap-progress .ap-goal-legend strong,
+.am-page .am-score-top strong,
+.am-page .am-week-bar strong {
+    font: 500 12px/1.4 var(--font-mono);
+    letter-spacing: -.025em;
+}
+
+.ap-progress .ap-balance-meter,
+.am-page .am-meter {
+    display: block;
+    width: 100%;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    background: var(--ap-stat-soft);
+    overflow: hidden;
+}
+
+/* SVG fill comes from a validated category HEX colour, without inline styles. */
+.ap-progress .ap-balance-meter {
+    color: var(--color-accent);
+}
+
+.am-page .am-score .am-meter {
+    --aurora-meter-fill: var(--adaptive-ink, var(--color-accent-text));
+}
+
+.am-page .am-week-bar .am-meter {
+    --aurora-meter-fill: var(--ap-blue-ink);
+}
+
+.ap-progress .ap-goal-ring {
+    display: block;
+    stroke-width: 11;
+}
+
+.ap-progress .ap-goal-ring-track {
+    stroke: var(--ap-stat-soft);
+}
+
+.ap-progress .ap-goal-ring-value {
+    stroke-linecap: butt;
+}
+
+.ap-progress .ap-goal-ring-label {
+    gap: 3px;
+}
+
+.ap-progress .ap-goal-ring-label strong {
+    font: 600 clamp(23px, 2.4vw, 32px)/1.1 var(--font-mono);
+    letter-spacing: -.05em;
+}
+
+.ap-progress .ap-goal-ring-label span {
+    font-size: 11px;
+}
+
+.ap-progress .ap-goal-legend {
+    gap: 8px;
+}
+
+.ap-progress .ap-goal-legend>div {
+    padding: 11px 12px;
+    background: var(--ap-stat-soft);
+    border-radius: var(--radius-sm);
+    gap: 8px;
+}
+
+.ap-progress .ap-goal-legend>div:first-child {
+    background: var(--ap-stat-mint-soft);
+}
+
+.ap-progress .ap-goal-legend>div>span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* XP uses a zero-baseline area without smoothing or changing any values. */
+.ap-progress .ap-xp-line {
+    margin-top: 12px;
+    overflow: visible;
+}
+
+.ap-progress .ap-xp-line text {
+    font: 11px var(--font-ui);
+    font-variant-numeric: tabular-nums;
+}
+
+.ap-progress .ap-xp-area {
+    fill: var(--ap-pink-ink);
+    fill-opacity: .11;
+    fill-rule: evenodd;
+    stroke: none;
+}
+
+.ap-progress .ap-xp-zero {
+    stroke: var(--ap-stat-grid);
+    stroke-dasharray: none;
+}
+
+.ap-progress .ap-xp-value {
+    stroke-width: 2.4;
+    stroke-linecap: round;
+}
+
+.ap-progress .ap-xp-marker {
+    stroke: var(--color-bg-card);
+    stroke-width: 1.6;
+    paint-order: fill stroke;
+}
+
+.ap-progress .ap-line-dates {
+    font: 11px/1.4 var(--font-ui);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Keep the accessible numerical table, but remove the spreadsheet look. */
+.ap-progress .ap-chart-data {
+    margin-top: 16px;
+    border-radius: var(--radius-sm);
+    background: var(--ap-stat-soft);
+}
+
+.ap-progress .ap-chart-data summary {
+    padding: 10px 12px;
+    font-weight: 500;
+    color: var(--color-ink);
+    border-radius: var(--radius-sm);
+}
+
+.ap-progress .ap-chart-data summary:hover {
+    background: var(--color-accent-hover);
+}
+
+.ap-progress .ap-chart-data table {
+    border-collapse: separate;
+    border-spacing: 0 3px;
+    margin: 0;
+    table-layout: auto;
+    font-size: 12px;
+}
+
+.ap-progress .ap-chart-data :is(th, td) {
+    border-bottom: 0;
+    padding: 9px 12px;
+    overflow-wrap: anywhere;
+}
+
+.ap-progress .ap-chart-data th {
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+.ap-progress .ap-chart-data tbody td {
+    background: var(--color-bg-card);
+}
+
+.ap-progress .ap-chart-data td:last-child {
+    font: 500 12px var(--font-mono);
+}
+
+/* Heatmap retains counts and future-state dashes, including accessible labels. */
+.ap-progress .ap-heatmap {
+    gap: 6px;
+    margin-top: 18px;
+}
+
+.ap-progress .ap-insight:has(.ap-heatmap) .ap-heatmap {
+    flex: 1;
+    align-content: center;
+    margin-block: 18px;
+}
+
+/* Expanding the accessible XP data table must not stretch the heatmap card. */
+.ap-progress .ap-chart-grid:has(.ap-chart-data[open]) .ap-insight:has(.ap-heatmap) {
+    align-self: start;
+}
+
+.ap-progress .ap-heat-cell {
+    min-height: 48px;
+    padding: 7px 3px;
+    gap: 4px;
+    border-radius: var(--radius-sm);
+}
+
+.ap-progress .ap-heat-0 {
+    background: var(--ap-stat-soft);
+}
+
+.ap-progress .ap-heat-cell span:not(.visually-hidden) {
+    font: 10px/1.2 var(--font-ui);
+    font-variant-numeric: tabular-nums;
+}
+
+.ap-progress .ap-heat-cell strong {
+    font: 500 16px/1.2 var(--font-mono);
+}
+
+.ap-progress .ap-heat-cell.is-future {
+    background: transparent;
+    outline: 1px dashed var(--color-border-dashed);
+    color: var(--color-text-muted);
+}
+
+/* Readable, compact data rows across lifetime totals, history and categories. */
+.ap-progress .ap-progress-rows {
+    display: grid;
+    gap: 3px;
+}
+
+.ap-progress .ap-progress-rows>.ap-progress-row,
+.ap-progress .ap-progress-rows>.ap-progress-category {
+    border: 0;
+    border-radius: var(--radius-sm);
+    padding: 11px 12px;
+}
+
+.ap-progress .ap-progress-rows>.ap-progress-row:nth-child(odd),
+.ap-progress .ap-progress-rows>.ap-progress-category:nth-child(odd) {
+    background: var(--ap-stat-soft);
+}
+
+.ap-progress .ap-progress-rows>a.ap-progress-history:hover {
+    background: var(--color-accent-hover);
+}
+
+.ap-progress .ap-progress-rows>.ap-progress-category .ap-progress-row {
+    padding: 0 0 8px;
+}
+
+.ap-progress .ap-progress-row>span {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.ap-progress .ap-progress-row strong {
+    font-size: 16px;
+}
+
+.ap-progress .ap-progress-lifetime .ap-progress-row strong {
+    font-size: 20px;
+}
+
+.ap-progress .ap-progress-row time,
+.ap-progress .ap-progress-xp-label {
+    font: 11px/1.4 var(--font-ui);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Motivation uses the same chart language and simple, readable cards. */
+.am-page .am-chart-layout {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(20px, 4vw, 44px);
+}
+
+.am-page .am-radar {
+    width: min(100%, 290px);
+}
+
+.am-page .am-chart-column {
+    gap: 8px;
+    padding: 10px 0;
+}
+
+.am-page .am-radar-previous {
+    stroke: var(--color-text-muted);
+    stroke-dasharray: 4 4;
+    stroke-width: 1.5;
+}
+
+.am-page .am-score {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--ap-stat-soft);
+}
+
+.am-page .am-score:has(.am-dominant) {
+    background: color-mix(in srgb, var(--adaptive-accent, var(--color-accent-soft)) 78%, var(--color-bg-card));
+}
+
+.am-page .am-score-top {
+    flex-wrap: wrap;
+}
+
+/* Shared HEXAD palette: values are defined once in aurora-adaptive-dashboard.css. */
+.am-page .am-score[data-adaptive-focus] {
+    background: color-mix(in srgb, var(--adaptive-accent, var(--color-accent-soft)) 48%, var(--color-bg-card));
+}
+
+.am-page .am-score[data-adaptive-focus]:has(.am-dominant) {
+    background: color-mix(in srgb, var(--adaptive-accent, var(--color-accent-soft)) 92%, var(--color-bg-card));
+}
+
+.am-page .am-score[data-adaptive-focus] .am-score-top small {
+    background: var(--adaptive-accent, var(--color-accent-soft));
+    color: var(--adaptive-ink, var(--color-ink));
+}
+
+.am-page .am-score[data-adaptive-focus] .am-score-top strong {
+    color: var(--adaptive-ink, var(--color-ink));
+}
+
+.am-page .am-score[data-adaptive-focus] .am-meter {
+    background: color-mix(in srgb, var(--adaptive-ink, var(--color-ink)) 12%, var(--color-bg-card));
+}
+
+.am-page .am-radar .am-axis-label circle {
+    fill: var(--adaptive-accent, var(--color-accent-soft));
+}
+
+.am-page .am-radar .am-axis-label text {
+    fill: var(--adaptive-ink, var(--color-ink));
+    font-weight: 600;
+}
+
+.am-page .am-mechanism[data-adaptive-focus] {
+    background: color-mix(in srgb, var(--adaptive-accent, var(--color-accent-soft)) 48%, var(--color-bg-card));
+}
+
+.am-page .am-mechanism[data-adaptive-focus] h3 {
+    color: var(--adaptive-ink, var(--color-ink));
+}
+
+.am-page .am-dominant {
+    display: inline-block;
+    margin-inline-start: 4px;
+    color: var(--adaptive-ink, var(--color-accent-text));
+    font-weight: 500;
+    font-size: 11px;
+}
+
+.am-page .am-comparison-value {
+    font-size: 11px;
+    line-height: 1.4;
+    margin-top: 5px;
+}
+
+.am-page .am-compare select {
+    border-radius: var(--radius-sm);
+    background: var(--ap-stat-soft);
+    min-height: 38px;
+}
+
+.am-page .am-mechanisms,
+.am-page .am-recommendation-grid {
+    gap: 12px;
+}
+
+.am-page .am-mechanism,
+.am-page .am-recommendation-card {
+    border-radius: var(--radius-md);
+    padding: 16px;
+    background: var(--ap-stat-soft);
+}
+
+.am-page .am-history {
+    display: grid;
+    gap: 4px;
+}
+
+.am-page .am-history-row {
+    padding: 11px 12px;
+    border-radius: var(--radius-sm);
+    border: 0;
+}
+
+.am-page .am-history-row+.am-history-row {
+    border-top: 0;
+}
+
+.am-page .am-history-row:nth-child(odd) {
+    background: var(--ap-stat-soft);
+}
+
+.am-page .am-history-row time {
+    font: 500 13px/1.4 var(--font-ui);
+    font-variant-numeric: tabular-nums;
+}
+
+.am-page .am-history-row>svg {
+    color: var(--color-text-muted);
+}
+
+.am-page .am-history-status a {
+    font-weight: 500;
+}
+
+.am-page .am-week-bars {
+    margin-block: 16px;
+}
+
+.am-page .am-week-factor {
+    min-height: 42px;
+    background: var(--ap-stat-soft);
+    transition: background var(--transition-fast);
+}
+
+.am-page .am-week-factor:hover {
+    background: var(--color-accent-hover);
+}
+
+.am-page .am-week-factor:has(input:checked) {
+    background: var(--color-accent-soft);
+    box-shadow: none;
+}
+
+.am-page .am-week-factor:has(input:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.am-page .am-week-factor input {
+    margin: 0;
+    accent-color: var(--color-accent-strong);
+}
+
+.am-page .am-recommendation-heading h4 {
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.am-page .am-recommendation-icon {
+    color: var(--color-accent-text);
+    background: var(--color-accent-soft);
+    border-radius: var(--radius-sm);
+}
+
+.am-page .am-recommendation-link {
+    padding: 9px 0 0;
+    color: var(--color-ink);
+}
+
+@container (max-width: 800px) {
+    .ap-progress .ap-progress-day {
+        grid-template-rows: 15px 84px 17px;
+    }
+}
+
+@container (max-width: 700px) {
+    .am-page .am-chart-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .am-page .am-radar {
+        width: min(100%, 250px);
+    }
+}
+
+@container (max-width: 500px) {
+
+    .ap-progress .ap-balance-layout.has-radar,
+    .ap-progress .ap-goal-chart {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .ap-progress .ap-radar,
+    .ap-progress .ap-goal-ring-wrap {
+        max-width: 180px;
+        max-height: 180px;
+    }
+
+    .ap-progress .ap-progress-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ap-progress .ap-progress-metrics>div:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .ap-progress .ap-progress-metrics strong {
+        font-size: 20px;
+    }
+
+    .ap-progress .ap-progress-row time {
+        white-space: normal;
+        text-align: end;
+    }
+
+    .ap-progress .ap-heatmap {
+        gap: 4px;
+    }
+
+    .ap-progress .ap-heat-cell {
+        min-height: 42px;
+        padding-inline: 1px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ap-progress .ap-progress-link,
+    .am-page .am-week-factor {
+        transition: none;
+    }
+}

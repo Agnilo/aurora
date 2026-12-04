@@ -22,7 +22,7 @@
                     <tbody>
                         @forelse($rules as $rule)
                             <tr>
-                                <td>{{ $rule->key }}</td>
+                                <td><code>{{ $rule->key }}</code></td>
                                 <td>{{ $rule->label }}</td>
                                 <td>{{ $rule->xp }}</td>
                                 <td>{{ t($rule->active ? 'admin.consistency.active' : 'admin.consistency.inactive') }}</td>

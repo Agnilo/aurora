@@ -2,12 +2,12 @@
     <section class="ap-progress-panel ap-insight" aria-labelledby="ap-balance-heading">
         <h2 id="ap-balance-heading">{{ t('progress.chart_balance') }}</h2>
         <p>{{ t('progress.chart_balance_hint', [
-            'max' => $balanceChart['scaleMax']
-        ]) }}</p>
+    'max' => $balanceChart['scaleMax']
+]) }}</p>
         @if($balanceChart['total'] > 0)
             <div class="ap-balance-layout {{ $balanceChart['radar'] ? 'has-radar' : '' }}">
                 @if($balanceChart['radar'])
-                    <svg class="ap-radar" viewBox="0 0 240 240" aria-hidden="true">
+                    <svg class="ap-radar" viewBox="12 12 216 216" aria-hidden="true">
                         @foreach($balanceChart['rings'] as $ring)
                             <polygon class="ap-radar-grid" points="{{ $ring }}" />
                         @endforeach
@@ -25,8 +25,11 @@
                             <div><span>@if($balanceChart['radar'])<span class="ap-axis-number">{{ $loop->iteration }}</span>
                             @endif{{ $row['name'] }}</span><strong>{{ $row['activities'] }} |
                                     {{ number_format($row['share'], 1) }}%</strong></div>
-                            <progress class="ap-progress-meter aurora-native-meter" max="100" value="{{ $row['share'] }}"
-                                aria-hidden="true"></progress>
+                            <svg class="ap-balance-meter" viewBox="0 0 100 7" preserveAspectRatio="none" aria-hidden="true"
+                                focusable="false">
+                                <rect x="0" y="0" width="{{ $row['share'] }}" height="7"
+                                    fill="{{ $row['color'] ?? 'currentColor' }}" />
+                            </svg>
                         </div>
                     @endforeach
                 </div>
@@ -75,9 +78,15 @@
                     y2="{{ $seriesChart['zeroY'] }}" />
                 <text x="36" y="22" dy=".35em" text-anchor="end">{{ $seriesChart['max'] }}</text>
                 <text x="36" y="142" dy=".35em" text-anchor="end">{{ $seriesChart['min'] }}</text>
+                @if(count($seriesChart['markers']) > 1)
+                    <polygon class="ap-xp-area"
+                        points="{{ $seriesChart['markers'][0]['x'] }},{{ $seriesChart['zeroY'] }} {{ $seriesChart['points'] }} {{ $seriesChart['markers'][count($seriesChart['markers']) - 1]['x'] }},{{ $seriesChart['zeroY'] }}" />
+                @endif
                 <polyline class="ap-xp-value" points="{{ $seriesChart['points'] }}" />
                 @foreach($seriesChart['markers'] as $marker)
-                    <circle class="ap-xp-marker" cx="{{ $marker['x'] }}" cy="{{ $marker['y'] }}" r="3" />
+                    <circle class="ap-xp-marker" cx="{{ $marker['x'] }}" cy="{{ $marker['y'] }}" r="3.5">
+                        <title>{{ $marker['label'] }} | {{ $marker['value'] }} XP</title>
+                    </circle>
                 @endforeach
             </svg>
             <div class="ap-line-dates">

@@ -43,8 +43,8 @@ final class ProgressChartsService
     }
 
     /**
-     * @param list<array{name: string, activities: int}> $categories
-     * @return array{total: int, rows: list<array{name: string, activities: int, share: float, x: float, y: float, labelX: float, labelY: float}>, rings: list<string>, points: string, radar: bool}
+     * @param list<array{name: string, activities: int, color?: string|null}> $categories
+     * @return array{total: int, rows: list<array{name: string, activities: int, color: string|null, share: float, x: float, y: float, labelX: float, labelY: float}>, rings: list<string>, points: string, radar: bool, scaleMax: int}
      */
     public function balance(array $categories): array
     {
@@ -64,7 +64,17 @@ final class ProgressChartsService
             $share = $total > 0 ? $category['activities'] / $total : 0.0;
             $x = 120 + 78 * cos($angle);
             $y = 120 + 78 * sin($angle);
-            $rows[] = $category + ['share' => $share * 100, 'x' => $x, 'y' => $y, 'labelX' => 120 + 96 * cos($angle), 'labelY' => 120 + 96 * sin($angle)];
+            $color = $category['color'] ?? null;
+            $rows[] = [
+                'name' => $category['name'],
+                'activities' => $category['activities'],
+                'color' => $color !== null && preg_match('/^#[0-9a-fA-F]{6}$/D', $color) === 1 ? $color : null,
+                'share' => $share * 100,
+                'x' => $x,
+                'y' => $y,
+                'labelX' => 120 + 96 * cos($angle),
+                'labelY' => 120 + 96 * sin($angle),
+            ];
             $normalizedShare = ($share * 100) / $scaleMax;
 
             $points[] = $this->point(

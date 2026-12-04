@@ -107,7 +107,11 @@ class PersonalProgressService
         $chartMax = max(1, ...array_map(fn($bucket) => $bucket['tasks'] + $bucket['habits'], $activityBars));
         $balanceRows = [];
         foreach ($categories as $row) {
-            $balanceRows[] = ['name' => $row['category']->translated_name, 'activities' => $row['activities']];
+            $balanceRows[] = [
+                'name' => $row['category']->translated_name,
+                'activities' => $row['activities'],
+                'color' => $row['color'],
+            ];
         }
         $balanceChart = $charts->balance($balanceRows);
         $goalTotal = $user->goals()->count();

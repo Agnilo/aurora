@@ -68,32 +68,38 @@
     grid-template-columns: minmax(0, 1fr) minmax(90px, 112px);
 }
 
-.dashboard-adaptive-card[data-adaptive-focus="philanthropist"] {
+.dashboard-adaptive-card[data-adaptive-focus="philanthropist"],
+.am-page [data-adaptive-focus="philanthropist"] {
     --adaptive-accent: #dcece1;
     --adaptive-ink: #386e58;
 }
 
-.dashboard-adaptive-card[data-adaptive-focus="socializer"] {
+.dashboard-adaptive-card[data-adaptive-focus="socializer"],
+.am-page [data-adaptive-focus="socializer"] {
     --adaptive-accent: #dceaf5;
     --adaptive-ink: #426482;
 }
 
-.dashboard-adaptive-card[data-adaptive-focus="free_spirit"] {
+.dashboard-adaptive-card[data-adaptive-focus="free_spirit"],
+.am-page [data-adaptive-focus="free_spirit"] {
     --adaptive-accent: #ece3f4;
     --adaptive-ink: #725b89;
 }
 
-.dashboard-adaptive-card[data-adaptive-focus="achiever"] {
+.dashboard-adaptive-card[data-adaptive-focus="achiever"],
+.am-page [data-adaptive-focus="achiever"] {
     --adaptive-accent: #faedce;
     --adaptive-ink: #896322;
 }
 
-.dashboard-adaptive-card[data-adaptive-focus="player"] {
+.dashboard-adaptive-card[data-adaptive-focus="player"],
+.am-page [data-adaptive-focus="player"] {
     --adaptive-accent: #f3e0e6;
     --adaptive-ink: #875969;
 }
 
-.dashboard-adaptive-card[data-adaptive-focus="disruptor"] {
+.dashboard-adaptive-card[data-adaptive-focus="disruptor"],
+.am-page [data-adaptive-focus="disruptor"] {
     --adaptive-accent: #e3e7ed;
     --adaptive-ink: #566578;
 }

@@ -6,6 +6,7 @@
             <table class="table table-hover align-middle mb-0">
                 <thead>
                     <tr>
+                        <th scope="col">{{ t('admin.consistency.key') }}</th>
                         <th scope="col">{{ t('group.group.group') }}</th>
                         <th scope="col" class="text-end">{{ t('admin.consistency.actions') }}</th>
                     </tr>
@@ -13,6 +14,7 @@
                 <tbody>
                     @forelse($groups as $grp)
                                     <tr>
+                                        <td><code>{{ $grp->key }}</code></td>
                                         <td>{{ $grp->label() }}</td>
                                         <td class="text-end">
                                             <div class="admin-table-actions">
@@ -38,7 +40,7 @@
                                     </tr>
                     @empty
                         <tr>
-                            <td colspan="2" class="admin-empty">{{ t('admin.consistency.no_translation_groups') }}</td>
+                            <td colspan="3" class="admin-empty">{{ t('admin.consistency.no_translation_groups') }}</td>
                         </tr>
                     @endforelse
                 </tbody>

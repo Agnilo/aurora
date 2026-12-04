@@ -1,3 +1,14 @@
 .admin-lookup-panel .admin-lookup-drag-column {
     width: 40px;
 }
+
+/* The lookup panel provides the only outer frame and rounded corners. */
+.admin-body .admin-container .admin-lookup-panel>.table-responsive {
+    border-radius: 0;
+}
+
+.admin-body .admin-container .admin-lookup-panel table.table {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}

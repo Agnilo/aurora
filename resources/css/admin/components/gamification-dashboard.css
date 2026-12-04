@@ -1,0 +1,266 @@
+/* Gamification usage overview only. Shared admin table rules remain intact. */
+.admin-body .admin-container .admin-game--stats {
+    max-width: none;
+    margin: 0;
+    container-type: inline-size;
+}
+
+.admin-body .admin-game--stats .admin-stats-scope {
+    margin: 0 0 18px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.admin-body .admin-game--stats .admin-stats-summary,
+.admin-body .admin-game--stats .admin-stats-grid {
+    display: grid;
+    gap: 16px;
+    align-items: stretch;
+}
+
+.admin-body .admin-game--stats .admin-stats-summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    margin-bottom: 16px;
+}
+
+.admin-body .admin-game--stats .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-body .admin-game--stats .admin-stats-metric {
+    padding: 18px;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    min-width: 0;
+}
+
+.admin-body .admin-game--stats .admin-stats-metric span,
+.admin-body .admin-game--stats .admin-stats-totals span {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.admin-body .admin-game--stats .admin-stats-metric strong {
+    font: 600 clamp(21px, 2.4vw, 29px)/1.2 var(--font-mono);
+    overflow-wrap: anywhere;
+}
+
+.admin-body .admin-game--stats .admin-stats-metric small {
+    color: var(--color-text-muted);
+    font-size: 11px;
+}
+
+.admin-body .admin-game--stats .admin-stats-panel {
+    min-width: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-body .admin-game--stats .admin-section-heading {
+    padding: 18px;
+}
+
+.admin-body .admin-container .admin-game--stats .table-responsive {
+    border-radius: 0;
+    overflow-x: auto;
+}
+
+.admin-body .admin-container .admin-game--stats table.table {
+    min-width: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.admin-body .admin-container .admin-game--stats table.table th,
+.admin-body .admin-container .admin-game--stats table.table td {
+    padding-inline: 12px !important;
+}
+
+.admin-body .admin-game--stats .admin-stats-totals {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 18px 18px;
+    gap: 18px;
+}
+
+.admin-body .admin-game--stats .admin-stats-totals div {
+    display: grid;
+    gap: 5px;
+}
+
+.admin-body .admin-game--stats .admin-stats-totals strong {
+    font: 600 21px/1.2 var(--font-mono);
+    overflow-wrap: anywhere;
+}
+
+.admin-body .admin-game--stats .admin-stats-note {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    padding: 12px 18px;
+    margin: auto 0 0;
+    border-top: 1px solid var(--color-rule-soft);
+}
+
+.admin-body .admin-game--stats .admin-stats-levels {
+    display: grid;
+    gap: 14px;
+    padding: 4px 18px 18px;
+}
+
+.admin-body .admin-game--stats .admin-stats-level {
+    display: grid;
+    grid-template-columns: minmax(65px, auto) minmax(0, 1fr) minmax(28px, auto);
+    gap: 10px;
+    align-items: center;
+    font-size: 13px;
+}
+
+.admin-body .admin-game--stats .admin-stats-level strong {
+    text-align: end;
+    font: 500 13px var(--font-mono);
+}
+
+.admin-body .admin-game--stats .admin-stats-level progress {
+    width: 100%;
+    min-width: 0;
+    height: 7px;
+    appearance: none;
+    border: 0;
+    background: var(--color-progress-track);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    accent-color: var(--color-palette-blue-text);
+}
+
+.admin-body .admin-game--stats .admin-stats-level progress::-webkit-progress-bar {
+    background: var(--color-progress-track);
+}
+
+.admin-body .admin-game--stats .admin-stats-level progress::-webkit-progress-value {
+    background: var(--color-palette-blue-text);
+    border-radius: var(--radius-pill);
+}
+
+.admin-body .admin-game--stats .admin-stats-level progress::-moz-progress-bar {
+    background: var(--color-palette-blue-text);
+    border-radius: var(--radius-pill);
+}
+
+/* Keep both ranking tables on the same row rhythm. Only the outer
+   grid stretches; missing results never create artificial table rows. */
+.admin-body .admin-container .admin-game--stats :is([aria-labelledby="admin-badges-title"], [aria-labelledby="admin-mascot-title"]) table.table tbody tr {
+    height: 64px;
+}
+
+.admin-body .admin-container .admin-game--stats :is([aria-labelledby="admin-badges-title"], [aria-labelledby="admin-mascot-title"]) table.table thead tr {
+    height: 50px;
+}
+
+/* Keep level rows at the top and the explanatory note at the bottom. */
+.admin-body .admin-game--stats .admin-stats-levels {
+    flex: 0 0 auto;
+    align-content: start;
+}
+
+.admin-body .admin-game--stats .admin-stats-icon {
+    width: 50px;
+}
+
+.admin-body .admin-game--stats .admin-stats-icon img {
+    display: block;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+@container (max-width: 850px) {
+    .admin-body .admin-game--stats .admin-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-body .admin-game--stats .admin-stats-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (max-width: 400px) {
+    .admin-body .admin-game--stats .admin-stats-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-body .admin-container .admin-game--stats table.table {
+        min-width: 350px;
+    }
+}
+
+
+/* Match the ranking tables' header and data-row rhythm. The icon is a
+   block so its inline baseline cannot add extra height to badge rows. */
+.admin-body .admin-container .admin-game--stats :is([aria-labelledby="admin-badges-title"], [aria-labelledby="admin-mascot-title"]) table.table tbody td {
+    padding-block: 12px !important;
+    line-height: 1.4;
+    vertical-align: middle;
+}
+
+.admin-body .admin-container .admin-game--stats :is([aria-labelledby="admin-badges-title"], [aria-labelledby="admin-mascot-title"]) table.table thead th {
+    padding-block: 10px !important;
+    line-height: 1.4;
+    vertical-align: middle;
+}
+
+.admin-body .admin-game--stats .admin-stats-icon>svg {
+    display: block;
+}
+
+/* Align the inner sections across each pair of cards, not just their
+   outer borders. Use natural row sizes: long translations and empty
+   datasets are allowed to grow without clipping. */
+@container (min-width: 851px) {
+    @supports (grid-template-rows: subgrid) {
+        .admin-body .admin-game--stats .admin-stats-grid {
+            grid-template-rows: auto auto auto 16px auto auto auto;
+            row-gap: 0;
+        }
+
+        .admin-body .admin-game--stats .admin-stats-grid>.admin-stats-panel {
+            display: grid;
+            grid-template-rows: subgrid;
+            row-gap: 0;
+            align-items: start;
+        }
+
+        .admin-body .admin-game--stats [aria-labelledby="admin-coins-title"] {
+            grid-column: 1;
+            grid-row: 1 / 4;
+        }
+
+        .admin-body .admin-game--stats [aria-labelledby="admin-levels-title"] {
+            grid-column: 2;
+            grid-row: 1 / 4;
+        }
+
+        .admin-body .admin-game--stats [aria-labelledby="admin-badges-title"] {
+            grid-column: 1;
+            grid-row: 5 / 8;
+        }
+
+        .admin-body .admin-game--stats [aria-labelledby="admin-mascot-title"] {
+            grid-column: 2;
+            grid-row: 5 / 8;
+        }
+
+        .admin-body .admin-game--stats .admin-stats-note {
+            align-self: stretch;
+            margin: 0;
+        }
+
+        .admin-body .admin-game--stats .admin-stats-levels {
+            align-self: start;
+        }
+    }
+}
