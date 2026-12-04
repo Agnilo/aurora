@@ -46,21 +46,7 @@
 
         <main id="main" class="welcome-main">@yield('content')</main>
 
-        <footer class="welcome-footer">
-            <p>{{ t('welcome.tagline') }}</p>
-            <span class="welcome-footer-year">© {{ now()->year }}</span>
-            <div class="welcome-footer-actions">
-                <span class="welcome-footer-wordmark" aria-hidden="true">
-                    <img class="welcome-footer-logo" src="{{ asset('images/welcome/wordmark-1024-cropped.png') }}" alt="">
-                </span>
-                @auth
-                    <form method="POST" action="{{ route('logout', ['locale' => app()->getLocale()]) }}">
-                        @csrf
-                        <button class="welcome-text-button" type="submit">{{ t('welcome.logout') }}</button>
-                    </form>
-                @endauth
-            </div>
-        </footer>
+        @include('layouts.partials.public-footer')
     </div>
     @include('layouts.partials.system-toasts')
 </body>

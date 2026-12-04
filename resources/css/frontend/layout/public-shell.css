@@ -1,0 +1,145 @@
+/* Shared public shell: full-width header and footer, bounded inner content. */
+.welcome-page .welcome-shell {
+    --public-gutter: max(56px, calc((100% - 1380px) / 2));
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+.welcome-page .welcome-header,
+.welcome-page .welcome-footer {
+    padding-inline: var(--public-gutter);
+    background: var(--color-bg-page);
+}
+
+.welcome-page .welcome-header {
+    border-bottom: 1px solid var(--color-rule-soft);
+}
+
+.welcome-page .welcome-footer {
+    border-top: 1px solid var(--color-rule-soft);
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 8px 20px;
+}
+
+.welcome-page .welcome-header::before,
+.welcome-page .welcome-footer::before {
+    content: none;
+}
+
+.welcome-page .welcome-main {
+    width: calc(100% - var(--public-gutter) - var(--public-gutter));
+    margin-inline: auto;
+    min-width: 0;
+}
+
+.welcome-page .legal-main {
+    width: min(1000px, calc(100% - var(--public-gutter) - var(--public-gutter)));
+}
+
+.welcome-footer .legal-preview-links {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0;
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.welcome-footer .legal-preview-links a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+.welcome-page .welcome-footer-tagline {
+    grid-column: 1;
+    grid-row: 1;
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+}
+
+.welcome-page .welcome-footer-year {
+    grid-column: 2;
+    grid-row: 1;
+    color: var(--color-text-muted);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.welcome-page .welcome-footer-actions {
+    grid-column: 3;
+    grid-row: 1;
+    min-width: 0;
+}
+
+.welcome-page .welcome-footer:has(.legal-preview-links) .welcome-footer-year {
+    grid-row: 2;
+}
+
+.welcome-footer-wordmark {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.legal-document table {
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+}
+
+.legal-document pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+@media (max-width: 1020px) {
+    .welcome-page .welcome-shell {
+        --public-gutter: 38px;
+    }
+}
+
+@media (max-width: 760px) {
+    .welcome-page .welcome-shell {
+        --public-gutter: 24px;
+    }
+
+    .welcome-page .welcome-footer {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .welcome-page .welcome-footer-tagline {
+        grid-column: 1;
+        grid-row: 1;
+        text-align: left;
+    }
+
+    .welcome-page .welcome-footer-actions {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .welcome-footer .legal-preview-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        gap: 10px 14px;
+    }
+
+    .welcome-page .welcome-footer-year {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        text-align: center;
+    }
+
+    .welcome-page .welcome-footer:has(.legal-preview-links) .welcome-footer-year {
+        grid-row: 3;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-page .welcome-shell {
+        --public-gutter: 18px;
+    }
+
+    .welcome-page .welcome-header {
+        flex-wrap: wrap;
+    }
+}

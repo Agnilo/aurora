@@ -53,6 +53,16 @@ final class AccountDeletionService
         }
     }
 
+    public function queueUnusedAsset(string $path): void
+    {
+        if (!$this->validPath($path)) {
+            Log::warning('Profile asset cleanup: unexpected path; manual review required.');
+            return;
+        }
+        DB::table('account_asset_deletions')->insertOrIgnore(['path' => $path, 'created_at' => now()]);
+        $this->purgePath($path);
+    }
+
     /** Return the number of files which still require a retry. */
     public function purgePending(): int
     {
@@ -90,12 +100,14 @@ final class AccountDeletionService
                 ->exists();
 
             if (!$shared) {
-                $disk = Storage::disk('public');
-                if ($disk->exists($path) && !$disk->delete($path)) {
-                    return false;
-                }
-                if ($disk->exists($path)) {
-                    return false;
+                foreach (['profile-media', 'public'] as $diskName) {
+                    $disk = Storage::disk($diskName);
+                    if ($disk->exists($path) && !$disk->delete($path)) {
+                        return false;
+                    }
+                    if ($disk->exists($path)) {
+                        return false;
+                    }
                 }
             }
 

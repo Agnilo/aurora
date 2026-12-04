@@ -259,27 +259,28 @@ class AdditionalModuleCoverageTest extends AuroraModuleTestCase
     {
         // Fake disk ensures nothing in the development public storage is changed.
         Storage::fake('public');
+        Storage::fake('profile-media');
         $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0ioAAAAASUVORK5CYII=', true);
         $service = app(ProfileService::class);
         $service->updateAvatar($this->owner, UploadedFile::fake()->createWithContent('avatar.png', $png), false);
         $first = $this->owner->fresh()->details->avatar;
-        Storage::disk('public')->assertExists($first);
+        Storage::disk('profile-media')->assertExists($first);
         $service->updateAvatar($this->owner->fresh(), UploadedFile::fake()->createWithContent('avatar.png', $png), false);
         $second = $this->owner->fresh()->details->avatar;
         $this->assertNotSame($first, $second);
-        Storage::disk('public')->assertMissing($first);
-        Storage::disk('public')->assertExists($second);
+        Storage::disk('profile-media')->assertMissing($first);
+        Storage::disk('profile-media')->assertExists($second);
         $service->updateAvatar($this->owner->fresh(), null, true);
         $this->assertNull($this->owner->fresh()->details->avatar);
-        Storage::disk('public')->assertMissing($second);
+        Storage::disk('profile-media')->assertMissing($second);
         $service->updateCover($this->owner->fresh(), UploadedFile::fake()->createWithContent('cover.png', $png));
         $old = $this->owner->fresh()->details->cover;
-        Storage::disk('public')->assertExists($old);
+        Storage::disk('profile-media')->assertExists($old);
         $service->updateCover($this->owner->fresh(), UploadedFile::fake()->createWithContent('cover.png', $png));
         $new = $this->owner->fresh()->details->cover;
         $this->assertNotSame($old, $new);
-        Storage::disk('public')->assertMissing($old);
-        Storage::disk('public')->assertExists($new);
+        Storage::disk('profile-media')->assertMissing($old);
+        Storage::disk('profile-media')->assertExists($new);
     }
 
     #[DataProvider('passwordBoundaries')]

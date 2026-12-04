@@ -73,7 +73,7 @@ class ProfileService
             $details->avatar = null;
             $details->save();
             if ($oldAvatar) {
-                Storage::disk('public')->delete($oldAvatar);
+                app(AccountDeletionService::class)->queueUnusedAsset($oldAvatar);
             }
             return;
         }
@@ -82,17 +82,17 @@ class ProfileService
             return;
         }
 
-        $path = $avatar->store('avatars', 'public');
+        $path = $avatar->store('avatars', 'profile-media');
         abort_if($path === false, 500);
         try {
             $details->avatar = $path;
             $details->save();
         } catch (\Throwable $exception) {
-            Storage::disk('public')->delete($path);
+            Storage::disk('profile-media')->delete($path);
             throw $exception;
         }
         if ($oldAvatar && $oldAvatar !== $path) {
-            Storage::disk('public')->delete($oldAvatar);
+            app(AccountDeletionService::class)->queueUnusedAsset($oldAvatar);
         }
     }
 
@@ -103,17 +103,17 @@ class ProfileService
         }
         $details = $user->details;
         $oldCover = $details->cover;
-        $path = $cover->store('covers', 'public');
+        $path = $cover->store('covers', 'profile-media');
         abort_if($path === false, 500);
         try {
             $details->cover = $path;
             $details->save();
         } catch (\Throwable $exception) {
-            Storage::disk('public')->delete($path);
+            Storage::disk('profile-media')->delete($path);
             throw $exception;
         }
-        if ($oldCover && $oldCover !== $path && Storage::disk('public')->exists($oldCover)) {
-            Storage::disk('public')->delete($oldCover);
+        if ($oldCover && $oldCover !== $path) {
+            app(AccountDeletionService::class)->queueUnusedAsset($oldCover);
         }
     }
 

@@ -25,6 +25,8 @@
             'register_request_failed' => t('security.register_request_failed'),
             'register_session_expired' => t('security.register_session_expired'),
             'register_try_later' => t('security.register_try_later'),
+            'terms_required' => t('legal.terms_required'),
+            'privacy_required' => t('legal.privacy_required'),
         ];
     @endphp
     <form novalidate id="registration-form" data-messages="{{ json_encode($registrationMessages) }}" class="auth-form"
@@ -68,6 +70,9 @@
                 <p class="auth-error" id="password_confirmation-error">{{ $message }}</p>
             @enderror
         </div>
+        @if ($legalVersion !== null)
+            @include('auth.partials.legal-confirmations')
+        @endif
         <button class="auth-submit" type="submit">{{ t('auth.register_submit') }}<span
                 aria-hidden="true"><x-lucide-arrow-right class="aurora-icon" width="20" height="20" aria-hidden="true"
                     focusable="false" /></span></button>

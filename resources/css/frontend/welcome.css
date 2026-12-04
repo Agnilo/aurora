@@ -1,2 +1,5 @@
 @import "./pages/welcome.css";
+@import "./pages/legal.css";
+@import "./pages/legal-preview-links.css";
 @import "../components/aurora-feedback.css";
+@import "./layout/public-shell.css";

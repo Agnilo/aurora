@@ -2,12 +2,16 @@
     const form = document.getElementById('registration-form');
     if (!form) return;
     const messages = JSON.parse(form.dataset.messages);
-    const names = ['name', 'email', 'password', 'password_confirmation'];
+    const names = ['name', 'email', 'password', 'password_confirmation', 'terms_accepted', 'privacy_acknowledged']
+        .filter(name => form.elements.namedItem(name));
     const inputs = Object.fromEntries(names.map(name => [name, form.elements.namedItem(name)]));
     const touched = new Set();
     const serverErrors = new Map();
     const button = form.querySelector('[type="submit"]');
     let pending = false;
+    form.addEventListener('click', event => {
+        if (pending && event.target instanceof HTMLInputElement && event.target.type === 'checkbox') event.preventDefault();
+    });
     let cooldown = 0;
     const boxes = {};
     for (const name of names) {
@@ -50,6 +54,8 @@
             if (!/\p{L}/u.test(value)) result.push(text('password_letter'));
             if (!/[0-9]/.test(value)) result.push(text('password_number'));
             if (!/[\p{P}\p{S}]/u.test(value)) result.push(text('password_symbol'));
+        } else if (name === 'terms_accepted' || name === 'privacy_acknowledged') {
+            if (!inputs[name].checked) result.push(text(name === 'terms_accepted' ? 'terms_required' : 'privacy_required'));
         } else {
             if (!value) result.push(text('register_password_repeat'));
             else if (value !== inputs.password.value) result.push(text('register_password_mismatch'));

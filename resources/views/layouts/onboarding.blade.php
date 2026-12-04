@@ -22,6 +22,7 @@
         </nav>
     </header>
     <main class="onb-main">@yield('content')</main>
+    @include('legal.preview-links')
     @include('layouts.partials.system-toasts')
 </body>
 

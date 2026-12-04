@@ -1,0 +1,14 @@
+.legal-preview-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 18px;
+    padding: 12px 16px;
+    font-size: 13px;
+}
+
+.legal-preview-links a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

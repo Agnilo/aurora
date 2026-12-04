@@ -76,6 +76,7 @@ class SecurityRegressionTest extends AuroraModuleTestCase
     public function test_avatar_rejects_non_image_and_svg(): void
     {
         Storage::fake('public');
+        Storage::fake('profile-media');
         foreach ([
             UploadedFile::fake()->createWithContent('avatar.php', '<?php echo "invalid image";'),
             UploadedFile::fake()->createWithContent('avatar.svg', '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10"/></svg>'),
@@ -83,7 +84,7 @@ class SecurityRegressionTest extends AuroraModuleTestCase
             $this->postJson('/lt/profile/avatar', ['avatar' => $file])
                 ->assertUnprocessable()->assertJsonValidationErrors('avatar');
         }
-        $this->assertEmpty(Storage::disk('public')->allFiles('avatars'));
+        $this->assertEmpty(Storage::disk('profile-media')->allFiles('avatars'));
         $this->assertNull($this->owner->fresh()->details->avatar);
     }
 

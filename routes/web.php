@@ -54,6 +54,10 @@ Route::group([
         return view('welcome');
     })->name('home');
 
+    Route::get('/legal/{document}', [\App\Http\Controllers\LegalDocumentController::class, 'show'])
+        ->whereIn('document', ['privacy', 'terms', 'cookies'])
+        ->name('legal.show');
+
     Route::middleware('auth')->group(function () {
         Route::get('/plans', [\App\Http\Controllers\PlansController::class, 'index'])->name('plans.index');
         Route::get('/calendar', [\App\Http\Controllers\CalendarController::class, 'index'])->name('calendar.index');
@@ -92,6 +96,12 @@ Route::group([
     Route::get('/public/{user}', [PublicProfileController::class, 'show'])
         ->middleware('auth')
         ->name('public.show');
+
+    Route::get('/profile-media/{user}/{kind}', [\App\Http\Controllers\ProfileMediaController::class, 'show'])
+        ->middleware('auth')
+        ->whereNumber('user')
+        ->whereIn('kind', ['avatar', 'cover'])
+        ->name('profile.media');
 
     Route::get('/progress', [\App\Http\Controllers\PersonalProgressController::class, 'index'])
         ->middleware('auth')

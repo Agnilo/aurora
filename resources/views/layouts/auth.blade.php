@@ -42,9 +42,6 @@
                 <section class="auth-card" aria-labelledby="auth-title">
                     @yield('content')
                 </section>
-                @if (file_exists(public_path('images/welcome/mascot-auth.png')))
-                    <img class="auth-mascot" src="{{ asset('images/welcome/mascot-auth.png') }}" alt="" aria-hidden="true">
-                @endif
             </div>
         </main>
         <footer class="auth-footer">

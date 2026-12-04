@@ -17,7 +17,8 @@
         <header class="pr-heading">
             <div class="pr-avatar" aria-hidden="true">
                 @if($details?->avatar)
-                    <img src="{{ asset('storage/' . $details->avatar) }}" alt="">
+                    <img src="{{ route('profile.media', ['locale' => app()->getLocale(), 'user' => $user->id, 'kind' => 'avatar']) }}"
+                        alt="">
                 @else
                     <span>{{ mb_substr($user->name, 0, 1) }}</span>
                 @endif

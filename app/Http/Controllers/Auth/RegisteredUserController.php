@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\LegalRegistrationService;
 use App\Services\Preferences\OnboardingAssessmentService;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
@@ -17,23 +18,41 @@ use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
 {
-    public function create(Request $request): View|RedirectResponse
+    public function create(Request $request, LegalRegistrationService $legal): View|RedirectResponse
     {
+        abort_unless(app()->environment(['local', 'testing']), 503);
         if (!$this->hasOnboarding($request)) {
             return redirect()->route('preferences.onboarding.create', ['locale' => app()->getLocale()]);
         }
 
-        return view('auth.register');
+        return view('auth.register', [
+            'legalVersion' => $legal->enabled() ? $legal->snapshot(app()->getLocale())['version'] : null,
+        ]);
     }
 
-    public function store(Request $request, OnboardingAssessmentService $service): RedirectResponse|\Illuminate\Http\JsonResponse
+    public function store(Request $request, OnboardingAssessmentService $service, LegalRegistrationService $legal): RedirectResponse|\Illuminate\Http\JsonResponse
     {
+        abort_unless(app()->environment(['local', 'testing']), 503);
         $answers = $request->session()->get('onboarding.pending.answers');
         if (!$this->hasOnboarding($request) || !is_array($answers)) {
             if ($request->expectsJson()) {
                 return response()->json(['message' => t('security.register_session_expired')], 409);
             }
             return redirect()->route('preferences.onboarding.create', ['locale' => app()->getLocale()]);
+        }
+
+        $snapshot = $legal->enabled() ? $legal->snapshot(app()->getLocale()) : null;
+        if ($snapshot !== null) {
+            $request->validate([
+                'terms_accepted' => ['required', 'accepted'],
+                'privacy_acknowledged' => ['required', 'accepted'],
+            ], [
+                'terms_accepted.required' => t('legal.terms_required'),
+                'terms_accepted.accepted' => t('legal.terms_required'),
+                'privacy_acknowledged.required' => t('legal.privacy_required'),
+                'privacy_acknowledged.accepted' => t('legal.privacy_required'),
+            ]);
+            $legal->validateVersion($snapshot, $request->input('legal_version'));
         }
 
         /** @var array{name: string, email: string, password: string, password_confirmation: string} $validated Validated by the rules below. */
@@ -68,13 +87,16 @@ class RegisteredUserController extends Controller
         }
 
         // Account, responses, and motivation profile succeed or roll back together.
-        $user = DB::transaction(function () use ($validated, $answers, $service) {
+        $user = DB::transaction(function () use ($validated, $answers, $service, $legal, $snapshot) {
             $user = User::create([
                 'name' => $validated['name'],
                 'email' => $validated['email'],
                 'password' => Hash::make($validated['password']),
             ]);
             $service->complete($user, $service->start($user), $answers, false);
+            if ($snapshot !== null) {
+                $legal->recordPreview($user, $snapshot);
+            }
 
             return $user;
         });

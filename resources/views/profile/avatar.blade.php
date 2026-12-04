@@ -11,8 +11,9 @@
 
         <div class="pr-avatar-editor">
             <div class="pr-avatar pr-avatar-large" aria-hidden="true">
-                <img id="avatarPreview" src="{{ $details?->avatar ? asset('storage/' . $details->avatar) : '' }}" alt=""
-                    @if(!$details?->avatar) hidden @endif>
+                <img id="avatarPreview"
+                    src="{{ $details?->avatar ? route('profile.media', ['locale' => app()->getLocale(), 'user' => $user->id, 'kind' => 'avatar']) : '' }}"
+                    alt="" @if(!$details?->avatar) hidden @endif>
                 <span id="avatarInitial" @if($details?->avatar) hidden @endif>
                     {{ mb_substr($user->name, 0, 1) }}
                 </span>

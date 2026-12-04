@@ -21,7 +21,7 @@
         ? max(0, min(100, ($details->xp / $details->xp_next) * 100))
         : 0;
     $profileDetails = $user->details;
-    $avatar = $profileDetails?->avatar ? asset('storage/' . $profileDetails->avatar) : null;
+    $avatar = $profileDetails?->avatar ? route('profile.media', ['locale' => app()->getLocale(), 'user' => $user->id, 'kind' => 'avatar']) : null;
 @endphp
 <div class="dashboard-ui-shell" data-task-save-error="{{ t('dashboard.ui.save_error') }}">
     <aside class="dashboard-ui-sidebar" aria-label="{{ t('dashboard.ui.navigation') }}">
@@ -73,7 +73,8 @@
                 </nav>
                 <div class="dropdown">
                     <button class="dashboard-ui-profile" type="button" id="dashboard-ui-user-menu"
-                        data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ $user->name }} | {{ t('app_shell.profile') }}">
+                        data-bs-toggle="dropdown" aria-expanded="false"
+                        aria-label="{{ $user->name }} | {{ t('app_shell.profile') }}">
                         @if($avatar)<img src="{{ $avatar }}" alt="" />
                         @else <span class="dashboard-ui-avatar-initial"
                         aria-hidden="true">{{ mb_substr($user->name, 0, 1) }}</span>@endif

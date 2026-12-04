@@ -1,0 +1,66 @@
+/* Registration document acknowledgements */
+.auth-legal-confirmations {
+    margin: 0;
+    padding: 14px 0 0;
+    min-width: 0;
+    border: 0;
+    border-top: 1px solid var(--color-rule-soft);
+    display: grid;
+    gap: 10px;
+}
+
+.auth-legal-confirmations legend {
+    padding: 0 8px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.auth-legal-note {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+}
+
+.auth-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-size: 12px;
+}
+
+.auth-legal-links a {
+    color: var(--color-text-main);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.auth-legal-confirmations .auth-field {
+    gap: 5px;
+}
+
+.auth-legal-confirmations .auth-legal-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.auth-legal-confirmations .auth-field input[type="checkbox"] {
+    appearance: auto;
+    width: 17px;
+    height: 17px;
+    min-height: 0;
+    padding: 0;
+    flex: 0 0 17px;
+    margin: 2px 0 0;
+    accent-color: var(--color-accent-strong);
+}
+
+.auth-legal-choice span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}

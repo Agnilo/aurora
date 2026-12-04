@@ -16,6 +16,7 @@ final class AccountDeletionCleanupTest extends TestCase
     public function test_account_deletion_cleans_sessions_tokens_and_profile_assets(): void
     {
         Storage::fake('public');
+        Storage::fake('profile-media');
         $user = $this->onboardedUser();
         $other = $this->onboardedUser();
         $this->profileFiles($user, 'avatars/deleted.png', 'covers/deleted.png');
@@ -57,6 +58,7 @@ final class AccountDeletionCleanupTest extends TestCase
     public function test_pending_cleanup_is_idempotent_and_preserves_referenced_assets(): void
     {
         Storage::fake('public');
+        Storage::fake('profile-media');
         $user = $this->onboardedUser();
         $this->profileFiles($user, 'avatars/shared.png', 'covers/kept.png');
         Storage::disk('public')->put('avatars/orphan.png', 'test');

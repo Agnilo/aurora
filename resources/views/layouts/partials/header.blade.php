@@ -41,7 +41,7 @@
                 @include('layouts.partials.notification-bell')
                 @php
                     $details = Auth::user()->details;
-                    $avatar = $details?->avatar ? asset('storage/'.$details->avatar) : null;
+                    $avatar = $details?->avatar ? route('profile.media', ['locale' => app()->getLocale(), 'user' => Auth::id(), 'kind' => 'avatar']) : null;
                 @endphp
                 <div class="dropdown">
                     <button class="app-user" type="button" id="app-user-menu"

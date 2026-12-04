@@ -114,7 +114,6 @@ The restored `sad.png` is byte-identical to the previous inventory and was recov
 | Path | SHA-256 |
 |---|---|
 | `public/images/welcome/main2.png` | `57604d80dce99341961f4d8742750bb2aac678cb5cdf392a1a4c8221da0a4859` |
-| `public/images/welcome/mascot-auth.png` | `eb383869ec532a3a8ecbd0a31b8e9ab03db7d4b4e6606f33278d3f48a18a10c9` |
 | `public/images/welcome/mascot-star2.png` | `5d10627854906d6ea2a8e2204ff63c878cb76b12a86df017fb681f5a4e8d4d8f` |
 | `public/images/welcome/wordmark-1024-cropped.png` | `35d1221e2f9f994b67620e7466ad71a38ddd3bc5616247e4e5ffb535e9df0b64` |
 | `public/images/welcome/wordmark-1024.png` | `4d80392a83eeaf7e4e62f233e39409ad2eefda18adadd760700cd1b0ed32e885` |

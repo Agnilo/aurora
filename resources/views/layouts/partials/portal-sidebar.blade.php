@@ -13,7 +13,7 @@
     $railUser = auth()->user();
     $railShowGame = !$railUser || app(\App\Services\Preferences\MotivationProfileService::class)->gamificationLevel($railUser) !== 'hidden';
     $railDetails = $railUser?->details;
-    $railAvatar = $railDetails?->avatar ? asset('storage/' . $railDetails->avatar) : null;
+    $railAvatar = $railDetails?->avatar ? route('profile.media', ['locale' => app()->getLocale(), 'user' => $railUser->id, 'kind' => 'avatar']) : null;
 @endphp
 <aside class="aurora-rail" id="aurora-sidebar" aria-label="{{ t('app_shell.navigation') }}">
     <div class="aurora-rail-body">
