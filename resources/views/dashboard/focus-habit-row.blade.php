@@ -29,7 +29,6 @@
             {{ t('plans.' . $habit->frequency) }}
         </small>
     </a>
-    @if($habit->quantity_target)@include('plans.quantity-controls', ['record' => $habit])@endif
     <small
         class="aurora-reward dashboard-focus-xp">+{{ (int) ($habit->currentCompletion?->awarded_xp ?? $habit->points) }}
         XP</small>

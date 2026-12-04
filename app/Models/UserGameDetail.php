@@ -46,13 +46,6 @@ class UserGameDetail extends Model
 
     public function getXpPercentAttribute(): float
     {
-        if ($this->xp_next <= 0) {
-            return 0;
-        }
-
-        return min(
-            100,
-            round(($this->xp / $this->xp_next) * 100, 2)
-        );
+        return \App\Services\LevelsService::levelProgress($this)['percent'];
     }
 }

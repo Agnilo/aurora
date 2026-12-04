@@ -59,7 +59,15 @@ class BadgeCollectionService
         $earnedCount = $badges->where('earned', true)->count();
         $totalCount = $badges->count();
 
-        $unlocked = $badges->where('earned', true);
+        // Earned badges are chronological; locked badges keep their category/threshold order.
+        $unlocked = $badges->where('earned', true)->sortByDesc(static function (array $row): array {
+            $date = $row['awarded_at'];
+            $timestamp = $date instanceof \DateTimeInterface
+                ? $date->format('Y-m-d H:i:s')
+                : (is_string($date) ? $date : '');
+
+            return [$timestamp, $row['badge']->id];
+        })->values();
         $nextByCategory = [];
         $upcoming = $badges->where('earned', false)->filter(function (array $row) use (&$nextByCategory) {
             $category = $row['category'];

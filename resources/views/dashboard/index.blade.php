@@ -17,9 +17,8 @@
         'habit_done' => $dailyHabitDone,
     ]);
     $details = $user->gameDetails;
-    $xpPercent = $details && $details->xp_next > 0
-        ? max(0, min(100, ($details->xp / $details->xp_next) * 100))
-        : 0;
+    $levelProgress = \App\Services\LevelsService::levelProgress($details);
+    $xpPercent = $levelProgress['percent'];
     $profileDetails = $user->details;
     $avatar = $profileDetails?->avatar ? route('profile.media', ['locale' => app()->getLocale(), 'user' => $user->id, 'kind' => 'avatar']) : null;
 @endphp
@@ -227,13 +226,25 @@
                         <div class="dashboard-daily-breakdown">
                             <div><span>{{ t('plans.tasks') }}</span><strong>{{ $dailyTaskDone }} /
                                     {{ $dailyTaskTotal }}</strong></div>
-                            <div><span>{{ t('plans.habits') }}</span><strong>{{ $dailyHabitDone }} /
+                            <div><span>{{ t('dashboard.ui.daily_habits') }}</span><strong>{{ $dailyHabitDone }} /
                                     {{ $dailyHabitTotal }}</strong></div>
                             <div class="aurora-reward dashboard-daily-xp">
                                 <span>{{ t('dashboard.ui.daily_xp') }}</span><strong>{{ $dailyXp > 0 ? '+' : '' }}{{ $dailyXp }}
                                     XP</strong>
                             </div>
                         </div>
+                        @if($weeklyHabitTotal > 0)
+                            <div class="dashboard-weekly-habit-progress">
+                                <div class="dashboard-weekly-habit-heading">
+                                    <span><x-lucide-calendar-days width="16" height="16"
+                                            aria-hidden="true" />{{ t('dashboard.ui.weekly_habits') }}</span>
+                                    <strong>{{ $weeklyHabitDone }} / {{ $weeklyHabitTotal }}</strong>
+                                </div>
+                                <progress class="dashboard-daily-meter aurora-native-meter dashboard-weekly-habit-meter"
+                                    aria-label="{{ t('dashboard.ui.weekly_habits') }}" value="{{ $weeklyHabitPercent }}"
+                                    max="100"></progress>
+                            </div>
+                        @endif
                     </section>
                 @elseif($adaptivePanel === 'tasks')
                     <section id="dashboard-ui-tasks"

@@ -45,6 +45,9 @@
                 <span class="collection-description">{{ $badge->translated_description }}</span>
                 @if($row['earned'])<span class="collection-earned"><x-lucide-check width="15" height="15"
                     aria-hidden="true" />{{ t('badge_collection.earned_one') }}</span>
+                    @if($row['awarded_at'])
+                        <time class="collection-count" datetime="{{ \Illuminate\Support\Carbon::parse($row['awarded_at'])->toDateString() }}">{{ \Illuminate\Support\Carbon::parse($row['awarded_at'])->toDateString() }}</time>
+                    @endif
                 @elseif($row['required'])
                     <progress class="collection-badge-meter aurora-native-meter" aria-hidden="true"
                         value="{{ max(0, min($row['current'], $row['required'])) }}"

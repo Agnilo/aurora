@@ -1,7 +1,8 @@
 @php
-    $xp = $game->xp ?? 0;
-    $xpNext = $game->xp_next ?? 100;
-    $xpPercent = max(0, min(100, round($xp / max($xpNext, 1) * 100)));
+    $levelProgress = \App\Services\LevelsService::levelProgress($game);
+    $xp = $levelProgress['earned'];
+    $xpNext = $levelProgress['required'];
+    $xpPercent = $levelProgress['percent'];
 @endphp
 
 <aside class="pr-sidebar" aria-labelledby="pp-stats-title">

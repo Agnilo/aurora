@@ -9,9 +9,10 @@
     $lastDay = $end->subDay();
     $dateFormat = $start->year === $today->year && $lastDay->year === $today->year ? 'm.d' : 'Y.m.d';
     $periodLabel = $period === 'year' ? $start->format('Y') : $start->locale($locale)->translatedFormat($dateFormat) . ' – ' . $lastDay->locale($locale)->translatedFormat($dateFormat);
-    $xpTotal = (int) ($game?->xp ?? 0);
-    $xpNext = (int) ($game?->xp_next ?? 0);
-    $xpPercent = $xpNext > 0 ? min(100, max(0, $xpTotal / $xpNext * 100)) : 0;
+    $levelProgress = \App\Services\LevelsService::levelProgress($game);
+    $xpTotal = $levelProgress['earned'];
+    $xpNext = $levelProgress['required'];
+    $xpPercent = $levelProgress['percent'];
 @endphp
 <div class="container ap-progress" data-progress-page data-progress-error="{{ t('dashboard.ui.calendar_load_error') }}">
     <header class="ap-progress-heading">
@@ -164,7 +165,7 @@
                         <progress class="ap-progress-meter aurora-native-meter" aria-label="XP"
                             value="{{ $xpPercent }}" max="100"></progress>
                         <div class="ap-progress-xp-label"><span>{{ $xpTotal }} / {{ $xpNext }}
-                                XP</span><span>{{ t('profile.ui.xp_remaining', ['xp' => max(0, $xpNext - $xpTotal)]) }}</span>
+                                XP</span><span>{{ t('profile.ui.xp_remaining', ['xp' => $levelProgress['remaining']]) }}</span>
                         </div>
                     </div>
                     <div class="ap-progress-game-stats">

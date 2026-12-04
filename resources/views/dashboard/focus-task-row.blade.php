@@ -38,6 +38,5 @@
             @if($goal) <span>| {{ $goal->title }}</span>@endif
         </small>
     </a>
-    @if($task->quantity_target)@include('plans.quantity-controls', ['record' => $task])@endif
     <small class="aurora-reward dashboard-focus-xp">+{{ (int) $task->points }} XP</small>
 </div>

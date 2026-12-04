@@ -24,6 +24,5 @@
             @elseif(!$habit->dueToday()) | {{ t('plans.not_today') }} @endif
         </small>
     </div>
-    @if($habit->quantity_target)@include('plans.quantity-controls', ['record' => $habit])@endif
     <span class="pl-number aurora-reward">{{ $habit->currentCompletion?->awarded_xp ?? $habit->points }} XP</span>
 </div>

@@ -26,6 +26,5 @@
             @if($task->scheduled_on) | {{ $task->scheduled_on->format('Y-m-d') }} @endif
         </small>
     </div>
-    @if($task->quantity_target)@include('plans.quantity-controls', ['record' => $task])@endif
     <span class="pl-number aurora-reward">{{ $task->points }} XP</span>
 </div>

@@ -102,6 +102,29 @@ class LevelsService
             ->first();
     }
 
+    /**
+     * Display progress inside the retained level without changing stored cumulative XP.
+     * @return array{earned: int, required: int, percent: float, remaining: int}
+     */
+    public static function levelProgress(?UserGameDetail $game): array
+    {
+        $total = max(0, (int) ($game->xp ?? 0));
+        $threshold = max(0, (int) ($game->xp_next ?? 0));
+        $level = max(1, (int) ($game->level ?? 1));
+        $cost = $level === 1 ? $threshold : (self::xpForNextLevel($level) ?? $threshold);
+        $required = max(0, min($threshold, $cost));
+        $start = $threshold - $required;
+        $earned = max(0, min($required, $total - $start));
+
+        return [
+            'earned' => $earned,
+            'required' => $required,
+            'percent' => $required > 0 ? round(100 * $earned / $required, 2) : 0.0,
+            // XP removed after a level-up must still be re-earned to reach the next threshold.
+            'remaining' => max(0, $threshold - $total),
+        ];
+    }
+
     public static function xpForNextLevel(int $currentLevel): ?int
     {
         $range = self::rangeForLevel($currentLevel);

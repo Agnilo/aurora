@@ -59,8 +59,19 @@ class DashboardService
         $dailyTaskQuery = (clone $taskQuery)->whereDate('scheduled_on', $today->toDateString());
         $dailyTaskTotal = (clone $dailyTaskQuery)->count();
         $dailyTaskDone = (clone $dailyTaskQuery)->whereNotNull('completed_at')->count();
-        $dailyHabitTotal = $todayHabits->count();
-        $dailyHabitDone = $todayHabits->filter(fn($habit) => (bool) $habit->currentCompletion?->completed_at)->count();
+        $dailyHabits = $todayHabits->where('frequency', 'daily');
+        $dailyHabitTotal = $dailyHabits->count();
+        $dailyHabitDone = $dailyHabits->filter(fn($habit) => (bool) $habit->currentCompletion?->completed_at)->count();
+        // Weekly habits belong to their own current period, not to seven daily plans.
+        $currentWeeklyHabits = $activeHabits->where('frequency', 'weekly')->filter(function (Habit $habit): bool {
+            $start = $habit->today()->startOfWeek(1);
+            $end = $start->addDays(6)->toDateString();
+            return $habit->starts_on->toDateString() <= $end
+                && (!$habit->ends_on || $habit->ends_on->toDateString() >= $start->toDateString());
+        });
+        $weeklyHabitTotal = $currentWeeklyHabits->count();
+        $weeklyHabitDone = $currentWeeklyHabits->filter(fn($habit) => (bool) $habit->currentCompletion?->completed_at)->count();
+        $weeklyHabitPercent = $weeklyHabitTotal > 0 ? (int) round(100 * $weeklyHabitDone / $weeklyHabitTotal) : 0;
         $dailyTotal = $dailyTaskTotal + $dailyHabitTotal;
         $dailyDone = $dailyTaskDone + $dailyHabitDone;
         $dailyPercent = $dailyTotal ? (int) round(100 * $dailyDone / $dailyTotal) : 0;
@@ -146,6 +157,9 @@ class DashboardService
             'dailyTaskDone',
             'dailyHabitTotal',
             'dailyHabitDone',
+            'weeklyHabitTotal',
+            'weeklyHabitDone',
+            'weeklyHabitPercent',
             'dailyTotal',
             'dailyDone',
             'dailyPercent',
