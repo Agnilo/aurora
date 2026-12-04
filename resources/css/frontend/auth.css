@@ -1,3 +1,6 @@
 @import "./pages/auth.css";
 @import "./pages/legal-confirmations.css";
 @import "../components/aurora-feedback.css";
+
+@import "./pages/legal-preview-links.css";
+@import "./layout/auth-legal-footer.css";

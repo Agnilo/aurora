@@ -94,7 +94,7 @@ class OnboardingQuestionSeeder extends Seeder
             ],
             [
                 'code' => 'show_streak',
-                'text' => 'Kaip norėtum naudoti kasdienio aktyvumo seriją? Serija rodo, kiek dienų iš eilės atlikai bent vieną užduotį.',
+                'text' => 'Ar norėtum matyti aktyvumo seriją? Ji rodo, kiek dienų iš eilės atlikai bent vieną užduotį arba įprotį. Praleidus dieną, dabartinė serija nutrūksta, bet ankstesni pasiekimai išlieka.',
                 'answer_type' => 'single_choice',
                 'options' => [
                     [

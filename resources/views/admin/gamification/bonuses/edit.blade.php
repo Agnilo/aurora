@@ -16,7 +16,7 @@
             @if($bonus->bonusContext?->key === 'streak')
                 <div class="mb-3"><label class="form-label" for="streak-days">{{ t('admin.consistency.streak_days') }}</label>
                     <input id="streak-days" type="number" name="streak_days" class="form-control" min="1"
-                        value="{{ old('streak_days', (int) Str::after($bonus->key, 'streak_')) }}" required>
+                        value="{{ old('streak_days', $bonus->streak_days) }}" required>
                 </div>
             @endif
             <div class="mb-3"><label class="form-label" for="bonus-label">{{ t('admin.consistency.name') }}</label><input

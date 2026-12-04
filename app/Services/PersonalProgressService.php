@@ -84,6 +84,10 @@ class PersonalProgressService
         $showGame = $this->profiles->gamificationLevel($user) !== 'hidden';
         $showStreak = $showGame && $this->streaks->visible($user);
         $game = $showGame ? $user->gameDetails : null;
+        $rewardRules = $showGame ? CoinRewardService::settings() : [];
+        $nextStreakReward = $showStreak
+            ? GamificationService::nextStreakReward((int) ($game->streak_current ?? 0), $user)
+            : null;
         /** @var int|float|numeric-string $xpSum SQL SUM of XP. */
         $xpSum = $showGame ? $user->pointsLog()->where('created_at', '>=', $start)->where('created_at', '<', $cutoff)->sum('amount') : 0;
         $xp = (int) $xpSum;
@@ -122,6 +126,6 @@ class PersonalProgressService
         ];
         $seriesChart = $charts->series($activityBars, $showGame);
 
-        return compact('period', 'anchor', 'start', 'end', 'previous', 'next', 'today', 'days', 'taskCount', 'habitCount', 'activeDays', 'chartMax', 'categories', 'history', 'showGame', 'showStreak', 'game', 'xp', 'coins', 'coinHistory', 'totals', 'activityBars', 'balanceChart', 'goalChart', 'seriesChart');
+        return compact('period', 'anchor', 'start', 'end', 'previous', 'next', 'today', 'days', 'taskCount', 'habitCount', 'activeDays', 'chartMax', 'categories', 'history', 'showGame', 'showStreak', 'game', 'xp', 'coins', 'coinHistory', 'rewardRules', 'nextStreakReward', 'totals', 'activityBars', 'balanceChart', 'goalChart', 'seriesChart');
     }
 }

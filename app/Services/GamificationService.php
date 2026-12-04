@@ -247,6 +247,7 @@ class GamificationService
             ->whereHas('bonusContext', fn($q) => $q->where('key', 'streak'))
             ->where('streak_days', $streakDay)
             ->where('type', 'flat')
+            ->orderBy('id')
             ->first();
 
         if (!$bonus) {
@@ -273,26 +274,33 @@ class GamificationService
     /**
      * @return array{day: int, coins: int}|null
      */
-    public static function nextStreakReward(int $currentStreak): ?array
+    public static function nextStreakReward(int $currentStreak, ?User $user = null): ?array
     {
-        $bonus = Bonus::query()
+        // Match the bonus actually selected by applyStreakBonus, including
+        // deterministic handling of legacy duplicate thresholds.
+        $eligible = Bonus::query()
             ->where('active', true)
             ->whereHas('bonusContext', fn($q) => $q->where('key', 'streak'))
-            ->whereRaw(
-                "CAST(SUBSTR(`key`, 8) AS INTEGER) > ?",
-                [$currentStreak]
-            )
-            ->orderByRaw("CAST(SUBSTR(`key`, 8) AS INTEGER)")
-            ->first();
+            ->where('type', 'flat')
+            ->where('streak_days', '>', max(0, $currentStreak));
 
+        $query = (clone $eligible)->whereIn('id', (clone $eligible)
+            ->selectRaw('MIN(id)')->groupBy('streak_days'));
+
+        if ($user !== null) {
+            $query->whereNotIn('id', \App\Models\UserCoinAward::query()
+                ->select('awardable_id')
+                ->where('user_id', $user->id)
+                ->where('award_type', 'streak'));
+        }
+
+        $bonus = $query->orderBy('streak_days')->orderBy('id')->first();
         if (!$bonus) {
             return null;
         }
 
-        $day = (int) str_replace('streak_', '', $bonus->key);
-
         return [
-            'day' => $day,
+            'day' => (int) $bonus->streak_days,
             'coins' => (int) $bonus->value,
         ];
     }

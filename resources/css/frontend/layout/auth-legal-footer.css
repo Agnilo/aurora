@@ -1,0 +1,122 @@
+/* Match the public footer without changing the authentication card. */
+.auth-page .auth-shell {
+    --auth-gutter: max(56px, calc((100% - 1380px) / 2));
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+.auth-page .auth-header,
+.auth-page .auth-footer {
+    padding-inline: var(--auth-gutter);
+    background: var(--color-bg-page);
+}
+
+.auth-page .auth-header {
+    border-bottom: 1px solid var(--color-rule-soft);
+}
+
+.auth-page .auth-header::before,
+.auth-page .auth-footer::before {
+    content: none;
+}
+
+.auth-page .auth-main {
+    width: calc(100% - var(--auth-gutter) - var(--auth-gutter));
+    min-width: 0;
+    margin-inline: auto;
+}
+
+.auth-page .auth-footer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+    gap: 8px 20px;
+    border-top: 1px solid var(--color-rule-soft);
+}
+
+.auth-page .auth-footer-tagline {
+    grid-column: 1;
+    grid-row: 1;
+    overflow-wrap: anywhere;
+}
+
+.auth-page .auth-footer-year {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.auth-page .auth-footer-wordmark {
+    grid-column: 3;
+    grid-row: 1;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.auth-page .auth-footer-logo {
+    max-width: 100%;
+}
+
+.auth-page .auth-footer .legal-preview-links {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    padding: 0;
+    font: 400 12px/1.5 var(--font-ui);
+    color: var(--color-text-muted);
+}
+
+.auth-page .auth-footer .legal-preview-links a {
+    overflow-wrap: anywhere;
+}
+
+.auth-page .auth-footer:has(.legal-preview-links) .auth-footer-year {
+    grid-row: 2;
+}
+
+@media (max-width: 1020px) {
+    .auth-page .auth-shell {
+        --auth-gutter: 38px;
+    }
+}
+
+@media (max-width: 760px) {
+    .auth-page .auth-shell {
+        --auth-gutter: 24px;
+    }
+
+    .auth-page .auth-footer {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .auth-page .auth-footer-wordmark {
+        grid-column: 2;
+    }
+
+    .auth-page .auth-footer .legal-preview-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        gap: 10px 14px;
+    }
+
+    .auth-page .auth-footer-year {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .auth-page .auth-footer:has(.legal-preview-links) .auth-footer-year {
+        grid-row: 3;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-page .auth-shell {
+        --auth-gutter: 18px;
+    }
+
+    .auth-page .auth-header {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-block: 12px;
+    }
+}

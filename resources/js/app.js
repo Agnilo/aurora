@@ -12,6 +12,7 @@ import './aurora-focus.js';
 import './aurora-habit-calendar.js';
 import './aurora-planning-calendar.js';
 import './aurora-progress-period.js';
+import './aurora-reward-rules.js';
 import './dashboard-actions.js';
 import './goal-form.js';
 import './goal-task-actions.js';

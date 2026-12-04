@@ -119,7 +119,8 @@ class AdditionalModulesTest extends AuroraModuleTestCase
         $this->assertFalse($center->publish($this->owner, 'goal', 'event-one', ['name' => 'Goal']));
         $center->saveSettings($this->owner, ['achievements' => false]);
         $this->assertFalse($center->publish($this->owner, 'goal', 'event-two', ['name' => 'Goal']));
-        $this->assertSame(1, $center->inbox($this->owner)->count());
+        $this->assertSame(0, $center->inbox($this->owner)->count());
+        $this->assertSame(1, $this->owner->notifications()->where('type', 'goal')->count());
     }
 
     public function test_hidden_mode_filters_new_and_previously_stored_game_notifications(): void

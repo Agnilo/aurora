@@ -77,7 +77,7 @@ class OnboardingTranslationSeeder extends Seeder
         return [
             'questions.gamification_level' => 'How much gamification would you like to see?',
             'questions.xp_mode' => 'How would you like to set how much XP a task is worth?',
-            'questions.show_streak' => 'How would you like to use your daily activity streak? A streak shows how many days in a row you have completed at least one task.',
+            'questions.show_streak' => 'Would you like to see your activity streak? It shows how many consecutive days you completed at least one task or habit. Missing a day ends the current streak, but your previous achievements remain.',
             'questions.priority_categories' => 'Which areas of life would you like to focus on at the moment?',
 
             'options.gamification_level.hidden' => 'Progress only. I want to see tasks, goals and their progress, without XP, levels or game-like celebrations on screen.',

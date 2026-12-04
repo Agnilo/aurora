@@ -5,6 +5,7 @@
         <header class="admin-page-heading">
             <h1 class="admin-title" id="admin-dashboard-title">{{ t('dashboard.dashboard') }}</h1>
         </header>
+        <p class="admin-dashboard-empty">{{ t('admin.dashboard_stats.privacy_note') }}</p>
         <div class="admin-feature-stats admin-dashboard-overview">
             <div class="admin-feature-metrics admin-dashboard-metrics">
                 @foreach([
@@ -18,7 +19,7 @@
                             <span>{{ t('admin.dashboard_stats.' . $label) }}</span>
                             @include('admin.gamification.statistics.info', ['message' => t($note)])
                         </div>
-                        <strong>{{ number_format($stats[$key], 0, ',', ' ') }}</strong>
+                        <strong>{{ $stats[$key] === null ? '—' : number_format($stats[$key], 0, ',', ' ') }}</strong>
                     </div>
                 @endforeach
             </div>
@@ -27,7 +28,7 @@
                     <h2 id="admin-hexad-title">{{ t('admin.dashboard_stats.hexad_title') }}</h2>
                     @include('admin.gamification.statistics.info', ['message' => t('admin.dashboard_stats.hexad_note')])
                 </header>
-                @if($stats['assessedUsers'] > 0)
+                @if($stats['assessedUsers'] !== null && $stats['profiles'] !== [])
                     <div class="admin-dashboard-chart">
                         @foreach($stats['profiles'] as $type => $count)
                             <div class="admin-dashboard-chart-row" data-hexad-type="{{ $type }}">
@@ -40,7 +41,7 @@
                         @endforeach
                     </div>
                 @else
-                    <p class="admin-dashboard-empty">{{ t('admin.dashboard_stats.no_profiles') }}</p>
+                    <p class="admin-dashboard-empty">{{ t('admin.dashboard_stats.privacy_hidden') }}</p>
                 @endif
             </section>
             <div class="admin-dashboard-detail-grid">
@@ -50,7 +51,7 @@
                             <h2 id="admin-dashboard-{{ $group }}-title">{{ t('admin.dashboard_stats.' . $heading) }}</h2>
                             @include('admin.gamification.statistics.info', ['message' => t('admin.dashboard_stats.preferences_note')])
                         </header>
-                        @if($personalization['users'] > 0)
+                        @if($personalization['users'] !== null && $personalization[$group] !== [])
                             <div class="admin-dashboard-chart admin-dashboard-small-chart">
                                 @foreach($personalization[$group] as $mode => $count)
                                     <div class="admin-dashboard-chart-row" data-preference-mode="{{ $mode }}">
@@ -63,7 +64,7 @@
                                 @endforeach
                             </div>
                         @else
-                            <p class="admin-dashboard-empty">{{ t('admin.dashboard_stats.no_preferences') }}</p>
+                            <p class="admin-dashboard-empty">{{ t('admin.dashboard_stats.privacy_hidden') }}</p>
                         @endif
                     </section>
                 @endforeach
@@ -72,7 +73,7 @@
                         <h2 id="admin-dashboard-categories-title">{{ t('admin.dashboard_stats.categories_title') }}</h2>
                         @include('admin.gamification.statistics.info', ['message' => t('admin.dashboard_stats.categories_note')])
                     </header>
-                    @if($personalization['users'] > 0)
+                    @if($personalization['users'] !== null && $personalization['categories'] !== [])
                         <div class="admin-dashboard-paired-metrics">
                             <div>
                                 <span>{{ t('profile_settings.option_none') }}</span><strong>{{ number_format($personalization['allCategories'], 0, ',', ' ') }}</strong>
@@ -93,7 +94,7 @@
                             @endforeach
                         </div>
                     @else
-                        <p class="admin-dashboard-empty">{{ t('admin.dashboard_stats.no_preferences') }}</p>
+                        <p class="admin-dashboard-empty">{{ t('admin.dashboard_stats.privacy_hidden') }}</p>
                     @endif
                 </section>
                 <section class="admin-panel admin-dashboard-panel" aria-labelledby="admin-dashboard-assessments-title">
@@ -104,11 +105,11 @@
                     <div class="admin-dashboard-assessment-list">
                         @foreach(['assessmentTotal' => 'assessment_total', 'assessedUsers' => 'assessed', 'repeatUsers' => 'repeat_users'] as $key => $label)
                             <div>
-                                <span>{{ t('admin.dashboard_stats.' . $label) }}</span><strong>{{ number_format($stats[$key], 0, ',', ' ') }}</strong>
+                                <span>{{ t('admin.dashboard_stats.' . $label) }}</span><strong>{{ $stats[$key] === null ? '—' : number_format($stats[$key], 0, ',', ' ') }}</strong>
                             </div>
                         @endforeach
                         <div>
-                            <span>{{ t('admin.dashboard_stats.repeat_rate') }}</span><strong>{{ $stats['assessedUsers'] > 0 ? number_format($stats['repeatUsers'] / $stats['assessedUsers'] * 100, 1, ',', ' ') . '%' : '—' }}</strong>
+                            <span>{{ t('admin.dashboard_stats.repeat_rate') }}</span><strong>{{ $stats['assessedUsers'] !== null && $stats['repeatUsers'] !== null ? number_format($stats['repeatUsers'] / $stats['assessedUsers'] * 100, 1, ',', ' ') . '%' : '—' }}</strong>
                         </div>
                     </div>
                 </section>

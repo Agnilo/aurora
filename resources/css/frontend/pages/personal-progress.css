@@ -925,3 +925,258 @@
         padding-inline: 10px;
     }
 }
+
+/* L7.3: optional, non-promotional explanation of reward rules. */
+.ap-progress .ap-reward-rules {
+    margin-block: 0.65rem 1rem;
+}
+
+.ap-progress .ap-reward-rules-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font: 600 0.875rem var(--font-ui);
+    text-align: start;
+    cursor: pointer;
+}
+
+.ap-progress .ap-reward-rules-trigger:hover span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ap-progress .ap-reward-rules-dialog {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(620px, calc(100% - 32px));
+    max-width: none;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: var(--radius-lg, 18px);
+    background: var(--color-bg-card, #fff);
+    color: var(--color-ink);
+    font-family: var(--font-ui);
+    box-shadow: 0 16px 60px rgb(0 0 0 / 16%);
+    overscroll-behavior: contain;
+}
+
+.ap-progress .ap-reward-rules-dialog:not([open]) {
+    display: none;
+}
+
+.ap-progress .ap-reward-rules-dialog::backdrop {
+    background: rgb(20 24 30 / 35%);
+}
+
+.ap-progress .ap-reward-rules-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 19px 24px 14px;
+    border-bottom: 1px solid var(--color-rule-soft);
+}
+
+.ap-progress .ap-reward-rules-heading h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.35;
+}
+
+.ap-progress .ap-reward-rules-heading form {
+    margin: 0;
+}
+
+.ap-progress .ap-reward-rules-close {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm, 8px);
+    background: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+}
+
+.ap-progress .ap-reward-rules-close:hover {
+    background: var(--color-accent-hover);
+}
+
+.ap-progress .ap-reward-rules-trigger:focus-visible,
+.ap-progress .ap-reward-rules-close:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+/* L7.3 modal visual hierarchy */
+.ap-progress .ap-reward-rules-redesign {
+    display: grid;
+    gap: 16px;
+    padding: 20px 24px 24px;
+}
+
+.ap-progress .ap-reward-rules-redesign h3 {
+    margin: 0 0 6px;
+    font: 600 0.875rem/1.4 var(--font-ui);
+    color: var(--color-ink);
+    letter-spacing: normal;
+}
+
+.ap-progress .ap-reward-rules-redesign p {
+    margin: 0;
+    font: 400 0.875rem/1.55 var(--font-ui);
+    color: var(--color-text-muted);
+}
+
+.ap-progress .ap-reward-explainer {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+}
+
+.ap-progress .ap-reward-symbol {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #f7efd9;
+    color: #966615;
+}
+
+.ap-progress .ap-reward-symbol--streak {
+    background: #f8e9df;
+    color: #a64e28;
+}
+
+.ap-progress .ap-reward-coin-card {
+    background: color-mix(in srgb, var(--color-bg-muted) 75%, var(--color-bg-card));
+    border-radius: 12px;
+    padding: 15px 16px 8px;
+}
+
+.ap-progress .ap-reward-coin-card h3 {
+    margin-bottom: 8px;
+}
+
+.ap-progress .ap-reward-coin-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+}
+
+.ap-progress .ap-reward-coin-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    color: var(--color-ink);
+}
+
+.ap-progress .ap-reward-coin-row+.ap-reward-coin-row {
+    border-top: 1px solid var(--color-rule-soft);
+}
+
+.ap-progress .ap-reward-coin-row dt,
+.ap-progress .ap-reward-coin-row dd {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+}
+
+.ap-progress .ap-reward-coin-row dt {
+    font: 500 0.875rem/1.4 var(--font-ui);
+    min-width: 0;
+}
+
+.ap-progress .ap-reward-coin-row dt svg {
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+}
+
+.ap-progress .ap-reward-coin-row dd {
+    font: 600 0.875rem/1.4 var(--font-mono);
+    flex-shrink: 0;
+}
+
+.ap-progress .ap-reward-coin-row dd svg {
+    color: #a47725;
+}
+
+.ap-progress .ap-reward-notes {
+    display: grid;
+    gap: 10px;
+}
+
+.ap-progress .ap-reward-note,
+.ap-progress .ap-reward-footer {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.ap-progress .ap-reward-note svg,
+.ap-progress .ap-reward-footer svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--color-text-muted);
+}
+
+.ap-progress .ap-reward-streak {
+    padding-top: 15px;
+    border-top: 1px solid var(--color-rule-soft);
+}
+
+.ap-progress .ap-reward-rules-redesign p.ap-reward-next {
+    margin-top: 8px;
+    color: var(--color-ink);
+    font-weight: 500;
+}
+
+.ap-progress .ap-reward-footer {
+    padding-top: 12px;
+    border-top: 1px solid var(--color-rule-soft);
+}
+
+.ap-progress .ap-reward-footer p {
+    font-size: 0.75rem;
+}
+
+@media (max-width: 480px) {
+    .ap-progress .ap-reward-rules-heading {
+        padding: 14px 16px 10px;
+    }
+
+    .ap-progress .ap-reward-rules-redesign {
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .ap-progress .ap-reward-coin-card {
+        padding: 12px 12px 6px;
+    }
+
+    .ap-progress .ap-reward-explainer {
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .ap-progress .ap-reward-symbol {
+        width: 34px;
+        height: 34px;
+    }
+}

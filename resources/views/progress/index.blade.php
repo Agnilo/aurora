@@ -155,6 +155,7 @@
             <section class="ap-progress-region ap-progress-game">
                 <h2>{{ t('progress.game') }}</h2>
                 <p>{{ t('progress.game_hint') }}</p>
+                @include('progress.reward-rules')
                 <div class="ap-progress-game-grid">
                     <div class="ap-progress-level">
                         <div class="ap-progress-row"><x-lucide-star class="ap-icon-level" width="25" height="25"
@@ -180,6 +181,9 @@
                         @endif
                     </div>
                 </div>
+                @if($showStreak)
+                    <p class="ap-progress-footnote">{{ t('progress.streak_recovery_hint') }}</p>
+                @endif
             </section>
         @endif
     </div>

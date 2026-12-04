@@ -19,6 +19,13 @@ class NotificationCenter
 {
     public const GROUPS = ['deadlines', 'habits', 'achievements', 'gamification', 'motivation'];
     private const GAMIFIED = ['badge', 'level', 'streak_badge'];
+    private const GROUP_TYPES = [
+        'deadlines' => ['task_tomorrow', 'task_today', 'task_overdue'],
+        'habits' => ['habit_due'],
+        'achievements' => ['goal', 'milestone'],
+        'gamification' => ['badge', 'level', 'streak_badge'],
+        'motivation' => ['motivation'],
+    ];
 
     /**
      * @return array{deadlines: bool, habits: bool, achievements: bool, gamification: bool, motivation: bool}
@@ -63,14 +70,12 @@ class NotificationCenter
 
     private function group(string $type): string
     {
-        return match ($type) {
-            'task_tomorrow', 'task_today', 'task_overdue' => 'deadlines',
-            'habit_due' => 'habits',
-            'goal', 'milestone' => 'achievements',
-            'badge', 'level', 'streak_badge' => 'gamification',
-            'motivation' => 'motivation',
-            default => 'system',
-        };
+        foreach (self::GROUP_TYPES as $group => $types) {
+            if (in_array($type, $types, true)) {
+                return $group;
+            }
+        }
+        return 'system';
     }
 
     /**
@@ -109,6 +114,14 @@ class NotificationCenter
     public function inbox(User $user): \Illuminate\Database\Eloquent\Relations\MorphMany
     {
         $query = $user->notifications()->whereNull('dismissed_at');
+        // A disabled category must not contribute to the inbox or unread badge.
+        // Keep stored history; re-enabling a category restores undismissed items.
+        $settings = $this->settings($user);
+        foreach (self::GROUP_TYPES as $group => $types) {
+            if (!$settings[$group]) {
+                $query->whereNotIn('type', $types);
+            }
+        }
         if (app(MotivationProfileService::class)->gamificationLevel($user) === 'hidden') {
             $query->whereNotIn('type', self::GAMIFIED);
         } elseif (!app(StreakVisibilityService::class)->visible($user)) {

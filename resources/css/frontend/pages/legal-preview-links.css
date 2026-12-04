@@ -12,3 +12,11 @@
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+
+/* Legal documents remain accessible from profile privacy settings. */
+.pr-settings-section .legal-preview-links {
+    justify-content: flex-start;
+    padding: 0;
+    margin-block-start: 10px;
+    color: var(--color-text-muted);
+}

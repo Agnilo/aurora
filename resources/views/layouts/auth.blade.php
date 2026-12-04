@@ -45,6 +45,7 @@
             </div>
         </main>
         <footer class="auth-footer">
+            @include('legal.preview-links')
             <span class="auth-footer-tagline">{{ t('welcome.tagline') }}</span>
             <span class="auth-footer-year">© {{ now()->year }}</span>
             <span class="auth-footer-wordmark" aria-hidden="true">

@@ -2,6 +2,7 @@
 @section('profile-content')
     <h2 class="pr-section-title">{{ t('notifications.settings') }}</h2>
     <p class="pr-settings-description">{{ t('notifications.settings_subtitle') }}</p>
+    <p class="pr-settings-description">{{ t('notifications.pref_visibility_note') }}</p>
     <form method="POST" action="{{ route('notifications.settings.save', ['locale' => app()->getLocale()]) }}"
         class="pr-form">
         @csrf

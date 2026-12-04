@@ -140,6 +140,8 @@ Route::group([
                 ->name('personalization');
             Route::post('/personalization', [ProfileSettingsController::class, 'savePersonalization'])
                 ->name('personalization.save');
+            Route::post('/privacy/export', [\App\Http\Controllers\PersonalDataExportController::class, 'download'])
+                ->middleware('throttle:password-check')->name('privacy.export');
             Route::get('/privacy', [ProfileSettingsController::class, 'privacy'])
                 ->name('privacy');
             Route::post('/privacy', [ProfileSettingsController::class, 'savePrivacy'])

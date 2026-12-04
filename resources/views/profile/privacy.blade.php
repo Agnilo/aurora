@@ -39,7 +39,8 @@
             @csrf
             <div class="pr-privacy-choice">
                 <p class="pr-settings-description" id="aggregate-privacy-description">
-                    {{ t('profile_settings.aggregate_description') }}</p>
+                    {{ t('profile_settings.aggregate_description') }}
+                </p>
                 <label class="pr-switch"><input type="hidden" name="aggregate_enabled" value="0"><input type="checkbox"
                         role="switch" name="aggregate_enabled" value="1"
                         aria-label="{{ t('profile_settings.aggregate_title') }}"
@@ -51,6 +52,33 @@
             <div class="pr-actions"><button type="submit" class="pr-button">{{ t('button.save') }}</button></div>
         </form>
     </section>
+    <section class="pr-settings-section" aria-labelledby="data-export-title">
+        <h2 class="pr-section-title" id="data-export-title">{{ t('profile_settings.export_title') }}</h2>
+        <p class="pr-settings-description">{{ t('profile_settings.export_description') }}</p>
+        <details @if($errors->dataExport->any()) open @endif>
+            <summary>{{ t('profile_settings.export_open') }}</summary>
+            <form method="POST" action="{{ route('profile.privacy.export', ['locale' => app()->getLocale()]) }}"
+                class="pr-form">
+                @csrf
+                <div class="pr-field">
+                    <label for="data-export-password">{{ t('profile.ui.current_password') }}</label>
+                    <input type="password" name="password" id="data-export-password" autocomplete="current-password"
+                        required @error('password', 'dataExport') aria-invalid="true"
+                        aria-describedby="data-export-password-error" @enderror>
+                    @error('password', 'dataExport')
+                    <p class="pr-error" id="data-export-password-error">{{ $message }}</p>@enderror
+                </div>
+                <div class="pr-actions"><button type="submit"
+                        class="pr-button">{{ t('profile_settings.export_download') }}</button></div>
+            </form>
+        </details>
+    </section>
+    @if (app()->environment(['local', 'testing']))
+        <section class="pr-settings-section" aria-labelledby="privacy-legal-title">
+            <h2 class="pr-section-title" id="privacy-legal-title">{{ t('legal.navigation') }}</h2>
+            @include('legal.preview-links')
+        </section>
+    @endif
     <section class="pr-settings-section">
         <h2 class="pr-section-title">{{ t('profile_settings.delete_account') }}</h2>
         <p class="pr-settings-description">{{ t('profile_settings.delete_description') }}</p>
