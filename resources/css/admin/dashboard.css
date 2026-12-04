@@ -2,3 +2,241 @@
     outline: 2px solid var(--color-focus);
     outline-offset: 3px;
 }
+
+.admin-body .admin-container .admin-dashboard-stats {
+    width: 100%;
+    min-width: 0;
+    container-type: inline-size;
+}
+
+.admin-body .admin-dashboard-stats .admin-dashboard-overview {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+}
+
+.admin-body .admin-dashboard-stats .admin-dashboard-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.admin-body .admin-dashboard-stats .admin-dashboard-panel {
+    padding: 0;
+    min-width: 0;
+}
+
+.admin-body .admin-container .admin-dashboard-stats .admin-section-heading {
+    padding: 16px 18px;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.admin-body .admin-container .admin-dashboard-stats .admin-section-heading h2 {
+    font-size: 17px;
+    line-height: 1.35;
+    margin: 0;
+}
+
+.admin-body .admin-dashboard-stats .admin-dashboard-chart {
+    display: grid;
+    gap: 14px;
+    padding: 4px 18px 22px;
+}
+
+.admin-body .admin-dashboard-stats .admin-dashboard-chart-row {
+    display: grid;
+    grid-template-columns: minmax(145px, 1fr) minmax(0, 3fr) minmax(28px, auto) 64px;
+    gap: 12px;
+    align-items: center;
+    font-size: 13px;
+    min-width: 0;
+    --hexad-ink: #566578;
+    --hexad-bg: #e3e7ed;
+}
+
+.admin-body .admin-dashboard-chart-row[data-hexad-type="philanthropist"] {
+    --hexad-ink: #386e58;
+    --hexad-bg: #dcece1;
+}
+
+.admin-body .admin-dashboard-chart-row[data-hexad-type="socializer"] {
+    --hexad-ink: #426482;
+    --hexad-bg: #dceaf5;
+}
+
+.admin-body .admin-dashboard-chart-row[data-hexad-type="free_spirit"] {
+    --hexad-ink: #725b89;
+    --hexad-bg: #ece3f4;
+}
+
+.admin-body .admin-dashboard-chart-row[data-hexad-type="achiever"] {
+    --hexad-ink: #896322;
+    --hexad-bg: #faedce;
+}
+
+.admin-body .admin-dashboard-chart-row[data-hexad-type="player"] {
+    --hexad-ink: #875969;
+    --hexad-bg: #f3e0e6;
+}
+
+.admin-body .admin-dashboard-chart-row[data-hexad-type="disruptor"] {
+    --hexad-ink: #566578;
+    --hexad-bg: #e3e7ed;
+}
+
+.admin-body .admin-dashboard-chart-row progress {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 12px;
+    border: 0;
+    border-radius: 999px;
+    appearance: none;
+    overflow: hidden;
+    background: var(--color-progress-track, #e5e3df);
+    accent-color: var(--hexad-ink);
+}
+
+.admin-body .admin-dashboard-chart-row progress::-webkit-progress-bar {
+    background: var(--color-progress-track, #e5e3df);
+}
+
+.admin-body .admin-dashboard-chart-row progress::-webkit-progress-value {
+    background: var(--hexad-ink);
+    border-radius: 999px;
+}
+
+.admin-body .admin-dashboard-chart-row progress::-moz-progress-bar {
+    background: var(--hexad-ink);
+    border-radius: 999px;
+}
+
+.admin-body .admin-dashboard-chart-row strong,
+.admin-body .admin-dashboard-chart-row small {
+    text-align: end;
+    font: 500 13px/1.4 var(--font-mono);
+}
+
+.admin-body .admin-dashboard-chart-row small {
+    color: var(--color-text-muted);
+}
+
+.admin-body .admin-dashboard-empty {
+    padding: 0 18px 18px;
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+@container (max-width: 760px) {
+    .admin-body .admin-dashboard-stats .admin-dashboard-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (max-width: 440px) {
+    .admin-body .admin-dashboard-stats .admin-dashboard-metrics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-body .admin-dashboard-stats .admin-dashboard-chart-row {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: 6px 10px;
+    }
+
+    .admin-body .admin-dashboard-stats .admin-dashboard-chart-row progress {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
+
+/* Personalization and assessment summaries share the dashboard's row rhythm. */
+.admin-body .admin-dashboard-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+    min-width: 0;
+}
+
+.admin-body .admin-dashboard-stats .admin-dashboard-small-chart {
+    gap: 12px;
+}
+
+.admin-body .admin-dashboard-stats .admin-dashboard-small-chart .admin-dashboard-chart-row {
+    grid-template-columns: minmax(96px, 1.35fr) minmax(0, 1.6fr) minmax(18px, auto) 52px;
+    gap: 8px;
+    --hexad-ink: #426482;
+}
+
+.admin-body .admin-dashboard-stats .admin-dashboard-small-chart .admin-dashboard-chart-row[data-preference-mode="prominent"] {
+    --hexad-ink: #875969;
+}
+
+.admin-body .admin-dashboard-stats .admin-dashboard-small-chart .admin-dashboard-chart-row[data-preference-mode="hidden"] {
+    --hexad-ink: #566578;
+}
+
+.admin-body .admin-dashboard-stats .admin-dashboard-small-chart .admin-dashboard-chart-row[data-preference-mode="manual"] {
+    --hexad-ink: #725b89;
+}
+
+.admin-body .admin-dashboard-small-chart .admin-dashboard-chart-row progress {
+    height: 9px;
+}
+
+.admin-body .admin-dashboard-stats .admin-dashboard-paired-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 2px 18px 18px;
+}
+
+.admin-body .admin-dashboard-paired-metrics>div {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+}
+
+.admin-body .admin-dashboard-paired-metrics span {
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+.admin-body .admin-dashboard-paired-metrics strong {
+    font: 600 21px/1.3 var(--font-mono);
+}
+
+.admin-body .admin-dashboard-assessment-list {
+    padding: 0 18px 8px;
+}
+
+.admin-body .admin-dashboard-assessment-list>div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--color-rule-soft);
+    font-size: 13px;
+}
+
+.admin-body .admin-dashboard-assessment-list>div:first-child {
+    border-top: 0;
+    padding-top: 4px;
+}
+
+.admin-body .admin-dashboard-assessment-list strong {
+    font: 600 17px/1.4 var(--font-mono);
+    flex-shrink: 0;
+}
+
+@container (max-width: 760px) {
+    .admin-body .admin-dashboard-stats .admin-dashboard-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@container (max-width: 440px) {
+    .admin-body .admin-dashboard-stats .admin-dashboard-small-chart .admin-dashboard-chart-row {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+    }
+}

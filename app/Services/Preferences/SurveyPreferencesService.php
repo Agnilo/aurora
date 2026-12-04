@@ -52,9 +52,7 @@ class SurveyPreferencesService
         return $value;
     }
 
-    /**
-     * @return array<array-key, mixed>
-     */
+    /** @return array<array-key, mixed> */
     public function categoryIds(User $user): array
     {
         $value = $this->resolveFields($user, ['priority_category_ids'])['priority_category_ids'] ?? null;
@@ -64,9 +62,7 @@ class SurveyPreferencesService
         return $value;
     }
 
-    /**
-     * @return array<string, mixed>
-     */
+    /** @return array<string, mixed> */
     public function resolve(User $user): array
     {
         return $this->resolveFields($user, [
@@ -78,14 +74,30 @@ class SurveyPreferencesService
     }
 
     /**
-     * @param list<'gamification_level'|'xp_mode'|'show_streak'|'priority_category_ids'> $fields
+     * Apply the same rules using a preloaded latest survey for batched reporting.
+     * The supplied survey must already be normalized by effectiveSurveyPreferences().
+     * @param array<string, mixed> $survey
      * @return array<string, mixed>
      */
-    private function resolveFields(User $user, array $fields): array
+    public function resolveWithSurvey(User $user, array $survey): array
+    {
+        return $this->resolveFields($user, [
+            'gamification_level',
+            'xp_mode',
+            'show_streak',
+            'priority_category_ids',
+        ], $survey);
+    }
+
+    /**
+     * @param list<'gamification_level'|'xp_mode'|'show_streak'|'priority_category_ids'> $fields
+     * @param array<string,mixed>|null $survey
+     * @return array<string, mixed>
+     */
+    private function resolveFields(User $user, array $fields, ?array $survey = null): array
     {
         $user->loadMissing('preferences');
         $preferences = $user->preferences;
-        $survey = null;
         $resolved = [];
         foreach ($fields as $field) {
             // Hidden mode suppresses streak presentation, without changing the saved choice.
