@@ -22,18 +22,22 @@ html[data-aurora-scene-js] [data-mascot-scene="error"] .aurora-mascot-scene-erro
     z-index: 2;
 }
 
-/* A pair of small, softly pulsing sparkles instead of a large skeleton block. */
-.aurora-mascot-scene-placeholder>.aps-shape {
+/* Shared sparkles: initial dashboard navigation and the real mascot scene.
+   Keep the navigation placeholder's original dimensions to avoid layout shifts. */
+:is(.aurora-mascot-scene-placeholder > .aps-shape, .aps-companion > .aps-mascot) {
     position: relative;
-    width: 52px;
-    height: 48px;
     background: none;
     border-radius: 0;
     animation: none;
 }
 
-.aurora-mascot-scene-placeholder>.aps-shape::before,
-.aurora-mascot-scene-placeholder>.aps-shape::after {
+.aurora-mascot-scene-placeholder>.aps-shape {
+    width: 52px;
+    height: 48px;
+}
+
+:is(.aurora-mascot-scene-placeholder > .aps-shape, .aps-companion > .aps-mascot)::before,
+:is(.aurora-mascot-scene-placeholder > .aps-shape, .aps-companion > .aps-mascot)::after {
     content: '';
     position: absolute;
     aspect-ratio: 1;
@@ -42,17 +46,17 @@ html[data-aurora-scene-js] [data-mascot-scene="error"] .aurora-mascot-scene-erro
     animation: aurora-mascot-sparkle 1.5s ease-in-out infinite;
 }
 
-.aurora-mascot-scene-placeholder>.aps-shape::before {
+:is(.aurora-mascot-scene-placeholder > .aps-shape, .aps-companion > .aps-mascot)::before {
     width: 27px;
-    top: 16px;
-    left: 3px;
+    top: calc(50% - 8px);
+    left: calc(50% - 23px);
     background: #d6b66e;
 }
 
-.aurora-mascot-scene-placeholder>.aps-shape::after {
+:is(.aurora-mascot-scene-placeholder > .aps-shape, .aps-companion > .aps-mascot)::after {
     width: 16px;
-    top: 3px;
-    right: 3px;
+    top: calc(50% - 21px);
+    right: calc(50% - 23px);
     background: #c993a3;
     animation-delay: -.75s;
 }
@@ -73,16 +77,16 @@ html[data-aurora-scene-js] [data-mascot-scene="error"] .aurora-mascot-scene-erro
 
 @media (prefers-reduced-motion: reduce) {
 
-    .aurora-mascot-scene-placeholder>.aps-shape::before,
-    .aurora-mascot-scene-placeholder>.aps-shape::after {
+    :is(.aurora-mascot-scene-placeholder > .aps-shape, .aps-companion > .aps-mascot)::before,
+    :is(.aurora-mascot-scene-placeholder > .aps-shape, .aps-companion > .aps-mascot)::after {
         animation: none;
     }
 }
 
 @media (forced-colors: active) {
 
-    .aurora-mascot-scene-placeholder>.aps-shape::before,
-    .aurora-mascot-scene-placeholder>.aps-shape::after {
+    :is(.aurora-mascot-scene-placeholder > .aps-shape, .aps-companion > .aps-mascot)::before,
+    :is(.aurora-mascot-scene-placeholder > .aps-shape, .aps-companion > .aps-mascot)::after {
         forced-color-adjust: none;
         background: CanvasText;
     }

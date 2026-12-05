@@ -1,4 +1,5 @@
 import './aurora-date-picker.js';
+import { startFragmentSkeleton } from './fragment-skeletons.js';
 
 export function initDashboardCalendar(doc = document) {
     if (doc.documentElement.dataset.calendarNavigationReady === 'true') return;
@@ -54,6 +55,7 @@ export function initDashboardCalendar(doc = document) {
         if (picker) picker.disabled = true;
         panel.querySelector('[data-calendar-load-error]')?.remove();
         panel.setAttribute('aria-busy', 'true');
+        const stopSkeleton = startFragmentSkeleton(panel.querySelector(contentSelector), weekly ? 'week' : 'calendar');
         navLinks.forEach(anchor => anchor.setAttribute('aria-disabled', 'true'));
         const controller = new win.AbortController();
         const timeout = win.setTimeout(() => controller.abort(), 15000);
@@ -113,6 +115,7 @@ export function initDashboardCalendar(doc = document) {
             }
         } finally {
             win.clearTimeout(timeout);
+            stopSkeleton();
             panel.removeAttribute('aria-busy');
             navLinks.forEach(anchor => anchor.removeAttribute('aria-disabled'));
             if (picker) { picker.disabled = false; picker.value = picker.defaultValue; }

@@ -1,3 +1,5 @@
+import { startFragmentSkeletons } from './fragment-skeletons.js';
+
 (() => {
     const root = document.querySelector('[data-habit-calendar]');
     if (!root || root.dataset.ready) return;
@@ -40,7 +42,7 @@
         return url;
     }
 
-    async function load(url, focusKey = null) {
+    async function load(url, focusKey = null, showSkeleton = true) {
         if (url.origin !== location.origin || url.pathname !== location.pathname) return;
         if (onDashboard) url = mergeDashboardUrl(url);
         desiredUrl = new URL(url.href);
@@ -51,6 +53,10 @@
         const timeout = setTimeout(() => { if (id === sequence) controller.abort(); }, 15000);
         content.setAttribute('aria-busy', 'true');
         feedback.hidden = true;
+        const stopSkeleton = showSkeleton ? startFragmentSkeletons([
+            [content.querySelector('.ahc-scroll'), 'habits'],
+            [content.querySelector('.ahc-weekly-list'), 'rows'],
+        ]) : () => {};
         try {
             const response = await fetch(url.href, {
                 headers: { Accept: 'text/html', 'X-Aurora-Habit-Calendar': '1' },
@@ -91,6 +97,7 @@
             else { feedback.textContent = message; feedback.hidden = false; }
         } finally {
             clearTimeout(timeout);
+            stopSkeleton();
             if (id === sequence) content.removeAttribute('aria-busy');
         }
     }
@@ -125,5 +132,5 @@
         desiredUrl.searchParams.set('calendar_page', initial.dataset.calendarPage);
         updateDashboardLinks(initial);
     }
-    document.addEventListener('aurora:quantity-updated', () => load(new URL(desiredUrl.href)));
+    document.addEventListener('aurora:quantity-updated', () => load(new URL(desiredUrl.href), null, false));
 })();

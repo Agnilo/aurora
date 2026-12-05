@@ -1,3 +1,5 @@
+import { startFragmentSkeletons } from './fragment-skeletons.js';
+
 (() => {
     const root = document.querySelector('[data-planning-calendar]');
     if (!root) return;
@@ -10,6 +12,11 @@
         pending = controller;
         feedback.hidden = true;
         content.setAttribute('aria-busy', 'true');
+        const stopSkeleton = startFragmentSkeletons([
+            [content.querySelector('.apc-grid'), 'calendar'],
+            [content.querySelector('.apc-unscheduled-list'), 'rows'],
+        ]);
+        const timeout = setTimeout(() => controller.abort('timeout'), 15000);
         try {
             const response = await fetch(url, { headers: { 'X-Aurora-Planning-Calendar': '1' }, credentials: 'same-origin', signal: controller.signal });
             if (!response.ok || response.redirected) throw new Error('Calendar response');
@@ -21,11 +28,13 @@
             if (push && location.href !== url.href) history.pushState({ planningCalendar: true }, '', url.href);
             root.querySelector('[data-apc-heading]')?.focus({ preventScroll: true });
         } catch (error) {
-            if (controller.signal.aborted) return;
+            if (controller.signal.aborted && controller.signal.reason !== 'timeout') return;
             if (!push) { location.reload(); return; }
             feedback.textContent = root.dataset.error;
             feedback.hidden = false;
         } finally {
+            clearTimeout(timeout);
+            stopSkeleton();
             if (pending === controller) {
                 content.removeAttribute('aria-busy');
                 pending = null;

@@ -1,3 +1,5 @@
+import { startFragmentSkeletons } from './fragment-skeletons.js';
+
 (() => {
     'use strict';
 
@@ -30,6 +32,13 @@
 
         fragments.forEach(fragment => fragment.setAttribute('aria-busy', 'true'));
         controls?.setAttribute('aria-busy', 'true');
+        const entries = fragments.flatMap(fragment => {
+            const key = fragment.dataset.progressFragment;
+            if (key === 'toolbar') return [];
+            if (key === 'insights') return [...fragment.querySelectorAll('.ap-insight')].map(panel => [panel, 'chart']);
+            return [[fragment, key === 'activity' ? 'activity' : 'rows']];
+        });
+        const stopSkeleton = startFragmentSkeletons(entries);
 
         try {
             const response = await fetch(target.href, {
@@ -80,6 +89,7 @@
             }
         } finally {
             window.clearTimeout(timeout);
+            stopSkeleton();
             fragments.forEach(fragment => fragment.removeAttribute('aria-busy'));
             controls?.removeAttribute('aria-busy');
             pending = false;
