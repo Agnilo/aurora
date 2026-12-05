@@ -4,16 +4,21 @@
 
     <div class="container py-4">
 
-        <h1 class="fw-bold mb-4">{{ t('gamification.levels') }}</h1>
+        <div class="admin-page-heading admin-create-heading">
+            <h1 class="admin-title">{{ t('gamification.levels') }}</h1>
+            <div class="admin-page-actions admin-create-actions">
+                <a href="{{ route('admin.gamification.levels.create', app()->getLocale()) }}" class="btn btn-primary">
+                    <x-lucide-plus class="aurora-icon" width="16" height="16" aria-hidden="true" focusable="false" />
+                    {{ t('button.add_new')}}
+                </a>
+            </div>
+        </div>
 
 
         @include('admin.gamification.statistics.levels')
         @if($levels->isEmpty())
             <p class="admin-feature-warning" role="status">{{ t('admin.game_overview.no_levels') }}</p>
         @endif
-        <a href="{{ route('admin.gamification.levels.create', app()->getLocale()) }}" class="btn btn-primary mb-3">
-            + {{ t('button.add_new')}}
-        </a>
 
         <div class="card shadow-sm">
             <div class="card-body p-0">

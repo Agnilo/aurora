@@ -98,3 +98,214 @@ html[data-aurora-scene-js] [data-mascot-scene="error"] .aurora-mascot-scene-erro
     font-size: 13px;
     color: var(--color-text-muted, #676c74);
 }
+
+/* Mascot editor: same sparkles, with the old scene kept intact during changes. */
+.aps-mascot-editor-skeleton>.aps-mascot {
+    width: min(100%, 360px);
+    aspect-ratio: 1;
+}
+
+.aps-mascot-editor-skeleton>.aps-grid {
+    width: 100%;
+}
+
+html[data-aurora-scene-js] .mascot-room-stage[data-mascot-scene="ready"][data-mascot-updating]>.aurora-mascot-scene-placeholder {
+    position: absolute;
+    inset: auto auto auto 12px;
+    top: 12px;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 48px;
+    background: var(--color-bg-card, #fffdfa);
+    border-radius: 12px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+html[data-aurora-scene-js] .mascot-item-preview[data-mascot-thumb="pending"]:has(img)>img,
+html[data-aurora-scene-js] .mascot-item-preview[data-mascot-thumb="error"]:has(img)>img {
+    visibility: hidden;
+}
+
+html[data-aurora-scene-js] .mascot-item-preview[data-mascot-thumb="pending"]:has(img)::after {
+    content: '';
+    position: absolute;
+    inset: 14%;
+    border-radius: 9px;
+    background: linear-gradient(90deg, var(--color-skeleton-1, #e7e2df), var(--color-skeleton-2, #f3efec), var(--color-skeleton-1, #e7e2df));
+    background-size: 200% 100%;
+    animation: aurora-page-shimmer 1.5s ease-in-out infinite;
+}
+
+html[data-aurora-scene-js] .mascot-item-preview[data-mascot-thumb="error"]:has(img)::after {
+    content: '—';
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--color-text-muted, #676c74);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-aurora-scene-js] .mascot-item-preview[data-mascot-thumb="pending"]:has(img)::after {
+        animation: none;
+    }
+}
+
+/* Mascot page navigation: mirror the real editor, not a generic card grid. */
+.aurora-app .app-main>.aurora-page-skeleton-host:has(> .aps-mascot-page) {
+    padding-block: 32px 48px;
+}
+
+.aurora-app .mascot-customizer.aps-mascot-page {
+    max-width: none;
+    padding: 0;
+}
+
+.aps-mascot-page .mascot-preview-panel {
+    position: static;
+}
+
+.aps-mascot-page .mascot-back {
+    min-height: 21px;
+}
+
+.aps-ms-back-icon {
+    width: 18px;
+    height: 12px;
+}
+
+.aps-ms-back-text {
+    width: 120px;
+    height: 11px;
+}
+
+.aps-ms-title {
+    width: min(330px, 85vw);
+    height: .85em;
+    margin-block: .16em;
+}
+
+.aps-ms-description {
+    width: min(395px, 100%);
+    height: 13px;
+}
+
+.aps-mascot-page .mascot-description {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+}
+
+.aps-ms-character-label {
+    width: 70px;
+    height: 12px;
+}
+
+.aps-ms-character-options>.aps-shape {
+    width: 82px;
+    height: 35px;
+    border-radius: var(--radius-md);
+}
+
+.aps-mascot-page .mascot-room-stage>.aurora-mascot-scene-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.aps-ms-balance {
+    width: 55px;
+    height: 17px;
+}
+
+.aps-ms-group-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.aps-ms-group-label {
+    width: min(56px, 90%);
+    height: 10px;
+}
+
+.aps-ms-reset {
+    width: 150px;
+    height: 43px;
+}
+
+.aps-ms-save {
+    width: 92px;
+    height: 43px;
+}
+
+.aps-mascot-page .mascot-category-toggle {
+    cursor: default;
+}
+
+.aps-ms-category-name {
+    width: min(100px, 40%);
+    height: 13px;
+}
+
+.aps-ms-category-value {
+    margin-inline-start: auto;
+    width: min(80px, 30%);
+    height: 10px;
+}
+
+.aps-ms-chevron {
+    flex: none;
+    width: 10px;
+    height: 7px;
+}
+
+.aps-mascot-page .aps-ms-hair-body {
+    height: auto;
+}
+
+.aps-mascot-page .aps-ms-hair-body>.mascot-choices {
+    height: 135px;
+}
+
+.aps-ms-thumb {
+    position: absolute;
+    inset: 14%;
+    border-radius: 9px;
+}
+
+.aps-ms-choice-label {
+    width: 100%;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 5px;
+}
+
+.aps-ms-choice-label>.aps-shape {
+    width: 80%;
+    height: 8px;
+}
+
+.aps-ms-choice-label>.aps-shape:last-child {
+    width: 52%;
+}
+
+.aps-ms-state {
+    width: 47px;
+    height: 8px;
+}
+
+.aps-ms-color-label {
+    height: 15px;
+    width: 108px;
+}
+
+.aps-ms-swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+}

@@ -10,6 +10,24 @@ if (main && host) {
     const templates = new Map([...main.querySelectorAll('template[data-page-skeleton-template]')]
         .map(template => [template.dataset.pageSkeletonTemplate, template]));
 
+    // Match only the six named Laravel form routes rendered by the server.
+    function resolveFormSkeleton(destination) {
+        const marker = '__aurora_record__';
+        for (const template of templates.values()) {
+            if (!template.dataset.formRoute) continue;
+            const path = new URL(template.dataset.formRoute, window.location.href).pathname;
+            if (!path.includes(marker)) {
+                if (destination.pathname === path) return template;
+                continue;
+            }
+            const [prefix, suffix] = path.split(marker);
+            if (!destination.pathname.startsWith(prefix) || !destination.pathname.endsWith(suffix)) continue;
+            const record = destination.pathname.slice(prefix.length, destination.pathname.length - suffix.length);
+            if (record && !record.includes('/') && !/%2f/i.test(record)) return template;
+        }
+        return null;
+    }
+
     function clearLoading(restoreScroll = false) {
         window.clearTimeout(showTimer);
         window.clearTimeout(recoveryTimer);
@@ -27,6 +45,7 @@ if (main && host) {
     function showLoading(template) {
         previousBusy = main.getAttribute('aria-busy');
         scrollBefore = { x: window.scrollX, y: window.scrollY };
+        document.querySelector('dialog#plan-chooser[open]')?.close();
         host.replaceChildren(template.content.cloneNode(true));
         host.hidden = false;
         main.setAttribute('aria-busy', 'true');
@@ -40,11 +59,11 @@ if (main && host) {
     window.addEventListener('click', event => {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         if (!(event.target instanceof Element)) return;
-        const link = event.target.closest('a[data-page-skeleton]');
+        const link = event.target.closest('a[href]');
         if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
         const destination = new URL(link.href, window.location.href);
-        if (destination.origin !== window.location.origin || destination.hash || destination.href === window.location.href) return;
-        const template = templates.get(link.dataset.pageSkeleton);
+        if (destination.origin !== window.location.origin || destination.href === window.location.href || (destination.hash && destination.pathname === window.location.pathname && destination.search === window.location.search)) return;
+        const template = templates.get(link.dataset.pageSkeleton) || resolveFormSkeleton(destination);
         if (!template) return;
         clearLoading(true);
         // A fast response replaces the old document before this timer is needed.

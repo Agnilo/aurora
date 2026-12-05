@@ -19,6 +19,79 @@
         </div>
     </div>
 </template>
+<template data-page-skeleton-template="mascot">
+    <div class="mascot-customizer aps-mascot-page">
+        <div class="mascot-back"><span class="aps-shape aps-ms-back-icon"></span><span
+                class="aps-shape aps-ms-back-text"></span></div>
+        <div class="mascot-shop-heading">
+            <h1><span class="aps-shape aps-ms-title"></span></h1>
+        </div>
+        <p class="mascot-description"><span class="aps-shape aps-ms-description"></span></p>
+        <div class="mascot-character-switcher">
+            <span class="aps-shape aps-ms-character-label"></span>
+            <div class="mascot-character-options aps-ms-character-options">
+                <span class="aps-shape"></span><span class="aps-shape"></span>
+            </div>
+        </div>
+        <div class="mascot-customizer-grid">
+            <div class="mascot-panel mascot-preview-panel">
+                <div class="mascot-room-stage">
+                    <div class="aurora-mascot-scene-placeholder"><span class="aps-shape"></span></div>
+                    <div class="mascot-shop-balance"><span class="aps-shape aps-ms-balance"></span></div>
+                </div>
+                <div class="mascot-editor-groups">
+                    @for($i = 0; $i < 4; $i++)
+                        <div class="mascot-editor-group"><span class="aps-shape aps-ms-group-icon"></span><span
+                                class="aps-shape aps-ms-group-label"></span></div>
+                    @endfor
+                </div>
+                <div class="mascot-actions">
+                    <span class="aps-shape aps-ms-reset"></span><span class="aps-shape aps-ms-save"></span>
+                </div>
+            </div>
+            <div class="mascot-panel mascot-options">
+                <div class="mascot-accordion">
+                    <div class="mascot-category">
+                        <div class="mascot-category-toggle"><span class="aps-shape aps-ms-category-name"></span><span
+                                class="aps-shape aps-ms-category-value"></span><span
+                                class="aps-shape aps-ms-chevron"></span></div>
+                        <div class="mascot-category-body aps-ms-hair-body">
+                            <div class="mascot-choices">
+                                @for($i = 0; $i < 2; $i++)
+                                    <div class="mascot-choice">
+                                        <div class="mascot-choice-content">
+                                            <span class="mascot-item-preview"><span
+                                                    class="aps-shape aps-ms-thumb"></span></span>
+                                            <span class="aps-ms-choice-label"><span class="aps-shape"></span><span
+                                                    class="aps-shape"></span></span>
+                                            <span class="mascot-item-state"><span
+                                                    class="aps-shape aps-ms-state"></span></span>
+                                        </div>
+                                    </div>
+                                @endfor
+                            </div>
+                            <div class="mascot-hair-colors">
+                                <span class="aps-shape aps-ms-color-label"></span>
+                                <div class="mascot-hair-swatches">
+                                    @for($i = 0; $i < 4; $i++)<span class="aps-shape aps-ms-swatch"></span>@endfor
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @for($i = 0; $i < 4; $i++)
+                        <div class="mascot-category">
+                            <div class="mascot-category-toggle">
+                                <span class="aps-shape aps-ms-category-name"></span><span
+                                    class="aps-shape aps-ms-category-value"></span><span
+                                    class="aps-shape aps-ms-chevron"></span>
+                            </div>
+                        </div>
+                    @endfor
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
 @foreach(['goals', 'tasks', 'habits', 'calendar', 'focus', 'progress', 'motivation', 'community', 'badges'] as $skeletonPage)
     <template data-page-skeleton-template="{{ $skeletonPage }}">
         <div class="aps-page">
@@ -88,3 +161,5 @@
         </div>
     </template>
 @endforeach
+@include('components.profile-skeletons')
+@include('components.form-skeletons')

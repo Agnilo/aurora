@@ -5,13 +5,13 @@
     <div class="w-100 px-4">
 
         {{-- PAGE HEADER --}}
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="admin-page-heading admin-create-heading">
 
             <h1 class="admin-title">{{ t('dashboard.translation_groups') }}</h1>
 
-            <div class="d-flex align-items-center gap-2">
+            <div class="admin-page-actions admin-create-actions">
 
-                <a href="{{ route('admin.translation-groups.create', app()->getLocale()) }}" class="btn btn-primary mb-3">
+                <a href="{{ route('admin.translation-groups.create', app()->getLocale()) }}" class="btn btn-primary">
                     <x-lucide-plus class="aurora-icon" width="16" height="16" aria-hidden="true" focusable="false" />
                     {{ t('button.add_new') }}
                 </a>

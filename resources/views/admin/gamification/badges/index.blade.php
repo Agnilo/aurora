@@ -11,18 +11,19 @@
         ]));
     @endphp
     <div class="admin-mascot-list">
-        <div class="admin-page-heading">
+        <div class="admin-page-heading admin-create-heading">
             <h1 class="admin-title">{{ t('admin.consistency.badges') }}</h1>
+            <div class="admin-page-actions admin-create-actions">
+                <a href="{{ route('admin.gamification.badges.create', ['locale' => $locale]) }}" class="btn btn-primary">
+                    <x-lucide-plus class="aurora-icon" width="16" height="16" aria-hidden="true" />
+                    {{ t('button.add_new') }}
+                </a>
+            </div>
         </div>
         @include('admin.gamification.statistics.badges')
         @if($stats['badgeCatalogCount'] === 0)
             <p class="admin-feature-warning" role="status">{{ t('admin.game_overview.no_badges') }}</p>
         @endif
-        <div class="admin-page-actions mb-3">
-            <a href="{{ route('admin.gamification.badges.create', ['locale' => $locale]) }}" class="btn btn-primary">
-                <x-lucide-plus class="aurora-icon" width="16" height="16" aria-hidden="true" /> {{ t('button.add_new') }}
-            </a>
-        </div>
 
         <form method="GET" action="{{ $indexUrl }}"
             class="admin-no-surface admin-mascot-status-filter d-flex flex-wrap align-items-end gap-2 mb-3 w-100">

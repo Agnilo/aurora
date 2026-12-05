@@ -11,7 +11,7 @@
     <div class="dropdown-menu dropdown-menu-end aurora-inbox-menu" aria-labelledby="aurora-inbox-toggle">
         <div class="aurora-inbox-heading">
             <h2>{{ t('notifications.title') }}</h2>
-            <a class="aurora-inbox-icon-link"
+            <a class="aurora-inbox-icon-link" data-page-skeleton="profile-notifications"
                 href="{{ route('notifications.settings', ['locale' => app()->getLocale()]) }}"
                 aria-label="{{ t('notifications.settings') }}"
                 title="{{ t('notifications.settings') }}"><x-lucide-settings width="17" height="17" /></a>

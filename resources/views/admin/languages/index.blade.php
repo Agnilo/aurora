@@ -1,16 +1,16 @@
 @extends('layouts.admin')
 
 @section('content')
-    <div class="admin-page-heading">
+    <div class="admin-page-heading admin-create-heading">
         <h1 class="admin-title">{{ t('dashboard.languages') }}</h1>
+        <div class="admin-page-actions admin-create-actions">
+            <a href="{{ route('admin.languages.create', app()->getLocale()) }}" class="btn btn-primary">
+                <x-lucide-plus class="aurora-icon" width="16" height="16" aria-hidden="true" focusable="false" />
+                {{ t('button.add_new') }}
+            </a>
+        </div>
     </div>
 
-    <div class="admin-page-actions mb-3">
-        <a href="{{ route('admin.languages.create', app()->getLocale()) }}" class="btn btn-primary">
-            <x-lucide-plus class="aurora-icon" width="16" height="16" aria-hidden="true" focusable="false" />
-            {{ t('button.add_new') }}
-        </a>
-    </div>
 
     <div class="admin-panel">
         <div class="table-responsive">

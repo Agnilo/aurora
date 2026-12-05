@@ -22,7 +22,7 @@
                         alt="">
                     @else<span>{{ mb_substr($user->name, 0, 1) }}</span>@endif
                 </div>
-                <a class="pr-avatar-edit"
+                <a class="pr-avatar-edit" data-page-skeleton="profile-avatar"
                     href="{{ route('profile.avatar', ['locale' => app()->getLocale()]) }}#pr-avatar-file"
                     aria-label="{{ t('profile.ui.edit_photo') }}"><x-lucide-pencil class="aurora-icon" width="13"
                         height="13" aria-hidden="true" /></a>
@@ -31,7 +31,7 @@
                 <h1>{{ t('profile.title') }}</h1>
                 <p class="pr-handle">{{ $user->name }} @if($details?->handle) | {{ '@' . $details->handle }} @endif</p>
             </div>
-            <a class="pr-public-link"
+            <a class="pr-public-link" data-page-skeleton="public-profile"
                 href="{{ route('public.show', ['locale' => app()->getLocale(), 'user' => $user->id]) }}">{{ t('profile.ui.view_public') }}<x-lucide-arrow-up-right
                     class="aurora-icon" width="17" height="17" aria-hidden="true" /></a>
         </header>
@@ -39,7 +39,8 @@
             <nav class="pr-tabs" aria-label="{{ t('profile.title') }}">
                 @foreach($tabs as $tab => $item)
                     @if(\Illuminate\Support\Facades\Route::has($item['route']))
-                        <a href="{{ route($item['route'], ['locale' => app()->getLocale()]) }}"
+                        <a data-page-skeleton="profile-{{ $tab }}"
+                            href="{{ route($item['route'], ['locale' => app()->getLocale()]) }}"
                             class="pr-tab {{ $activeTab === $tab ? 'is-active' : '' }}" @if($activeTab === $tab) aria-current="page"
                             @endif>{{ t($item['label']) }}</a>
                     @endif

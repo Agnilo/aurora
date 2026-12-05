@@ -23,13 +23,14 @@ function waitForImage(image) {
     });
 }
 
-async function revealScene(scene) {
-    const images = [...scene.querySelectorAll('img.dashboard-ui-room-background, img.aurora-mascot-layer')];
-    if (!images.length) {
-        scene.dataset.mascotScene = 'ready';
-        return;
-    }
-    scene.setAttribute('aria-busy', 'true');
+// Shared by dashboard and the interactive editor; concurrent callers join one initial load.
+const sceneLoads = new WeakMap();
+export function revealScene(scene) {
+    if (!sceneLoads.has(scene)) sceneLoads.set(scene, loadScene(scene));
+    return sceneLoads.get(scene);
+}
+
+export async function waitForImages(images) {
     let timer;
     try {
         await Promise.race([
@@ -38,13 +39,26 @@ async function revealScene(scene) {
                 timer = window.setTimeout(() => reject(new Error('Mascot loading timed out')), 15000);
             }),
         ]);
+    } finally {
+        window.clearTimeout(timer);
+    }
+}
+
+async function loadScene(scene) {
+    const images = [...scene.querySelectorAll('img.dashboard-ui-room-background, img.aurora-mascot-layer')];
+    if (!images.length) {
+        scene.dataset.mascotScene = 'ready';
+        return;
+    }
+    scene.setAttribute('aria-busy', 'true');
+    try {
+        await waitForImages(images);
         // A single state change reveals all the decoded layers together.
         scene.dataset.mascotScene = 'ready';
     } catch (_) {
         // Never show a partially assembled character or an endless skeleton.
         scene.dataset.mascotScene = 'error';
     } finally {
-        window.clearTimeout(timer);
         scene.removeAttribute('aria-busy');
     }
 }

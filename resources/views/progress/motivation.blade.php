@@ -102,7 +102,7 @@
                 <p>{{ t('progress.motivation_adaptation_hint') }}</p>
             </div>
             <a class="ap-progress-link"
-                href="{{ route('profile.personalization', ['locale' => $locale]) }}">{{ t('profile_settings.personalization') }}<x-lucide-arrow-up-right
+                data-page-skeleton="profile-personalization" href="{{ route('profile.personalization', ['locale' => $locale]) }}">{{ t('profile_settings.personalization') }}<x-lucide-arrow-up-right
                     width="16" height="16" aria-hidden="true" /></a>
         </div>
         @if($layout['level'] === 'hidden')

@@ -310,10 +310,10 @@
     </section>
 
     <div class="gf-actions">
+        <button type="submit"
+            class="gf-button gf-button-primary">{{ isset($goal) ? t('button.save') : t('goals.form.createGoal') }}</button>
         <a class="gf-button gf-button-cancel"
             href="{{ route('goals.index', ['locale' => app()->getLocale()]) }}">{{ t('button.cancel') }}</a>
-        <button type="submit"
-            class="gf-button gf-button-primary">{{ isset($goal) ? t('button.update') : t('goals.form.createGoal') }}</button>
     </div>
 </form>
 

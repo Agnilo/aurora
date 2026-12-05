@@ -17,8 +17,8 @@
 @endphp
 <aside class="aurora-rail" id="aurora-sidebar" aria-label="{{ t('app_shell.navigation') }}">
     <div class="aurora-rail-body">
-        <a class="aurora-rail-brand" data-page-skeleton="dashboard" href="{{ route('dashboard', ['locale' => $railLocale]) }}" aria-label="Aurora"
-            title="Aurora">
+        <a class="aurora-rail-brand" data-page-skeleton="dashboard"
+            href="{{ route('dashboard', ['locale' => $railLocale]) }}" aria-label="Aurora" title="Aurora">
             <img class="aurora-rail-logo" src="{{ asset('images/welcome/wordmark-1024-cropped.png') }}" alt="Aurora">
         </a>
         <nav class="aurora-rail-links" aria-label="{{ t('app_shell.navigation') }}">
@@ -71,8 +71,8 @@
                 </a>
             @endif
             @if(\Illuminate\Support\Facades\Route::has('progress.motivation'))
-                <a class="aurora-rail-link {{ request()->routeIs('progress.motivation') ? 'is-active' : '' }}" data-page-skeleton="motivation"
-                    href="{{ route('progress.motivation', ['locale' => $railLocale]) }}"
+                <a class="aurora-rail-link {{ request()->routeIs('progress.motivation') ? 'is-active' : '' }}"
+                    data-page-skeleton="motivation" href="{{ route('progress.motivation', ['locale' => $railLocale]) }}"
                     aria-label="{{ t('progress.motivation_title') }}" title="{{ t('progress.motivation_title') }}"
                     @if(request()->routeIs('progress.motivation')) aria-current="page" @endif>
                     <x-lucide-brain class="aurora-icon" width="21" height="21" aria-hidden="true" focusable="false" />
@@ -114,11 +114,11 @@
                     <x-lucide-chevron-up class="aurora-rail-profile-chevron" width="15" height="15" aria-hidden="true" />
                 </button>
                 <ul class="dropdown-menu aurora-rail-account-menu" aria-labelledby="aurora-rail-profile-menu">
-                    <li><a class="dropdown-item"
+                    <li><a class="dropdown-item" data-page-skeleton="profile-details"
                             href="{{ route('profile.edit', ['locale' => $railLocale]) }}"><x-lucide-user-round width="17"
                                 height="17" aria-hidden="true" />{{ t('app_shell.profile') }}</a></li>
                     @if(\Illuminate\Support\Facades\Route::has('notifications.settings'))
-                        <li><a class="dropdown-item"
+                        <li><a class="dropdown-item" data-page-skeleton="profile-notifications"
                                 href="{{ route('notifications.settings', ['locale' => $railLocale]) }}"><x-lucide-bell
                                     width="17" height="17" aria-hidden="true" />{{ t('notifications.settings') }}</a></li>
                     @endif

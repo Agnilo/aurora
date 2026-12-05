@@ -12,7 +12,7 @@
             draggable="false">
     @endif
     @if($isLink)
-        <a {{ $attributes->class(['dashboard-ui-mascot', 'aurora-mascot-stack', 'aurora-mascot-link', 'aurora-mascot-room-link' => $roomBackground !== null]) }}
+        <a {{ $attributes->class(['dashboard-ui-mascot', 'aurora-mascot-stack', 'aurora-mascot-link', 'aurora-mascot-room-link' => $roomBackground !== null]) }} data-page-skeleton="mascot"
             href="{{ route('mascot.edit', ['locale' => app()->getLocale()]) }}" aria-label="{{ t('mascot.title') }}"
             title="{{ t('mascot.title') }}">
     @else

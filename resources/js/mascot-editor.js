@@ -1,3 +1,5 @@
+import { revealScene, waitForImages } from './mascot-scene-loading.js';
+
 (() => {
     const root = document.querySelector('[data-mascot-customizer]');
     if (!root) return;
@@ -5,7 +7,10 @@
     const defaults = JSON.parse(root.dataset.defaults);
     const preview = root.querySelector('.mascot-customizer-preview');
     const form = root.querySelector('#mascot-selection-form');
-    const loaded = new Map();
+    const scene = root.querySelector('[data-mascot-scene]');
+    if (!scene || !preview) return;
+    const initialScene = revealScene(scene);
+    let updateTimer;
     const save = root.querySelector('button[form="mascot-selection-form"][value="save"]');
     const buy = root.querySelector('button[form="mascot-selection-form"][value="buy"]');
     const quote = form.querySelector('[name="quoted_price"]');
@@ -118,29 +123,42 @@
         price.textContent = String(cost);
         save.hidden = cost > 0;
         buy.hidden = cost === 0;
-        save.disabled = initiallyDisabled || loading || !valid || cost > 0;
-        buy.disabled = initiallyDisabled || loading || !valid || cost === 0 || cost > balance;
+        save.disabled = initiallyDisabled || loading || scene.dataset.mascotScene !== 'ready' || !valid || cost > 0;
+        buy.disabled = initiallyDisabled || loading || scene.dataset.mascotScene !== 'ready' || !valid || cost === 0 || cost > balance;
         insufficient.hidden = cost <= balance;
     };
     const errorNotice = root.querySelector('[data-mascot-preview-error]');
     const initiallyDisabled = save.disabled;
     let revision = 0;
-    const load = url => {
-        if (!loaded.has(url)) {
-            const image = new Image();
-            const promise = new Promise((resolve, reject) => {
-                image.onload = resolve;
-                image.onerror = reject;
-                image.src = url;
-            }).catch(error => { loaded.delete(url); throw error; });
-            loaded.set(url, promise);
-        }
-        return loaded.get(url);
-    };
+    // Lazy thumbnails are decoded only when visible. A hairstyle's two layers
+    // appear together, and closed accordion groups do not start extra downloads.
+    const thumbnails = [...root.querySelectorAll('[data-mascot-thumb]')]
+        .filter(thumb => thumb.querySelector('img'));
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                const thumb = entry.target;
+                observer.unobserve(thumb);
+                const images = [...thumb.querySelectorAll('img')];
+                images.forEach(image => { image.loading = 'eager'; });
+                waitForImages(images).then(() => { thumb.dataset.mascotThumb = 'ready'; },
+                    () => { thumb.dataset.mascotThumb = 'error'; });
+            }
+        });
+        thumbnails.forEach(thumb => observer.observe(thumb));
+    } else {
+        thumbnails.forEach(thumb => thumb.removeAttribute('data-mascot-thumb'));
+    }
     const update = async () => {
         const current = ++revision;
         if (initiallyDisabled) return;
         loading = true;
+        window.clearTimeout(updateTimer);
+        // A quick change should not flash a loading indicator.
+        updateTimer = window.setTimeout(() => {
+            if (current === revision && loading) scene.setAttribute('data-mascot-updating', '');
+        }, 160);
         syncMode();
         syncActions();
         errorNotice.hidden = true;
@@ -151,22 +169,27 @@
             if (options[key]) Object.assign(desired, slot === 'hair' ? (options[key].colors[hairColor.value]?.layers || {}) : options[key].layers);
         }
         try {
-            await Promise.all(Object.values(desired).map(load));
-            if (current !== revision || !preview) return;
-            for (const img of preview.querySelectorAll('[data-mascot-layer]')) if (!desired[img.dataset.mascotLayer]) img.remove();
-            for (const layer of order) {
-                if (!desired[layer]) continue;
-                let image = preview.querySelector(`[data-mascot-layer="${layer}"]`);
-                if (!image) {
-                    image = document.createElement('img');
-                    image.className = 'aurora-mascot-layer';
-                    image.dataset.mascotLayer = layer;
-                    image.alt = '';
-                    image.draggable = false;
-                }
-                image.src = desired[layer];
-                preview.append(image);
-            }
+            // Prepare the actual image nodes off-DOM. Reuse unchanged decoded
+            // layers without assigning their src again.
+            const nextLayers = order.filter(layer => desired[layer]).map(layer => {
+                const previous = preview.querySelector(`[data-mascot-layer="${layer}"]`);
+                const url = new URL(desired[layer], document.baseURI).href;
+                if (previous?.src === url && previous.complete && previous.naturalWidth) return previous;
+                const image = new Image();
+                image.className = 'aurora-mascot-layer';
+                image.dataset.mascotLayer = layer;
+                image.alt = '';
+                image.draggable = false;
+                image.src = url;
+                return image;
+            });
+            if (!nextLayers.length) throw new Error('Empty mascot scene');
+            await waitForImages(nextLayers);
+            // Do not let the original scene loader overwrite the newer state.
+            await initialScene;
+            if (current !== revision) return;
+            preview.replaceChildren(...nextLayers);
+            scene.dataset.mascotScene = 'ready';
             lastGood = snapshot();
         } catch (_) {
             if (current === revision) {
@@ -179,6 +202,8 @@
         } finally {
             if (current === revision) {
                 loading = false;
+                window.clearTimeout(updateTimer);
+                scene.removeAttribute('data-mascot-updating');
                 syncActions();
             }
         }
@@ -187,6 +212,7 @@
     lastGood = snapshot();
     syncMode();
     syncActions();
+    initialScene.then(syncActions);
     hairColor.addEventListener('change', () => { syncHairColors(); update(); });
     const choose = event => {
         const input = event.target;
@@ -202,7 +228,7 @@
     form.addEventListener('click', choose);
     form.addEventListener('change', choose);
     form.addEventListener('submit', event => {
-        if (loading || !event.submitter || event.submitter.disabled || event.submitter.hidden) event.preventDefault();
+        if (loading || scene.dataset.mascotScene !== 'ready' || !event.submitter || event.submitter.disabled || event.submitter.hidden) event.preventDefault();
     });
     root.querySelector('[data-mascot-reset]')?.addEventListener('click', () => {
         modeInput.value = 'separate';

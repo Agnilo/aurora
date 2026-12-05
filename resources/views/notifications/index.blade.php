@@ -7,7 +7,8 @@
                 <h1>{{ t('notifications.title') }}</h1>
                 <p>{{ t('notifications.subtitle') }}</p>
             </div>
-            <a href="{{ route('notifications.settings', ['locale' => app()->getLocale()]) }}"
+            <a data-page-skeleton="profile-notifications"
+                href="{{ route('notifications.settings', ['locale' => app()->getLocale()]) }}"
                 class="aurora-notifications-secondary"><x-lucide-settings width="18" height="18" />
                 {{ t('notifications.settings') }}</a>
         </div>

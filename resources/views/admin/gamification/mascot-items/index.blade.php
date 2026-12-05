@@ -2,20 +2,22 @@
 
 @section('content')
     <div class="admin-mascot admin-mascot-list">
-        <div class="admin-page-heading">
+        <div class="admin-page-heading admin-create-heading">
             <h1 class="admin-title">{{ t('mascot.admin.title') }}</h1>
+            <div class="admin-page-actions admin-create-actions">
+                <a class="btn btn-outline-secondary"
+                    href="{{ route('admin.gamification.mascot-items.defaults', ['locale' => app()->getLocale()]) }}">
+                    <x-lucide-user-round width="16" height="16" aria-hidden="true" />
+                    {{ t('mascot.character.defaults_title') }}
+                </a>
+                <a class="btn btn-primary"
+                    href="{{ route('admin.gamification.mascot-items.create', ['locale' => app()->getLocale()]) }}">
+                    <x-lucide-plus class="aurora-icon" width="16" height="16" aria-hidden="true" />
+                    {{ t('button.add_new') }}
+                </a>
+            </div>
         </div>
         @include('admin.gamification.statistics.mascot')
-        <div class="admin-page-actions mb-3">
-            <a class="btn btn-outline-secondary"
-                href="{{ route('admin.gamification.mascot-items.defaults', ['locale' => app()->getLocale()]) }}">
-                <x-lucide-user-round width="16" height="16" aria-hidden="true" /> {{ t('mascot.character.defaults_title') }}
-            </a>
-            <a class="btn btn-primary"
-                href="{{ route('admin.gamification.mascot-items.create', ['locale' => app()->getLocale()]) }}">
-                <x-lucide-plus class="aurora-icon" width="16" height="16" aria-hidden="true" /> {{ t('button.add_new') }}
-            </a>
-        </div>
         <form method="GET" action="{{ route('admin.gamification.mascot-items.index', ['locale' => app()->getLocale()]) }}"
             class="admin-no-surface admin-mascot-status-filter d-flex flex-wrap align-items-end gap-2 mb-3 w-100">
             <div class="admin-mascot-status-field">

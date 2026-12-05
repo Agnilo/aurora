@@ -1,0 +1,760 @@
+/* Admin navigation: reuse the portal's .aps-shape and shimmer animation. */
+.admin-body [data-admin-skeleton-host][hidden] {
+    display: none !important;
+}
+
+.admin-body [data-admin-skeleton-loading]> :not([data-admin-skeleton-host]) {
+    display: none !important;
+}
+
+.admin-body [data-admin-skeleton-host] {
+    pointer-events: none;
+    user-select: none;
+}
+
+.admin-body .aas-page,
+.admin-body .aas-stats,
+.admin-body .aas-fields {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+}
+
+.admin-body .aas-heading,
+.admin-body .aas-pagination,
+.admin-body .aas-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.admin-body .aas-heading {
+    margin-bottom: 8px;
+}
+
+.admin-body .aas-copy {
+    display: grid;
+    gap: 10px;
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.admin-body .aas-title {
+    width: min(260px, 85%);
+    height: 32px;
+}
+
+.admin-body .aas-subtitle {
+    width: min(420px, 95%);
+    height: 12px;
+}
+
+.admin-body .aas-section-title {
+    width: min(170px, 80%);
+    height: 18px;
+}
+
+.admin-body .aas-label {
+    width: min(115px, 85%);
+    height: 12px;
+}
+
+.admin-body .aas-button {
+    width: 108px;
+    height: 38px;
+}
+
+.admin-body .aas-input {
+    width: 100%;
+    height: 42px;
+}
+
+.admin-body .aas-field {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+.admin-body .aas-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 400px) auto;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.admin-body .aas-table-panel {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.admin-body .aas-panel-heading {
+    padding: 16px 18px;
+}
+
+.admin-body .aas-table-scroll {
+    overflow: hidden;
+}
+
+.admin-body .aas-table {
+    width: 100%;
+    min-width: 440px;
+    table-layout: fixed;
+}
+
+.admin-body .aas-table :is(td, th) {
+    padding: 14px 18px;
+    vertical-align: middle;
+}
+
+.admin-body .aas-table td:last-child {
+    width: 144px;
+}
+
+.admin-body .aas-cell {
+    width: min(82%, 170px);
+    height: 13px;
+}
+
+.admin-body .aas-table tbody tr:nth-child(3n) .aas-cell {
+    width: 62%;
+}
+
+.admin-body .aas-cell-actions {
+    display: flex;
+    gap: 7px;
+    justify-content: flex-end;
+}
+
+.admin-body .aas-mini-button {
+    width: 48px;
+    height: 28px;
+}
+
+.admin-body .aas-page-button {
+    width: 30px;
+    height: 32px;
+}
+
+.admin-body .aas-pagination {
+    margin-top: 6px;
+}
+
+.admin-body .aas-value {
+    width: 70px;
+    height: 28px;
+}
+
+.admin-body .aas-chart-panel,
+.admin-body .aas-form-panel {
+    padding: 20px;
+    min-width: 0;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+}
+
+.admin-body .aas-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.admin-body .aas-chart-row {
+    display: grid;
+    grid-template-columns: minmax(50px, 115px) minmax(0, 1fr) 28px;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-body .aas-meter {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+}
+
+.admin-body .aas-number {
+    width: 28px;
+    height: 12px;
+}
+
+.admin-body .aas-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-rule-soft);
+}
+
+.admin-body .aas-mascot-stage {
+    display: grid;
+    place-items: center;
+}
+
+.admin-body .aas-mascot-art {
+    width: 36%;
+    aspect-ratio: 1;
+    border-radius: 18px;
+}
+
+@media (max-width: 760px) {
+
+    .admin-body .aas-pair,
+    .admin-body .aas-filters,
+    .admin-body .admin-mascot-editor {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-body .aas-table :is(td, th) {
+        padding: 11px 9px;
+    }
+
+    .admin-body .aas-chart-row {
+        grid-template-columns: minmax(40px, 75px) minmax(0, 1fr) 24px;
+        gap: 8px;
+    }
+}
+
+/* Gamification feature pages — reuse the real metric grid and table surfaces. */
+.admin-body .aas-game-feature {
+    gap: 16px;
+}
+
+.admin-body .aas-game-feature .aas-heading {
+    margin: 0;
+}
+
+.admin-body .aas-game-feature .aas-title {
+    height: 29px;
+    width: min(220px, 85%);
+}
+
+.admin-body .aas-game-feature .aas-game-stats {
+    margin-bottom: 12px;
+}
+
+.admin-body .aas-game-feature .aas-game-metric {
+    min-height: 90px;
+    gap: 12px;
+}
+
+.admin-body .aas-game-feature .aas-game-metric .aas-label {
+    width: min(160px, 95%);
+}
+
+.admin-body .aas-game-feature .aas-game-metric .aas-value {
+    margin-top: auto;
+}
+
+.admin-body .aas-game-feature--xp-rules .admin-feature-metrics {
+    max-width: 320px;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.admin-body .aas-game-feature .aas-game-level-chart .aas-chart-row {
+    grid-template-columns: 65px minmax(0, 1fr) 28px;
+}
+
+.admin-body .aas-game-feature .aas-game-stat-table .aas-table {
+    min-width: 0;
+}
+
+.admin-body .aas-game-feature .aas-game-stat-table .aas-table td {
+    padding: 12px 18px;
+}
+
+.admin-body .aas-game-feature .aas-game-stat-table .aas-table td:first-child {
+    width: 52%;
+}
+
+.admin-body .aas-game-feature .aas-game-stat-table .aas-table td:last-child {
+    width: auto;
+}
+
+.admin-body .aas-game-feature .aas-game-stat-table .aas-table td:not(:first-child) .aps-shape {
+    width: min(55px, 95%);
+    margin-left: auto;
+}
+
+.admin-body .aas-game-feature .aas-game-ranking {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 28px;
+}
+
+.admin-body .aas-game-feature .aas-game-rank {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 22px;
+    gap: 10px;
+    align-items: center;
+}
+
+.admin-body .aas-game-feature .aas-game-rank-copy {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+.admin-body .aas-game-feature .aas-game-badge-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+}
+
+.admin-body .aas-game-feature .aas-game-rank .aas-number {
+    width: 18px;
+}
+
+.admin-body .aas-game-feature .aas-game-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.admin-body .aas-game-feature .aas-game-actions .aas-button {
+    width: 126px;
+    height: 40px;
+}
+
+.admin-body .aas-game-feature .aas-game-actions .aas-game-default-button {
+    width: 248px;
+}
+
+.admin-body .aas-game-feature .aas-game-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 8px;
+}
+
+.admin-body .aas-game-feature .aas-game-filters .aas-field {
+    flex: 1 1 135px;
+}
+
+.admin-body .aas-game-feature .aas-game-filters .aas-button {
+    width: 94px;
+    height: 42px;
+}
+
+.admin-body .aas-game-feature .aas-game-list .aas-table td {
+    height: 58px;
+}
+
+.admin-body .aas-game-feature .aas-game-list .aas-table thead td {
+    height: 44px;
+}
+
+.admin-body .aas-game-feature--bonuses .aas-game-list .aas-table {
+    min-width: 690px;
+}
+
+.admin-body .aas-game-feature:is(.aas-game-feature--badges, .aas-game-feature--mascot-items) .aas-game-list .aas-table {
+    min-width: 760px;
+}
+
+.admin-body .aas-game-feature:is(.aas-game-feature--badges, .aas-game-feature--mascot-items) .aas-game-list .aas-table td:first-child {
+    width: 44px;
+}
+
+.admin-body .aas-game-feature--badges .aas-game-list .aas-table td:nth-child(2) {
+    width: 72px;
+}
+
+.admin-body .aas-game-feature--mascot-items .aas-game-list .aas-table td:nth-child(2) {
+    width: 25%;
+}
+
+.admin-body .aas-game-feature .aas-game-checkbox {
+    width: 14px;
+    height: 14px;
+}
+
+.admin-body .aas-game-feature .aas-game-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-body .aas-game-feature .aas-game-item .aas-game-badge-icon {
+    flex: none;
+}
+
+@media (max-width: 760px) {
+    .admin-body .aas-game-feature .aas-game-ranking {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-body .aas-game-feature .aas-game-stat-table .aas-table td {
+        padding: 10px 9px;
+    }
+}
+
+.admin-body .aas-game-feature--mascot-items .aas-game-stat-table .aas-table td:first-child {
+    width: 35%;
+}
+
+.admin-body .aas-game-feature--mascot-items .aas-game-stat-table .aas-table td:nth-child(2) {
+    width: 33%;
+}
+
+.admin-body .aas-game-feature--mascot-items .aas-game-stat-table .aas-table td:nth-child(2) .aps-shape {
+    width: min(120px, 85%);
+    margin-left: 0;
+}
+
+.admin-body .aas-game-feature--mascot-items .aas-game-metric {
+    min-height: 100px;
+}
+
+/* Refined admin lists — different controls and column proportions per page. */
+.admin-body .aas-list-refined {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+}
+
+.admin-body .aas-list-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0;
+    min-height: 36px;
+}
+
+.admin-body .aas-list-heading-copy {
+    display: grid;
+    gap: 9px;
+    flex: 1 1 160px;
+    min-width: 0;
+}
+
+.admin-body .aas-list-title {
+    width: min(220px, 90%);
+    height: 29px;
+}
+
+.admin-body .aas-list--users .aas-list-title {
+    width: 140px;
+}
+
+.admin-body .aas-list--translations .aas-list-title {
+    width: 125px;
+}
+
+.admin-body .aas-list--languages .aas-list-title {
+    width: 90px;
+}
+
+.admin-body .aas-list--questions .aas-list-title {
+    width: min(285px, 95%);
+}
+
+.admin-body .aas-list-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+}
+
+.admin-body .aas-list-button {
+    width: 135px;
+    height: 40px;
+    border-radius: 9px;
+}
+
+.admin-body .aas-list--languages {
+    gap: 16px;
+}
+
+.admin-body .aas-list--languages .aas-list-heading {
+    margin-bottom: 8px;
+}
+
+.admin-body .aas-list-translation-filters {
+    margin: 0;
+}
+
+.admin-body .aas-list-search {
+    display: flex;
+    min-width: 0;
+    gap: 2px;
+}
+
+.admin-body .aas-list-search .aas-input {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.admin-body .aas-list-search-button {
+    width: 78px;
+    height: 42px;
+    flex: none;
+}
+
+.admin-body .aas-list-question-filters {
+    margin: 0;
+}
+
+.admin-body .aas-list-filter-button {
+    width: 80px;
+    height: 42px;
+    flex: 0 1 80px;
+}
+
+.admin-body .aas-list--questions {
+    gap: 20px;
+}
+
+.admin-body .aas-list-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-rule-soft);
+}
+
+.admin-body .aas-list-tab {
+    width: 68px;
+    height: 34px;
+}
+
+.admin-body .aas-list-block-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    gap: 12px;
+}
+
+.admin-body .aas-list-block-heading .aas-list-button {
+    height: 32px;
+    width: 120px;
+}
+
+.admin-body .aas-list-table {
+    min-width: 520px;
+}
+
+.admin-body .aas-list-table td {
+    height: 59px;
+    padding: 12px 16px;
+}
+
+.admin-body .aas-list-table thead td {
+    height: 44px;
+}
+
+.admin-body .aas-list-table td:last-child {
+    width: 180px;
+}
+
+.admin-body .aas-list-table thead td:last-child .aas-label {
+    margin-left: auto;
+    width: 58px;
+}
+
+.admin-body .aas-list-table .aas-list-row-button {
+    width: 76px;
+    height: 32px;
+    border-radius: 8px;
+}
+
+.admin-body .aas-list-table .aas-list-row-button+.aas-list-row-button {
+    width: 60px;
+}
+
+.admin-body .aas-list-table .aas-cell {
+    width: min(88%, 200px);
+}
+
+.admin-body .aas-list-table .aas-list-check,
+.admin-body .aas-list-table .aas-list-drag {
+    width: 13px;
+    height: 13px;
+}
+
+.admin-body .aas-list-table .aas-list-dot {
+    display: inline-block;
+    vertical-align: middle;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.admin-body .aas-list-table .aas-list-id {
+    width: 15px;
+    height: 12px;
+}
+
+.admin-body .aas-list-table .aas-list-short-key {
+    width: 24px;
+    height: 18px;
+}
+
+.admin-body .aas-list-table .aas-list-status {
+    width: 40px;
+    height: 23px;
+}
+
+.admin-body .aas-list-table .aas-list-role {
+    width: min(105px, 90%);
+    height: 22px;
+}
+
+.admin-body .aas-list-table .aas-list-role-empty {
+    width: 12px;
+    height: 4px;
+}
+
+.admin-body .aas-list-table .aas-list-key {
+    height: 18px;
+    width: min(86%, 220px);
+}
+
+.admin-body .aas-list-table .aas-list-lines {
+    display: grid;
+    gap: 8px;
+}
+
+.admin-body .aas-list-table .aas-list-meta {
+    width: min(65%, 120px);
+    height: 12px;
+}
+
+.admin-body .aas-list--users .aas-col-id {
+    width: 7.5%;
+}
+
+.admin-body .aas-list--users .aas-col-role {
+    width: 29%;
+}
+
+.admin-body .aas-list--users .aas-col-actions {
+    width: 110px;
+}
+
+.admin-body .aas-list--users .aas-col-text:nth-child(2) {
+    width: 21%;
+}
+
+.admin-body .aas-list--translations .aas-col-check,
+.admin-body .aas-list-table .aas-col-drag {
+    width: 44px;
+}
+
+.admin-body .aas-list--translations .aas-col-key {
+    width: 23%;
+}
+
+.admin-body .aas-list--translations .aas-list-table {
+    min-width: 760px;
+}
+
+.admin-body .aas-list--translations .aas-list-table tbody td {
+    height: 64px;
+}
+
+.admin-body .aas-list--translation-groups .aas-col-key {
+    width: 31%;
+}
+
+.admin-body .aas-list--languages .aas-col-short-key {
+    width: 19%;
+}
+
+.admin-body .aas-list--languages .aas-col-text {
+    width: 15%;
+}
+
+.admin-body .aas-list--languages .aas-col-status {
+    width: 13%;
+}
+
+.admin-body .aas-list--languages .aas-col-actions {
+    width: auto;
+}
+
+.admin-body .aas-list-refined:is(.aas-list--lookup-goals, .aas-list--lookup-tasks, .aas-list--lookup-categories) .aas-col-key {
+    width: 37%;
+}
+
+.admin-body .aas-list--questions .aas-list-table {
+    min-width: 690px;
+}
+
+.admin-body .aas-list--questions .aas-list-table tbody td {
+    height: 99px;
+}
+
+.admin-body .aas-list--questions .aas-col-id:first-child {
+    width: 12%;
+}
+
+.admin-body .aas-list--questions .aas-col-question {
+    width: 41%;
+}
+
+.admin-body .aas-list--questions .aas-col-type {
+    width: 13%;
+}
+
+.admin-body .aas-list--questions .aas-col-id:nth-child(5) {
+    width: 9%;
+}
+
+.admin-body .aas-list--questions .aas-col-actions,
+.admin-body .aas-list--bonus-contexts .aas-col-actions {
+    width: 110px;
+}
+
+.admin-body .aas-list--questions .aas-col-question .aas-cell {
+    width: 94%;
+    max-width: 340px;
+}
+
+.admin-body .aas-list--questions .aas-col-type .aas-list-meta {
+    width: 75%;
+}
+
+.admin-body .aas-list--badge-categories .aas-col-actions {
+    width: 180px;
+}
+
+@media (max-width: 760px) {
+    .admin-body .aas-list-refined {
+        gap: 16px;
+    }
+
+    .admin-body .aas-list-table td {
+        padding-inline: 9px;
+    }
+
+    .admin-body .aas-list-translation-filters>.aas-field {
+        width: 100%;
+    }
+
+    .admin-body .aas-list-refined .aas-list-heading-copy {
+        flex-basis: 100%;
+    }
+}
+
+/* Match the unified admin creation headers */
+.admin-body .admin-container [data-admin-skeleton-host] .admin-create-heading {
+    margin: 0;
+    min-height: 40px;
+}
+
+.admin-body .admin-container [data-admin-skeleton-host] .aas-list-heading-copy {
+    flex: 1 1 160px;
+}
+
+.admin-body .admin-container [data-admin-skeleton-host] .admin-create-heading > .admin-create-actions {
+    justify-content: flex-end;
+    margin-left: auto;
+}

@@ -2,9 +2,9 @@
 
 @section('content')
     <section aria-labelledby="translations-title">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div class="admin-page-heading admin-create-heading">
             <h1 class="admin-title mb-0" id="translations-title">{{ t('header.translations') }}</h1>
-            <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="admin-page-actions admin-create-actions">
                 <a href="{{ route('admin.translations.create', ['locale' => app()->getLocale()]) }}"
                     class="btn btn-primary">
                     <x-lucide-plus class="aurora-icon" width="16" height="16" aria-hidden="true" focusable="false" />

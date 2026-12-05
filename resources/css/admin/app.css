@@ -10,3 +10,5 @@
 @import "./components/admin-table-ui.css";
 @import "./components/gamification-dashboard.css";
 @import "./components/gamification-feature-stats.css";
+@import "../frontend/components/page-skeletons.css";
+@import "./components/admin-skeletons.css";

@@ -59,7 +59,7 @@
                             <li><a class="dropdown-item" href="{{ route('admin.dashboard', ['locale' => app()->getLocale()]) }}">{{ t('app_shell.admin') }}</a></li>
                             <li><hr class="dropdown-divider"></li>
                         @endrole
-                        <li><a class="dropdown-item" href="{{ route('profile.edit', ['locale' => app()->getLocale()]) }}">{{ t('app_shell.profile') }}</a></li>
+                        <li><a class="dropdown-item" data-page-skeleton="profile-details" href="{{ route('profile.edit', ['locale' => app()->getLocale()]) }}">{{ t('app_shell.profile') }}</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li>
                             <form method="POST" action="{{ route('logout', ['locale' => app()->getLocale()]) }}">

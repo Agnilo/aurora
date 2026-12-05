@@ -15,7 +15,8 @@
         <span>{{ t('mascot.character.title') }}</span>
         <div class="mascot-character-options" role="group" aria-label="{{ t('mascot.character.title') }}">
             @foreach(['female', 'male'] as $type)
-                <a href="{{ route('mascot.edit', ['locale' => app()->getLocale(), 'character' => $type]) }}"
+                <a data-page-skeleton="mascot"
+                    href="{{ route('mascot.edit', ['locale' => app()->getLocale(), 'character' => $type]) }}"
                     @if($character === $type) aria-current="true" @endif>{{ t('mascot.compatibility.' . $type) }}</a>
             @endforeach
         </div>
@@ -25,9 +26,11 @@
     @endunless
     <div class="mascot-customizer-grid">
         <section class="mascot-panel mascot-preview-panel" aria-label="{{ t('mascot.preview') }}">
-            <div class="mascot-room-stage">
+            <div class="mascot-room-stage" data-mascot-scene="pending">
 
                 <x-mascot :selection="$selection" :customizable="false" class="mascot-customizer-preview" />
+                <div class="aurora-mascot-scene-placeholder" aria-hidden="true"><span class="aps-shape"></span></div>
+                <div class="aurora-mascot-scene-error" role="status">{{ t('mascot.preview_error') }}</div>
                 <div class="mascot-shop-balance" aria-label="{{ t('mascot.balance') }}: {{ $balance }}">
                     <x-lucide-badge-cent class="aurora-icon" width="19" height="19" aria-hidden="true" />
                     <strong>{{ $balance }}</strong>
@@ -110,7 +113,7 @@
                                     <input type="radio" name="{{ $slot }}" value="{{ $key }}"
                                         data-choice-label="{{ $option['label'] }}" @checked(($selection[$slot] ?? array_key_first($options)) === $key) @if(!$inactive) required @endif>
                                     <span class="mascot-choice-content">
-                                        <span
+                                        <span data-mascot-thumb="pending"
                                             class="mascot-item-preview mascot-item-preview--{{ $slot }} {{ in_array($slot, ['eye_color', 'expression', 'blush'], true) ? 'mascot-item-preview--accessory' : '' }}"
                                             aria-hidden="true">
                                             @if(in_array($slot, ['accessory', 'blush'], true) && $key === 'none')
