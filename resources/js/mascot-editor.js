@@ -130,26 +130,41 @@ import { revealScene, waitForImages } from './mascot-scene-loading.js';
     const errorNotice = root.querySelector('[data-mascot-preview-error]');
     const initiallyDisabled = save.disabled;
     let revision = 0;
-    // Lazy thumbnails are decoded only when visible. A hairstyle's two layers
-    // appear together, and closed accordion groups do not start extra downloads.
+    // Do not assign thumbnail src until the initial scene has settled.
+    // This also prevents the HTML preload scanner from competing for bandwidth.
     const thumbnails = [...root.querySelectorAll('[data-mascot-thumb]')]
-        .filter(thumb => thumb.querySelector('img'));
-    if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(entries => {
-            for (const entry of entries) {
-                if (!entry.isIntersecting) continue;
-                const thumb = entry.target;
-                observer.unobserve(thumb);
-                const images = [...thumb.querySelectorAll('img')];
-                images.forEach(image => { image.loading = 'eager'; });
-                waitForImages(images).then(() => { thumb.dataset.mascotThumb = 'ready'; },
-                    () => { thumb.dataset.mascotThumb = 'error'; });
+        .filter(thumb => thumb.querySelector('img[data-mascot-src]'));
+    const startThumbnail = thumb => {
+        const images = [...thumb.querySelectorAll('img[data-mascot-src]')];
+        for (const image of images) {
+            image.loading = 'eager';
+            image.src = image.dataset.mascotSrc;
+            delete image.dataset.mascotSrc;
+        }
+        waitForImages(images).then(() => { thumb.dataset.mascotThumb = 'ready'; },
+            () => { thumb.dataset.mascotThumb = 'error'; });
+    };
+    initialScene.then(() => {
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    observer.unobserve(entry.target);
+                    startThumbnail(entry.target);
+                }
+            });
+            thumbnails.forEach(thumb => observer.observe(thumb));
+        } else {
+            // Fallback: native lazy loading, without blocking on off-screen images.
+            for (const thumb of thumbnails) {
+                for (const image of thumb.querySelectorAll('img[data-mascot-src]')) {
+                    image.src = image.dataset.mascotSrc;
+                    delete image.dataset.mascotSrc;
+                }
+                thumb.removeAttribute('data-mascot-thumb');
             }
-        });
-        thumbnails.forEach(thumb => observer.observe(thumb));
-    } else {
-        thumbnails.forEach(thumb => thumb.removeAttribute('data-mascot-thumb'));
-    }
+        }
+    });
     const update = async () => {
         const current = ++revision;
         if (initiallyDisabled) return;

@@ -31,17 +31,9 @@ export function revealScene(scene) {
 }
 
 export async function waitForImages(images) {
-    let timer;
-    try {
-        await Promise.race([
-            Promise.all(images.map(waitForImage)),
-            new Promise((_, reject) => {
-                timer = window.setTimeout(() => reject(new Error('Mascot loading timed out')), 15000);
-            }),
-        ]);
-    } finally {
-        window.clearTimeout(timer);
-    }
+    // Slow transfers are not errors. Let the browser settle each image request
+    // and decode; do not abandon successful transfers after a fixed deadline.
+    await Promise.all(images.map(waitForImage));
 }
 
 async function loadScene(scene) {
@@ -56,7 +48,7 @@ async function loadScene(scene) {
         // A single state change reveals all the decoded layers together.
         scene.dataset.mascotScene = 'ready';
     } catch (_) {
-        // Never show a partially assembled character or an endless skeleton.
+        // Only a real image load/decode failure should hide the scene.
         scene.dataset.mascotScene = 'error';
     } finally {
         scene.removeAttribute('aria-busy');

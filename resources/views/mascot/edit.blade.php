@@ -121,7 +121,10 @@
                                                     aria-hidden="true" />
                                             @else
                                                 @foreach($option['layers'] as $url)
-                                                    <img src="{{ $url }}" alt="" loading="lazy" draggable="false">
+                                                    <img data-mascot-src="{{ $url }}" alt="" loading="lazy" fetchpriority="low"
+                                                        draggable="false">
+                                                    <noscript><img src="{{ $url }}" alt="" loading="lazy"
+                                                            draggable="false"></noscript>
                                                 @endforeach
                                             @endif
                                         </span>
