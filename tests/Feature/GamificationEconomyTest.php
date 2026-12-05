@@ -41,8 +41,10 @@ class GamificationEconomyTest extends AuroraModuleTestCase
     {
         $a = $this->task(['points' => 100]);
         $b = $this->task(['category_id' => $this->otherArea->id, 'points' => 20]);
-        foreach ([$a, $b] as $task)
-            $this->postJson('/lt/tasks/' . $task->id . '/toggle-complete', ['completed' => true])->assertOk();
+        $this->postJson('/lt/tasks/' . $a->id . '/toggle-complete', ['completed' => true])
+            ->assertOk()->assertJsonPath('category_xp.' . $this->area->id . '.level', 2);
+        $this->postJson('/lt/tasks/' . $b->id . '/toggle-complete', ['completed' => true])
+            ->assertOk()->assertJsonPath('category_xp.' . $this->otherArea->id . '.level', 1);
         $first = $this->owner->categoryLevels()->where('category_id', $this->area->id)->firstOrFail();
         $second = $this->owner->categoryLevels()->where('category_id', $this->otherArea->id)->firstOrFail();
         $this->assertEquals(2, $first->level);

@@ -1,0 +1,26 @@
+/* Shared surfaces for the main authenticated content panels.
+   Keep layout, radius, separators and interactive states unchanged. */
+.aurora-app .goals-page .gp-panel,
+.aurora-app .pl-page .pl-panel,
+.aurora-app .af-page .af-panel,
+.aurora-app .af-page .af-guide,
+.aurora-app .apc-page .apc-panel,
+.aurora-app .ap-progress .ap-progress-panel,
+.aurora-app .community-page .community-panel,
+.aurora-app .aurora-collection .collection-panel {
+    background: var(--color-bg-card);
+    border-color: transparent;
+    box-shadow: 0 6px 26px rgba(44, 34, 41, .035);
+}
+
+/* Life-area cards use the same surface; the selected category keeps its accent. */
+.aurora-app .goals-page .life-area-card {
+    background: var(--color-bg-card);
+    border-color: transparent;
+    box-shadow: 0 6px 26px rgba(44, 34, 41, .035);
+}
+
+.aurora-app .goals-page .category-grid.has-active .category-link.active .life-area-card {
+    background: var(--color-bg-card);
+    border-color: var(--accent);
+}

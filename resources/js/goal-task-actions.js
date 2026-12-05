@@ -74,7 +74,11 @@
 
             const bar = link.querySelector('.gc-progress');
             const fill = bar instanceof HTMLProgressElement ? bar : bar?.querySelector('span');
-            const label = link.querySelector('.life-area-progress small');
+            const label = link.querySelector('.life-area-progress small[data-unit]');
+            const level = link.querySelector('.life-area-progress [data-level-number]');
+            if (level && values.level !== undefined && values.level !== null) {
+                level.textContent = String(values.level);
+            }
             const xp = Number(values.xp ?? 0);
             const maximum = Number(values.xp_next ?? bar?.dataset.max ?? 100);
             if (bar) bar.dataset.max = String(maximum);

@@ -1,0 +1,58 @@
+// Native navigation only: never replace history, fetch a second page, or hold back ready content.
+const main = document.querySelector('#main.app-main');
+const host = main?.querySelector('[data-page-skeleton-host]');
+if (main && host) {
+    let showTimer;
+    let recoveryTimer;
+    let previousBusy = null;
+    let active = false;
+    let scrollBefore = null;
+    const templates = new Map([...main.querySelectorAll('template[data-page-skeleton-template]')]
+        .map(template => [template.dataset.pageSkeletonTemplate, template]));
+
+    function clearLoading(restoreScroll = false) {
+        window.clearTimeout(showTimer);
+        window.clearTimeout(recoveryTimer);
+        if (!active) return;
+        active = false;
+        main.removeAttribute('data-page-skeleton-loading');
+        if (previousBusy === null) main.removeAttribute('aria-busy');
+        else main.setAttribute('aria-busy', previousBusy);
+        host.hidden = true;
+        host.replaceChildren();
+        if (restoreScroll && scrollBefore) window.scrollTo(scrollBefore.x, scrollBefore.y);
+        scrollBefore = null;
+    }
+
+    function showLoading(template) {
+        previousBusy = main.getAttribute('aria-busy');
+        scrollBefore = { x: window.scrollX, y: window.scrollY };
+        host.replaceChildren(template.content.cloneNode(true));
+        host.hidden = false;
+        main.setAttribute('aria-busy', 'true');
+        main.setAttribute('data-page-skeleton-loading', '');
+        active = true;
+        window.scrollTo(0, 0);
+        // Recover if native navigation is canceled or never commits.
+        recoveryTimer = window.setTimeout(() => clearLoading(true), 12000);
+    }
+
+    window.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!(event.target instanceof Element)) return;
+        const link = event.target.closest('a[data-page-skeleton]');
+        if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+        const destination = new URL(link.href, window.location.href);
+        if (destination.origin !== window.location.origin || destination.hash || destination.href === window.location.href) return;
+        const template = templates.get(link.dataset.pageSkeleton);
+        if (!template) return;
+        clearLoading(true);
+        // A fast response replaces the old document before this timer is needed.
+        showTimer = window.setTimeout(() => showLoading(template), 160);
+    });
+    window.addEventListener('pagehide', () => clearLoading(true));
+    window.addEventListener('pageshow', () => clearLoading());
+    window.addEventListener('keydown', event => {
+        if (event.key === 'Escape') clearLoading(true);
+    });
+}

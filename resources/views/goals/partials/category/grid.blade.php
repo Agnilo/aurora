@@ -40,12 +40,8 @@
                 </span>
 
                 <div class="life-area-progress">
-                    <progress class="gc-progress aurora-native-meter" data-max="{{ $max }}"
-                        aria-label="{{ $category->translated_name }}" value="{{ $percent }}" max="100"></progress>
-
-                    <small data-unit="{{ t('goals.points.short') }}">
-                        {{ $xp }} / {{ $max }} {{ t('goals.points.short') }}
-                    </small>
+                    <x-level-progress :level="$level?->level ?? 1" :xp="$xp" :xp-next="$max"
+                        :percent="$percent" :label="$category->translated_name" meter-class="gc-progress" />
                 </div>
             </div>
         </a>

@@ -108,7 +108,6 @@ function enhancePlanEditor(form) {
         const frequency = form.querySelector('[data-habit-frequency]');
         const days = form.querySelector('[data-habit-days]');
         const boxes = [...days.querySelectorAll('input[type="checkbox"]')];
-        const summary = form.querySelector('[data-schedule-summary]');
         const radios = [...habitPresets.querySelectorAll('input')];
         const selectedDays = () => boxes.filter(box => box.checked).map(box => Number(box.value));
         const matches = values => values.join(',') === selectedDays().join(',');
@@ -118,7 +117,6 @@ function enhancePlanEditor(form) {
 
         const render = preset => {
             days.hidden = preset !== 'custom';
-            summary.textContent = summary.dataset[preset];
             // Native validation ensures a custom daily schedule has a day.
             boxes[0].required = !frequency.disabled && frequency.value === 'daily'
                 && selectedDays().length === 0;

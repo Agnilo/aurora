@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property-read string $translated_name
- * @property-read string|null $image_url
  */
 class Category extends Model
 {
@@ -21,7 +20,6 @@ class Category extends Model
         'name',
         'color',
         'icon',
-        'image',
         'max_points',
         'order',
     ];
@@ -67,11 +65,4 @@ class Category extends Model
         return t("lookup.categories.category.{$slug}", $this->name);
     }
 
-    public function getImageUrlAttribute(): ?string
-    {
-        if (!$this->image)
-            return null;
-
-        return asset('storage/categories/' . $this->image);
-    }
 }

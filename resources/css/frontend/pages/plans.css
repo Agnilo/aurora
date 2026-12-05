@@ -76,7 +76,7 @@
     background: var(--color-bg-card);
 }
 
-.pl-secondary:hover{
+.pl-secondary:hover {
     background: var(--color-bg-muted);
 }
 
@@ -186,7 +186,11 @@
 }
 
 .pl-check:disabled {
-    opacity: .5;
+    background: #efeeec;
+    border-color: #d6d3ce;
+    color: #a6a39e;
+    cursor: not-allowed;
+    opacity: 1;
 }
 
 .pl-empty {
@@ -553,11 +557,71 @@
     border-color: #354c3a;
 }
 
-.pl-schedule-summary {
-    margin: 0;
-    color: #56645a;
+/* Shared form help, following the focus timer information icon. */
+.pl-info-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.pl-reward-field {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+.pl-info-help {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+}
+
+.pl-info-button {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text-muted, #676c74);
+    cursor: help;
+}
+
+.pl-info-button:hover,
+.pl-info-button:focus-visible {
+    color: var(--color-text-main, #24262b);
+    background: var(--color-progress-track, #efeeec);
+}
+
+.pl-info-tooltip {
+    position: absolute;
+    z-index: 20;
+    inset-inline-start: 0;
+    top: 100%;
+    width: min(320px, 100%);
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: var(--color-bg-card, #fcfaf8);
+    color: var(--color-text-main, #24262b);
+    border: 1px solid var(--color-rule-soft, #e1dcda);
+    box-shadow: 0 5px 16px rgba(31, 28, 35, .10);
     font-size: 13px;
-    line-height: 1.6;
+    font-weight: 400;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.pl-info-help:hover .pl-info-tooltip,
+.pl-info-help:focus-within .pl-info-tooltip {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .pl-more {
@@ -631,4 +695,39 @@
     .pl-preset span {
         transition: none;
     }
+}
+
+/* Locked editor fields. */
+.pl-editor input:disabled:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]),
+.pl-editor select:disabled,
+.pl-editor textarea:disabled {
+    background-color: #efeeec;
+    border-color: #d6d3ce;
+    color: #77746f;
+    cursor: not-allowed;
+    opacity: 1;
+    -webkit-text-fill-color: #77746f;
+}
+
+.pl-editor .pl-preset:has(input:disabled),
+.pl-editor .pl-days label:has(input:disabled) {
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.pl-editor .pl-preset input:disabled+span,
+.pl-editor .pl-days input:disabled+span {
+    background: #efeeec;
+    border-color: #d6d3ce;
+    color: #77746f;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.pl-editor .pl-preset input:disabled:checked+span,
+.pl-editor .pl-days input:disabled:checked+span {
+    background: #e0e3dd;
+    border-color: #a0aa9f;
+    color: #657263;
+    box-shadow: inset 0 0 0 1px #a0aa9f;
 }

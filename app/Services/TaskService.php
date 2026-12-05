@@ -103,6 +103,7 @@ class TaskService
                     $level->category_id => [
                         'xp' => $level->xp,
                         'xp_next' => $level->xp_next,
+                        'level' => $level->level,
                     ]
                 ]),
             ];

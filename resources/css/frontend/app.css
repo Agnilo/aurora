@@ -57,3 +57,8 @@
 @import "./goals/goal-list.css";
 @import "./components/progress-meters.css";
 @import "./pages/statistics-ui.css";
+@import "./components/panel-surfaces.css";
+
+@import "./components/page-skeletons.css";
+
+@import "./components/mascot-scene-loading.css";

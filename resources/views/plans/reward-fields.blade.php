@@ -16,10 +16,14 @@
     <input type="hidden" name="points" value="{{ $hiddenPoints }}" data-progress-only-reward>
 @elseif (!($locked ?? false))
     @if ($systemXp)
-        <label>
-            {{ t('goals.form.difficulty') }}
-
-            <select name="priority_id" required>
+        <div class="pl-reward-field">
+            <div class="pl-info-heading">
+                <label for="plan-reward-priority">{{ t('goals.form.difficulty') }}</label>
+                @isset($rewardHint)
+                    <x-plan-info id="habit-reward-info" :label="t('goals.form.difficulty')" :message="$rewardHint" />
+                @endisset
+            </div>
+            <select id="plan-reward-priority" name="priority_id" required>
                 <option value="">{{ t('plans.select') }}</option>
 
                 @foreach ($priorities as $priority)
@@ -28,14 +32,18 @@
                     </option>
                 @endforeach
             </select>
-        </label>
+        </div>
     @else
-        <label>
-            {{ t('plans.reward') }}
-
-            <input type="number" name="points" min="0" max="100000" step="1" required
+        <div class="pl-reward-field">
+            <div class="pl-info-heading">
+                <label for="plan-reward-points">{{ t('plans.reward') }}</label>
+                @isset($rewardHint)
+                    <x-plan-info id="habit-reward-info" :label="t('plans.reward')" :message="$rewardHint" />
+                @endisset
+            </div>
+            <input id="plan-reward-points" type="number" name="points" min="0" max="100000" step="1" required
                 value="{{ old('points', $record->points ?? 0) }}">
-        </label>
+        </div>
     @endif
 @else
     <p class="pl-hint">

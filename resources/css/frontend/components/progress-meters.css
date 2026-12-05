@@ -202,3 +202,70 @@ svg.dashboard-ui-chart-bar {
     overflow: hidden;
     fill: var(--color-blue);
 }
+
+/* Shared level progress: the parent card owns the icon, name and accent. */
+.aurora-level-progress {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+    min-width: 0;
+    width: 100%;
+    text-align: left;
+}
+
+.aurora-level-progress .aurora-level-progress-title {
+    font: 600 12px/1.3 var(--font-sans, 'DM Sans', sans-serif);
+    color: var(--color-text-main, #242126);
+}
+
+.aurora-level-progress .aurora-level-progress-xp {
+    display: block;
+    margin: 0;
+    font: 10px/1.4 var(--font-mono, 'JetBrains Mono', monospace);
+    color: var(--color-text-muted, #777);
+    overflow-wrap: anywhere;
+}
+
+.aurora-level-progress progress.aurora-native-meter {
+    height: 6px;
+    margin: 2px 0 0;
+    border-radius: 20px;
+}
+
+.dashboard-ui-shell .dashboard-ui-areas .dashboard-ui-area .dashboard-ui-area-level {
+    grid-column: 1 / -1;
+    grid-row: 2;
+}
+
+.dashboard-ui-shell .dashboard-ui-areas .dashboard-ui-area .aurora-level-progress-title {
+    grid-column: auto;
+    grid-row: auto;
+    font: 600 12px/1.3 var(--font-sans, 'DM Sans', sans-serif);
+}
+
+.dashboard-ui-shell .dashboard-ui-areas .dashboard-ui-area .aurora-level-progress-xp {
+    grid-column: auto;
+    grid-row: auto;
+    justify-self: start;
+    align-self: start;
+    float: none;
+    white-space: normal;
+    font: 10px/1.4 var(--font-mono, 'JetBrains Mono', monospace);
+    color: var(--dashboard-ui-muted, #777);
+}
+
+.dashboard-ui-shell .dashboard-ui-areas .dashboard-ui-area .aurora-level-progress .dashboard-ui-meter {
+    grid-column: auto;
+    grid-row: auto;
+    height: 6px;
+    margin: 2px 0 0;
+}
+
+.goals-page .life-area-progress .aurora-level-progress-xp {
+    margin: 0;
+    font: 10px/1.4 var(--font-mono, 'JetBrains Mono', monospace);
+}
+
+[data-gamification="hidden"] .aurora-level-progress {
+    display: none !important;
+}

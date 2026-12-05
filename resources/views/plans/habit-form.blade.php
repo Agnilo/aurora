@@ -16,7 +16,6 @@
         <h1>{{ t($habit->exists ? 'plans.edit_habit' : 'plans.new_habit') }}</h1>
         <p class="pl-form-intro">{{ t('plans.form.habit_intro') }}</p>
 
-
         <form class="pl-panel pl-form pl-editor" data-plan-editor="habit" method="POST"
             action="{{ $habit->exists ? route('habits.update', ['locale' => app()->getLocale(), 'habit' => $habit]) : route('habits.store', ['locale' => app()->getLocale(), 'goal' => request()->query('goal'), 'calendar_date' => request()->query('calendar_date'), 'calendar_view' => request()->query('calendar_view')]) }}">
             @csrf
@@ -40,17 +39,19 @@
             </div>
 
             <section class="pl-editor-section" aria-labelledby="habit-schedule-heading">
-                <h2 id="habit-schedule-heading">{{ t('plans.form.how_often') }}</h2>
-
-                @if ($scheduleLocked)
-                    <p class="pl-hint">{{ t('plans.schedule_locked') }}</p>
-                @endif
+                <div class="pl-info-heading">
+                    <h2 id="habit-schedule-heading">{{ t('plans.form.how_often') }}</h2>
+                    @if ($scheduleLocked)
+                        <x-plan-info id="habit-schedule-info" :label="t('plans.form.how_often')"
+                            :message="t('plans.schedule_locked')" />
+                    @endif
+                </div>
 
                 <fieldset class="pl-presets" data-habit-presets hidden @disabled($scheduleLocked)>
                     <legend class="pl-sr-only">{{ t('plans.form.how_often') }}</legend>
                     @foreach (['everyday', 'workdays', 'custom', 'weekly'] as $preset)
                         <label class="pl-preset">
-                            <input type="radio" name="schedule_preset" value="{{ $preset }}">
+                            <input type="radio" name="schedule_preset" value="{{ $preset }}" @disabled($scheduleLocked)>
                             <span>{{ t('plans.form.' . $preset) }}</span>
                         </label>
                     @endforeach
@@ -60,7 +61,7 @@
                     {{ t('plans.frequency') }}
                     <select name="frequency" data-habit-frequency @disabled($scheduleLocked)>
                         @foreach (['daily', 'weekly'] as $frequency)
-                            <option value="{{ $frequency }}" @selected(old('frequency', $habit->frequency) === $frequency)>
+                            <option value="{{ $frequency }}" @selected(($scheduleLocked ? $habit->frequency : old('frequency', $habit->frequency)) === $frequency)>
                                 {{ t('plans.' . $frequency) }}
                             </option>
                         @endforeach
@@ -74,7 +75,9 @@
                     <legend>{{ t('plans.days') }}</legend>
                     @foreach (range(1, 7) as $day)
                         <label>
-                            <input type="checkbox" name="weekdays[]" value="{{ $day }}" @checked(in_array($day, old('weekdays', session()->hasOldInput() ? [] : ($habit->weekdays ?? [])))) @disabled($scheduleLocked)>
+                            <input type="checkbox" name="weekdays[]" value="{{ $day }}"
+                                @checked(in_array($day, $scheduleLocked ? ($habit->weekdays ?? []) : old('weekdays', session()->hasOldInput() ? [] : ($habit->weekdays ?? []))))
+                                @disabled($scheduleLocked)>
                             <span>{{ t('plans.day_' . $day) }}</span>
                         </label>
                         @if ($scheduleLocked && in_array($day, $habit->weekdays ?? []))
@@ -82,20 +85,12 @@
                         @endif
                     @endforeach
                 </fieldset>
-
-                <p class="pl-schedule-summary" data-schedule-summary aria-live="polite"
-                    data-everyday="{{ t('plans.form.everyday_summary') }}"
-                    data-workdays="{{ t('plans.form.workdays_summary') }}"
-                    data-custom="{{ t('plans.form.custom_summary') }}" data-weekly="{{ t('plans.form.weekly_summary') }}">
-                    {{ t('plans.form.schedule_hint') }}
-                </p>
             </section>
 
             @include('plans.quantity-fields', ['record' => $habit, 'quantityLocked' => $scheduleLocked])
 
             <div class="pl-editor-section">
-                @include('plans.reward-fields', ['record' => $habit])
-                <p class="pl-hint">{{ t('plans.habit_reward_hint') }}</p>
+                @include('plans.reward-fields', ['record' => $habit, 'rewardHint' => t('plans.habit_reward_hint')])
             </div>
 
             <details class="pl-more" @if ($errors->any() || $habit->exists || old('description')) open @endif>
@@ -103,17 +98,19 @@
                 <div class="pl-more-content">
                     <label>
                         {{ t('plans.description') }}
-                        <textarea name="description" maxlength="10000" rows="3"
-                            maxlength="10000">{{ old('description', $habit->description) }}</textarea>
+                        <textarea name="description" maxlength="10000" rows="3">{{ old('description', $habit->description) }}</textarea>
                     </label>
 
                     <div class="pl-fields">
                         <label>
                             {{ t('plans.starts') }}
                             <input type="date" name="starts_on" required
-                                value="{{ old('starts_on', $habit->starts_on?->format('Y-m-d')) }}"
-                                @readonly($scheduleLocked)>
+                                value="{{ $scheduleLocked ? $habit->starts_on?->format('Y-m-d') : old('starts_on', $habit->starts_on?->format('Y-m-d')) }}"
+                                @disabled($scheduleLocked)>
                         </label>
+                        @if ($scheduleLocked)
+                            <input type="hidden" name="starts_on" value="{{ $habit->starts_on?->format('Y-m-d') }}">
+                        @endif
                         <label>
                             {{ t('plans.ends') }}
                             <input type="date" name="ends_on"
@@ -125,7 +122,7 @@
                         {{ t('plans.timezone') }}
                         <select name="timezone" @disabled($scheduleLocked)>
                             @foreach (timezone_identifiers_list() as $zone)
-                                <option @selected(old('timezone', $habit->timezone) === $zone)>{{ $zone }}</option>
+                                <option @selected(($scheduleLocked ? $habit->timezone : old('timezone', $habit->timezone)) === $zone)>{{ $zone }}</option>
                             @endforeach
                         </select>
                     </label>

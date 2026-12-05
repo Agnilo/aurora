@@ -1,0 +1,96 @@
+/* Keep the room and all mascot layers hidden until the entire scene is decoded.
+   The existing art container retains its size and its customization link. */
+.aurora-mascot-scene-placeholder,
+.aurora-mascot-scene-error {
+    display: none;
+}
+
+html[data-aurora-scene-js] [data-mascot-scene="pending"] :is(.dashboard-ui-room-background, .aurora-mascot-layer),
+html[data-aurora-scene-js] [data-mascot-scene="error"] :is(.dashboard-ui-room-background, .aurora-mascot-layer),
+html[data-aurora-scene-js] [data-mascot-scene="pending"] .aurora-mascot-room-link::before,
+html[data-aurora-scene-js] [data-mascot-scene="error"] .aurora-mascot-room-link::before {
+    visibility: hidden;
+}
+
+html[data-aurora-scene-js] [data-mascot-scene="pending"] .aurora-mascot-scene-placeholder,
+html[data-aurora-scene-js] [data-mascot-scene="error"] .aurora-mascot-scene-error {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* A pair of small, softly pulsing sparkles instead of a large skeleton block. */
+.aurora-mascot-scene-placeholder>.aps-shape {
+    position: relative;
+    width: 52px;
+    height: 48px;
+    background: none;
+    border-radius: 0;
+    animation: none;
+}
+
+.aurora-mascot-scene-placeholder>.aps-shape::before,
+.aurora-mascot-scene-placeholder>.aps-shape::after {
+    content: '';
+    position: absolute;
+    aspect-ratio: 1;
+    clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%,
+            50% 100%, 36% 64%, 0% 50%, 36% 36%);
+    animation: aurora-mascot-sparkle 1.5s ease-in-out infinite;
+}
+
+.aurora-mascot-scene-placeholder>.aps-shape::before {
+    width: 27px;
+    top: 16px;
+    left: 3px;
+    background: #d6b66e;
+}
+
+.aurora-mascot-scene-placeholder>.aps-shape::after {
+    width: 16px;
+    top: 3px;
+    right: 3px;
+    background: #c993a3;
+    animation-delay: -.75s;
+}
+
+@keyframes aurora-mascot-sparkle {
+
+    0%,
+    100% {
+        opacity: .48;
+        transform: scale(.78);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .aurora-mascot-scene-placeholder>.aps-shape::before,
+    .aurora-mascot-scene-placeholder>.aps-shape::after {
+        animation: none;
+    }
+}
+
+@media (forced-colors: active) {
+
+    .aurora-mascot-scene-placeholder>.aps-shape::before,
+    .aurora-mascot-scene-placeholder>.aps-shape::after {
+        forced-color-adjust: none;
+        background: CanvasText;
+    }
+}
+
+.aurora-mascot-scene-error {
+    padding: 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-text-muted, #676c74);
+}

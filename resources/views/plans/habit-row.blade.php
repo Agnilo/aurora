@@ -15,7 +15,12 @@
                     height="20" aria-hidden="true" focusable="false" />@endif</button>
             </form>
         @endif
-    @else <span class="pl-check" aria-hidden="true">—</span> @endif
+    @else
+        <button type="button" class="pl-check" disabled
+            aria-label="{{ t($habit->archived_at ? 'plans.archived' : 'plans.not_today') }}"
+            title="{{ t($habit->archived_at ? 'plans.archived' : 'plans.not_today') }}">
+        </button>
+    @endif
     <div class="pl-row-copy">
         <a
             href="{{ route('habits.edit', ['locale' => app()->getLocale(), 'habit' => $habit]) }}">{{ $habit->title }}</a>

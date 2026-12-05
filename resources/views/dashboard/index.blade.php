@@ -119,9 +119,12 @@
                                 href="{{ route('category.show', ['locale' => app()->getLocale(), 'category' => $level->category_id]) }}"><span
                                     class="dashboard-ui-area-icon"><x-category-lucide class="aurora-icon"
                                         :category="$level->category" width="20"
-                                        height="20" /></span><span><strong>{{ $level->category->translated_name }}</strong><small>{{ round($areaProgress) }}%</small><progress
-                                        class="dashboard-ui-meter aurora-native-meter" aria-hidden="true"
-                                        value="{{ $areaProgress }}" max="100"></progress>
+                                        height="20" /></span><span><strong>{{ $level->category->translated_name }}</strong>
+                                    @if($showGame)
+                                        <x-level-progress :level="$level->level" :xp="$level->xp" :xp-next="$level->xp_next"
+                                            :percent="$areaProgress" :label="$level->category->translated_name" meter-class="dashboard-ui-meter"
+                                            class="dashboard-ui-area-level" />
+                                    @endif
                                     @if(!$showGame)<x-lucide-chevron-right class="dashboard-ui-area-arrow aurora-icon"
                                     width="16" height="16" aria-hidden="true" />@endif
                                 </span></a>
@@ -155,8 +158,12 @@
                             </div>
                         @endif
                     </div>
-                    <div class="dashboard-ui-companion-art">
+                    <div class="dashboard-ui-companion-art" data-mascot-scene="pending">
                         <x-mascot />
+                        <div class="aurora-mascot-scene-placeholder" aria-hidden="true">
+                            <span class="aps-shape"></span>
+                        </div>
+                        <div class="aurora-mascot-scene-error" role="status">{{ t('mascot.preview_error') }}</div>
                     </div>
                     @if($showGame)
                         <div class="dashboard-ui-companion-stats">
@@ -164,12 +171,8 @@
                                 <span class="dashboard-ui-stat-icon dashboard-ui-stat-icon--level"><x-lucide-star
                                         class="aurora-icon" width="20" height="20" aria-hidden="true" /></span>
                                 <div class="dashboard-ui-companion-stat-copy">
-                                    <strong>{{ t('dashboard.ui.level') }} {{ $details?->level ?? '—' }}</strong>
-                                    @if ($details)
-                                        <small>{{ $details->xp }} / {{ $details->xp_next }} XP</small>
-                                        <progress class="dashboard-ui-meter aurora-native-meter" aria-label="XP"
-                                            value="{{ $xpPercent }}" max="100"></progress>
-                                    @endif
+                                    <x-level-progress :level="$details?->level" :xp="$details?->xp" :xp-next="$details?->xp_next"
+                                        :percent="$xpPercent" meter-class="dashboard-ui-meter" />
                                 </div>
                             </div>
                             @if ($showStreak)

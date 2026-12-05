@@ -10,6 +10,13 @@
 
 
     <script>
+        // Set before the first paint. Fail open if the Vite module cannot initialize.
+        document.documentElement.setAttribute('data-aurora-scene-js', '');
+        window.setTimeout(() => {
+            if (!document.documentElement.hasAttribute('data-aurora-scene-initialized')) {
+                document.documentElement.removeAttribute('data-aurora-scene-js');
+            }
+        }, 15000);
         try {
             const sidebarState = localStorage.getItem('aurora.sidebar');
             if (sidebarState === 'expanded' || sidebarState === 'collapsed') {
@@ -55,6 +62,9 @@
     @include('layouts.partials.header')
     <main id="main" class="app-main">
         @yield('content')
+        @auth
+            <x-page-skeletons />
+        @endauth
     </main>
 
     @include('components.rich-text-editor-template')

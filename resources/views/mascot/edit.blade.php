@@ -19,7 +19,6 @@
                     @if($character === $type) aria-current="true" @endif>{{ t('mascot.compatibility.' . $type) }}</a>
             @endforeach
         </div>
-        <small>{{ t('mascot.character.preview_note') }}</small>
     </div>
     @unless($ready)
         <p class="mascot-error" role="alert">{{ t('mascot.unavailable') }}</p>

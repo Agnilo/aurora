@@ -22,3 +22,7 @@ import './onboarding-wizard.js';
 import './motivation-offer.js';
 import './form-confirmation.js';
 import './focus-tooltip.js';
+
+import './page-skeletons.js';
+
+import './mascot-scene-loading.js';

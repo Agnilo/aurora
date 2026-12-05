@@ -2,9 +2,13 @@
     $quantityMode = $quantityLocked ? ($record->quantity_target ? 'quantity' : 'checkbox') : old('completion_mode', $record->quantity_target ? 'quantity' : 'checkbox');
 @endphp
 <section class="pl-editor-section aq-fields" data-quantity-fields>
-    <h2>{{ t('quantity.mode') }}</h2>
+    <div class="pl-info-heading">
+        <h2>{{ t('quantity.mode') }}</h2>
+        <x-plan-info id="quantity-mode-info" :label="t('quantity.mode')" :message="t($quantityLocked ? 'quantity.locked' : 'quantity.reward_hint')" />
+    </div>
     <label>
-        <select name="completion_mode" data-quantity-mode aria-label="{{ t('quantity.mode') }}" @disabled($quantityLocked)>
+        <select name="completion_mode" data-quantity-mode aria-label="{{ t('quantity.mode') }}"
+            @disabled($quantityLocked)>
             <option value="checkbox" @selected($quantityMode === 'checkbox')>{{ t('quantity.checkbox') }}</option>
             <option value="quantity" @selected($quantityMode === 'quantity')>{{ t('quantity.quantity') }}</option>
         </select>
@@ -26,8 +30,6 @@
                 @disabled($quantityLocked || $quantityMode !== 'quantity')>
         </label>
     </div>
-    @if($quantityLocked)
-    <p class="pl-hint">{{ t('quantity.locked') }}</p>@else<p class="pl-hint">{{ t('quantity.reward_hint') }}</p>@endif
     @foreach(['completion_mode', 'quantity_target', 'quantity_unit', 'quantity_step'] as $field)
         @error($field)<small class="text-danger">{{ $message }}</small>@enderror
     @endforeach
