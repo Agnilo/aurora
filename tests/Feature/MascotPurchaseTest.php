@@ -61,6 +61,44 @@ class MascotPurchaseTest extends AuroraModuleTestCase
         $this->mascot->saveSelection($this->owner, array_replace($this->selection, ['hair' => 'test_paid'], $patch), $buy, $price);
     }
 
+    public function test_display_scene_reuses_catalog_and_defaults_without_changing_output(): void
+    {
+        $expected = $this->mascot->render($this->mascot->forUser($this->owner));
+        \Illuminate\Support\Facades\DB::flushQueryLog();
+        \Illuminate\Support\Facades\DB::enableQueryLog();
+        try {
+            $actual = $this->mascot->renderForDisplay($this->owner);
+            $queries = \Illuminate\Support\Facades\DB::getQueryLog();
+        } finally {
+            \Illuminate\Support\Facades\DB::disableQueryLog();
+            \Illuminate\Support\Facades\DB::flushQueryLog();
+        }
+        $this->assertSame('layered', $actual['mode']);
+        $this->assertSame($expected, $actual);
+        $catalogReads = 0;
+        $defaultReads = 0;
+        foreach ($queries as $query) {
+            if (str_contains($query['query'], '"mascot_items"')) {
+                $catalogReads++;
+            }
+            if (str_contains($query['query'], '"mascot_character_defaults"')) {
+                $defaultReads++;
+            }
+        }
+        $this->assertSame(1, $catalogReads);
+        $this->assertSame(1, $defaultReads);
+    }
+
+    public function test_display_scene_does_not_keep_stale_asset_checks(): void
+    {
+        $this->assertSame('layered', $this->mascot->renderForDisplay($this->owner)['mode']);
+        $path = public_path('images/mascot/test.png');
+        unlink($path);
+        $this->assertSame('fallback', $this->mascot->renderForDisplay($this->owner)['mode']);
+        file_put_contents($path, base64_decode(self::PNG, true));
+        $this->assertSame('layered', $this->mascot->renderForDisplay($this->owner)['mode']);
+    }
+
     public function test_free_default_selection_saves_without_spending_coins(): void
     {
         $this->mascot->saveSelection($this->owner, $this->selection, false, null);

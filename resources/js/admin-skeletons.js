@@ -1,3 +1,5 @@
+import adminSkeletonMarkup from './generated/admin-skeletons.json';
+
 // Native admin GET navigation only. Never intercept requests or mutations.
 const listPaths = new Set([
     'users', 'translations', 'translation-groups', 'languages', 'preferences/questions',
@@ -51,8 +53,7 @@ export function initAdminSkeletons(doc = document) {
     if (!host || !container || host.dataset.adminSkeletonReady) return;
     host.dataset.adminSkeletonReady = '1';
     const base = new URL(host.dataset.adminBase, win.location.href);
-    const templates = new Map([...container.querySelectorAll('template[data-admin-skeleton-template]')]
-        .map(template => [template.dataset.adminSkeletonTemplate, template]));
+    const templates = new Map(Object.entries(adminSkeletonMarkup));
     let delay, recovery, previousBusy, scroll, focus;
     let active = false;
 
@@ -83,7 +84,9 @@ export function initAdminSkeletons(doc = document) {
             previousBusy = main.getAttribute('aria-busy');
             scroll = { x: win.scrollX, y: win.scrollY };
             focus = doc.activeElement;
-            host.replaceChildren(template.content.cloneNode(true));
+            const fragment = doc.createElement('template');
+            fragment.innerHTML = template;
+            host.replaceChildren(fragment.content);
             host.hidden = false;
             main.setAttribute('aria-busy', 'true');
             container.setAttribute('data-admin-skeleton-loading', '');

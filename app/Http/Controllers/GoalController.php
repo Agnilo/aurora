@@ -45,7 +45,7 @@ class GoalController extends Controller
             $statusFilter = 'active';
         }
 
-        $baseGoalsQuery = Goal::with(['milestones.tasks', 'directTasks.category', 'status', 'priority', 'type'])
+        $baseGoalsQuery = Goal::with(['category', 'milestones.tasks', 'directTasks.category', 'status', 'priority', 'type'])
             ->where('user_id', $user->id)
             ->whereIn('category_id', $visibleCategoryIds);
 

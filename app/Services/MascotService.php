@@ -11,6 +11,34 @@ use Illuminate\Validation\ValidationException;
 
 class MascotService
 {
+    // These caches are enabled only on a short-lived display reader.
+    private bool $memoizeDisplayReads = false;
+
+    /** @var \Illuminate\Database\Eloquent\Collection<int, MascotItem>|null */
+    private ?\Illuminate\Database\Eloquent\Collection $displayItems = null;
+
+    /** @var array<string, array<string, string|null>> */
+    private array $displayDefaults = [];
+
+    /** @var array<string, array{int, int}|null> */
+    private array $displayDimensions = [];
+
+    /**
+     * Resolve and render a display-only scene using a single catalog snapshot.
+     * Purchase and admin validation continue to use fresh reads.
+     *
+     * @param array<array-key, mixed>|null $selection
+     * @return array{mode: string, image: string|null, layers: array<string, string>}
+     */
+    public function renderForDisplay(?User $user, ?array $selection = null, ?string $pose = null): array
+    {
+        $reader = new self();
+        $reader->memoizeDisplayReads = true;
+        $resolved = $selection ?? ($user !== null ? $reader->forUser($user) : []);
+
+        return $reader->render($resolved, $pose);
+    }
+
     /**
      * @return array<string, string|null>
      */
@@ -47,6 +75,16 @@ class MascotService
      * @return \Illuminate\Database\Eloquent\Collection<int, MascotItem>
      */
     private function items()
+    {
+        if (!$this->memoizeDisplayReads) {
+            return $this->loadItems();
+        }
+
+        return $this->displayItems ??= $this->loadItems();
+    }
+
+    /** @return \Illuminate\Database\Eloquent\Collection<int, MascotItem> */
+    private function loadItems(): \Illuminate\Database\Eloquent\Collection
     {
         return MascotItem::query()->whereIn('slot', ['hair', 'top', 'bottom', 'outfit', 'shoes', 'body', 'accessory', 'background', 'eye_color', 'expression', 'blush'])->orderBy('sort_order')->orderBy('id')->get();
     }
@@ -303,6 +341,9 @@ class MascotService
     public function defaultsForCharacter(string $character): array
     {
         $character = $this->characterType($character);
+        if ($this->memoizeDisplayReads && isset($this->displayDefaults[$character])) {
+            return $this->displayDefaults[$character];
+        }
         $items = $this->items()->filter(fn(MascotItem $item): bool =>
             $item->active && (int) $item->price === 0 && $this->compatible($item, $character) && $this->validItem($item));
         $defaults = $this->defaultSelections();
@@ -330,6 +371,9 @@ class MascotService
                 $item = $configured ?? $original ?? $specific ?? $options->first();
             }
             $defaults[$slot] = $item?->key;
+        }
+        if ($this->memoizeDisplayReads) {
+            $this->displayDefaults[$character] = $defaults;
         }
         return $defaults;
     }
@@ -381,6 +425,19 @@ class MascotService
      * @return array{int, int}|null
      */
     private function dimensions(?string $path): ?array
+    {
+        if (!$this->memoizeDisplayReads || $path === null || $path === '') {
+            return $this->readDimensions($path);
+        }
+        // Missing and invalid files are memoized too, only for this scene.
+        if (!array_key_exists($path, $this->displayDimensions)) {
+            $this->displayDimensions[$path] = $this->readDimensions($path);
+        }
+        return $this->displayDimensions[$path];
+    }
+
+    /** @return array{int, int}|null */
+    private function readDimensions(?string $path): ?array
     {
         if (!$path || !is_file(public_path($path)))
             return null;

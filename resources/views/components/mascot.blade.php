@@ -2,8 +2,7 @@
 @php
     $service = app(\App\Services\MascotService::class);
     $isLink = $customizable && $selection === null && $pose === null && auth()->check() && \Illuminate\Support\Facades\Route::has('mascot.edit');
-    $resolved = $selection ?? (auth()->check() ? $service->forUser(auth()->user()) : []);
-    $mascot = $service->render($resolved, $pose);
+    $mascot = $service->renderForDisplay(auth()->user(), $selection, $pose);
     $roomBackground = ($isLink || $staticRoom) && $mascot['mode'] === 'layered' ? ($mascot['layers']['background'] ?? null) : null;
 @endphp
 @if($mascot['mode'] === 'layered' || $mascot['image'])

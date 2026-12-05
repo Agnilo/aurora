@@ -1,119 +1,134 @@
 # Static asset provenance register
 
-Updated from the local inventory generated on 2026-12-04 at 16:41 UTC. The audit found 91 static assets; this package restores one required original mascot layer. The expected inventory after extraction is 92 assets. `assets-audit.json` preserves the exact latest audit; `assets.json` is the expected post-restoration inventory.
+Updated on 2026-12-05 from the creator-supplied H5C final inventory of `public/images/`. This scope contains 104 PNG files (100 mascot assets and four welcome assets), totaling 23,552,150 bytes. Paths, byte counts and SHA-256 values were checked against the optimization archives and original archives for unchanged files. The decoded RGBA pixels and dimensions match the corresponding original images in all 104 cases.
 
-No Unsplash-named files remain in the audited static asset list. The inventory records paths and hashes, not proof of authorship, ownership or clearance. Project-specific visual assets are documented by group, subject to confirmation of their sources and applicable usage rights. DB-managed badge images and user uploads remain outside this inventory.
+This inventory records file identity, not proof of authorship, ownership or clearance. Project-specific visual assets remain subject to confirmation of their sources and applicable usage rights. No Unsplash-named files appear in this inventory. DB-managed badge images and user uploads outside `public/images/` are not covered. The two previously recorded placeholders outside this scope are listed separately below; their current hashes have not been reverified.
 
-The restored `sad.png` is byte-identical to the previous inventory and was recovered from the creator-supplied mascot archive (1254 × 1254 PNG). Migration `2026_11_27_234147_add_mascot_face_items.php` requires it.
+The `sad.png` expression remains present; migration `2026_11_27_234147_add_mascot_face_items.php` requires it. Its current hash refers to the optimized version, not the original archived file. Keep original input archives: lossless pixel equivalence does not imply byte equivalence or validity of embedded provenance signatures (including C2PA) after recompression.
 
+The live catalog export checked during H5C.2.1 referenced 90 of the 100 mascot images. Three additional assets are required by the historical appearance migration; seven are cleanup candidates. All 100 remain present pending L8.2 migration and seeder review. No database or file-path changes were made by H5C.
 
-## Badge placeholder (1)
+The previous audit's JSON inventories, if retained locally, are historical snapshots and should not be used as current hashes. This register supersedes the earlier image inventory.
 
-| Path | SHA-256 |
+## Mascot layers and catalog (100)
+
+| Path | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `public/images/mascot/accessories/brown-glasses.png` | 6684 | `51ab12868e2346c5da5131c1bf1bd24cfd2d0b133a1664d12b36b8a5bc22ff76` |
+| `public/images/mascot/accessories/none.png` | 6175 | `71b4809e58bfa617b24c9132a4eb9dd00da3e88b1c323ef5ba63d8feae82e473` |
+| `public/images/mascot/accessories/rose-glasses.png` | 6683 | `bbd2a5ff4011a4389455dee58cf1900bdafc1c869171625b949c99fbb0bb8cab` |
+| `public/images/mascot/backgrounds/blue.png` | 1004659 | `dbc76a3eb35e293a4d34f4c117810ee1eae3ac733e80ae0a7edfd561b819e003` |
+| `public/images/mascot/backgrounds/default.png` | 1154884 | `c7fb96842514c0bea1aa1422f999f63df5a6e53a70638a7cb60185562dfa4822` |
+| `public/images/mascot/backgrounds/grey.png` | 1097414 | `25c19947125536cc24b29038b8d70ac3649694d9793b881ad9f723244a599886` |
+| `public/images/mascot/backgrounds/lavender.png` | 909243 | `4fd752bce53381de6a06511fabc6bd2776a93507f5a5a74539e2455a6a2a5594` |
+| `public/images/mascot/backgrounds/mint.png` | 977045 | `13b071c70255300888b35d9b02546829627446d9adeea3b9ebf6bbbd07a6b27c` |
+| `public/images/mascot/backgrounds/peach.png` | 928591 | `8da5acd8f3e9baf6e3a40ddf48588794042e59c0b8f5d365857cb603ddf1d13f` |
+| `public/images/mascot/backgrounds/pink.png` | 988259 | `34335dc9ca39948c0b71d8d33a573c9de7c29756a13efb389e0caae0c7d09103` |
+| `public/images/mascot/backgrounds/yellow.png` | 1024317 | `e7decd138201b1c3e4002b0a853426807affd24ff2f53e065124a5df0b18d4b4` |
+| `public/images/mascot/body/deep.png` | 349003 | `5ff3395ecc4a0dc2a76d2d68d4df8a4f5a9b35d1088568d2af66feaf40a70b3b` |
+| `public/images/mascot/body/default.png` | 360375 | `9e944d95ffb760d5c70d125b170fa8abf3665506d20515cd1de87fcc91ad81d9` |
+| `public/images/mascot/body/tan.png` | 348971 | `1d2d703f19d3004db86991bc2ec9893df638f3d2640953fce5372e8c63327fc0` |
+| `public/images/mascot/body/warm.png` | 346371 | `1d62ed5ad4b7da0dcb0982534080403dbf92d0374677dc42d1ce2d4ea5d66f7f` |
+| `public/images/mascot/bottoms/beige.png` | 79629 | `54717481bae698037eb39a33ef554fccf54776d877e1b0e4f60e3513d16eddb8` |
+| `public/images/mascot/bottoms/jeans.png` | 66078 | `52e0aeb4e7f6c06f4e5cb8df4f85bb4e3be8ef1f5e30eb4dc9730f4433400ebe` |
+| `public/images/mascot/catalog/059b830c-c585-413b-985f-ac6ab1607161.png` | 158206 | `55ef0d6266fa414594248237748274b16572196d6481947d361514913764004d` |
+| `public/images/mascot/catalog/0978e59c-455a-4333-92b8-5b57024788fb.png` | 94313 | `e626b49030f8a28052e15f8a1b854a8bd398a522e897fcaf31c9403ab6dc441d` |
+| `public/images/mascot/catalog/12881985-d189-46fa-b10c-eb17bb35d0c7.png` | 11034 | `c801d84a6155fba2e9ac2e149d12ca2f9cfa28ee5b6c20874d7c0af9e13cca9e` |
+| `public/images/mascot/catalog/19797b21-212f-4026-8393-16c206577161.png` | 394763 | `3faeb9a9c8a43967b3bef0ad8b2ec0629edf42f582f5688eb240c511ad37d444` |
+| `public/images/mascot/catalog/207e838d-2380-48d4-a071-855cf3bb75e3.png` | 115977 | `2625dbe8038a305309edfbb77392b19d78e7c03ed9b0f195cf5114b3df112e45` |
+| `public/images/mascot/catalog/218cfb33-7aa8-467c-91e8-c10cd6dd19f3.png` | 96013 | `11af68b691a13487774a6a454d3b91567441146d6528a22ce3af73cb49657ae1` |
+| `public/images/mascot/catalog/2dceafc8-d269-4055-8090-d85a9462d6fc.png` | 347946 | `75e984101035acf6bf791b2136d085693029b2626a4d46005bfff1572f96d8f2` |
+| `public/images/mascot/catalog/2f20fe4c-f750-4346-8f51-db6cbe69eff1.png` | 65434 | `e3bac18f6fe35ddc6659a0f263758bd1118145072be529ea8b2f99d79f3b918f` |
+| `public/images/mascot/catalog/2f62671d-c612-49dc-aa2d-0c3eec1b6cc8.png` | 128700 | `5ad92c467b09ca79e956e4a8d349a527321247245ac2ce15fd1e72b2bdb0ed5d` |
+| `public/images/mascot/catalog/33a64ab4-cdaf-4826-809d-28bafb6f0ce7.png` | 50931 | `49495fa36d1fcef6cf5e250f62cbff3adf0e1f988319ffba146f8f04fa40cef8` |
+| `public/images/mascot/catalog/3b67b541-15a5-44a8-8fae-ef266843e871.png` | 37871 | `4f09afb459a6f45b957e4e6585f939ef2a37bb9c2d74f40427c7aca09ffbfb4b` |
+| `public/images/mascot/catalog/410c3214-240d-4e7c-add2-1ffd1f14223d.png` | 264397 | `be469a92956d81d410a671e79a6c7f1221c3f1f7b8094be7ff6a3abc14c39d27` |
+| `public/images/mascot/catalog/43583dca-8cb9-48fd-98df-74495c5472d2.png` | 42732 | `af8b08712ddf70838f6d7d2e2351a79c4f2454637eb9563e33f48459de22ac6c` |
+| `public/images/mascot/catalog/4849da38-93bf-4aee-84e3-e4b5a35df800.png` | 46137 | `a80ead97686709f996aa11a4f1c0744df073b490da3cfa474463ed5a40377b8d` |
+| `public/images/mascot/catalog/492aca61-6a9a-4e8b-93b0-0757ebd12571.png` | 261489 | `3a4832ef6932a27771e61103c7df0de625770afa1e11c70a7934d5bfe23c9a54` |
+| `public/images/mascot/catalog/4989e3e4-8ed9-4a26-9210-8883562af683.png` | 258266 | `878b83da8dd9a9047077ceaeb6b7a3a00b615419cca869b8288676e3ec39a88b` |
+| `public/images/mascot/catalog/4b31b204-fd1b-4421-985d-70425a96e2ed.png` | 136366 | `6dc0019313de2df0c0a0f100f24e2e50e1eae69f12d7e3f96a4904f1addfe6e4` |
+| `public/images/mascot/catalog/505d0700-80d1-42fd-8982-577328528e4b.png` | 150029 | `719f658dba4d1400db2679bcda1914010b95696335ee0e82eed49166bb321b01` |
+| `public/images/mascot/catalog/50742e17-a007-4622-a466-aa63727501ed.png` | 88983 | `761e2b5d1a1d4d509172210fbb07e43588e43dd3e6dcdd7d8f37d2affcaee204` |
+| `public/images/mascot/catalog/549cef2a-dc87-4e36-a785-6afe214bae96.png` | 120712 | `d90471ea4524c76b787a614f7922332c2e6f7308655aed3e47b5dbe583cfd620` |
+| `public/images/mascot/catalog/54f893ac-12bd-47f0-8a8a-26172538d188.png` | 335360 | `61ed6c2ae90bff4a938bded6d90e6bedc79135e309862bbd638a6efe73a22ee8` |
+| `public/images/mascot/catalog/57569e68-77c0-40c9-bdc2-ca06a21171da.png` | 43017 | `aef21d0291cf375cb180c386622a019e132bbe2142b493d84433b1759c092a30` |
+| `public/images/mascot/catalog/59df44b2-d1d2-4a13-9727-3fb147fbbc82.png` | 85667 | `5ff045d597b772b9a6b1e19600bc1018404947c9e2de1beeb3c90a4a687c7142` |
+| `public/images/mascot/catalog/5da14722-d1d6-4710-b34f-88655db8b633.png` | 29431 | `90e2238360807bae6bee2e0f019f32ae994e73c5a2ac8bd121d25c49741dce6d` |
+| `public/images/mascot/catalog/5ef302b6-f459-4334-aa08-f3446723fe3e.png` | 70339 | `ab05a0355da93c25821bc41e78a0f0467d313ca40505fb9cff15f2e44bc91ae1` |
+| `public/images/mascot/catalog/5fcb2917-e792-4862-9955-4a5b3edcda8c.png` | 65544 | `698d02a53ccd5072fa118dc5101f2c152f1583e28d88b0de1c9334b75e4b3fd9` |
+| `public/images/mascot/catalog/600b4a84-3ce8-4968-89a1-9d1854d9daa7.png` | 167923 | `71ef936ee2312f59278817746581a235ae78688710631f3362c287c1d0e26bc2` |
+| `public/images/mascot/catalog/73652f82-ff19-4411-9ea8-2a5a2621ecd1.png` | 64497 | `c26771ed773ba4bb89535e402cc9a6ff4d824ea618366bf6dbd3b8391a71e6b1` |
+| `public/images/mascot/catalog/769958ad-c77c-4388-abce-7fb61368f922.png` | 42440 | `900c837a46dabd059bfd3c19ba695b66447aff853b815ca30ddab3c7ab74347e` |
+| `public/images/mascot/catalog/77a1adad-7915-4f70-b0a4-98aa0d3ca936.png` | 196738 | `3e082aafd6c0e3d577487d8870d4afced4e79617a3f877ce4d6b5d249fbb26ce` |
+| `public/images/mascot/catalog/81b42a6d-cb07-4919-85db-df4e0684cb2e.png` | 59851 | `2a84afe07cb14ed36739085b0581a43cdccf3a344e32bd2bd79bfa638c82dcea` |
+| `public/images/mascot/catalog/81dd8fd1-90bf-4280-b88c-426ddcf09286.png` | 152376 | `5ea3dde2e1566a4eb4f14323d9cd397899f447db13d1c8a2f04257941573c55e` |
+| `public/images/mascot/catalog/861ac01a-e6e7-426c-a698-12d8ea2a01a4.png` | 45347 | `aa7569cf7a85a82403bf7fc1504ade55ef6bbfeef823c09659c665619da1eb96` |
+| `public/images/mascot/catalog/8b66a1d7-06ed-41c0-af3a-9b6a0af049cc.png` | 281961 | `ac534f5a7ca31e08f3d9b2dc50725fbbe0155731fe845fe587b4bba69a232563` |
+| `public/images/mascot/catalog/8fc258d6-551d-4f70-89ae-285c460f6705.png` | 300748 | `4fdf08abdae93387a1f77eb83ac7c2a7fc0aff9b7404d56639daa53e52989baf` |
+| `public/images/mascot/catalog/91470656-5b22-418a-8d4e-2a319fa91c03.png` | 45663 | `25b05c5cbe60cee9c9f1a09c43f5808e080d1e3812a7a833a11980f8f39b06a8` |
+| `public/images/mascot/catalog/920824b2-a284-4e7e-b0d7-7d384ed12351.png` | 346125 | `f4123655bd68cdf44246e254d7d7145699964d042cc2b372a857252683067a1d` |
+| `public/images/mascot/catalog/93379201-584d-4b54-8e75-af19990a8bda.png` | 9046 | `cbfd70da892c8c34a888553aa6c751584bcd3bb4cf02a3144bee356ad493cbd7` |
+| `public/images/mascot/catalog/96b2008b-d370-4e8f-925e-f4b5953dc039.png` | 42732 | `af8b08712ddf70838f6d7d2e2351a79c4f2454637eb9563e33f48459de22ac6c` |
+| `public/images/mascot/catalog/9feb5e3d-6dc7-4182-b3fc-5f5a39a06cb3.png` | 117760 | `fea80a865f9d7df20580135e50d4fc3cddea4d55421eb7caab5aa84164cf8e3c` |
+| `public/images/mascot/catalog/a1f8f1fa-16f4-4132-8568-fc26e6980b4a.png` | 44664 | `24bf162812b75c703ad06186c7a90920bb67120de1436f5f222656f53158c317` |
+| `public/images/mascot/catalog/aa51c718-1230-44d0-9e97-015db8830430.png` | 40282 | `68016663d101beed0f221eb860584a42f712962586dde6d0ae53e1454b5854b3` |
+| `public/images/mascot/catalog/af8c3e94-98e1-4382-9f08-60e89590b917.png` | 141893 | `3b0a0faf90f635e27f1604b287723a10ac71f389c8c01ed28dfbde9f201a3d37` |
+| `public/images/mascot/catalog/b45840b3-6e93-4756-97a1-007fdff8e452.png` | 312750 | `b7559a31609bd37ea546df7c42fc0e139d99136da60a031a95d54b8644480f5b` |
+| `public/images/mascot/catalog/b7fab07b-9ec6-4b0c-8626-702c415ec598.png` | 93579 | `5a96fdb3e5f6e82363bf4f1ec2813ca834596bbb8db95f97a8ae06025d75487d` |
+| `public/images/mascot/catalog/c1dbd70e-25f9-4939-a9cb-7d0dbcc2084a.png` | 166038 | `3b6ee8e21fbd8a4c6d37e931bb89317d1459856712134965cbc2bec8399835bf` |
+| `public/images/mascot/catalog/c37fcb35-85e2-469c-b4cc-ecc24f64e6dd.png` | 300797 | `d902ab49c15f01d2beb6453473f499bdbac884c92b7b4ec37338c291c8a43f7e` |
+| `public/images/mascot/catalog/c3bca70c-99b9-4779-91ed-9a1a97088503.png` | 378317 | `cb71bd304d79bc1291c90ad60114c1b596f69b1ea19c45c5e7ef5dd4213f177b` |
+| `public/images/mascot/catalog/caf32325-f803-4524-893c-d786a62460e1.png` | 11993 | `1f129f43c57f21518f01b75987c71bfcebaaa9658da4aa8dc43d3e449413dea4` |
+| `public/images/mascot/catalog/d3db48a6-3206-46b6-bba6-e996d7c821bf.png` | 145838 | `e7192de4f28811e1a99509875a58514d6a8f3ba4c4ebd29b2b542a4f4bca1fb3` |
+| `public/images/mascot/catalog/d4110af8-8d7a-4547-95cd-0d004cef19be.png` | 347744 | `3dec1df119dea5f999e14f748be75537dd3603ff62fd623c3150cc96afb6d1e2` |
+| `public/images/mascot/catalog/dacc3d1a-01a8-4fed-9d39-56f0cfc783ad.png` | 378266 | `414375ba2acdea5ec2fd4b56e587077d734f1b1f33b33079c3bb6bf9cac44a74` |
+| `public/images/mascot/catalog/df18de7d-4a94-44c7-9a40-fe624a973c77.png` | 8840 | `8794ed0f2691057977f33892049bbba2f6f11ab0d8ec02120c7a921ac8dca3b0` |
+| `public/images/mascot/catalog/e6120e52-a5f1-4a54-bc92-ff1200b25b29.png` | 45453 | `d71d24f9768cd5eb1cdd03a3de5008b465b1533e8ae9d4d62a52a36f6ef66b3f` |
+| `public/images/mascot/catalog/eb45101f-1cda-4e28-9c14-86002f4e26f4.png` | 353214 | `e4d459bbab14699f1dbca2d7d20bd8c1375231590b120fe56d9c2423661b264c` |
+| `public/images/mascot/catalog/f27f870a-a55b-453c-8de3-27fad259b65c.png` | 204012 | `753434f2cdbf4a7b69f800a720988e026ba3ba09b8e38c6288cdef36bb530d6c` |
+| `public/images/mascot/catalog/f335e7a9-8dc1-4ea5-81fa-b890166a4c21.png` | 90426 | `1b3628d866d70c51ea862ddd50123c6869eb45a1cd999e241be57d0a6e6b72e8` |
+| `public/images/mascot/catalog/f6c81c34-f231-4045-a63b-01e0b505d299.png` | 300928 | `f6cc11b75ae6f85923611d47686088daa74fba0bb39dc2b18db6633e0d792328` |
+| `public/images/mascot/catalog/fb698313-86ef-4086-a000-4533455abc11.png` | 360252 | `e18cc8137331d525405da617dfe1a34a368259db4b18191e3e564bb5040cb76b` |
+| `public/images/mascot/catalog/fd10e077-e162-4261-8dd1-456b8aa95a92.png` | 9575 | `a92d78073b8309378c87af624addd0613eb987efad42040aff86aa6cc61b24a2` |
+| `public/images/mascot/catalog/ff5c2dbe-6039-4703-b94f-2caf61b95245.png` | 67117 | `2355a0b6791420e0e1cde32d6cd0c1f67f96b9ae766d94f5421d72f1cdc05a83` |
+| `public/images/mascot/face/blush/none.png` | 6175 | `d6ed27a2b5980b3c26d4bd1e591e7c806228d6a42ad8867f86cf39051d622bdd` |
+| `public/images/mascot/face/blush/peach.png` | 12389 | `826f57053816d27474882690fff6ce59f7c38fcd2e117f7f694957b48ca6d14b` |
+| `public/images/mascot/face/blush/rose.png` | 12471 | `c45ba19bdfd8c51f1f28c0ec25895a0f141028161d2672997856daf0d554210c` |
+| `public/images/mascot/face/blush/soft.png` | 11903 | `716fc50f38c451936196eb560adaacd48a3adea75b6063b8da8097b98c72946c` |
+| `public/images/mascot/face/expressions/neutral.png` | 10236 | `cd35724dd3837fcc6f0a542b7bff60f6cda13c7e445e01a0a7fe7d16c50f91b7` |
+| `public/images/mascot/face/expressions/sad.png` | 10228 | `4467685738cb1c713c132e31e3091947acf3418bfcac177440335887bbbcde99` |
+| `public/images/mascot/face/eyes/blue.png` | 28515 | `835b0abb29bfd4c920c6e65ee1810b37477840106d87bbaafae209cdb4ec9953` |
+| `public/images/mascot/face/eyes/brown.png` | 27922 | `1331ba1034de26ded6fb07e0b92cdbc8ad483174cbe157da2eaf6ffb0b225b50` |
+| `public/images/mascot/face/eyes/green.png` | 27967 | `b44bea74c8e3e675caced3046ff6fae24ed546fba0e45bdbc4c2267db6fce6c4` |
+| `public/images/mascot/face/eyes/hazel.png` | 27878 | `1db0c8e8ef5989718fa115f275b7ca81ee2c8c2769e946e72d1f37a7e9efacc1` |
+| `public/images/mascot/hair/blonde-back.png` | 343415 | `bf983a83d9077e25df0cdc491376acfe64f4a594738eac0cd5785b474108f014` |
+| `public/images/mascot/hair/blonde-front.png` | 401713 | `3ef2f9dfb47820b11686592cbd392ce1d152eba0a45da9dbaf55a1856468930c` |
+| `public/images/mascot/hair/brown-back.png` | 333309 | `1d0df41ba22407ce3fc932f4180088906b4dc589ec4c437f16b0c97a4caebfa1` |
+| `public/images/mascot/hair/brown-front.png` | 383854 | `92ea3b47f8d6cfae088bb151e3e82ccba5276c5cdabbdea4567e4375c0384ae9` |
+| `public/images/mascot/hair/pink-back.png` | 428200 | `879097d57196eaa7b318172d43034e541d97431faa913ab4b29eb263a768dae0` |
+| `public/images/mascot/hair/pink-front.png` | 467984 | `e1ec5ad229ac8326dac7b10e9ec7910362c1878eea0b34956bcfd3075de01272` |
+| `public/images/mascot/outfits/beige.png` | 189159 | `330155bf0ba63882e9b3bdcb1b5a8c7e879331e3ba78058a4fd50f994f681cdb` |
+| `public/images/mascot/shoes/default.png` | 72410 | `4786cab9d63dd2518c55c2e9866411e55e98c53749c374e2816352c1dff8c838` |
+| `public/images/mascot/tops/beige.png` | 92881 | `2ba67befb80d396cb4282e479810e9b240fa7ce414fd23886b3e7cf1e7c6fa4a` |
+| `public/images/mascot/tops/default.png` | 97382 | `5845445578dff84144c12fc4c0b24b4489f6bf9ef20db3585b66b18e52409055` |
+| `public/images/mascot/tops/mint.png` | 87024 | `4b1f794c64448b6c85bdbecfc7c24934230c1dbfc49c03d7a1a9082e80a007fc` |
+| `public/images/mascot/tops/rose.png` | 87833 | `f9322a690ec2766db248c5473a463f0b04e37de3d6b1fc8962ebdfbdc5ac3338` |
+
+## Welcome branding and illustrations (4)
+
+| Path | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `public/images/welcome/main2.png` | 738363 | `c820a300c2c0cbae3153bebe564aacc2de43dd259c85b4542d80e45cee67fc7b` |
+| `public/images/welcome/mascot-star2.png` | 803939 | `204fe1a3432cd5d6be6f0dc9bfa956b604604dcefb301ec643d08dccab23236a` |
+| `public/images/welcome/wordmark-1024-cropped.png` | 7743 | `6c025642d6ba958ec45d7fb2940a61ac81935d42d0fbf2949c80660882611434` |
+| `public/images/welcome/wordmark-1024.png` | 12034 | `a7b19785e8dc0204405f6a51589d61c7a8d52bf12e5c099f6f9fde99da98af4a` |
+
+## Historical placeholders outside the H5C scope (2)
+
+These hashes are carried forward from the previous register, not verified by the final H5C CSV.
+
+| Path | Previously recorded SHA-256 |
 |---|---|
 | `public/badges/aurora-placeholder.png` | `66e113e841962d0b91a00f75bd99d7571f67968aa3bad7fdcf4f8991e8acd251` |
-
-## Empty favicon placeholder (1)
-
-| Path | SHA-256 |
-|---|---|
 | `public/favicon.ico` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
-
-## Mascot layers and catalog (85)
-
-| Path | SHA-256 |
-|---|---|
-| `public/images/mascot/accessories/brown-glasses.png` | `22fd0568c36fb1023b34d52a2f3f423838ae50ebca6bb7fcc3abb59032be2696` |
-| `public/images/mascot/accessories/none.png` | `71b4809e58bfa617b24c9132a4eb9dd00da3e88b1c323ef5ba63d8feae82e473` |
-| `public/images/mascot/accessories/rose-glasses.png` | `284500ce93a78e90cb4daa33742134a69410eac9ade65d13acc1bcbc848d6dc2` |
-| `public/images/mascot/backgrounds/blue.png` | `e1c00f1231c5bf5f5055e9551a9a563daeb083121fda09e3b3f7578b25c09204` |
-| `public/images/mascot/backgrounds/default.png` | `de4b5f930d4da4f75f0b31514d00414ee68b561da97b6aa82bf18c35506a8a8d` |
-| `public/images/mascot/backgrounds/grey.png` | `ca9680ce3b10d5dc5ffecbc5fe91b3615c57365077b3cb4f3f7aba5194a2172b` |
-| `public/images/mascot/backgrounds/lavender.png` | `45f34155b74b61d380436e1b6b53a8521830bdfe918939f1a53073c3edbaa3ce` |
-| `public/images/mascot/backgrounds/mint.png` | `ff7132004af8eb174850e297904df7aa92e3752a87ac59891a07bba5a2554df1` |
-| `public/images/mascot/backgrounds/peach.png` | `155314f26f2c3a8681356ebd2ba39f159fab349c2b5d87c06f8572f5048242c1` |
-| `public/images/mascot/backgrounds/pink.png` | `9f97ddfc3a77987d0dcfe296877f00325a3857c9be74efc1697f1736cca0dea9` |
-| `public/images/mascot/backgrounds/yellow.png` | `7a99b011e5793ba99d36732f9bc1e0feee5aa6600858bdfcf4dec68272c9b311` |
-| `public/images/mascot/body/deep.png` | `2a74264ec3b9b09ac2e8e5b29ce4c4674c9222bde1a37ab0a2b40112f1d9a7ae` |
-| `public/images/mascot/body/default.png` | `1164ef700032c92e1210d36a2b616324aa98215c7136b1b6996790de04ce260d` |
-| `public/images/mascot/body/tan.png` | `2e4f7c3378dd7bd1a55fc3f4db154c38610904688129c48d7889724ba42faa4b` |
-| `public/images/mascot/body/warm.png` | `776642d8d7ad1f4370cc8b66270fd5744b708e623270c4b15d00a4681a8fd64e` |
-| `public/images/mascot/bottoms/beige.png` | `6c4df1dafdf2248c685d242c3b04ed2f5b8996b1d84ad24a6a265a931dfbd638` |
-| `public/images/mascot/bottoms/jeans.png` | `e656b858e30e0d671637a097925db46b07ec79ef733b6e2bccb9f6f1d9257fb8` |
-| `public/images/mascot/catalog/0978e59c-455a-4333-92b8-5b57024788fb.png` | `295d49a831a74d7f0ab0f8362596e9d7acb9b4509e179133e7406c83e5904a90` |
-| `public/images/mascot/catalog/12881985-d189-46fa-b10c-eb17bb35d0c7.png` | `05e58c5df5b1b6e9c3a1c8e57634c3dacbf43a4fa09f4c48589bd750113e4448` |
-| `public/images/mascot/catalog/19797b21-212f-4026-8393-16c206577161.png` | `510be45456ce5f4d8cac059c0aa8cf409a74306b01017e3dc3499398e13e68b6` |
-| `public/images/mascot/catalog/207e838d-2380-48d4-a071-855cf3bb75e3.png` | `b2aec64cf8a56f4fc149f82099fd8ca8e40cef40c91c20364b4f9770a12b549b` |
-| `public/images/mascot/catalog/218cfb33-7aa8-467c-91e8-c10cd6dd19f3.png` | `2be758cf176f704f8c6fff099332acb461a78ac8a00122ee242cb9283bae1840` |
-| `public/images/mascot/catalog/2dceafc8-d269-4055-8090-d85a9462d6fc.png` | `8e4ce4a120dfd63f95b740f5094792b67d52001dc7d1aab3f382c3ea3cb7ab26` |
-| `public/images/mascot/catalog/2f62671d-c612-49dc-aa2d-0c3eec1b6cc8.png` | `36b1aa35e05add3e03698e17168c8993055f32068465038fc7912b79a2a9851d` |
-| `public/images/mascot/catalog/410c3214-240d-4e7c-add2-1ffd1f14223d.png` | `5dba42482f203bf39cfdb646a8872b7cb09f4e230596611cb1c13effc7421acb` |
-| `public/images/mascot/catalog/43583dca-8cb9-48fd-98df-74495c5472d2.png` | `35e637b827ba1b403a9761ef1952650e4927b553c7c37ca9c2f707256f77d744` |
-| `public/images/mascot/catalog/4849da38-93bf-4aee-84e3-e4b5a35df800.png` | `6a76a354cbb67be7952022e66d7a7385a6ff614c97e6a6f11c0d89b4a74554ff` |
-| `public/images/mascot/catalog/50742e17-a007-4622-a466-aa63727501ed.png` | `68166dcae9c2e61cf60c4e44d04479d394b0dc94f1496a765a837c9a25e24ffd` |
-| `public/images/mascot/catalog/549cef2a-dc87-4e36-a785-6afe214bae96.png` | `6b1d348eb9d6ddf52daa22d3d5f94cf87166b2eea8b460582d0a7c775eb71507` |
-| `public/images/mascot/catalog/54f893ac-12bd-47f0-8a8a-26172538d188.png` | `fd1341db21ad3bdb78c240f73ccd692aaaaef98ce4449eaa301eef4838c82ada` |
-| `public/images/mascot/catalog/57569e68-77c0-40c9-bdc2-ca06a21171da.png` | `7ca5705874273391d2bbe152cc8c71dbb3df689589da2d6a12a0086fe07d0096` |
-| `public/images/mascot/catalog/59df44b2-d1d2-4a13-9727-3fb147fbbc82.png` | `51b287ed6cc8b1cca909aa3554290d94e72d213c46bc6701ab9a7b60fa96be74` |
-| `public/images/mascot/catalog/5ef302b6-f459-4334-aa08-f3446723fe3e.png` | `0889784261b63d02821b77af4ec278db729d4b56b5c72715794c91d9d2cb5912` |
-| `public/images/mascot/catalog/769958ad-c77c-4388-abce-7fb61368f922.png` | `9ceb001ed5fdc3dac049e1bb049734aa23f9173bf590b4e3e47d171eaa8e9882` |
-| `public/images/mascot/catalog/77a1adad-7915-4f70-b0a4-98aa0d3ca936.png` | `7469350ecdc2547c28f5fb486605f299b6d3742051eaecd70d5ea845dd2f5fe1` |
-| `public/images/mascot/catalog/81dd8fd1-90bf-4280-b88c-426ddcf09286.png` | `b2b675b338f7313dc5debfa6baa64f25e4340c1c23995fa3bef426b170e5ec00` |
-| `public/images/mascot/catalog/861ac01a-e6e7-426c-a698-12d8ea2a01a4.png` | `d6fffac3eb5662970af6a713f4304cc85425aae490d04d9dcab980456d00162c` |
-| `public/images/mascot/catalog/8b66a1d7-06ed-41c0-af3a-9b6a0af049cc.png` | `2804cbdc9a295fd9c9ed215ece1429cff1178d2d63dbadcbcec04f0a8468001c` |
-| `public/images/mascot/catalog/8fc258d6-551d-4f70-89ae-285c460f6705.png` | `1e2cffa822dad43d6e9a61c91255c27dbee11e57316b692fb4ba403c9769896f` |
-| `public/images/mascot/catalog/91470656-5b22-418a-8d4e-2a319fa91c03.png` | `8c6fe5f3650cc8bdd6ba7b84a0611642815537af1f640a92d7447b74c1a696ba` |
-| `public/images/mascot/catalog/920824b2-a284-4e7e-b0d7-7d384ed12351.png` | `feb2ead8787467a3bc5301f4d0064a3782712a9e6c254fdb3ac7b0b36efacbfd` |
-| `public/images/mascot/catalog/93379201-584d-4b54-8e75-af19990a8bda.png` | `4598a5f6ddd886de387f4c1e7712d6701eb55f7ad952425c38972bffba09366b` |
-| `public/images/mascot/catalog/96b2008b-d370-4e8f-925e-f4b5953dc039.png` | `35e637b827ba1b403a9761ef1952650e4927b553c7c37ca9c2f707256f77d744` |
-| `public/images/mascot/catalog/9feb5e3d-6dc7-4182-b3fc-5f5a39a06cb3.png` | `687257ece6c5cb323e1f50f90cac44ac5fab2db7587d8bdbf8d669e5f5095e0a` |
-| `public/images/mascot/catalog/a1f8f1fa-16f4-4132-8568-fc26e6980b4a.png` | `0c80951cc471a86706d9bae633849be6ef84f2e56fdd044491b6bbf532d8f6d0` |
-| `public/images/mascot/catalog/aa51c718-1230-44d0-9e97-015db8830430.png` | `719ba42636bb26ffdc6079b7be3deea9558b226fdfee7c7254f257a6f5d1eb86` |
-| `public/images/mascot/catalog/af8c3e94-98e1-4382-9f08-60e89590b917.png` | `769998581ca2d6072c8cb62eab8761e00b702974304d220ac8b6cdc308c5a7c9` |
-| `public/images/mascot/catalog/b45840b3-6e93-4756-97a1-007fdff8e452.png` | `7a18d3edde2ed8ad342f744f8a69c6c32301e79e4b1d8016391ecd217f1b0b62` |
-| `public/images/mascot/catalog/b7fab07b-9ec6-4b0c-8626-702c415ec598.png` | `44f371fbf658df8747617df9a82f4a753eaf70e253b128ee3168f3a584b1c10f` |
-| `public/images/mascot/catalog/c1dbd70e-25f9-4939-a9cb-7d0dbcc2084a.png` | `f6463d4c674a32b4200b339c5e049a4019c06056ebb24c7656a02a21922b1f66` |
-| `public/images/mascot/catalog/c37fcb35-85e2-469c-b4cc-ecc24f64e6dd.png` | `a3c3590c771a01c48e4b04021ab0eca6e27d5e36135c605320bc8b61e9df6015` |
-| `public/images/mascot/catalog/c3bca70c-99b9-4779-91ed-9a1a97088503.png` | `006022291a4dc9bc5c2f9a30175968408b5b1c517efafeb1cd05dc17973b8b0b` |
-| `public/images/mascot/catalog/caf32325-f803-4524-893c-d786a62460e1.png` | `d4fa518088ca751cc56e0bd518b685e2e4903e98275cdf9c7f3e10cdca0a5fdb` |
-| `public/images/mascot/catalog/d3db48a6-3206-46b6-bba6-e996d7c821bf.png` | `810c55f6db9a3995e149fc8a30b96c6449cba4183d9d74201f5a2552008db410` |
-| `public/images/mascot/catalog/d4110af8-8d7a-4547-95cd-0d004cef19be.png` | `a89d9a29d0b0b3a77bc196c1f7f97703bb8224fb98abc79ce6666069b8daa51e` |
-| `public/images/mascot/catalog/dacc3d1a-01a8-4fed-9d39-56f0cfc783ad.png` | `1f49fc52ba9f2f53ae2fc9b239be3b98da612fc69d07129385c9b3fdcae0b1b6` |
-| `public/images/mascot/catalog/df18de7d-4a94-44c7-9a40-fe624a973c77.png` | `88145b2148f86a9fe5080b534e273a1f1f40fa9e0d69fa53afcf0d55fe53b3ed` |
-| `public/images/mascot/catalog/e6120e52-a5f1-4a54-bc92-ff1200b25b29.png` | `bf212f8816324c29c1ce91d295535e9a0db06922e910df347c398b98a7abe546` |
-| `public/images/mascot/catalog/eb45101f-1cda-4e28-9c14-86002f4e26f4.png` | `85b521e154e5efecbb7d89ecc00f3146a2be4c1561a04e908f6bc34df3672c47` |
-| `public/images/mascot/catalog/f335e7a9-8dc1-4ea5-81fa-b890166a4c21.png` | `48bb4df2d534c9a8c7a5206f59d670c8805c4e0fbff0ac21e82fa93f88b17712` |
-| `public/images/mascot/catalog/f6c81c34-f231-4045-a63b-01e0b505d299.png` | `97ca3b6a7f2b97a56ddaa47a3d67bb944eed3f0f6518b14ee82242cc45393164` |
-| `public/images/mascot/catalog/fb698313-86ef-4086-a000-4533455abc11.png` | `74bb54c3ca757f053a3088b5a62b074fcbfe51cadd6c84687d2a29676599aee0` |
-| `public/images/mascot/catalog/fd10e077-e162-4261-8dd1-456b8aa95a92.png` | `026cbe5900110f964cd85b55205e9ae098ba5dc769451d6c04d729969de3d24e` |
-| `public/images/mascot/face/blush/none.png` | `d6ed27a2b5980b3c26d4bd1e591e7c806228d6a42ad8867f86cf39051d622bdd` |
-| `public/images/mascot/face/blush/peach.png` | `85f640953efddb82b0f1d917d5b37c7bc437056c62108c32ec9e8101fa2a09fa` |
-| `public/images/mascot/face/blush/rose.png` | `eaf9d209d91cea1c835f2a2cba16d42def6ce56a3e8055e9d84a7dcaab5f9912` |
-| `public/images/mascot/face/blush/soft.png` | `1f89967fb3b74d6a418721b2d6ac6a6b516febbd03bb67498af1fd0cddc9ad08` |
-| `public/images/mascot/face/expressions/neutral.png` | `5e6a05bc568f4f6fa9fe97b761bc2aee2507873b0fe28f8daf0fe3e417817f80` |
-| `public/images/mascot/face/expressions/sad.png` | `9af2225d8da9efc800a0f0777caed3a7283b735c799939ef79c70e6f6e7c99eb` |
-| `public/images/mascot/face/eyes/blue.png` | `c976036e6aa907b7544c61132a9479cc541712c80f0fe7ea4c26e4bf5da57e4d` |
-| `public/images/mascot/face/eyes/brown.png` | `e4d5dee628cd52368792f1de14f120eb9ef2d4ba21e341708d1725865331b133` |
-| `public/images/mascot/face/eyes/green.png` | `b5e10f1da87f37813df8331190210a254c10946a4263a97b9995bf5f8fcbb6db` |
-| `public/images/mascot/face/eyes/hazel.png` | `33387cd8bdb31dca74a190cc882f54ef6df75692530ff88dcfacc7a33d594859` |
-| `public/images/mascot/hair/blonde-back.png` | `cac4f3189b8e72af69e23abed9fb90ddf9a5ee538f1b87a6096c0ed29606b46c` |
-| `public/images/mascot/hair/blonde-front.png` | `65190d26869fe9dccf955974de24d3187a914fed379d8fa42a717a04116baeec` |
-| `public/images/mascot/hair/brown-back.png` | `077dc32c60ebc82f60dfe8cfc87bff4e3846c869e280224cb8e1cf77cf1f38c4` |
-| `public/images/mascot/hair/brown-front.png` | `d4cd8384e2288d305eb4d104e737eb3a1b7c30521273774599e353666a338e59` |
-| `public/images/mascot/hair/pink-back.png` | `40dd10c71a53cd8291e9306b980ba748da331b40f50ac6a1b24f30e400169468` |
-| `public/images/mascot/hair/pink-front.png` | `0a9e3b1a2fd0dc671b9797c13bedddd4477c993188c9e7eed80661a10920ae83` |
-| `public/images/mascot/outfits/beige.png` | `1532d36cf0e32244fa2eb50658f85566b1be040fd9baea2620517630bef8ebfd` |
-| `public/images/mascot/shoes/default.png` | `0ec96cd597fc6988d35c7a2f39292f87b533932ff90ad88132fcfd29af1df7cf` |
-| `public/images/mascot/tops/beige.png` | `6714f7fda8dc56939c9bad778355112c7e224baa42ef1ec7da1a7f49caaa3658` |
-| `public/images/mascot/tops/default.png` | `78f9dd993e7b61ae8a69cabb301d8bf3ef64f1d2704463b1d404b917efda1fea` |
-| `public/images/mascot/tops/mint.png` | `3406577208a7bca8ea1d0814edb7df8cc18af9b2fce5f259056ea08bda1d038b` |
-| `public/images/mascot/tops/rose.png` | `626eadb4850bffe479c0ff619e2a091a3ff9dcbf188efcfe462e8b5dec6fecda` |
-
-## Welcome branding and illustrations (5)
-
-| Path | SHA-256 |
-|---|---|
-| `public/images/welcome/main2.png` | `57604d80dce99341961f4d8742750bb2aac678cb5cdf392a1a4c8221da0a4859` |
-| `public/images/welcome/mascot-star2.png` | `5d10627854906d6ea2a8e2204ff63c878cb76b12a86df017fb681f5a4e8d4d8f` |
-| `public/images/welcome/wordmark-1024-cropped.png` | `35d1221e2f9f994b67620e7466ad71a38ddd3bc5616247e4e5ffb535e9df0b64` |
-| `public/images/welcome/wordmark-1024.png` | `4d80392a83eeaf7e4e62f233e39409ad2eefda18adadd760700cd1b0ed32e885` |

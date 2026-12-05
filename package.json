@@ -3,7 +3,9 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "vite build"
+        "build": "vite build",
+        "predev": "php scripts/build-skeleton-templates.php",
+        "prebuild": "php scripts/build-skeleton-templates.php"
     },
     "devDependencies": {
         "@axe-core/playwright": "^4.14.1",

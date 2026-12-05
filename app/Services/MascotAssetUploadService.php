@@ -43,8 +43,18 @@ class MascotAssetUploadService
             }
             imagealphablending($source, false);
             imagesavealpha($source, true);
+
+            // Retain the existing GD normalization and choose the smaller PNG.
+            // No quantization, resizing or change to the decoded GD pixels.
+            $standard = $this->encodePng($source, 6);
+            if ($standard === null) {
+                throw ValidationException::withMessages([$field => t('mascot.admin.upload_failed')]);
+            }
+            $optimized = $this->encodePng($source, 9);
+            $bytes = $optimized !== null && strlen($optimized) < strlen($standard) ? $optimized : $standard;
+
             File::ensureDirectoryExists(public_path('images/mascot/catalog'));
-            if (!imagepng($source, public_path($path), 6)) {
+            if (File::put(public_path($path), $bytes) !== strlen($bytes)) {
                 throw ValidationException::withMessages([$field => t('mascot.admin.upload_failed')]);
             }
             return $path;
@@ -53,6 +63,25 @@ class MascotAssetUploadService
             throw $error;
         } finally {
             imagedestroy($source);
+        }
+    }
+
+    private function encodePng(\GdImage $source, int $compression): ?string
+    {
+        if (!ob_start()) {
+            return null;
+        }
+        try {
+            if (!imagepng($source, null, $compression)) {
+                return null;
+            }
+            $bytes = ob_get_contents();
+            if ($bytes === false || !str_starts_with($bytes, "\x89PNG\r\n\x1a\n") || !str_ends_with($bytes, "IEND\xae\x42\x60\x82")) {
+                return null;
+            }
+            return $bytes;
+        } finally {
+            ob_end_clean();
         }
     }
 }

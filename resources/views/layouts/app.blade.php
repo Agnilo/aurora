@@ -63,7 +63,7 @@
     <main id="main" class="app-main">
         @yield('content')
         @auth
-            <x-page-skeletons />
+            <x-page-skeleton-host />
         @endauth
     </main>
 

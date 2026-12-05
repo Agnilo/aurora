@@ -294,12 +294,12 @@
     "src": "node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-vietnamese-700-normal.woff2"
   },
   "resources/css/admin/app.css": {
-    "file": "assets/app-DTKDdUr0.css",
+    "file": "assets/app-dYgRBDJ_.css",
     "src": "resources/css/admin/app.css",
     "isEntry": true
   },
   "resources/css/frontend/app.css": {
-    "file": "assets/app-SAnYAGV3.css",
+    "file": "assets/app-DHXbEmcV.css",
     "src": "resources/css/frontend/app.css",
     "isEntry": true
   },
@@ -324,7 +324,7 @@
     "isEntry": true
   },
   "resources/js/admin.js": {
-    "file": "assets/admin-Dw_V3Inw.js",
+    "file": "assets/admin-BljYHY5p.js",
     "name": "admin",
     "src": "resources/js/admin.js",
     "isEntry": true,
@@ -334,7 +334,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-htICPXsq.js",
+    "file": "assets/app-BUK2aH4v.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,

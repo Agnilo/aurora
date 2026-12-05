@@ -1,3 +1,5 @@
+import pageSkeletonMarkup from './generated/page-skeletons.json';
+
 // Native navigation only: never replace history, fetch a second page, or hold back ready content.
 const main = document.querySelector('#main.app-main');
 const host = main?.querySelector('[data-page-skeleton-host]');
@@ -7,15 +9,15 @@ if (main && host) {
     let previousBusy = null;
     let active = false;
     let scrollBefore = null;
-    const templates = new Map([...main.querySelectorAll('template[data-page-skeleton-template]')]
-        .map(template => [template.dataset.pageSkeletonTemplate, template]));
+    const formRoutes = JSON.parse(host.dataset.formRoutes || '{}');
+    const templates = new Map(Object.entries(pageSkeletonMarkup).map(([name, html]) => [name, { html, formRoute: formRoutes[name] }]));
 
     // Match only the six named Laravel form routes rendered by the server.
     function resolveFormSkeleton(destination) {
         const marker = '__aurora_record__';
         for (const template of templates.values()) {
-            if (!template.dataset.formRoute) continue;
-            const path = new URL(template.dataset.formRoute, window.location.href).pathname;
+            if (!template.formRoute) continue;
+            const path = new URL(template.formRoute, window.location.href).pathname;
             if (!path.includes(marker)) {
                 if (destination.pathname === path) return template;
                 continue;
@@ -46,7 +48,9 @@ if (main && host) {
         previousBusy = main.getAttribute('aria-busy');
         scrollBefore = { x: window.scrollX, y: window.scrollY };
         document.querySelector('dialog#plan-chooser[open]')?.close();
-        host.replaceChildren(template.content.cloneNode(true));
+        const fragment = document.createElement('template');
+        fragment.innerHTML = template.html;
+        host.replaceChildren(fragment.content);
         host.hidden = false;
         main.setAttribute('aria-busy', 'true');
         main.setAttribute('data-page-skeleton-loading', '');

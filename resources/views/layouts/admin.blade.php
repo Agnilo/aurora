@@ -24,7 +24,7 @@
         <main id="admin-main" class="admin-content" tabindex="-1">
             <div class="admin-container">
                 @yield('content')
-                <x-admin-skeletons />
+                <x-admin-skeleton-host />
             </div>
         </main>
     </div>
