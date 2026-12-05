@@ -1,0 +1,1251 @@
+{
+    "schema": [
+        {
+            "type": "index",
+            "name": "account_asset_deletions_path_unique",
+            "tbl_name": "account_asset_deletions",
+            "sql": "CREATE UNIQUE INDEX \"account_asset_deletions_path_unique\" on \"account_asset_deletions\" (\"path\")"
+        },
+        {
+            "type": "index",
+            "name": "assessment_answers_assessment_question_unique",
+            "tbl_name": "user_assessment_answers",
+            "sql": "CREATE UNIQUE INDEX \"assessment_answers_assessment_question_unique\" on \"user_assessment_answers\" (\"user_assessment_id\", \"assessment_question_id\")"
+        },
+        {
+            "type": "index",
+            "name": "assessment_questions_version_code_unique",
+            "tbl_name": "assessment_questions",
+            "sql": "CREATE UNIQUE INDEX \"assessment_questions_version_code_unique\" on \"assessment_questions\" (\"questionnaire_type\", \"questionnaire_version\", \"locale\", \"code\")"
+        },
+        {
+            "type": "index",
+            "name": "badge_categories_key_unique",
+            "tbl_name": "badge_categories",
+            "sql": "CREATE UNIQUE INDEX \"badge_categories_key_unique\" on \"badge_categories\" (\"key\")"
+        },
+        {
+            "type": "index",
+            "name": "badge_user_user_id_badge_id_unique",
+            "tbl_name": "badge_user",
+            "sql": "CREATE UNIQUE INDEX \"badge_user_user_id_badge_id_unique\" on \"badge_user\" (\"user_id\", \"badge_id\")"
+        },
+        {
+            "type": "index",
+            "name": "badges_active_index",
+            "tbl_name": "badges",
+            "sql": "CREATE INDEX \"badges_active_index\" on \"badges\" (\"active\")"
+        },
+        {
+            "type": "index",
+            "name": "badges_key_unique",
+            "tbl_name": "badges",
+            "sql": "CREATE UNIQUE INDEX \"badges_key_unique\" on \"badges\" (\"key\")"
+        },
+        {
+            "type": "index",
+            "name": "bonus_contexts_key_unique",
+            "tbl_name": "bonus_contexts",
+            "sql": "CREATE UNIQUE INDEX \"bonus_contexts_key_unique\" on \"bonus_contexts\" (\"key\")"
+        },
+        {
+            "type": "index",
+            "name": "bonuses_key_unique",
+            "tbl_name": "bonuses",
+            "sql": "CREATE UNIQUE INDEX \"bonuses_key_unique\" on \"bonuses\" (\"key\")"
+        },
+        {
+            "type": "index",
+            "name": "category_levels_user_id_category_id_unique",
+            "tbl_name": "category_levels",
+            "sql": "CREATE UNIQUE INDEX \"category_levels_user_id_category_id_unique\" on \"category_levels\" (\"user_id\", \"category_id\")"
+        },
+        {
+            "type": "index",
+            "name": "coin_awards_owner_date_idx",
+            "tbl_name": "user_coin_awards",
+            "sql": "CREATE INDEX \"coin_awards_owner_date_idx\" on \"user_coin_awards\" (\"user_id\", \"awarded_at\")"
+        },
+        {
+            "type": "index",
+            "name": "failed_jobs_uuid_unique",
+            "tbl_name": "failed_jobs",
+            "sql": "CREATE UNIQUE INDEX \"failed_jobs_uuid_unique\" on \"failed_jobs\" (\"uuid\")"
+        },
+        {
+            "type": "index",
+            "name": "focus_sessions_user_id_active_slot_unique",
+            "tbl_name": "focus_sessions",
+            "sql": "CREATE UNIQUE INDEX \"focus_sessions_user_id_active_slot_unique\" on \"focus_sessions\" (\"user_id\", \"active_slot\")"
+        },
+        {
+            "type": "index",
+            "name": "focus_sessions_user_id_mode_finished_epoch_index",
+            "tbl_name": "focus_sessions",
+            "sql": "CREATE INDEX \"focus_sessions_user_id_mode_finished_epoch_index\" on \"focus_sessions\" (\"user_id\", \"mode\", \"finished_epoch\")"
+        },
+        {
+            "type": "index",
+            "name": "goals_owner_category_completed_idx",
+            "tbl_name": "goals",
+            "sql": "CREATE INDEX \"goals_owner_category_completed_idx\" on \"goals\" (\"user_id\", \"category_id\", \"is_completed\")"
+        },
+        {
+            "type": "index",
+            "name": "habit_completions_date_habit_idx",
+            "tbl_name": "habit_completions",
+            "sql": "CREATE INDEX \"habit_completions_date_habit_idx\" on \"habit_completions\" (\"completed_at\", \"habit_id\")"
+        },
+        {
+            "type": "index",
+            "name": "habit_completions_habit_date_idx",
+            "tbl_name": "habit_completions",
+            "sql": "CREATE INDEX \"habit_completions_habit_date_idx\" on \"habit_completions\" (\"habit_id\", \"completed_at\")"
+        },
+        {
+            "type": "index",
+            "name": "habit_completions_habit_id_period_start_unique",
+            "tbl_name": "habit_completions",
+            "sql": "CREATE UNIQUE INDEX \"habit_completions_habit_id_period_start_unique\" on \"habit_completions\" (\"habit_id\", \"period_start\")"
+        },
+        {
+            "type": "index",
+            "name": "habits_goal_id_index",
+            "tbl_name": "habits",
+            "sql": "CREATE INDEX \"habits_goal_id_index\" on \"habits\" (\"goal_id\")"
+        },
+        {
+            "type": "index",
+            "name": "habits_owner_archive_category_idx",
+            "tbl_name": "habits",
+            "sql": "CREATE INDEX \"habits_owner_archive_category_idx\" on \"habits\" (\"user_id\", \"archived_at\", \"category_id\")"
+        },
+        {
+            "type": "index",
+            "name": "habits_source_task_id_unique",
+            "tbl_name": "habits",
+            "sql": "CREATE UNIQUE INDEX \"habits_source_task_id_unique\" on \"habits\" (\"source_task_id\")"
+        },
+        {
+            "type": "index",
+            "name": "interaction_buckets_activity_date_index",
+            "tbl_name": "interaction_buckets",
+            "sql": "CREATE INDEX \"interaction_buckets_activity_date_index\" on \"interaction_buckets\" (\"activity_date\")"
+        },
+        {
+            "type": "index",
+            "name": "interaction_buckets_user_id_activity_date_index",
+            "tbl_name": "interaction_buckets",
+            "sql": "CREATE INDEX \"interaction_buckets_user_id_activity_date_index\" on \"interaction_buckets\" (\"user_id\", \"activity_date\")"
+        },
+        {
+            "type": "index",
+            "name": "interaction_window_unique",
+            "tbl_name": "interaction_buckets",
+            "sql": "CREATE UNIQUE INDEX \"interaction_window_unique\" on \"interaction_buckets\" (\"user_id\", \"section\", \"bucket\")"
+        },
+        {
+            "type": "index",
+            "name": "jobs_queue_index",
+            "tbl_name": "jobs",
+            "sql": "CREATE INDEX \"jobs_queue_index\" on \"jobs\" (\"queue\")"
+        },
+        {
+            "type": "index",
+            "name": "languages_code_unique",
+            "tbl_name": "languages",
+            "sql": "CREATE UNIQUE INDEX \"languages_code_unique\" on \"languages\" (\"code\")"
+        },
+        {
+            "type": "index",
+            "name": "legal_document_versions_version_unique",
+            "tbl_name": "legal_document_versions",
+            "sql": "CREATE UNIQUE INDEX \"legal_document_versions_version_unique\" on \"legal_document_versions\" (\"version\")"
+        },
+        {
+            "type": "index",
+            "name": "levels_level_from_level_to_unique",
+            "tbl_name": "levels",
+            "sql": "CREATE UNIQUE INDEX \"levels_level_from_level_to_unique\" on \"levels\" (\"level_from\", \"level_to\")"
+        },
+        {
+            "type": "index",
+            "name": "mascot_items_compatibility_index",
+            "tbl_name": "mascot_items",
+            "sql": "CREATE INDEX \"mascot_items_compatibility_index\" on \"mascot_items\" (\"compatibility\")"
+        },
+        {
+            "type": "index",
+            "name": "mascot_items_slot_key_unique",
+            "tbl_name": "mascot_items",
+            "sql": "CREATE UNIQUE INDEX \"mascot_items_slot_key_unique\" on \"mascot_items\" (\"slot\", \"key\")"
+        },
+        {
+            "type": "index",
+            "name": "milestones_goal_idx",
+            "tbl_name": "milestones",
+            "sql": "CREATE INDEX \"milestones_goal_idx\" on \"milestones\" (\"goal_id\")"
+        },
+        {
+            "type": "index",
+            "name": "model_has_permissions_model_id_model_type_index",
+            "tbl_name": "model_has_permissions",
+            "sql": "CREATE INDEX \"model_has_permissions_model_id_model_type_index\" on \"model_has_permissions\" (\"model_id\", \"model_type\")"
+        },
+        {
+            "type": "index",
+            "name": "model_has_roles_model_id_model_type_index",
+            "tbl_name": "model_has_roles",
+            "sql": "CREATE INDEX \"model_has_roles_model_id_model_type_index\" on \"model_has_roles\" (\"model_id\", \"model_type\")"
+        },
+        {
+            "type": "index",
+            "name": "notifications_inbox_index",
+            "tbl_name": "notifications",
+            "sql": "CREATE INDEX \"notifications_inbox_index\" on \"notifications\" (\"notifiable_type\", \"notifiable_id\", \"dismissed_at\", \"read_at\")"
+        },
+        {
+            "type": "index",
+            "name": "permissions_name_guard_name_unique",
+            "tbl_name": "permissions",
+            "sql": "CREATE UNIQUE INDEX \"permissions_name_guard_name_unique\" on \"permissions\" (\"name\", \"guard_name\")"
+        },
+        {
+            "type": "index",
+            "name": "points_log_admin_activity_idx",
+            "tbl_name": "points_log",
+            "sql": "CREATE INDEX \"points_log_admin_activity_idx\" on \"points_log\" (\"type\", \"created_at\", \"user_id\")"
+        },
+        {
+            "type": "index",
+            "name": "points_log_goal_type_idx",
+            "tbl_name": "points_log",
+            "sql": "CREATE INDEX \"points_log_goal_type_idx\" on \"points_log\" (\"goal_id\", \"type\")"
+        },
+        {
+            "type": "index",
+            "name": "points_log_habit_completion_id_unique",
+            "tbl_name": "points_log",
+            "sql": "CREATE UNIQUE INDEX \"points_log_habit_completion_id_unique\" on \"points_log\" (\"habit_completion_id\")"
+        },
+        {
+            "type": "index",
+            "name": "points_log_milestone_type_idx",
+            "tbl_name": "points_log",
+            "sql": "CREATE INDEX \"points_log_milestone_type_idx\" on \"points_log\" (\"milestone_id\", \"type\")"
+        },
+        {
+            "type": "index",
+            "name": "points_log_owner_category_idx",
+            "tbl_name": "points_log",
+            "sql": "CREATE INDEX \"points_log_owner_category_idx\" on \"points_log\" (\"user_id\", \"category_id\")"
+        },
+        {
+            "type": "index",
+            "name": "points_log_owner_date_idx",
+            "tbl_name": "points_log",
+            "sql": "CREATE INDEX \"points_log_owner_date_idx\" on \"points_log\" (\"user_id\", \"created_at\")"
+        },
+        {
+            "type": "index",
+            "name": "points_log_task_type_idx",
+            "tbl_name": "points_log",
+            "sql": "CREATE INDEX \"points_log_task_type_idx\" on \"points_log\" (\"task_id\", \"type\")"
+        },
+        {
+            "type": "index",
+            "name": "roles_name_guard_name_unique",
+            "tbl_name": "roles",
+            "sql": "CREATE UNIQUE INDEX \"roles_name_guard_name_unique\" on \"roles\" (\"name\", \"guard_name\")"
+        },
+        {
+            "type": "index",
+            "name": "sessions_last_activity_index",
+            "tbl_name": "sessions",
+            "sql": "CREATE INDEX \"sessions_last_activity_index\" on \"sessions\" (\"last_activity\")"
+        },
+        {
+            "type": "index",
+            "name": "sessions_user_id_index",
+            "tbl_name": "sessions",
+            "sql": "CREATE INDEX \"sessions_user_id_index\" on \"sessions\" (\"user_id\")"
+        },
+        {
+            "type": "index",
+            "name": "tasks_goal_milestone_idx",
+            "tbl_name": "tasks",
+            "sql": "CREATE INDEX \"tasks_goal_milestone_idx\" on \"tasks\" (\"goal_id\", \"milestone_id\")"
+        },
+        {
+            "type": "index",
+            "name": "tasks_milestone_idx",
+            "tbl_name": "tasks",
+            "sql": "CREATE INDEX \"tasks_milestone_idx\" on \"tasks\" (\"milestone_id\")"
+        },
+        {
+            "type": "index",
+            "name": "tasks_owner_archive_schedule_idx",
+            "tbl_name": "tasks",
+            "sql": "CREATE INDEX \"tasks_owner_archive_schedule_idx\" on \"tasks\" (\"user_id\", \"archived_at\", \"scheduled_on\")"
+        },
+        {
+            "type": "index",
+            "name": "tasks_owner_completed_idx",
+            "tbl_name": "tasks",
+            "sql": "CREATE INDEX \"tasks_owner_completed_idx\" on \"tasks\" (\"user_id\", \"completed_at\")"
+        },
+        {
+            "type": "index",
+            "name": "tasks_scheduled_on_index",
+            "tbl_name": "tasks",
+            "sql": "CREATE INDEX \"tasks_scheduled_on_index\" on \"tasks\" (\"scheduled_on\")"
+        },
+        {
+            "type": "index",
+            "name": "translation_groups_key_unique",
+            "tbl_name": "translation_groups",
+            "sql": "CREATE UNIQUE INDEX \"translation_groups_key_unique\" on \"translation_groups\" (\"key\")"
+        },
+        {
+            "type": "index",
+            "name": "translation_groups_name_unique",
+            "tbl_name": "translation_groups",
+            "sql": "CREATE UNIQUE INDEX \"translation_groups_name_unique\" on \"translation_groups\" (\"name\")"
+        },
+        {
+            "type": "index",
+            "name": "translations_language_code_index",
+            "tbl_name": "translations",
+            "sql": "CREATE INDEX \"translations_language_code_index\" on \"translations\" (\"language_code\")"
+        },
+        {
+            "type": "index",
+            "name": "translations_unique",
+            "tbl_name": "translations",
+            "sql": "CREATE UNIQUE INDEX \"translations_unique\" on \"translations\" (\"group\", \"key\", \"language_code\")"
+        },
+        {
+            "type": "index",
+            "name": "user_assessments_history_index",
+            "tbl_name": "user_assessments",
+            "sql": "CREATE INDEX \"user_assessments_history_index\" on \"user_assessments\" (\"user_id\", \"type\", \"completed_at\")"
+        },
+        {
+            "type": "index",
+            "name": "user_coin_awards_user_id_award_type_awardable_id_unique",
+            "tbl_name": "user_coin_awards",
+            "sql": "CREATE UNIQUE INDEX \"user_coin_awards_user_id_award_type_awardable_id_unique\" on \"user_coin_awards\" (\"user_id\", \"award_type\", \"awardable_id\")"
+        },
+        {
+            "type": "index",
+            "name": "user_details_handle_unique",
+            "tbl_name": "user_details",
+            "sql": "CREATE UNIQUE INDEX \"user_details_handle_unique\" on \"user_details\" (\"handle\")"
+        },
+        {
+            "type": "index",
+            "name": "user_details_user_id_unique",
+            "tbl_name": "user_details",
+            "sql": "CREATE UNIQUE INDEX \"user_details_user_id_unique\" on \"user_details\" (\"user_id\")"
+        },
+        {
+            "type": "index",
+            "name": "user_game_details_user_id_unique",
+            "tbl_name": "user_game_details",
+            "sql": "CREATE UNIQUE INDEX \"user_game_details_user_id_unique\" on \"user_game_details\" (\"user_id\")"
+        },
+        {
+            "type": "index",
+            "name": "user_legal_confirmations_user_id_legal_document_version_id_unique",
+            "tbl_name": "user_legal_confirmations",
+            "sql": "CREATE UNIQUE INDEX \"user_legal_confirmations_user_id_legal_document_version_id_unique\" on \"user_legal_confirmations\" (\"user_id\", \"legal_document_version_id\")"
+        },
+        {
+            "type": "index",
+            "name": "user_mascot_items_user_id_mascot_item_id_unique",
+            "tbl_name": "user_mascot_items",
+            "sql": "CREATE UNIQUE INDEX \"user_mascot_items_user_id_mascot_item_id_unique\" on \"user_mascot_items\" (\"user_id\", \"mascot_item_id\")"
+        },
+        {
+            "type": "index",
+            "name": "user_mascots_user_id_unique",
+            "tbl_name": "user_mascots",
+            "sql": "CREATE UNIQUE INDEX \"user_mascots_user_id_unique\" on \"user_mascots\" (\"user_id\")"
+        },
+        {
+            "type": "index",
+            "name": "user_preferences_user_id_unique",
+            "tbl_name": "user_preferences",
+            "sql": "CREATE UNIQUE INDEX \"user_preferences_user_id_unique\" on \"user_preferences\" (\"user_id\")"
+        },
+        {
+            "type": "index",
+            "name": "user_streaks_user_id_activity_date_unique",
+            "tbl_name": "user_streaks",
+            "sql": "CREATE UNIQUE INDEX \"user_streaks_user_id_activity_date_unique\" on \"user_streaks\" (\"user_id\", \"activity_date\")"
+        },
+        {
+            "type": "index",
+            "name": "users_email_unique",
+            "tbl_name": "users",
+            "sql": "CREATE UNIQUE INDEX \"users_email_unique\" on \"users\" (\"email\")"
+        },
+        {
+            "type": "index",
+            "name": "weekly_reflections_user_id_week_start_unique",
+            "tbl_name": "weekly_reflections",
+            "sql": "CREATE UNIQUE INDEX \"weekly_reflections_user_id_week_start_unique\" on \"weekly_reflections\" (\"user_id\", \"week_start\")"
+        },
+        {
+            "type": "index",
+            "name": "xp_rules_key_unique",
+            "tbl_name": "xp_rules",
+            "sql": "CREATE UNIQUE INDEX \"xp_rules_key_unique\" on \"xp_rules\" (\"key\")"
+        },
+        {
+            "type": "table",
+            "name": "account_asset_deletions",
+            "tbl_name": "account_asset_deletions",
+            "sql": "CREATE TABLE \"account_asset_deletions\" (\"id\" integer primary key autoincrement not null, \"path\" varchar not null, \"created_at\" datetime not null)"
+        },
+        {
+            "type": "table",
+            "name": "aggregate_statistics_consents",
+            "tbl_name": "aggregate_statistics_consents",
+            "sql": "CREATE TABLE \"aggregate_statistics_consents\" (\"user_id\" integer not null, \"consented_at\" datetime not null, \"first_bucket\" integer not null, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade, primary key (\"user_id\"))"
+        },
+        {
+            "type": "table",
+            "name": "apply_xp_rewards",
+            "tbl_name": "apply_xp_rewards",
+            "sql": "CREATE TABLE \"apply_xp_rewards\" (\"id\" integer primary key autoincrement not null, \"created_at\" datetime, \"updated_at\" datetime)"
+        },
+        {
+            "type": "table",
+            "name": "assessment_questions",
+            "tbl_name": "assessment_questions",
+            "sql": "CREATE TABLE \"assessment_questions\" (\"id\" integer primary key autoincrement not null, \"code\" varchar not null, \"questionnaire_type\" varchar not null, \"questionnaire_version\" varchar not null, \"locale\" varchar not null default 'lt', \"text\" text not null, \"answer_type\" varchar not null, \"options\" text, \"profile_dimension\" varchar, \"sort_order\" integer not null default '0', \"is_required\" tinyint(1) not null default '0', \"created_at\" datetime, \"updated_at\" datetime, \"text_key\" varchar)"
+        },
+        {
+            "type": "table",
+            "name": "badge_categories",
+            "tbl_name": "badge_categories",
+            "sql": "CREATE TABLE \"badge_categories\" (\"id\" integer primary key autoincrement not null, \"key\" varchar not null, \"label\" varchar not null, \"active\" tinyint(1) not null default '1', \"created_at\" datetime, \"updated_at\" datetime)"
+        },
+        {
+            "type": "table",
+            "name": "badge_user",
+            "tbl_name": "badge_user",
+            "sql": "CREATE TABLE \"badge_user\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"badge_id\" integer not null, \"awarded_at\" datetime, \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade, foreign key(\"badge_id\") references \"badges\"(\"id\") on delete cascade)"
+        },
+        {
+            "type": "table",
+            "name": "badges",
+            "tbl_name": "badges",
+            "sql": "CREATE TABLE \"badges\" (\"id\" integer primary key autoincrement not null, \"key\" varchar not null, \"name\" varchar not null, \"description\" text not null, \"icon\" varchar, \"condition\" text, \"created_at\" datetime, \"updated_at\" datetime, \"badge_category_id\" integer not null, \"icon_path\" varchar, \"active\" tinyint(1) not null default '1', foreign key(\"badge_category_id\") references \"badge_categories\"(\"id\") on delete cascade)"
+        },
+        {
+            "type": "table",
+            "name": "bonus_contexts",
+            "tbl_name": "bonus_contexts",
+            "sql": "CREATE TABLE \"bonus_contexts\" (\"id\" integer primary key autoincrement not null, \"key\" varchar not null, \"label\" varchar not null, \"description\" text, \"active\" tinyint(1) not null default '1', \"created_at\" datetime, \"updated_at\" datetime)"
+        },
+        {
+            "type": "table",
+            "name": "bonuses",
+            "tbl_name": "bonuses",
+            "sql": "CREATE TABLE \"bonuses\" (\"id\" integer primary key autoincrement not null, \"key\" varchar not null, \"label\" varchar not null, \"type\" varchar not null, \"value\" numeric not null, \"active\" tinyint(1) not null default ('1'), \"created_at\" datetime, \"updated_at\" datetime, \"context\" varchar not null default ('general'), \"bonus_context_id\" integer, \"streak_days\" integer)"
+        },
+        {
+            "type": "table",
+            "name": "cache",
+            "tbl_name": "cache",
+            "sql": "CREATE TABLE \"cache\" (\"key\" varchar not null, \"value\" text not null, \"expiration\" integer not null, primary key (\"key\"))"
+        },
+        {
+            "type": "table",
+            "name": "cache_locks",
+            "tbl_name": "cache_locks",
+            "sql": "CREATE TABLE \"cache_locks\" (\"key\" varchar not null, \"owner\" varchar not null, \"expiration\" integer not null, primary key (\"key\"))"
+        },
+        {
+            "type": "table",
+            "name": "categories",
+            "tbl_name": "categories",
+            "sql": "CREATE TABLE \"categories\" (\"id\" integer primary key autoincrement not null, \"name\" varchar not null, \"color\" varchar, \"max_points\" integer not null default '100', \"icon\" varchar, \"created_at\" datetime, \"updated_at\" datetime, \"order\" integer not null default '0', \"image\" varchar)"
+        },
+        {
+            "type": "table",
+            "name": "category_levels",
+            "tbl_name": "category_levels",
+            "sql": "CREATE TABLE \"category_levels\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"category_id\" integer not null, \"level\" integer not null default '1', \"xp\" integer not null default '0', \"xp_next\" integer not null default '100', \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade, foreign key(\"category_id\") references \"categories\"(\"id\") on delete cascade)"
+        },
+        {
+            "type": "table",
+            "name": "coin_reward_settings",
+            "tbl_name": "coin_reward_settings",
+            "sql": "CREATE TABLE \"coin_reward_settings\" (\"key\" varchar not null, \"coins\" integer not null, \"created_at\" datetime, \"updated_at\" datetime, primary key (\"key\"))"
+        },
+        {
+            "type": "table",
+            "name": "community_participants",
+            "tbl_name": "community_participants",
+            "sql": "CREATE TABLE \"community_participants\" (\"user_id\" integer not null, \"joined_at\" datetime not null, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade, primary key (\"user_id\"))"
+        },
+        {
+            "type": "table",
+            "name": "failed_jobs",
+            "tbl_name": "failed_jobs",
+            "sql": "CREATE TABLE \"failed_jobs\" (\"id\" integer primary key autoincrement not null, \"uuid\" varchar not null, \"connection\" text not null, \"queue\" text not null, \"payload\" text not null, \"exception\" text not null, \"failed_at\" datetime not null default CURRENT_TIMESTAMP)"
+        },
+        {
+            "type": "table",
+            "name": "focus_preferences",
+            "tbl_name": "focus_preferences",
+            "sql": "CREATE TABLE \"focus_preferences\" (\"user_id\" integer not null, \"work_minutes\" integer not null default '25', \"short_minutes\" integer not null default '5', \"long_minutes\" integer not null default '15', \"round\" integer not null default '0', \"next_mode\" varchar not null default 'work', \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade, primary key (\"user_id\"))"
+        },
+        {
+            "type": "table",
+            "name": "focus_sessions",
+            "tbl_name": "focus_sessions",
+            "sql": "CREATE TABLE \"focus_sessions\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"task_id\" integer, \"category_id\" integer, \"task_title\" varchar, \"mode\" varchar not null, \"status\" varchar not null default 'running', \"active_slot\" integer default '1', \"planned_seconds\" integer not null, \"elapsed_seconds\" integer not null default '0', \"running_since\" integer, \"started_epoch\" integer not null, \"finished_epoch\" integer, \"revision\" integer not null default '0', \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade, foreign key(\"task_id\") references \"tasks\"(\"id\") on delete set null, foreign key(\"category_id\") references \"categories\"(\"id\") on delete set null)"
+        },
+        {
+            "type": "table",
+            "name": "goal_bonuses",
+            "tbl_name": "goal_bonuses",
+            "sql": "CREATE TABLE \"goal_bonuses\" (\"id\" integer primary key autoincrement not null, \"condition_type\" varchar not null, \"condition_value\" varchar, \"bonus_xp\" integer not null, \"active\" tinyint(1) not null default '1', \"created_at\" datetime, \"updated_at\" datetime)"
+        },
+        {
+            "type": "table",
+            "name": "goal_priorities",
+            "tbl_name": "goal_priorities",
+            "sql": "CREATE TABLE \"goal_priorities\" (\"id\" integer primary key autoincrement not null, \"name\" varchar not null, \"color\" varchar, \"order\" integer not null default '0', \"created_at\" datetime, \"updated_at\" datetime)"
+        },
+        {
+            "type": "table",
+            "name": "goal_statuses",
+            "tbl_name": "goal_statuses",
+            "sql": "CREATE TABLE \"goal_statuses\" (\"id\" integer primary key autoincrement not null, \"name\" varchar not null, \"color\" varchar, \"created_at\" datetime, \"updated_at\" datetime, \"order\" integer not null default '0')"
+        },
+        {
+            "type": "table",
+            "name": "goal_types",
+            "tbl_name": "goal_types",
+            "sql": "CREATE TABLE \"goal_types\" (\"id\" integer primary key autoincrement not null, \"name\" varchar not null, \"icon\" varchar, \"created_at\" datetime, \"updated_at\" datetime, \"order\" integer not null default '0')"
+        },
+        {
+            "type": "table",
+            "name": "goals",
+            "tbl_name": "goals",
+            "sql": "CREATE TABLE \"goals\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"category_id\" integer, \"priority_id\" integer, \"status_id\" integer, \"type_id\" integer, \"title\" varchar not null, \"description\" text, \"deadline\" date, \"is_favorite\" tinyint(1) not null default '0', \"is_important\" tinyint(1) not null default '0', \"created_at\" datetime, \"updated_at\" datetime, \"color\" varchar, \"start_date\" date, \"end_date\" date, \"progress\" integer default '0', \"is_completed\" tinyint(1) not null default '0', \"visibility\" varchar check (\"visibility\" in ('private', 'shared', 'public')) default 'private', \"reminder_date\" datetime, \"tags\" text, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade, foreign key(\"category_id\") references \"categories\"(\"id\") on delete set null, foreign key(\"priority_id\") references \"goal_priorities\"(\"id\") on delete set null, foreign key(\"status_id\") references \"goal_statuses\"(\"id\") on delete set null, foreign key(\"type_id\") references \"goal_types\"(\"id\") on delete set null)"
+        },
+        {
+            "type": "table",
+            "name": "habit_completions",
+            "tbl_name": "habit_completions",
+            "sql": "CREATE TABLE \"habit_completions\" (\"id\" integer primary key autoincrement not null, \"habit_id\" integer not null, \"period_start\" date not null, \"completed_at\" datetime, \"awarded_xp\" integer not null, \"category_id\" integer, \"created_at\" datetime, \"updated_at\" datetime, \"quantity_progress\" integer not null default '0', foreign key(\"habit_id\") references \"habits\"(\"id\") on delete cascade, foreign key(\"category_id\") references \"categories\"(\"id\") on delete set null)"
+        },
+        {
+            "type": "table",
+            "name": "habits",
+            "tbl_name": "habits",
+            "sql": "CREATE TABLE \"habits\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"category_id\" integer, \"source_task_id\" integer, \"title\" varchar not null, \"description\" text, \"frequency\" varchar not null, \"weekdays\" text, \"timezone\" varchar not null default ('Europe/Vilnius'), \"starts_on\" date not null, \"ends_on\" date, \"points\" integer not null default ('0'), \"manual_points\" integer, \"priority_id\" integer, \"archived_at\" datetime, \"created_at\" datetime, \"updated_at\" datetime, \"goal_id\" integer, \"quantity_target\" integer, \"quantity_unit\" varchar, \"quantity_step\" integer not null default '1', foreign key(\"priority_id\") references task_priorities(\"id\") on delete set null on update no action, foreign key(\"source_task_id\") references tasks(\"id\") on delete set null on update no action, foreign key(\"category_id\") references categories(\"id\") on delete set null on update no action, foreign key(\"user_id\") references users(\"id\") on delete cascade on update no action, foreign key(\"goal_id\") references \"goals\"(\"id\") on delete set null)"
+        },
+        {
+            "type": "table",
+            "name": "interaction_buckets",
+            "tbl_name": "interaction_buckets",
+            "sql": "CREATE TABLE \"interaction_buckets\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"section\" varchar not null, \"activity_date\" date not null, \"bucket\" integer not null, foreign key(\"user_id\") references \"interaction_preferences\"(\"user_id\") on delete cascade)"
+        },
+        {
+            "type": "table",
+            "name": "interaction_preferences",
+            "tbl_name": "interaction_preferences",
+            "sql": "CREATE TABLE \"interaction_preferences\" (\"user_id\" integer not null, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade, primary key (\"user_id\"))"
+        },
+        {
+            "type": "table",
+            "name": "job_batches",
+            "tbl_name": "job_batches",
+            "sql": "CREATE TABLE \"job_batches\" (\"id\" varchar not null, \"name\" varchar not null, \"total_jobs\" integer not null, \"pending_jobs\" integer not null, \"failed_jobs\" integer not null, \"failed_job_ids\" text not null, \"options\" text, \"cancelled_at\" integer, \"created_at\" integer not null, \"finished_at\" integer, primary key (\"id\"))"
+        },
+        {
+            "type": "table",
+            "name": "jobs",
+            "tbl_name": "jobs",
+            "sql": "CREATE TABLE \"jobs\" (\"id\" integer primary key autoincrement not null, \"queue\" varchar not null, \"payload\" text not null, \"attempts\" integer not null, \"reserved_at\" integer, \"available_at\" integer not null, \"created_at\" integer not null)"
+        },
+        {
+            "type": "table",
+            "name": "languages",
+            "tbl_name": "languages",
+            "sql": "CREATE TABLE \"languages\" (\"id\" integer primary key autoincrement not null, \"code\" varchar not null, \"name\" varchar not null, \"is_default\" tinyint(1) not null default '0', \"is_active\" tinyint(1) not null default '1', \"created_at\" datetime, \"updated_at\" datetime)"
+        },
+        {
+            "type": "table",
+            "name": "legal_document_versions",
+            "tbl_name": "legal_document_versions",
+            "sql": "CREATE TABLE \"legal_document_versions\" (\"id\" integer primary key autoincrement not null, \"version\" varchar not null, \"locale\" varchar not null, \"terms_markdown\" text not null, \"privacy_markdown\" text not null, \"created_at\" datetime not null)"
+        },
+        {
+            "type": "table",
+            "name": "levels",
+            "tbl_name": "levels",
+            "sql": "CREATE TABLE \"levels\" (\"id\" integer primary key autoincrement not null, \"level_from\" integer not null, \"level_to\" integer, \"xp_required\" integer not null, \"reward_coins\" integer not null default '0', \"translation_key\" varchar not null, \"created_at\" datetime, \"updated_at\" datetime)"
+        },
+        {
+            "type": "table",
+            "name": "mascot_character_defaults",
+            "tbl_name": "mascot_character_defaults",
+            "sql": "CREATE TABLE \"mascot_character_defaults\" (\"character\" varchar not null, \"slot\" varchar not null, \"item_key\" varchar not null, primary key (\"character\", \"slot\"))"
+        },
+        {
+            "type": "table",
+            "name": "mascot_items",
+            "tbl_name": "mascot_items",
+            "sql": "CREATE TABLE \"mascot_items\" (\"id\" integer primary key autoincrement not null, \"slot\" varchar not null, \"key\" varchar not null, \"translation_key\" varchar not null, \"layers\" text not null, \"color\" varchar, \"price\" integer not null default '0', \"active\" tinyint(1) not null default '1', \"sort_order\" integer not null default '0', \"created_at\" datetime, \"updated_at\" datetime, \"hair_base_color\" varchar, \"hair_colors\" text, \"compatibility\" varchar not null default 'mixed')"
+        },
+        {
+            "type": "table",
+            "name": "migrations",
+            "tbl_name": "migrations",
+            "sql": "CREATE TABLE \"migrations\" (\"id\" integer primary key autoincrement not null, \"migration\" varchar not null, \"batch\" integer not null)"
+        },
+        {
+            "type": "table",
+            "name": "milestones",
+            "tbl_name": "milestones",
+            "sql": "CREATE TABLE \"milestones\" (\"id\" integer primary key autoincrement not null, \"goal_id\" integer not null, \"title\" varchar not null, \"deadline\" date, \"order_index\" integer not null default '0', \"created_at\" datetime, \"updated_at\" datetime, \"progress\" integer not null default '0', \"is_completed\" tinyint(1) not null default '0', foreign key(\"goal_id\") references \"goals\"(\"id\") on delete cascade)"
+        },
+        {
+            "type": "table",
+            "name": "model_has_permissions",
+            "tbl_name": "model_has_permissions",
+            "sql": "CREATE TABLE \"model_has_permissions\" (\"permission_id\" integer not null, \"model_type\" varchar not null, \"model_id\" integer not null, foreign key(\"permission_id\") references \"permissions\"(\"id\") on delete cascade, primary key (\"permission_id\", \"model_id\", \"model_type\"))"
+        },
+        {
+            "type": "table",
+            "name": "model_has_roles",
+            "tbl_name": "model_has_roles",
+            "sql": "CREATE TABLE \"model_has_roles\" (\"role_id\" integer not null, \"model_type\" varchar not null, \"model_id\" integer not null, foreign key(\"role_id\") references \"roles\"(\"id\") on delete cascade, primary key (\"role_id\", \"model_id\", \"model_type\"))"
+        },
+        {
+            "type": "table",
+            "name": "notification_preferences",
+            "tbl_name": "notification_preferences",
+            "sql": "CREATE TABLE \"notification_preferences\" (\"user_id\" integer not null, \"settings\" text not null, \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade, primary key (\"user_id\"))"
+        },
+        {
+            "type": "table",
+            "name": "notifications",
+            "tbl_name": "notifications",
+            "sql": "CREATE TABLE \"notifications\" (\"id\" varchar not null, \"type\" varchar not null, \"notifiable_type\" varchar not null, \"notifiable_id\" integer not null, \"data\" text not null, \"read_at\" datetime, \"dismissed_at\" datetime, \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"notifiable_id\") references \"users\"(\"id\") on delete cascade, primary key (\"id\"))"
+        },
+        {
+            "type": "table",
+            "name": "password_reset_tokens",
+            "tbl_name": "password_reset_tokens",
+            "sql": "CREATE TABLE \"password_reset_tokens\" (\"email\" varchar not null, \"token\" varchar not null, \"created_at\" datetime, primary key (\"email\"))"
+        },
+        {
+            "type": "table",
+            "name": "permissions",
+            "tbl_name": "permissions",
+            "sql": "CREATE TABLE \"permissions\" (\"id\" integer primary key autoincrement not null, \"name\" varchar not null, \"guard_name\" varchar not null, \"created_at\" datetime, \"updated_at\" datetime)"
+        },
+        {
+            "type": "table",
+            "name": "points_log",
+            "tbl_name": "points_log",
+            "sql": "CREATE TABLE \"points_log\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"task_id\" integer, \"category_id\" integer, \"points\" integer not null, \"created_at\" datetime, \"updated_at\" datetime, \"amount\" integer, \"type\" varchar, \"milestone_id\" integer, \"goal_id\" integer, \"habit_completion_id\" integer, foreign key(\"category_id\") references categories(\"id\") on delete set null on update no action, foreign key(\"task_id\") references tasks(\"id\") on delete set null on update no action, foreign key(\"user_id\") references users(\"id\") on delete cascade on update no action, foreign key(\"habit_completion_id\") references \"habit_completions\"(\"id\") on delete cascade)"
+        },
+        {
+            "type": "table",
+            "name": "role_has_permissions",
+            "tbl_name": "role_has_permissions",
+            "sql": "CREATE TABLE \"role_has_permissions\" (\"permission_id\" integer not null, \"role_id\" integer not null, foreign key(\"permission_id\") references \"permissions\"(\"id\") on delete cascade, foreign key(\"role_id\") references \"roles\"(\"id\") on delete cascade, primary key (\"permission_id\", \"role_id\"))"
+        },
+        {
+            "type": "table",
+            "name": "roles",
+            "tbl_name": "roles",
+            "sql": "CREATE TABLE \"roles\" (\"id\" integer primary key autoincrement not null, \"name\" varchar not null, \"guard_name\" varchar not null, \"created_at\" datetime, \"updated_at\" datetime)"
+        },
+        {
+            "type": "table",
+            "name": "sessions",
+            "tbl_name": "sessions",
+            "sql": "CREATE TABLE \"sessions\" (\"id\" varchar not null, \"user_id\" integer, \"ip_address\" varchar, \"user_agent\" text, \"payload\" text not null, \"last_activity\" integer not null, primary key (\"id\"))"
+        },
+        {
+            "type": "table",
+            "name": "sqlite_sequence",
+            "tbl_name": "sqlite_sequence",
+            "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+        },
+        {
+            "type": "table",
+            "name": "task_priorities",
+            "tbl_name": "task_priorities",
+            "sql": "CREATE TABLE \"task_priorities\" (\"id\" integer primary key autoincrement not null, \"name\" varchar not null, \"color\" varchar, \"order\" integer not null default '0', \"created_at\" datetime, \"updated_at\" datetime)"
+        },
+        {
+            "type": "table",
+            "name": "task_statuses",
+            "tbl_name": "task_statuses",
+            "sql": "CREATE TABLE \"task_statuses\" (\"id\" integer primary key autoincrement not null, \"name\" varchar not null, \"color\" varchar, \"created_at\" datetime, \"updated_at\" datetime, \"order\" integer not null default '0')"
+        },
+        {
+            "type": "table",
+            "name": "task_types",
+            "tbl_name": "task_types",
+            "sql": "CREATE TABLE \"task_types\" (\"id\" integer primary key autoincrement not null, \"name\" varchar not null, \"icon\" varchar, \"created_at\" datetime, \"updated_at\" datetime, \"order\" integer not null default '0')"
+        },
+        {
+            "type": "table",
+            "name": "tasks",
+            "tbl_name": "tasks",
+            "sql": "CREATE TABLE \"tasks\" (\"id\" integer primary key autoincrement not null, \"milestone_id\" integer, \"category_id\" integer, \"status_id\" integer, \"type_id\" integer, \"priority_id\" integer, \"title\" varchar not null, \"description\" text, \"points\" integer not null default ('0'), \"completed_at\" datetime, \"is_favorite\" tinyint(1) not null default ('0'), \"is_important\" tinyint(1) not null default ('0'), \"created_at\" datetime, \"updated_at\" datetime, \"manual_points\" integer, \"user_id\" integer, \"goal_id\" integer, \"scheduled_on\" date, \"archived_at\" datetime, \"quantity_target\" integer, \"quantity_unit\" varchar, \"quantity_step\" integer not null default '1', \"quantity_progress\" integer not null default '0', foreign key(\"priority_id\") references task_priorities(\"id\") on delete set null on update no action, foreign key(\"type_id\") references task_types(\"id\") on delete set null on update no action, foreign key(\"status_id\") references task_statuses(\"id\") on delete set null on update no action, foreign key(\"category_id\") references categories(\"id\") on delete set null on update no action, foreign key(\"milestone_id\") references milestones(\"id\") on delete cascade on update no action, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade, foreign key(\"goal_id\") references \"goals\"(\"id\") on delete cascade)"
+        },
+        {
+            "type": "table",
+            "name": "translation_groups",
+            "tbl_name": "translation_groups",
+            "sql": "CREATE TABLE \"translation_groups\" (\"id\" integer primary key autoincrement not null, \"name\" varchar not null, \"created_at\" datetime, \"updated_at\" datetime, \"key\" varchar not null)"
+        },
+        {
+            "type": "table",
+            "name": "translations",
+            "tbl_name": "translations",
+            "sql": "CREATE TABLE \"translations\" (\"id\" integer primary key autoincrement not null, \"group\" varchar, \"key\" varchar not null, \"language_code\" varchar not null, \"value\" text not null, \"created_at\" datetime, \"updated_at\" datetime)"
+        },
+        {
+            "type": "table",
+            "name": "user_assessment_answers",
+            "tbl_name": "user_assessment_answers",
+            "sql": "CREATE TABLE \"user_assessment_answers\" (\"id\" integer primary key autoincrement not null, \"user_assessment_id\" integer not null, \"assessment_question_id\" integer not null, \"value\" text not null, \"position\" integer, \"answered_at\" datetime, \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"user_assessment_id\") references \"user_assessments\"(\"id\") on delete cascade, foreign key(\"assessment_question_id\") references \"assessment_questions\"(\"id\") on delete restrict)"
+        },
+        {
+            "type": "table",
+            "name": "user_assessments",
+            "tbl_name": "user_assessments",
+            "sql": "CREATE TABLE \"user_assessments\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"type\" varchar not null, \"questionnaire_version\" varchar not null, \"locale\" varchar not null default 'lt', \"scoring_version\" varchar, \"profile_scores\" text, \"dominant_player_types\" text, \"recommended_preferences\" text, \"applied_preferences\" text, \"started_at\" datetime, \"completed_at\" datetime, \"applied_at\" datetime, \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade)"
+        },
+        {
+            "type": "table",
+            "name": "user_coin_awards",
+            "tbl_name": "user_coin_awards",
+            "sql": "CREATE TABLE \"user_coin_awards\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"award_type\" varchar not null, \"awardable_id\" integer not null, \"coins\" integer not null, \"awarded_at\" datetime not null, \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade)"
+        },
+        {
+            "type": "table",
+            "name": "user_details",
+            "tbl_name": "user_details",
+            "sql": "CREATE TABLE \"user_details\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"description\" text, \"hashtags\" text, \"created_at\" datetime, \"updated_at\" datetime, \"handle\" varchar, \"avatar\" varchar, \"cover\" varchar, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade)"
+        },
+        {
+            "type": "table",
+            "name": "user_game_details",
+            "tbl_name": "user_game_details",
+            "sql": "CREATE TABLE \"user_game_details\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"level\" integer not null default '1', \"xp\" integer not null default '0', \"xp_next\" integer not null default '100', \"coins\" integer not null default '0', \"streak_current\" integer not null default '0', \"streak_best\" integer not null default '0', \"last_activity_date\" date, \"created_at\" datetime, \"updated_at\" datetime, \"max_level\" integer not null default '1', foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade)"
+        },
+        {
+            "type": "table",
+            "name": "user_legal_confirmations",
+            "tbl_name": "user_legal_confirmations",
+            "sql": "CREATE TABLE \"user_legal_confirmations\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"legal_document_version_id\" integer not null, \"is_preview\" tinyint(1) not null, \"confirmed_at\" datetime not null, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade, foreign key(\"legal_document_version_id\") references \"legal_document_versions\"(\"id\") on delete restrict)"
+        },
+        {
+            "type": "table",
+            "name": "user_mascot_items",
+            "tbl_name": "user_mascot_items",
+            "sql": "CREATE TABLE \"user_mascot_items\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"mascot_item_id\" integer not null, \"price_paid\" integer not null default '0', \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade, foreign key(\"mascot_item_id\") references \"mascot_items\"(\"id\") on delete restrict)"
+        },
+        {
+            "type": "table",
+            "name": "user_mascots",
+            "tbl_name": "user_mascots",
+            "sql": "CREATE TABLE \"user_mascots\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"selection\" text not null, \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade)"
+        },
+        {
+            "type": "table",
+            "name": "user_preferences",
+            "tbl_name": "user_preferences",
+            "sql": "CREATE TABLE \"user_preferences\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"active_assessment_id\" integer, \"xp_mode\" varchar, \"gamification_level\" varchar, \"show_streak\" tinyint(1), \"priority_category_ids\" text, \"confirmed_at\" datetime, \"onboarding_completed_at\" datetime, \"created_at\" datetime, \"updated_at\" datetime, \"motivation_offer_seen_at\" datetime, \"motivation_remind_at\" datetime, \"player_type_override\" varchar, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade, foreign key(\"active_assessment_id\") references \"user_assessments\"(\"id\") on delete set null)"
+        },
+        {
+            "type": "table",
+            "name": "user_streaks",
+            "tbl_name": "user_streaks",
+            "sql": "CREATE TABLE \"user_streaks\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"activity_date\" date not null, \"streak_day\" integer not null, \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade)"
+        },
+        {
+            "type": "table",
+            "name": "users",
+            "tbl_name": "users",
+            "sql": "CREATE TABLE \"users\" (\"id\" integer primary key autoincrement not null, \"name\" varchar not null, \"email\" varchar not null, \"email_verified_at\" datetime, \"password\" varchar not null, \"remember_token\" varchar, \"created_at\" datetime, \"updated_at\" datetime)"
+        },
+        {
+            "type": "table",
+            "name": "weekly_reflections",
+            "tbl_name": "weekly_reflections",
+            "sql": "CREATE TABLE \"weekly_reflections\" (\"id\" integer primary key autoincrement not null, \"user_id\" integer not null, \"week_start\" date not null, \"factors\" text not null, \"created_at\" datetime, \"updated_at\" datetime, foreign key(\"user_id\") references \"users\"(\"id\") on delete cascade)"
+        },
+        {
+            "type": "table",
+            "name": "xp_rules",
+            "tbl_name": "xp_rules",
+            "sql": "CREATE TABLE \"xp_rules\" (\"id\" integer primary key autoincrement not null, \"key\" varchar not null, \"label\" varchar not null, \"xp\" integer not null, \"active\" tinyint(1) not null default '1', \"created_at\" datetime, \"updated_at\" datetime)"
+        }
+    ],
+    "migrations": [
+        {
+            "id": 1,
+            "migration": "0001_01_01_000000_create_users_table",
+            "batch": 1
+        },
+        {
+            "id": 2,
+            "migration": "0001_01_01_000001_create_cache_table",
+            "batch": 1
+        },
+        {
+            "id": 3,
+            "migration": "0001_01_01_000002_create_jobs_table",
+            "batch": 1
+        },
+        {
+            "id": 4,
+            "migration": "2025_10_27_143552_create_goal_priorities_table",
+            "batch": 1
+        },
+        {
+            "id": 5,
+            "migration": "2025_10_27_143610_create_goal_statuses_table",
+            "batch": 1
+        },
+        {
+            "id": 6,
+            "migration": "2025_10_27_143627_create_goal_types_table",
+            "batch": 1
+        },
+        {
+            "id": 7,
+            "migration": "2025_10_27_170503_create_permission_tables",
+            "batch": 1
+        },
+        {
+            "id": 8,
+            "migration": "2025_10_28_123527_create_task_statuses_table",
+            "batch": 1
+        },
+        {
+            "id": 9,
+            "migration": "2025_10_28_123600_create_task_types_table",
+            "batch": 1
+        },
+        {
+            "id": 10,
+            "migration": "2025_10_28_123659_create_task_priorities_table",
+            "batch": 1
+        },
+        {
+            "id": 11,
+            "migration": "2025_10_29_192325_create_categories_table",
+            "batch": 1
+        },
+        {
+            "id": 12,
+            "migration": "2025_10_29_192356_create_goals_table",
+            "batch": 1
+        },
+        {
+            "id": 13,
+            "migration": "2025_10_29_192421_create_milestones_table",
+            "batch": 1
+        },
+        {
+            "id": 14,
+            "migration": "2025_10_29_192440_create_tasks_table",
+            "batch": 1
+        },
+        {
+            "id": 15,
+            "migration": "2025_10_29_192503_create_points_log_table",
+            "batch": 1
+        },
+        {
+            "id": 16,
+            "migration": "2025_11_02_132814_create_category_levels_table",
+            "batch": 1
+        },
+        {
+            "id": 17,
+            "migration": "2025_11_02_200227_create_user_game_details_table",
+            "batch": 1
+        },
+        {
+            "id": 18,
+            "migration": "2025_11_09_210720_extend_goals_table",
+            "batch": 1
+        },
+        {
+            "id": 19,
+            "migration": "2025_11_16_191209_create_languages_table",
+            "batch": 1
+        },
+        {
+            "id": 20,
+            "migration": "2025_11_16_191310_create_translations_table",
+            "batch": 1
+        },
+        {
+            "id": 21,
+            "migration": "2025_11_19_154844_create_translation_groups_table",
+            "batch": 1
+        },
+        {
+            "id": 22,
+            "migration": "2025_11_19_165101_add_key_to_translation_groups",
+            "batch": 1
+        },
+        {
+            "id": 23,
+            "migration": "2025_11_20_193422_add_order_to_all_lookup_tables",
+            "batch": 1
+        },
+        {
+            "id": 24,
+            "migration": "2025_11_21_220726_create_user_details_table",
+            "batch": 1
+        },
+        {
+            "id": 25,
+            "migration": "2025_11_21_220742_create_mood_entries_table",
+            "batch": 1
+        },
+        {
+            "id": 26,
+            "migration": "2025_11_21_223642_add_handle_to_user_details",
+            "batch": 1
+        },
+        {
+            "id": 27,
+            "migration": "2025_11_22_180514_add_avatar_to_user_details_table",
+            "batch": 1
+        },
+        {
+            "id": 28,
+            "migration": "2025_11_22_191250_add_cover_to_user_details_table",
+            "batch": 1
+        },
+        {
+            "id": 29,
+            "migration": "2025_11_23_163638_add_progress_to_milestones_table",
+            "batch": 1
+        },
+        {
+            "id": 30,
+            "migration": "2025_11_23_192548_create_apply_xp_rewards_table",
+            "batch": 1
+        },
+        {
+            "id": 31,
+            "migration": "2025_11_23_203048_add_fields_to_points_log_table",
+            "batch": 1
+        },
+        {
+            "id": 32,
+            "migration": "2025_11_27_120802_add_is_completed_to_milestones_table",
+            "batch": 1
+        },
+        {
+            "id": 33,
+            "migration": "2025_12_10_084206_add_milestone_goal_to_points_log",
+            "batch": 1
+        },
+        {
+            "id": 34,
+            "migration": "2025_12_12_175423_create_user_coin_awards_table",
+            "batch": 1
+        },
+        {
+            "id": 35,
+            "migration": "2025_12_12_211700_create_user_streaks_table",
+            "batch": 1
+        },
+        {
+            "id": 36,
+            "migration": "2025_12_12_235240_add_image_to_categories_table",
+            "batch": 1
+        },
+        {
+            "id": 37,
+            "migration": "2025_12_15_141232_create_levels_table",
+            "batch": 1
+        },
+        {
+            "id": 38,
+            "migration": "2025_12_15_141232_create_xp_rules_table",
+            "batch": 1
+        },
+        {
+            "id": 39,
+            "migration": "2025_12_15_141233_create_badges_table",
+            "batch": 1
+        },
+        {
+            "id": 40,
+            "migration": "2025_12_15_141233_create_bonuses_table",
+            "batch": 1
+        },
+        {
+            "id": 41,
+            "migration": "2025_12_15_141233_create_goal_bonuses_table",
+            "batch": 1
+        },
+        {
+            "id": 42,
+            "migration": "2025_12_15_141236_create_badge_user_table",
+            "batch": 1
+        },
+        {
+            "id": 43,
+            "migration": "2025_12_16_224019_add_max_level_to_user_game_details_table",
+            "batch": 1
+        },
+        {
+            "id": 44,
+            "migration": "2025_12_18_130049_add_context_to_bonuses_table",
+            "batch": 1
+        },
+        {
+            "id": 45,
+            "migration": "2025_12_18_131026_create_bonus_contexts_table",
+            "batch": 1
+        },
+        {
+            "id": 46,
+            "migration": "2025_12_18_131353_add_bonus_context_id_to_bonuses",
+            "batch": 1
+        },
+        {
+            "id": 47,
+            "migration": "2025_12_18_191816_change_bonus_value_to_decimal",
+            "batch": 1
+        },
+        {
+            "id": 48,
+            "migration": "2025_12_19_172149_create_badge_categories_table",
+            "batch": 1
+        },
+        {
+            "id": 49,
+            "migration": "2025_12_19_223600_alter_badges_table_add_category_and_icon",
+            "batch": 1
+        },
+        {
+            "id": 50,
+            "migration": "2025_12_21_113931_add_streak_days_to_bonuses_table",
+            "batch": 1
+        },
+        {
+            "id": 51,
+            "migration": "2026_10_17_135247_create_assessment_questions_table",
+            "batch": 1
+        },
+        {
+            "id": 52,
+            "migration": "2026_10_17_135251_create_user_assessments_table",
+            "batch": 1
+        },
+        {
+            "id": 53,
+            "migration": "2026_10_17_135255_create_user_assessment_answers_table",
+            "batch": 1
+        },
+        {
+            "id": 54,
+            "migration": "2026_10_17_135301_create_user_preferences_table",
+            "batch": 1
+        },
+        {
+            "id": 55,
+            "migration": "2026_10_19_192139_add_localization_keys_to_assessment_questions_table",
+            "batch": 1
+        },
+        {
+            "id": 56,
+            "migration": "2026_10_24_180000_add_manual_points_to_tasks_table",
+            "batch": 1
+        },
+        {
+            "id": 57,
+            "migration": "2026_10_24_210435_add_plans_structure",
+            "batch": 1
+        },
+        {
+            "id": 58,
+            "migration": "2026_11_17_202656_add_motivation_reminder_to_user_preferences",
+            "batch": 1
+        },
+        {
+            "id": 59,
+            "migration": "2026_11_22_182730_add_goal_id_to_habits",
+            "batch": 1
+        },
+        {
+            "id": 60,
+            "migration": "2026_11_26_180343_create_user_mascots_table",
+            "batch": 1
+        },
+        {
+            "id": 61,
+            "migration": "2026_11_26_181950_create_mascot_catalog_tables",
+            "batch": 1
+        },
+        {
+            "id": 62,
+            "migration": "2026_11_26_183100_create_coin_reward_settings_table",
+            "batch": 1
+        },
+        {
+            "id": 63,
+            "migration": "2026_11_26_200007_add_default_shoes_to_mascot_catalog",
+            "batch": 1
+        },
+        {
+            "id": 64,
+            "migration": "2026_11_26_202631_split_mascot_clothing",
+            "batch": 1
+        },
+        {
+            "id": 65,
+            "migration": "2026_11_27_183303_add_mascot_appearance_items",
+            "batch": 1
+        },
+        {
+            "id": 66,
+            "migration": "2026_11_27_210641_add_mascot_background_items",
+            "batch": 1
+        },
+        {
+            "id": 67,
+            "migration": "2026_11_27_234147_add_mascot_face_items",
+            "batch": 1
+        },
+        {
+            "id": 68,
+            "migration": "2026_11_28_004826_add_hair_style_colors_to_mascot_items",
+            "batch": 1
+        },
+        {
+            "id": 69,
+            "migration": "2026_11_28_140600_add_player_type_override_to_user_preferences",
+            "batch": 1
+        },
+        {
+            "id": 70,
+            "migration": "2026_11_28_202520_create_community_participants_table",
+            "batch": 1
+        },
+        {
+            "id": 71,
+            "migration": "2026_11_28_223207_add_active_to_badges_table",
+            "batch": 1
+        },
+        {
+            "id": 72,
+            "migration": "2026_11_29_162229_create_notifications_and_notification_preferences_tables",
+            "batch": 1
+        },
+        {
+            "id": 73,
+            "migration": "2026_11_29_201912_add_quantity_fields_to_activities",
+            "batch": 1
+        },
+        {
+            "id": 74,
+            "migration": "2026_11_30_170745_create_focus_sessions_and_preferences_tables",
+            "batch": 1
+        },
+        {
+            "id": 75,
+            "migration": "2026_12_01_210346_add_form_validation_translations",
+            "batch": 1
+        },
+        {
+            "id": 76,
+            "migration": "2026_12_01_212255_add_activity_query_indexes",
+            "batch": 1
+        },
+        {
+            "id": 77,
+            "migration": "2026_12_03_220000_create_interaction_statistics",
+            "batch": 1
+        },
+        {
+            "id": 78,
+            "migration": "2026_12_03_221000_add_progress_chart_translations",
+            "batch": 1
+        },
+        {
+            "id": 79,
+            "migration": "2026_12_03_233000_add_motivation_overview_translations",
+            "batch": 1
+        },
+        {
+            "id": 80,
+            "migration": "2026_12_04_140000_create_weekly_reflections",
+            "batch": 1
+        },
+        {
+            "id": 81,
+            "migration": "2026_12_04_141000_add_weekly_recommendation_translations",
+            "batch": 1
+        },
+        {
+            "id": 82,
+            "migration": "2026_12_04_182322_create_aggregate_statistics_consents",
+            "batch": 1
+        },
+        {
+            "id": 83,
+            "migration": "2026_12_04_183052_add_admin_activity_index_to_points_log",
+            "batch": 1
+        },
+        {
+            "id": 84,
+            "migration": "2026_12_04_185314_create_account_asset_deletions",
+            "batch": 1
+        },
+        {
+            "id": 85,
+            "migration": "2026_12_04_190143_minimize_profile_data",
+            "batch": 1
+        },
+        {
+            "id": 86,
+            "migration": "2026_12_04_192000_create_legal_confirmation_tables",
+            "batch": 1
+        },
+        {
+            "id": 87,
+            "migration": "2026_12_04_223154_add_compatibility_to_mascot_items",
+            "batch": 1
+        },
+        {
+            "id": 88,
+            "migration": "2026_12_04_235000_create_mascot_character_defaults_table",
+            "batch": 1
+        }
+    ],
+    "foreign_key_violations": [],
+    "integrity": [
+        {
+            "integrity_check": "ok"
+        }
+    ],
+    "sqlite_version": "3.53.4"
+}

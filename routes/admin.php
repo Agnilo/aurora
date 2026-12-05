@@ -12,7 +12,6 @@ use App\Http\Controllers\Admin\Gamification\BadgeAdminController;
 use App\Http\Controllers\Admin\Gamification\BadgeCategoryAdminController;
 use App\Http\Controllers\Admin\Gamification\BonusAdminController;
 use App\Http\Controllers\Admin\Gamification\BonusContextAdminController;
-use App\Http\Controllers\Admin\Gamification\GoalBonusAdminController;
 use App\Http\Controllers\Admin\Gamification\LevelAdminController;
 use App\Http\Controllers\Admin\Gamification\XpRuleAdminController;
 use App\Http\Controllers\Admin\Preferences\AssessmentQuestionAdminController;

@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Bonus extends Model
 {
@@ -22,12 +21,6 @@ class Bonus extends Model
         'active' => 'boolean',
         'value' => 'float',
     ];
-
-    /** @return HasMany<GoalBonus, $this> */
-    public function goals(): HasMany
-    {
-        return $this->hasMany(GoalBonus::class);
-    }
 
     /** @return BelongsTo<BonusContext, $this> */
     public function bonusContext(): BelongsTo

@@ -7,3 +7,7 @@ parameters:
         - app/
 
     level: 10
+
+    databaseMigrationsPath:
+        - database/migrations-archive
+        - database/migrations

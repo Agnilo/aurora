@@ -74,7 +74,7 @@ try {
     console.log(`Isolated project: ${sandbox}`);
     // Copy source and installed packages, never the existing .env, SQLite files,
     // storage, Git history, or public storage symlink. No junctions to the original project.
-    const sources = ['app', 'bootstrap', 'config', 'database/migrations', 'database/seeders', 'database/factories', 'resources', 'routes', 'public', 'vendor', 'node_modules', 'lang', 'artisan', 'composer.json', 'composer.lock', 'package.json', 'package-lock.json', 'vite.config.js', 'postcss.config.js', 'tailwind.config.js', 'jsconfig.json', 'tsconfig.json'];
+    const sources = ['app', 'bootstrap', 'config', 'database/migrations', 'database/baseline', 'database/seeders', 'database/factories', 'resources', 'routes', 'public', 'vendor', 'node_modules', 'lang', 'artisan', 'composer.json', 'composer.lock', 'package.json', 'package-lock.json', 'vite.config.js', 'postcss.config.js', 'tailwind.config.js', 'jsconfig.json', 'tsconfig.json'];
     for (const rel of sources) {
         const src = path.join(root, rel);
         if (!fs.existsSync(src)) continue;
