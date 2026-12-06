@@ -1,0 +1,20 @@
+[
+  {
+    "id": 896,
+    "group": "group",
+    "key": "language.group",
+    "language_code": "fr",
+    "value": "Kalbos",
+    "created_at": "2026-10-16 23:54:10",
+    "updated_at": "2026-10-16 23:54:10"
+  },
+  {
+    "id": 909,
+    "group": "group",
+    "key": "profile.group",
+    "language_code": "fr",
+    "value": "Profile",
+    "created_at": "2026-10-16 23:54:10",
+    "updated_at": "2026-10-16 23:54:10"
+  }
+]

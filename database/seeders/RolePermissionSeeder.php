@@ -2,38 +2,15 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
-use App\Models\User;
+use Spatie\Permission\PermissionRegistrar;
 
 class RolePermissionSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        $admin = Role::firstOrCreate(['name' => 'admin'], ['guard_name' => 'web']);
-
-        $permissions = [
-            'manage translations',
-            'manage languages',
-            'access admin panel',
-        ];
-
-        foreach ($permissions as $perm) {
-            Permission::firstOrCreate(['name' => $perm], ['guard_name' => 'web']);
-        }
-
-        $admin->givePermissionTo($permissions);
-
-        $user = User::first();
-        if ($user && !$user->hasRole('admin')) {
-            $user->assignRole('admin');
-        }
+        // Install role definitions only; never grant a role to a user.
+        CoreSeedData::install(['roles', 'permissions', 'role_has_permissions']);
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
     }
 }

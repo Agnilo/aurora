@@ -1,0 +1,930 @@
+{
+  "languages": [
+    {
+      "id": 1,
+      "code": "lt",
+      "name": "Lietuvių",
+      "is_default": 1,
+      "is_active": 1,
+      "created_at": "2025-11-16 19:26:40",
+      "updated_at": "2025-11-21 15:49:28"
+    },
+    {
+      "id": 2,
+      "code": "en",
+      "name": "English",
+      "is_default": 0,
+      "is_active": 1,
+      "created_at": "2025-11-16 19:26:40",
+      "updated_at": "2025-11-21 16:24:09"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Emocijos",
+      "color": "#7aca4e",
+      "max_points": 100,
+      "icon": "leaf",
+      "created_at": null,
+      "updated_at": null,
+      "order": 1,
+      "image": null
+    },
+    {
+      "id": 2,
+      "name": "Santykiai",
+      "color": "#ff8fc9",
+      "max_points": 100,
+      "icon": "heart",
+      "created_at": null,
+      "updated_at": null,
+      "order": 2,
+      "image": null
+    },
+    {
+      "id": 3,
+      "name": "Karjera",
+      "color": "#fbc041",
+      "max_points": 100,
+      "icon": "💼",
+      "created_at": null,
+      "updated_at": null,
+      "order": 3,
+      "image": null
+    },
+    {
+      "id": 4,
+      "name": "Gyvenimo būdas",
+      "color": "#3eb1f9",
+      "max_points": 100,
+      "icon": "book-open",
+      "created_at": null,
+      "updated_at": null,
+      "order": 4,
+      "image": null
+    }
+  ],
+  "goal_priorities": [
+    {
+      "id": 1,
+      "name": "Low",
+      "color": "#A5D6A7",
+      "order": 1,
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "id": 2,
+      "name": "Medium",
+      "color": "#FFF59D",
+      "order": 2,
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "id": 3,
+      "name": "High",
+      "color": "#EF9A9A",
+      "order": 3,
+      "created_at": null,
+      "updated_at": null
+    }
+  ],
+  "goal_statuses": [
+    {
+      "id": 1,
+      "name": "Planned",
+      "color": "#cccccc",
+      "created_at": null,
+      "updated_at": null,
+      "order": 1
+    },
+    {
+      "id": 2,
+      "name": "In Progress",
+      "color": "#72b8ee",
+      "created_at": null,
+      "updated_at": null,
+      "order": 3
+    },
+    {
+      "id": 3,
+      "name": "Completed",
+      "color": "#8fdb98",
+      "created_at": null,
+      "updated_at": null,
+      "order": 4
+    },
+    {
+      "id": 4,
+      "name": "Pradėti",
+      "color": "#d8d5d5",
+      "created_at": null,
+      "updated_at": null,
+      "order": 2
+    }
+  ],
+  "goal_types": [
+    {
+      "id": 1,
+      "name": "Short-term",
+      "icon": "⌛",
+      "created_at": null,
+      "updated_at": null,
+      "order": 0
+    },
+    {
+      "id": 2,
+      "name": "Long-term",
+      "icon": "🤠",
+      "created_at": null,
+      "updated_at": null,
+      "order": 0
+    },
+    {
+      "id": 3,
+      "name": "Habit",
+      "icon": "🍀",
+      "created_at": null,
+      "updated_at": null,
+      "order": 0
+    }
+  ],
+  "task_priorities": [
+    {
+      "id": 1,
+      "name": "Low",
+      "color": "#77d06c",
+      "order": 0,
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "id": 2,
+      "name": "Medium",
+      "color": "#fff94d",
+      "order": 0,
+      "created_at": null,
+      "updated_at": null
+    },
+    {
+      "id": 3,
+      "name": "High",
+      "color": "#ff2424",
+      "order": 0,
+      "created_at": null,
+      "updated_at": null
+    }
+  ],
+  "task_statuses": [
+    {
+      "id": 1,
+      "name": "Pending",
+      "color": "#cccccc",
+      "created_at": null,
+      "updated_at": null,
+      "order": 2
+    },
+    {
+      "id": 2,
+      "name": "In Progress",
+      "color": "#52abff",
+      "created_at": null,
+      "updated_at": null,
+      "order": 3
+    },
+    {
+      "id": 3,
+      "name": "Completed",
+      "color": "#77d06c",
+      "created_at": null,
+      "updated_at": null,
+      "order": 4
+    },
+    {
+      "id": 4,
+      "name": "Pradėti",
+      "color": "#cccccc",
+      "created_at": null,
+      "updated_at": null,
+      "order": 1
+    }
+  ],
+  "task_types": [
+    {
+      "id": 1,
+      "name": "One-time",
+      "icon": null,
+      "created_at": null,
+      "updated_at": null,
+      "order": 0
+    },
+    {
+      "id": 2,
+      "name": "Daily",
+      "icon": null,
+      "created_at": null,
+      "updated_at": null,
+      "order": 0
+    },
+    {
+      "id": 3,
+      "name": "Weekly",
+      "icon": null,
+      "created_at": null,
+      "updated_at": null,
+      "order": 0
+    }
+  ],
+  "roles": [
+    {
+      "id": 1,
+      "name": "admin",
+      "guard_name": "web",
+      "created_at": "2025-11-16 19:59:46",
+      "updated_at": "2025-11-16 19:59:46"
+    }
+  ],
+  "permissions": [
+    {
+      "id": 1,
+      "name": "manage translations",
+      "guard_name": "web",
+      "created_at": "2025-11-16 19:59:46",
+      "updated_at": "2025-11-16 19:59:46"
+    },
+    {
+      "id": 2,
+      "name": "manage languages",
+      "guard_name": "web",
+      "created_at": "2025-11-16 19:59:46",
+      "updated_at": "2025-11-16 19:59:46"
+    },
+    {
+      "id": 3,
+      "name": "access admin panel",
+      "guard_name": "web",
+      "created_at": "2025-11-16 19:59:46",
+      "updated_at": "2025-11-16 19:59:46"
+    }
+  ],
+  "role_has_permissions": [
+    {
+      "permission_id": 1,
+      "role_id": 1
+    },
+    {
+      "permission_id": 2,
+      "role_id": 1
+    },
+    {
+      "permission_id": 3,
+      "role_id": 1
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "level_from": 1,
+      "level_to": 4,
+      "xp_required": 450,
+      "reward_coins": 0,
+      "translation_key": "level.1",
+      "created_at": "2025-12-16 18:52:59",
+      "updated_at": "2025-12-16 19:58:18"
+    },
+    {
+      "id": 2,
+      "level_from": 5,
+      "level_to": 9,
+      "xp_required": 1200,
+      "reward_coins": 10,
+      "translation_key": "level.5",
+      "created_at": "2025-12-16 18:52:59",
+      "updated_at": "2025-12-16 19:58:26"
+    },
+    {
+      "id": 3,
+      "level_from": 10,
+      "level_to": 14,
+      "xp_required": 2100,
+      "reward_coins": 50,
+      "translation_key": "level.10",
+      "created_at": "2025-12-16 18:52:59",
+      "updated_at": "2025-12-16 19:58:33"
+    },
+    {
+      "id": 4,
+      "level_from": 15,
+      "level_to": 19,
+      "xp_required": 3200,
+      "reward_coins": 200,
+      "translation_key": "level.20",
+      "created_at": "2025-12-16 18:52:59",
+      "updated_at": "2025-12-16 19:58:41"
+    }
+  ],
+  "xp_rules": [
+    {
+      "id": 1,
+      "key": "task_complete",
+      "label": "Užduotis įvykdyta",
+      "xp": 10,
+      "active": 1,
+      "created_at": "2025-12-16 18:52:59",
+      "updated_at": "2025-12-16 18:52:59"
+    },
+    {
+      "id": 2,
+      "key": "milestone_complete",
+      "label": "Etapas įvykdytas",
+      "xp": 30,
+      "active": 1,
+      "created_at": "2025-12-16 18:52:59",
+      "updated_at": "2025-12-16 18:52:59"
+    },
+    {
+      "id": 3,
+      "key": "goal_complete",
+      "label": "Tikslas įvykdytas",
+      "xp": 100,
+      "active": 1,
+      "created_at": "2025-12-16 18:52:59",
+      "updated_at": "2025-12-16 18:52:59"
+    },
+    {
+      "id": 4,
+      "key": "daily_streak",
+      "label": "Dienos serija",
+      "xp": 5,
+      "active": 1,
+      "created_at": "2025-12-16 18:52:59",
+      "updated_at": "2025-12-16 18:52:59"
+    },
+    {
+      "id": 5,
+      "key": "task_difficulty_low",
+      "label": "Lengva užduotis",
+      "xp": 5,
+      "active": 1,
+      "created_at": "2026-10-24 14:56:36",
+      "updated_at": "2026-10-24 14:56:36"
+    },
+    {
+      "id": 6,
+      "key": "task_difficulty_medium",
+      "label": "Vidutinė užduotis",
+      "xp": 10,
+      "active": 1,
+      "created_at": "2026-10-24 14:56:36",
+      "updated_at": "2026-10-24 14:56:36"
+    },
+    {
+      "id": 7,
+      "key": "task_difficulty_high",
+      "label": "Sunki užduotis",
+      "xp": 20,
+      "active": 1,
+      "created_at": "2026-10-24 14:56:36",
+      "updated_at": "2026-10-24 14:56:36"
+    }
+  ],
+  "bonus_contexts": [
+    {
+      "id": 1,
+      "key": "streak",
+      "label": "streak",
+      "description": null,
+      "active": 1,
+      "created_at": "2025-12-18 18:49:19",
+      "updated_at": "2025-12-18 18:49:19"
+    },
+    {
+      "id": 2,
+      "key": "milestone_multiplication",
+      "label": "milestone_multiplication",
+      "description": "Naudojama etapų daugikliams",
+      "active": 1,
+      "created_at": "2025-12-18 18:49:47",
+      "updated_at": "2025-12-19 08:14:48"
+    },
+    {
+      "id": 3,
+      "key": "goal_multiplication",
+      "label": "goal_multiplication",
+      "description": "Naudojama tikslų daugikliams",
+      "active": 1,
+      "created_at": "2025-12-18 18:49:59",
+      "updated_at": "2025-12-19 08:14:57"
+    },
+    {
+      "id": 4,
+      "key": "general_bonuses",
+      "label": "general_bonuses",
+      "description": null,
+      "active": 1,
+      "created_at": "2025-12-18 18:50:09",
+      "updated_at": "2025-12-18 18:50:09"
+    },
+    {
+      "id": 5,
+      "key": "task_multiplication",
+      "label": "task_multiplication",
+      "description": "Naudojama užduočių daugikliams",
+      "active": 1,
+      "created_at": "2025-12-19 08:14:30",
+      "updated_at": "2025-12-19 08:14:30"
+    },
+    {
+      "id": 6,
+      "key": "badges",
+      "label": "badges",
+      "description": null,
+      "active": 1,
+      "created_at": "2025-12-19 12:16:20",
+      "updated_at": "2025-12-19 12:16:20"
+    }
+  ],
+  "bonuses": [
+    {
+      "id": 1,
+      "key": "streak_7",
+      "label": "streak_7",
+      "type": "flat",
+      "value": 15,
+      "active": 1,
+      "created_at": "2025-12-16 18:52:59",
+      "updated_at": "2025-12-21 12:18:36",
+      "context": "general",
+      "bonus_context_id": 1,
+      "streak_days": 7
+    },
+    {
+      "id": 2,
+      "key": "focus_boost",
+      "label": "Focus boost",
+      "type": "multiplier",
+      "value": 1.2,
+      "active": 1,
+      "created_at": "2025-12-16 18:52:59",
+      "updated_at": "2025-12-18 19:58:50",
+      "context": "general",
+      "bonus_context_id": 4,
+      "streak_days": null
+    },
+    {
+      "id": 3,
+      "key": "streak_5",
+      "label": "streak_5",
+      "type": "flat",
+      "value": 10,
+      "active": 1,
+      "created_at": "2025-12-17 16:07:11",
+      "updated_at": "2025-12-21 11:57:49",
+      "context": "general",
+      "bonus_context_id": 1,
+      "streak_days": 5
+    },
+    {
+      "id": 4,
+      "key": "general_bonuses_testas",
+      "label": "testas",
+      "type": "flat",
+      "value": 22,
+      "active": 1,
+      "created_at": "2025-12-18 19:47:09",
+      "updated_at": "2025-12-18 19:47:09",
+      "context": "general",
+      "bonus_context_id": 4,
+      "streak_days": null
+    },
+    {
+      "id": 5,
+      "key": "milestone_multiplication_milestone_completed",
+      "label": "milestone_multiplication_milestone_completed",
+      "type": "multiplier",
+      "value": 1.2,
+      "active": 1,
+      "created_at": "2025-12-18 20:10:51",
+      "updated_at": "2025-12-18 20:10:51",
+      "context": "general",
+      "bonus_context_id": 2,
+      "streak_days": null
+    },
+    {
+      "id": 6,
+      "key": "goal_multiplication_goal_completed",
+      "label": "goal_multiplication_goal_completed",
+      "type": "multiplier",
+      "value": 1.3,
+      "active": 1,
+      "created_at": "2025-12-18 20:11:16",
+      "updated_at": "2025-12-18 20:11:16",
+      "context": "general",
+      "bonus_context_id": 3,
+      "streak_days": null
+    },
+    {
+      "id": 7,
+      "key": "task_multiplication_high_priority",
+      "label": "Aukštas prioritetas",
+      "type": "multiplier",
+      "value": 2,
+      "active": 1,
+      "created_at": "2025-12-19 08:16:14",
+      "updated_at": "2025-12-19 09:24:37",
+      "context": "general",
+      "bonus_context_id": 5,
+      "streak_days": null
+    },
+    {
+      "id": 8,
+      "key": "task_multiplication_medium_priority",
+      "label": "Vidutinis prioritetas",
+      "type": "multiplier",
+      "value": 1.5,
+      "active": 1,
+      "created_at": "2025-12-19 08:16:38",
+      "updated_at": "2025-12-19 09:24:28",
+      "context": "general",
+      "bonus_context_id": 5,
+      "streak_days": null
+    },
+    {
+      "id": 9,
+      "key": "task_multiplication_default",
+      "label": "Numatytas",
+      "type": "multiplier",
+      "value": 1,
+      "active": 1,
+      "created_at": "2025-12-19 08:16:58",
+      "updated_at": "2025-12-19 09:23:58",
+      "context": "general",
+      "bonus_context_id": 5,
+      "streak_days": null
+    },
+    {
+      "id": 10,
+      "key": "streak_3",
+      "label": "streak_3",
+      "type": "flat",
+      "value": 5,
+      "active": 1,
+      "created_at": "2025-12-19 10:01:03",
+      "updated_at": "2025-12-21 11:56:08",
+      "context": "general",
+      "bonus_context_id": 1,
+      "streak_days": 3
+    },
+    {
+      "id": 11,
+      "key": "streak_14",
+      "label": "streak_14",
+      "type": "flat",
+      "value": 30,
+      "active": 1,
+      "created_at": "2025-12-19 10:01:20",
+      "updated_at": "2025-12-21 11:56:16",
+      "context": "general",
+      "bonus_context_id": 1,
+      "streak_days": 14
+    },
+    {
+      "id": 12,
+      "key": "streak_30",
+      "label": "streak_30",
+      "type": "flat",
+      "value": 60,
+      "active": 1,
+      "created_at": "2025-12-19 10:03:52",
+      "updated_at": "2025-12-21 11:56:20",
+      "context": "general",
+      "bonus_context_id": 1,
+      "streak_days": 30
+    },
+    {
+      "id": 13,
+      "key": "streak_60",
+      "label": "streak_60",
+      "type": "flat",
+      "value": 100,
+      "active": 1,
+      "created_at": "2025-12-21 11:57:04",
+      "updated_at": "2025-12-21 11:57:04",
+      "context": "general",
+      "bonus_context_id": 1,
+      "streak_days": 60
+    },
+    {
+      "id": 14,
+      "key": "streak_1",
+      "label": "streak_1",
+      "type": "flat",
+      "value": 5,
+      "active": 1,
+      "created_at": "2025-12-21 11:59:15",
+      "updated_at": "2025-12-21 15:15:17",
+      "context": "general",
+      "bonus_context_id": 1,
+      "streak_days": 1
+    },
+    {
+      "id": 15,
+      "key": "streak_2",
+      "label": "streak_2",
+      "type": "flat",
+      "value": 5,
+      "active": 1,
+      "created_at": "2025-12-22 18:10:34",
+      "updated_at": "2025-12-22 18:10:34",
+      "context": "general",
+      "bonus_context_id": 1,
+      "streak_days": 2
+    }
+  ],
+  "assessment_questions": [
+    {
+      "id": 1,
+      "code": "gamification_level",
+      "questionnaire_type": "onboarding",
+      "questionnaire_version": "1.0",
+      "locale": "lt",
+      "text": "Kiek žaidybinių elementų norėtum matyti?",
+      "answer_type": "single_choice",
+      "options": "[{\"value\":\"hidden\",\"label\":\"Tik pa\\u017eang\\u0105. Noriu matyti u\\u017eduotis, tikslus ir j\\u0173 pa\\u017eang\\u0105, be XP, lygi\\u0173 ir \\u017eaidybini\\u0173 at\\u0161ventim\\u0173 ekrane.\",\"label_key\":\"preferences.onboarding.v1_0.options.gamification_level.hidden\"},{\"value\":\"subtle\",\"label\":\"Sant\\u016briai. XP ir lygiai gali b\\u016bti matomi, bet noriu ramaus vaizdo ir nedaug papildom\\u0173 efekt\\u0173.\",\"label_key\":\"preferences.onboarding.v1_0.options.gamification_level.subtle\"},{\"value\":\"prominent\",\"label\":\"Ry\\u0161kiau. Noriu ai\\u0161kiai matyti XP, lygius, pasiekimus ir u\\u017ebaigim\\u0173 at\\u0161ventimus.\",\"label_key\":\"preferences.onboarding.v1_0.options.gamification_level.prominent\"},{\"value\":\"unsure\",\"label\":\"Dar ne\\u017einau. Prad\\u017eioje i\\u0161bandysiu sant\\u016br\\u0173 variant\\u0105.\",\"label_key\":\"preferences.onboarding.v1_0.options.gamification_level.unsure\"}]",
+      "profile_dimension": null,
+      "sort_order": 1,
+      "is_required": 1,
+      "created_at": "2026-10-19 19:53:05",
+      "updated_at": "2026-10-19 20:43:11",
+      "text_key": "preferences.onboarding.v1_0.questions.gamification_level"
+    },
+    {
+      "id": 2,
+      "code": "xp_mode",
+      "questionnaire_type": "onboarding",
+      "questionnaire_version": "1.0",
+      "locale": "lt",
+      "text": "Kaip norėtum nustatyti, kiek XP verta užduotis?",
+      "answer_type": "single_choice",
+      "options": "[{\"value\":\"system\",\"label\":\"Pagal bendr\\u0105 sistem\\u0105. Pasirenku, ar u\\u017eduotis man lengva, vidutin\\u0117 ar sunki, o XP vert\\u0119 nustato \\u201eAurora\\u201c.\",\"label_key\":\"preferences.onboarding.v1_0.options.xp_mode.system\"},{\"value\":\"manual\",\"label\":\"Nustatau pats \\/ pati. Kiekvienai u\\u017eduo\\u010diai pats \\/ pati parenku bazin\\u0119 XP vert\\u0119.\",\"label_key\":\"preferences.onboarding.v1_0.options.xp_mode.manual\"},{\"value\":\"unsure\",\"label\":\"Dar ne\\u017einau. Prad\\u017eioje noriu i\\u0161bandyti bendr\\u0105 sistem\\u0105.\",\"label_key\":\"preferences.onboarding.v1_0.options.xp_mode.unsure\"}]",
+      "profile_dimension": null,
+      "sort_order": 2,
+      "is_required": 0,
+      "created_at": "2026-10-19 19:53:05",
+      "updated_at": "2026-10-19 20:43:11",
+      "text_key": "preferences.onboarding.v1_0.questions.xp_mode"
+    },
+    {
+      "id": 3,
+      "code": "show_streak",
+      "questionnaire_type": "onboarding",
+      "questionnaire_version": "1.0",
+      "locale": "lt",
+      "text": "Kaip norėtum naudoti kasdienio aktyvumo seriją? Serija rodo, kiek dienų iš eilės atlikai bent vieną užduotį.",
+      "answer_type": "single_choice",
+      "options": "[{\"value\":\"show\",\"label\":\"Rodyti. Man patinka matyti ir t\\u0119sti dien\\u0173 serij\\u0105.\",\"label_key\":\"preferences.onboarding.v1_0.options.show_streak.show\"},{\"value\":\"hide\",\"label\":\"Nerodyti. Nenoriu, kad dien\\u0173 serija b\\u016bt\\u0173 akcentuojama.\",\"label_key\":\"preferences.onboarding.v1_0.options.show_streak.hide\"},{\"value\":\"unsure\",\"label\":\"Dar ne\\u017einau. Prad\\u017eioje serij\\u0105 rodyti.\",\"label_key\":\"preferences.onboarding.v1_0.options.show_streak.unsure\"}]",
+      "profile_dimension": null,
+      "sort_order": 3,
+      "is_required": 0,
+      "created_at": "2026-10-19 19:53:05",
+      "updated_at": "2026-10-24 14:19:17",
+      "text_key": "preferences.onboarding.v1_0.questions.show_streak"
+    },
+    {
+      "id": 4,
+      "code": "priority_categories",
+      "questionnaire_type": "onboarding",
+      "questionnaire_version": "1.0",
+      "locale": "lt",
+      "text": "Kurioms gyvenimo sritims šiuo metu nori skirti daugiau dėmesio?",
+      "answer_type": "multiple_choice",
+      "options": "[{\"value\":1,\"label\":\"Emocijos\",\"label_key\":\"lookup.categories.category.emocijos\"},{\"value\":2,\"label\":\"Santykiai\",\"label_key\":\"lookup.categories.category.santykiai\"},{\"value\":3,\"label\":\"Karjera\",\"label_key\":\"lookup.categories.category.karjera\"},{\"value\":4,\"label\":\"Gyvenimo b\\u016bdas\",\"label_key\":\"lookup.categories.category.gyvenimo_budas\"},{\"value\":\"none\",\"label\":\"Kol kas nei\\u0161skiriu n\\u0117 vienos srities\",\"label_key\":\"preferences.onboarding.v1_0.options.priority_categories.none\"}]",
+      "profile_dimension": null,
+      "sort_order": 4,
+      "is_required": 1,
+      "created_at": "2026-10-19 19:53:05",
+      "updated_at": "2026-10-19 20:43:11",
+      "text_key": "preferences.onboarding.v1_0.questions.priority_categories"
+    },
+    {
+      "id": 5,
+      "code": "hexad_p1",
+      "questionnaire_type": "onboarding",
+      "questionnaire_version": "1.0",
+      "locale": "lt",
+      "text": "Mane džiugina galimybė padėti kitiems.",
+      "answer_type": "likert",
+      "options": "[{\"value\":1,\"label\":\"Visi\\u0161kai nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.1\"},{\"value\":2,\"label\":\"Nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.2\"},{\"value\":3,\"label\":\"I\\u0161 dalies nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.3\"},{\"value\":4,\"label\":\"Nei sutinku, nei nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.4\"},{\"value\":5,\"label\":\"I\\u0161 dalies sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.5\"},{\"value\":6,\"label\":\"Sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.6\"},{\"value\":7,\"label\":\"Visi\\u0161kai sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.7\"}]",
+      "profile_dimension": "philanthropist",
+      "sort_order": 5,
+      "is_required": 0,
+      "created_at": "2026-10-19 19:53:05",
+      "updated_at": "2026-10-19 20:43:11",
+      "text_key": "preferences.onboarding.v1_0.questions.hexad_p1"
+    },
+    {
+      "id": 6,
+      "code": "hexad_a2",
+      "questionnaire_type": "onboarding",
+      "questionnaire_version": "1.0",
+      "locale": "lt",
+      "text": "Man patinka išmokti gerai atlikti sudėtingas užduotis.",
+      "answer_type": "likert",
+      "options": "[{\"value\":1,\"label\":\"Visi\\u0161kai nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.1\"},{\"value\":2,\"label\":\"Nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.2\"},{\"value\":3,\"label\":\"I\\u0161 dalies nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.3\"},{\"value\":4,\"label\":\"Nei sutinku, nei nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.4\"},{\"value\":5,\"label\":\"I\\u0161 dalies sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.5\"},{\"value\":6,\"label\":\"Sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.6\"},{\"value\":7,\"label\":\"Visi\\u0161kai sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.7\"}]",
+      "profile_dimension": "achiever",
+      "sort_order": 6,
+      "is_required": 0,
+      "created_at": "2026-10-19 19:53:05",
+      "updated_at": "2026-10-19 20:43:11",
+      "text_key": "preferences.onboarding.v1_0.questions.hexad_a2"
+    },
+    {
+      "id": 7,
+      "code": "hexad_f1",
+      "questionnaire_type": "onboarding",
+      "questionnaire_version": "1.0",
+      "locale": "lt",
+      "text": "Man svarbu eiti savo keliu.",
+      "answer_type": "likert",
+      "options": "[{\"value\":1,\"label\":\"Visi\\u0161kai nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.1\"},{\"value\":2,\"label\":\"Nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.2\"},{\"value\":3,\"label\":\"I\\u0161 dalies nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.3\"},{\"value\":4,\"label\":\"Nei sutinku, nei nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.4\"},{\"value\":5,\"label\":\"I\\u0161 dalies sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.5\"},{\"value\":6,\"label\":\"Sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.6\"},{\"value\":7,\"label\":\"Visi\\u0161kai sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.7\"}]",
+      "profile_dimension": "free_spirit",
+      "sort_order": 7,
+      "is_required": 0,
+      "created_at": "2026-10-19 19:53:05",
+      "updated_at": "2026-10-19 20:43:11",
+      "text_key": "preferences.onboarding.v1_0.questions.hexad_f1"
+    },
+    {
+      "id": 8,
+      "code": "hexad_r2",
+      "questionnaire_type": "onboarding",
+      "questionnaire_version": "1.0",
+      "locale": "lt",
+      "text": "Atlygiai mane gerai motyvuoja.",
+      "answer_type": "likert",
+      "options": "[{\"value\":1,\"label\":\"Visi\\u0161kai nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.1\"},{\"value\":2,\"label\":\"Nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.2\"},{\"value\":3,\"label\":\"I\\u0161 dalies nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.3\"},{\"value\":4,\"label\":\"Nei sutinku, nei nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.4\"},{\"value\":5,\"label\":\"I\\u0161 dalies sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.5\"},{\"value\":6,\"label\":\"Sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.6\"},{\"value\":7,\"label\":\"Visi\\u0161kai sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.7\"}]",
+      "profile_dimension": "player",
+      "sort_order": 8,
+      "is_required": 0,
+      "created_at": "2026-10-19 19:53:05",
+      "updated_at": "2026-10-19 20:43:11",
+      "text_key": "preferences.onboarding.v1_0.questions.hexad_r2"
+    },
+    {
+      "id": 9,
+      "code": "hexad_s2",
+      "questionnaire_type": "onboarding",
+      "questionnaire_version": "1.0",
+      "locale": "lt",
+      "text": "Man patinka būti komandos dalimi.",
+      "answer_type": "likert",
+      "options": "[{\"value\":1,\"label\":\"Visi\\u0161kai nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.1\"},{\"value\":2,\"label\":\"Nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.2\"},{\"value\":3,\"label\":\"I\\u0161 dalies nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.3\"},{\"value\":4,\"label\":\"Nei sutinku, nei nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.4\"},{\"value\":5,\"label\":\"I\\u0161 dalies sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.5\"},{\"value\":6,\"label\":\"Sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.6\"},{\"value\":7,\"label\":\"Visi\\u0161kai sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.7\"}]",
+      "profile_dimension": "socializer",
+      "sort_order": 9,
+      "is_required": 0,
+      "created_at": "2026-10-19 19:53:05",
+      "updated_at": "2026-10-19 20:43:11",
+      "text_key": "preferences.onboarding.v1_0.questions.hexad_s2"
+    },
+    {
+      "id": 10,
+      "code": "hexad_d3",
+      "questionnaire_type": "onboarding",
+      "questionnaire_version": "1.0",
+      "locale": "lt",
+      "text": "Save laikau maištingu žmogumi.",
+      "answer_type": "likert",
+      "options": "[{\"value\":1,\"label\":\"Visi\\u0161kai nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.1\"},{\"value\":2,\"label\":\"Nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.2\"},{\"value\":3,\"label\":\"I\\u0161 dalies nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.3\"},{\"value\":4,\"label\":\"Nei sutinku, nei nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.4\"},{\"value\":5,\"label\":\"I\\u0161 dalies sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.5\"},{\"value\":6,\"label\":\"Sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.6\"},{\"value\":7,\"label\":\"Visi\\u0161kai sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.7\"}]",
+      "profile_dimension": "disruptor",
+      "sort_order": 10,
+      "is_required": 0,
+      "created_at": "2026-10-19 19:53:05",
+      "updated_at": "2026-10-19 20:43:11",
+      "text_key": "preferences.onboarding.v1_0.questions.hexad_d3"
+    },
+    {
+      "id": 11,
+      "code": "hexad_p4",
+      "questionnaire_type": "onboarding",
+      "questionnaire_version": "1.0",
+      "locale": "lt",
+      "text": "Man svarbi kitų gerovė.",
+      "answer_type": "likert",
+      "options": "[{\"value\":1,\"label\":\"Visi\\u0161kai nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.1\"},{\"value\":2,\"label\":\"Nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.2\"},{\"value\":3,\"label\":\"I\\u0161 dalies nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.3\"},{\"value\":4,\"label\":\"Nei sutinku, nei nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.4\"},{\"value\":5,\"label\":\"I\\u0161 dalies sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.5\"},{\"value\":6,\"label\":\"Sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.6\"},{\"value\":7,\"label\":\"Visi\\u0161kai sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.7\"}]",
+      "profile_dimension": "philanthropist",
+      "sort_order": 11,
+      "is_required": 0,
+      "created_at": "2026-10-19 19:53:05",
+      "updated_at": "2026-10-19 20:43:11",
+      "text_key": "preferences.onboarding.v1_0.questions.hexad_p4"
+    },
+    {
+      "id": 12,
+      "code": "hexad_a4",
+      "questionnaire_type": "onboarding",
+      "questionnaire_version": "1.0",
+      "locale": "lt",
+      "text": "Man patinka sėkmingai įveikti sudėtingas situacijas.",
+      "answer_type": "likert",
+      "options": "[{\"value\":1,\"label\":\"Visi\\u0161kai nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.1\"},{\"value\":2,\"label\":\"Nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.2\"},{\"value\":3,\"label\":\"I\\u0161 dalies nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.3\"},{\"value\":4,\"label\":\"Nei sutinku, nei nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.4\"},{\"value\":5,\"label\":\"I\\u0161 dalies sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.5\"},{\"value\":6,\"label\":\"Sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.6\"},{\"value\":7,\"label\":\"Visi\\u0161kai sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.7\"}]",
+      "profile_dimension": "achiever",
+      "sort_order": 12,
+      "is_required": 0,
+      "created_at": "2026-10-19 19:53:05",
+      "updated_at": "2026-10-19 20:43:11",
+      "text_key": "preferences.onboarding.v1_0.questions.hexad_a4"
+    },
+    {
+      "id": 13,
+      "code": "hexad_f3",
+      "questionnaire_type": "onboarding",
+      "questionnaire_version": "1.0",
+      "locale": "lt",
+      "text": "Man svarbu būti nepriklausomam / nepriklausomai.",
+      "answer_type": "likert",
+      "options": "[{\"value\":1,\"label\":\"Visi\\u0161kai nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.1\"},{\"value\":2,\"label\":\"Nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.2\"},{\"value\":3,\"label\":\"I\\u0161 dalies nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.3\"},{\"value\":4,\"label\":\"Nei sutinku, nei nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.4\"},{\"value\":5,\"label\":\"I\\u0161 dalies sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.5\"},{\"value\":6,\"label\":\"Sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.6\"},{\"value\":7,\"label\":\"Visi\\u0161kai sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.7\"}]",
+      "profile_dimension": "free_spirit",
+      "sort_order": 13,
+      "is_required": 0,
+      "created_at": "2026-10-19 19:53:05",
+      "updated_at": "2026-10-19 20:43:11",
+      "text_key": "preferences.onboarding.v1_0.questions.hexad_f3"
+    },
+    {
+      "id": 14,
+      "code": "hexad_r4",
+      "questionnaire_type": "onboarding",
+      "questionnaire_version": "1.0",
+      "locale": "lt",
+      "text": "Jei atlygis pakankamas, esu pasirengęs / pasirengusi pasistengti.",
+      "answer_type": "likert",
+      "options": "[{\"value\":1,\"label\":\"Visi\\u0161kai nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.1\"},{\"value\":2,\"label\":\"Nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.2\"},{\"value\":3,\"label\":\"I\\u0161 dalies nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.3\"},{\"value\":4,\"label\":\"Nei sutinku, nei nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.4\"},{\"value\":5,\"label\":\"I\\u0161 dalies sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.5\"},{\"value\":6,\"label\":\"Sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.6\"},{\"value\":7,\"label\":\"Visi\\u0161kai sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.7\"}]",
+      "profile_dimension": "player",
+      "sort_order": 14,
+      "is_required": 0,
+      "created_at": "2026-10-19 19:53:05",
+      "updated_at": "2026-10-19 20:43:11",
+      "text_key": "preferences.onboarding.v1_0.questions.hexad_r4"
+    },
+    {
+      "id": 15,
+      "code": "hexad_s4",
+      "questionnaire_type": "onboarding",
+      "questionnaire_version": "1.0",
+      "locale": "lt",
+      "text": "Man patinka grupinė veikla.",
+      "answer_type": "likert",
+      "options": "[{\"value\":1,\"label\":\"Visi\\u0161kai nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.1\"},{\"value\":2,\"label\":\"Nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.2\"},{\"value\":3,\"label\":\"I\\u0161 dalies nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.3\"},{\"value\":4,\"label\":\"Nei sutinku, nei nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.4\"},{\"value\":5,\"label\":\"I\\u0161 dalies sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.5\"},{\"value\":6,\"label\":\"Sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.6\"},{\"value\":7,\"label\":\"Visi\\u0161kai sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.7\"}]",
+      "profile_dimension": "socializer",
+      "sort_order": 15,
+      "is_required": 0,
+      "created_at": "2026-10-19 19:53:05",
+      "updated_at": "2026-10-19 20:43:11",
+      "text_key": "preferences.onboarding.v1_0.questions.hexad_s4"
+    },
+    {
+      "id": 16,
+      "code": "hexad_d4",
+      "questionnaire_type": "onboarding",
+      "questionnaire_version": "1.0",
+      "locale": "lt",
+      "text": "Nemėgstu laikytis taisyklių.",
+      "answer_type": "likert",
+      "options": "[{\"value\":1,\"label\":\"Visi\\u0161kai nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.1\"},{\"value\":2,\"label\":\"Nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.2\"},{\"value\":3,\"label\":\"I\\u0161 dalies nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.3\"},{\"value\":4,\"label\":\"Nei sutinku, nei nesutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.4\"},{\"value\":5,\"label\":\"I\\u0161 dalies sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.5\"},{\"value\":6,\"label\":\"Sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.6\"},{\"value\":7,\"label\":\"Visi\\u0161kai sutinku\",\"label_key\":\"preferences.onboarding.v1_0.likert.7\"}]",
+      "profile_dimension": "disruptor",
+      "sort_order": 16,
+      "is_required": 0,
+      "created_at": "2026-10-19 19:53:05",
+      "updated_at": "2026-10-19 20:43:11",
+      "text_key": "preferences.onboarding.v1_0.questions.hexad_d4"
+    }
+  ],
+  "coin_reward_settings": [
+    {
+      "key": "task_completed",
+      "coins": 2,
+      "created_at": "2026-11-26 18:35:33",
+      "updated_at": "2026-11-28 15:29:45"
+    },
+    {
+      "key": "habit_completed",
+      "coins": 1,
+      "created_at": "2026-11-26 18:35:33",
+      "updated_at": "2026-11-28 15:29:45"
+    },
+    {
+      "key": "milestone_completed",
+      "coins": 5,
+      "created_at": "2026-11-26 18:35:33",
+      "updated_at": "2026-12-04 12:59:38"
+    },
+    {
+      "key": "goal_completed",
+      "coins": 10,
+      "created_at": "2026-11-26 18:35:33",
+      "updated_at": "2026-12-04 12:59:42"
+    }
+  ]
+}

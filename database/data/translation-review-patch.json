@@ -1,0 +1,1450 @@
+[
+  {
+    "group": "admin",
+    "key": "dashboard_stats.categories_note",
+    "language_code": "lt",
+    "id": 5170,
+    "original": "Skaičiuojamos įvadinę apklausą baigusios paskyros. Juostos rodo konkrečias pasirinktas sritis, ne paskyras, kurioms rodomos visos sritys. Galima pasirinkti kelias sritis; procentai skaičiuojami nuo visų įvadinę apklausą baigusių paskyrų.",
+    "value": "Skaičiuojamos įvadinę apklausą baigusios paskyros. Juostos rodo konkrečiai pasirinktas sritis, neįskaitant paskyrų, kurioms rodomos visos sritys. Galima pasirinkti kelias sritis. Procentai skaičiuojami nuo visų įvadinę apklausą baigusių paskyrų skaičiaus."
+  },
+  {
+    "group": "admin",
+    "key": "game_overview.attention_note",
+    "language_code": "lt",
+    "id": 2234,
+    "original": "Tikrinama, ar yra pagrindiniai įrašai; tai nėra visų taisyklių teisingumo patikra.",
+    "value": "Tikrinama, ar yra pagrindiniai įrašai. Ši patikra neapima visų taisyklių teisingumo."
+  },
+  {
+    "group": "admin",
+    "key": "gamification_stats.coin_note",
+    "language_code": "lt",
+    "id": 5078,
+    "original": "Suteiktos monetos skaičiuojamos iš atlygių įrašų, išleistos – pagal faktiškai sumokėtą pirkinių kainą. Balansas rodomas atskirai; senesni ar rankiniai pakeitimai gali nesutapti su įrašų sumomis.",
+    "value": "Gautos monetos skaičiuojamos pagal atlygių įrašus, o išleistos – pagal faktiškai sumokėtą pirkinių kainą. Monetų likutis rodomas atskirai. Dėl ankstesnių ar rankinių pakeitimų jis gali nesutapti su įrašų sumomis."
+  },
+  {
+    "group": "preferences",
+    "key": "ui.profile_skipped",
+    "language_code": "lt",
+    "id": 1636,
+    "original": "Motyvacijos dalį praleidai. Tavo pasirinkimai išsaugoti; ankstesnis aktyvus motyvacinis profilis, jei toks yra, lieka galioti.",
+    "value": "Praleidai motyvacijos apklausos dalį. Tavo pasirinkimai išsaugoti. Jei jau turi aktyvų motyvacinį profilį, jis lieka galioti."
+  },
+  {
+    "group": "preferences",
+    "key": "ui.score_hint",
+    "language_code": "lt",
+    "id": 1634,
+    "original": "Kiekvienos krypties rezultatas yra nuo 2 iki 14. Išskirtos didžiausią balą surinkusios kryptys; tai nėra procentai ar nekintama tavo etiketė.",
+    "value": "Kiekvienos krypties balas gali būti nuo 2 iki 14. Išryškintos daugiausia balų surinkusios kryptys. Tai nėra procentai ar nekintama tavo etiketė."
+  },
+  {
+    "group": "profile_settings",
+    "key": "aggregate_description",
+    "language_code": "lt",
+    "id": 5184,
+    "original": "Pasirinktinai leisk administratoriui naudoti po šio sutikimo sukauptus savaitinių refleksijų atsakymus ir, jei įjungta asmeninė sąveikų statistika, sąveikų intervalus sistemos tobulinimui ir tyrimui. Valdymo skyde rodomos tik bendros grupių, kuriose yra bent 5 skirtingi naudotojai, sumos; individualūs atsakymai ir naudotojų tapatybė nerodomi. Sutikimą gali bet kada atšaukti – tavo duomenys nebebus įtraukiami į šią statistiką. Asmeninės funkcijos veiks kaip anksčiau.",
+    "value": "Jei nori, leisk administratoriui naudoti po šio sutikimo sukauptus savaitinių refleksijų atsakymus sistemos tobulinimui ir tyrimui. Jei įjungta asmeninė sąveikų statistika, šiais tikslais gali būti naudojami ir sąveikų intervalai. Valdymo skyde rodomos tik bendros grupių, kuriose yra bent 5 skirtingi naudotojai, sumos. Individualūs atsakymai ir naudotojų tapatybė nerodomi. Sutikimą gali bet kada atšaukti. Tavo duomenys nebebus įtraukiami į šią statistiką, o asmeninės funkcijos veiks kaip anksčiau."
+  },
+  {
+    "group": "profile_settings",
+    "key": "interaction_description",
+    "language_code": "lt",
+    "id": 4842,
+    "original": "Leisk registruoti, kurias Aurora sritis atveri. Vienai sričiai skaičiuojamas ne daugiau kaip vienas aktyvumo intervalas per 15 minučių. Nerenkamas puslapių turinys, įvesti duomenys ar adresai. Statistika skirta tavo asmeninėms įžvalgoms; ji nerodoma kitiems naudotojams. Duomenys saugomi iki 90 dienų. Išjungus šį nustatymą, sukaupta statistika ištrinama.",
+    "value": "Leisk registruoti, kurias „Aurora“ sritis atveri. Kiekvienai sričiai skaičiuojamas ne daugiau kaip vienas aktyvumo intervalas per 15 minučių. Puslapių turinys, įvesti duomenys ir adresai nerenkami. Statistika skirta tavo asmeninėms įžvalgoms ir kitiems naudotojams nerodoma. Duomenys saugomi iki 90 dienų. Išjungus šį nustatymą, sukaupta statistika ištrinama."
+  },
+  {
+    "group": "progress",
+    "key": "reward_rules_current",
+    "language_code": "lt",
+    "id": 5264,
+    "original": "Čia rodomos dabartinės taisyklės; ankstesni apdovanojimai galėjo būti skirti pagal kitokias vertes.",
+    "value": "Čia rodomos šiuo metu galiojančios taisyklės. Ankstesni atlygiai galėjo būti skirti pagal kitokias reikšmes."
+  },
+  {
+    "group": "adaptive_dashboard",
+    "key": "panel_progress",
+    "language_code": "lt",
+    "id": 4474,
+    "original": "Dienos progresas",
+    "value": "Dienos pažanga"
+  },
+  {
+    "group": "adaptive_feedback",
+    "key": "achiever",
+    "language_code": "lt",
+    "id": 3522,
+    "original": "Dar vienas žingsnis link tavo pasiekimų.",
+    "value": "Dar vienas žingsnis arčiau tavo tikslo."
+  },
+  {
+    "group": "admin",
+    "key": "badge_category_created",
+    "language_code": "lt",
+    "id": 2526,
+    "original": "Ženklelio kategorija sukurta.",
+    "value": "Ženkliuko kategorija sukurta."
+  },
+  {
+    "group": "admin",
+    "key": "badge_category_deleted",
+    "language_code": "lt",
+    "id": 2528,
+    "original": "Ženklelio kategorija ištrinta.",
+    "value": "Ženkliuko kategorija ištrinta."
+  },
+  {
+    "group": "admin",
+    "key": "badge_category_updated",
+    "language_code": "lt",
+    "id": 2530,
+    "original": "Ženklelio kategorija atnaujinta.",
+    "value": "Ženkliuko kategorija atnaujinta."
+  },
+  {
+    "group": "admin",
+    "key": "badge_created",
+    "language_code": "lt",
+    "id": 2532,
+    "original": "Ženklelis sukurtas.",
+    "value": "Ženkliukas sukurtas."
+  },
+  {
+    "group": "admin",
+    "key": "badge_deleted",
+    "language_code": "lt",
+    "id": 2534,
+    "original": "Ženklelis ištrintas.",
+    "value": "Ženkliukas ištrintas."
+  },
+  {
+    "group": "admin",
+    "key": "badge_image",
+    "language_code": "lt",
+    "id": 2536,
+    "original": "Ženklelio paveikslėlis",
+    "value": "Ženkliuko paveikslėlis"
+  },
+  {
+    "group": "admin",
+    "key": "badge_updated",
+    "language_code": "lt",
+    "id": 2540,
+    "original": "Ženklelis atnaujintas.",
+    "value": "Ženkliukas atnaujintas."
+  },
+  {
+    "group": "admin",
+    "key": "category_has_badges",
+    "language_code": "lt",
+    "id": 2550,
+    "original": "Kategorijos ištrinti negalima, nes jai priskirta ženklelių.",
+    "value": "Kategorijos ištrinti negalima, nes jai priskirta ženkliukų."
+  },
+  {
+    "group": "admin",
+    "key": "confirm_change_range",
+    "language_code": "lt",
+    "id": 2552,
+    "original": "Keičiate lygio intervalą. Tai gali paveikti vartotojų progresą. Ar tikrai tęsti?",
+    "value": "Keiti lygių intervalą. Tai gali turėti įtakos naudotojų pažangai. Ar tikrai tęsti?"
+  },
+  {
+    "group": "admin",
+    "key": "consistency.add_badge_category",
+    "language_code": "lt",
+    "id": 2146,
+    "original": "Nauja ženklelių kategorija",
+    "value": "Nauja ženkliukų kategorija"
+  },
+  {
+    "group": "admin",
+    "key": "consistency.badge_categories",
+    "language_code": "lt",
+    "id": 2108,
+    "original": "Ženklelių kategorijos",
+    "value": "Ženkliukų kategorijos"
+  },
+  {
+    "group": "admin",
+    "key": "consistency.badges",
+    "language_code": "lt",
+    "id": 2106,
+    "original": "Ženkleliai",
+    "value": "Ženkliukai"
+  },
+  {
+    "group": "admin",
+    "key": "consistency.delete_badge_confirm",
+    "language_code": "lt",
+    "id": 2126,
+    "original": "Ar tikrai ištrinti šį ženklelį?",
+    "value": "Ar tikrai ištrinti šį ženkliuką?"
+  },
+  {
+    "group": "admin",
+    "key": "consistency.edit_badge_category",
+    "language_code": "lt",
+    "id": 2148,
+    "original": "Redaguoti ženklelio kategoriją",
+    "value": "Redaguoti ženkliuko kategoriją"
+  },
+  {
+    "group": "admin",
+    "key": "consistency.no_users",
+    "language_code": "lt",
+    "id": 2170,
+    "original": "Vartotojų nerasta.",
+    "value": "Naudotojų nerasta."
+  },
+  {
+    "group": "admin",
+    "key": "create_user",
+    "language_code": "lt",
+    "id": 2556,
+    "original": "Sukurti naują vartotoją",
+    "value": "Sukurti naudotoją"
+  },
+  {
+    "group": "admin",
+    "key": "edit_badge",
+    "language_code": "lt",
+    "id": 2560,
+    "original": "Redaguoti ženklelį",
+    "value": "Redaguoti ženkliuką"
+  },
+  {
+    "group": "admin",
+    "key": "game_overview.add_badge",
+    "language_code": "lt",
+    "id": 2184,
+    "original": "Naujas ženklelis",
+    "value": "Naujas ženkliukas"
+  },
+  {
+    "group": "admin",
+    "key": "game_overview.badge_categories",
+    "language_code": "lt",
+    "id": 2224,
+    "original": "Ženklelių kategorijos",
+    "value": "Ženkliukų kategorijos"
+  },
+  {
+    "group": "admin",
+    "key": "game_overview.badges_description",
+    "language_code": "lt",
+    "id": 2200,
+    "original": "Naujausi ženkleliai ir jų nustatymai.",
+    "value": "Naujausi ženkliukai ir jų nustatymai."
+  },
+  {
+    "group": "admin",
+    "key": "game_overview.badges_title",
+    "language_code": "lt",
+    "id": 2198,
+    "original": "Ženkleliai",
+    "value": "Ženkliukai"
+  },
+  {
+    "group": "admin",
+    "key": "game_overview.badges_total",
+    "language_code": "lt",
+    "id": 2220,
+    "original": "Iš viso ženklelių",
+    "value": "Iš viso ženkliukų"
+  },
+  {
+    "group": "admin",
+    "key": "game_overview.empty_badges",
+    "language_code": "lt",
+    "id": 2230,
+    "original": "Ženklelių dar nėra.",
+    "value": "Ženkliukų dar nėra."
+  },
+  {
+    "group": "admin",
+    "key": "game_overview.levels_title",
+    "language_code": "lt",
+    "id": 2190,
+    "original": "Lygių progresija",
+    "value": "Lygių pažanga"
+  },
+  {
+    "group": "admin",
+    "key": "game_overview.no_badges",
+    "language_code": "lt",
+    "id": 2240,
+    "original": "Nėra sukurtų ženklelių.",
+    "value": "Nėra sukurtų ženkliukų."
+  },
+  {
+    "group": "admin",
+    "key": "game_overview.subtitle",
+    "language_code": "lt",
+    "id": 2180,
+    "original": "Peržiūrėk tikrą lygių, bonusų ir ženklelių konfigūraciją, o prireikus greitai ją pakeisk.",
+    "value": "Peržiūrėk lygių, bonusų ir ženkliukų nustatymus. Prireikus juos pakeisk."
+  },
+  {
+    "group": "admin",
+    "key": "game_overview.xp_required",
+    "language_code": "lt",
+    "id": 2206,
+    "original": "XP reikalinga",
+    "value": "Reikalingi XP"
+  },
+  {
+    "group": "admin",
+    "key": "gamification_stats.balance",
+    "language_code": "lt",
+    "id": 5070,
+    "original": "Dabartinis balansas",
+    "value": "Dabartinis monetų likutis"
+  },
+  {
+    "group": "admin",
+    "key": "gamification_stats.buyers",
+    "language_code": "lt",
+    "id": 5064,
+    "original": "Pirko personažo elementus",
+    "value": "Pirko palydovo elementus"
+  },
+  {
+    "group": "admin",
+    "key": "gamification_stats.mascot",
+    "language_code": "lt",
+    "id": 5090,
+    "original": "Personažo pirkiniai",
+    "value": "Palydovo pirkiniai"
+  },
+  {
+    "group": "admin",
+    "key": "no_users_created",
+    "language_code": "lt",
+    "id": 2606,
+    "original": "Nėra sukurtų vartotojų.",
+    "value": "Naudotojų dar nėra."
+  },
+  {
+    "group": "admin",
+    "key": "range_xp_required",
+    "language_code": "lt",
+    "id": 2624,
+    "original": "Reikalingi XP nuo šio intervalo",
+    "value": "Šiam lygių intervalui reikalingi XP"
+  },
+  {
+    "group": "admin",
+    "key": "unsupported_badge_category",
+    "language_code": "lt",
+    "id": 2650,
+    "original": "Nepalaikoma ženklelio kategorija.",
+    "value": "Nepalaikoma ženkliuko kategorija."
+  },
+  {
+    "group": "admin",
+    "key": "user_created",
+    "language_code": "lt",
+    "id": 2652,
+    "original": "Vartotojas sukurtas!",
+    "value": "Naudotojas sukurtas."
+  },
+  {
+    "group": "admin",
+    "key": "user_deleted",
+    "language_code": "lt",
+    "id": 2654,
+    "original": "Vartotojas ištrintas!",
+    "value": "Naudotojas ištrintas."
+  },
+  {
+    "group": "badge_collection",
+    "key": "empty",
+    "language_code": "lt",
+    "id": 3978,
+    "original": "Ženklelių pagal šį pasirinkimą nėra.",
+    "value": "Ženkliukų pagal šį pasirinkimą nėra."
+  },
+  {
+    "group": "badge_collection",
+    "key": "filter",
+    "language_code": "lt",
+    "id": 3966,
+    "original": "Ženklelių būsena",
+    "value": "Ženkliukų būsena"
+  },
+  {
+    "group": "badge_collection",
+    "key": "unlocked",
+    "language_code": "lt",
+    "id": 3964,
+    "original": "Atrakinti ženkleliai",
+    "value": "Atrakinti ženkliukai"
+  },
+  {
+    "group": "badges",
+    "key": "admin_bulk_done",
+    "language_code": "lt",
+    "id": 3788,
+    "original": "Atnaujinta ženklelių: :count.",
+    "value": "Atnaujinta ženkliukų: :count."
+  },
+  {
+    "group": "badges",
+    "key": "admin_confirm_delete",
+    "language_code": "lt",
+    "id": 3796,
+    "original": "Ar tikrai ištrinti pasirinktus ženklelius? Šio veiksmo atšaukti negalima.",
+    "value": "Ar tikrai ištrinti pasirinktus ženkliukus? Šio veiksmo atšaukti negalima."
+  },
+  {
+    "group": "badges",
+    "key": "admin_confirm_draft",
+    "language_code": "lt",
+    "id": 3798,
+    "original": "Perkelti pasirinktus ženklelius į juodraščius? Jau suteikti ženkleliai išliks.",
+    "value": "Perkelti pasirinktus ženkliukus į juodraščius? Jau suteikti ženkliukai išliks."
+  },
+  {
+    "group": "badges",
+    "key": "admin_confirm_publish",
+    "language_code": "lt",
+    "id": 3800,
+    "original": "Paskelbti pasirinktus ženklelius? Jie galės būti suteikiami pagal aktyvių kategorijų taisykles.",
+    "value": "Paskelbti pasirinktus ženkliukus? Jie galės būti suteikiami pagal aktyvių kategorijų taisykles."
+  },
+  {
+    "group": "badges",
+    "key": "admin_delete_used",
+    "language_code": "lt",
+    "id": 3786,
+    "original": "Jau suteiktų ženklelių ištrinti negalima. Atšauk jų pasirinkimą arba perkelk į juodraščius.",
+    "value": "Jau suteiktų ženkliukų ištrinti negalima. Atšauk jų pasirinkimą arba perkelk į juodraščius."
+  },
+  {
+    "group": "badges",
+    "key": "admin_draft_hint",
+    "language_code": "lt",
+    "id": 3790,
+    "original": "Juodraštis naujiems naudotojams nesuteikiamas. Anksčiau suteikti ženkleliai išlieka.",
+    "value": "Juodraštis naujiems naudotojams nesuteikiamas. Anksčiau suteikti ženkliukai išlieka."
+  },
+  {
+    "group": "badges",
+    "key": "admin_select_page",
+    "language_code": "lt",
+    "id": 3804,
+    "original": "Pasirinkti visus šio puslapio ženklelius",
+    "value": "Pasirinkti visus šio puslapio ženkliukus"
+  },
+  {
+    "group": "dashboard",
+    "key": "edit_user",
+    "language_code": "lt",
+    "id": 804,
+    "original": "Redaguoti vartotoją",
+    "value": "Redaguoti naudotoją"
+  },
+  {
+    "group": "dashboard",
+    "key": "email",
+    "language_code": "lt",
+    "id": 794,
+    "original": "El. Paštas",
+    "value": "El. paštas"
+  },
+  {
+    "group": "dashboard",
+    "key": "lookup_tables",
+    "language_code": "lt",
+    "id": 788,
+    "original": "Paieškos lentelės",
+    "value": "Klasifikatoriai"
+  },
+  {
+    "group": "dashboard",
+    "key": "roles",
+    "language_code": "lt",
+    "id": 796,
+    "original": "Rolė",
+    "value": "Rolės"
+  },
+  {
+    "group": "dashboard",
+    "key": "ui.badges",
+    "language_code": "lt",
+    "id": 2248,
+    "original": "Ženkleliai",
+    "value": "Ženkliukai"
+  },
+  {
+    "group": "dashboard",
+    "key": "ui.daily_progress",
+    "language_code": "lt",
+    "id": 3042,
+    "original": "Dienos progresas",
+    "value": "Dienos pažanga"
+  },
+  {
+    "group": "dashboard",
+    "key": "ui.daily_xp",
+    "language_code": "lt",
+    "id": 3048,
+    "original": "Šiandien uždirbta XP",
+    "value": "Šiandien sukaupti XP"
+  },
+  {
+    "group": "dashboard",
+    "key": "ui.no_areas",
+    "language_code": "lt",
+    "id": 2356,
+    "original": "Kol kas nėra gyvenimo sričių progreso.",
+    "value": "Kol kas nėra gyvenimo sričių pažangos duomenų."
+  },
+  {
+    "group": "dashboard",
+    "key": "ui.progress_overview",
+    "language_code": "lt",
+    "id": 2274,
+    "original": "Progreso apžvalga",
+    "value": "Pažangos apžvalga"
+  },
+  {
+    "group": "dashboard",
+    "key": "user_updated",
+    "language_code": "lt",
+    "id": 2728,
+    "original": "Vartotojo duomenys atnaujinti.",
+    "value": "Naudotojo duomenys atnaujinti."
+  },
+  {
+    "group": "dashboard",
+    "key": "users",
+    "language_code": "lt",
+    "id": 806,
+    "original": "Vartotojai",
+    "value": "Naudotojai"
+  },
+  {
+    "group": "gamification",
+    "key": "bonus.focus_boost",
+    "language_code": "lt",
+    "id": 1086,
+    "original": "Focus boost",
+    "value": "Susikaupimo bonusas"
+  },
+  {
+    "group": "gamification",
+    "key": "coin_rewards.description",
+    "language_code": "lt",
+    "id": 3104,
+    "original": "Nustatykite, kiek monetų naudotojas uždirba atlikdamas veiklas.",
+    "value": "Nustatyk, kiek monetų naudotojas gauna atlikdamas veiklas."
+  },
+  {
+    "group": "gamification",
+    "key": "coin_rewards.invalid",
+    "language_code": "lt",
+    "id": 3118,
+    "original": "Įveskite sveikąjį skaičių nuo 0 iki 10 000.",
+    "value": "Įvesk sveikąjį skaičių nuo 0 iki 10 000."
+  },
+  {
+    "group": "gamification",
+    "key": "general_bonuses",
+    "language_code": "lt",
+    "id": 1077,
+    "original": "Bendriniai bonusai",
+    "value": "Bendrieji bonusai"
+  },
+  {
+    "group": "gamification",
+    "key": "task_multiplication",
+    "language_code": "lt",
+    "id": 1094,
+    "original": "Task multiplication",
+    "value": "Užduočių XP daugikliai"
+  },
+  {
+    "group": "gamification",
+    "key": "xp_earned",
+    "language_code": "lt",
+    "id": 3538,
+    "original": "Uždirbta +:xp XP",
+    "value": "Gauta +:xp XP"
+  },
+  {
+    "group": "gamification",
+    "key": "xp_needed",
+    "language_code": "lt",
+    "id": 2014,
+    "original": "XP reikalingas",
+    "value": "Reikalingi XP"
+  },
+  {
+    "group": "goal_review",
+    "key": "progress",
+    "language_code": "lt",
+    "id": 3546,
+    "original": "Tikslo progresas",
+    "value": "Tikslo pažanga"
+  },
+  {
+    "group": "goals",
+    "key": "hashtagHelper",
+    "language_code": "lt",
+    "id": 996,
+    "original": "Įveskite kelis, atskirtus kableliais (sportas, namai, grožis, t.t.)",
+    "value": "Įrašyk kelias žymas ir atskirk jas kableliais (pvz., sportas, namai, grožis)."
+  },
+  {
+    "group": "goals",
+    "key": "progress",
+    "language_code": "lt",
+    "id": 986,
+    "original": "Progresas (%)",
+    "value": "Pažanga (%)"
+  },
+  {
+    "group": "goals",
+    "key": "progress_auto",
+    "language_code": "lt",
+    "id": 3036,
+    "original": "Progresas apskaičiuojamas pagal atliktas užduotis.",
+    "value": "Pažanga apskaičiuojama pagal atliktas užduotis."
+  },
+  {
+    "group": "group",
+    "key": "adaptive_dashboard.group",
+    "language_code": "lt",
+    "id": 4798,
+    "original": "Personalizuotas valdymo skydas",
+    "value": "Pritaikytas valdymo skydas"
+  },
+  {
+    "group": "group",
+    "key": "adaptive_feedback.group",
+    "language_code": "lt",
+    "id": 4800,
+    "original": "Personalizuoti pranešimai",
+    "value": "Pritaikyti pranešimai"
+  },
+  {
+    "group": "group",
+    "key": "mascot.group",
+    "language_code": "lt",
+    "id": 4818,
+    "original": "Personažas",
+    "value": "Palydovas"
+  },
+  {
+    "group": "group",
+    "key": "personalization_active.group",
+    "language_code": "lt",
+    "id": 4822,
+    "original": "Aktyvus personalizavimas",
+    "value": "Aktyvus pritaikymas"
+  },
+  {
+    "group": "group",
+    "key": "progress.group",
+    "language_code": "lt",
+    "id": 4826,
+    "original": "Asmeninis progresas",
+    "value": "Asmeninė pažanga"
+  },
+  {
+    "group": "group",
+    "key": "user_mng.group",
+    "language_code": "lt",
+    "id": 790,
+    "original": "Vartotojų valdymas",
+    "value": "Naudotojų valdymas"
+  },
+  {
+    "group": "mascot",
+    "key": "admin.layer.hair-back",
+    "language_code": "lt",
+    "id": 3168,
+    "original": "Galiniai plaukai",
+    "value": "Galinė plaukų dalis"
+  },
+  {
+    "group": "mascot",
+    "key": "admin.layer.hair-front",
+    "language_code": "lt",
+    "id": 3170,
+    "original": "Priekiniai plaukai",
+    "value": "Priekinė plaukų dalis"
+  },
+  {
+    "group": "mascot",
+    "key": "admin.title",
+    "language_code": "lt",
+    "id": 3126,
+    "original": "Mascot elementai",
+    "value": "Palydovo elementai"
+  },
+  {
+    "group": "mascot",
+    "key": "character.defaults_note",
+    "language_code": "lt",
+    "id": 5302,
+    "original": "Pasirink nemokamus paskelbtus elementus kiekvienam personažui. Esama išsaugota išvaizda nesikeičia.",
+    "value": "Pasirink nemokamus paskelbtus elementus kiekvienam personažui. Jau išsaugota išvaizda nesikeis."
+  },
+  {
+    "group": "mascot",
+    "key": "hair_color.base_conflict",
+    "language_code": "lt",
+    "id": 3414,
+    "original": "Ši spalva jau įkelta kaip papildomas variantas. Pasirinkite kitą pagrindinę spalvą.",
+    "value": "Ši spalva jau įkelta kaip papildomas variantas. Pasirink kitą pagrindinę spalvą."
+  },
+  {
+    "group": "mascot",
+    "key": "mode.separate",
+    "language_code": "lt",
+    "id": 3204,
+    "original": "Atskira apranga",
+    "value": "Atskiri aprangos elementai"
+  },
+  {
+    "group": "mascot",
+    "key": "option.background.default",
+    "language_code": "lt",
+    "id": 3322,
+    "original": "Numatytas kambarys",
+    "value": "Numatytasis kambario fonas"
+  },
+  {
+    "group": "notifications",
+    "key": "badge_body",
+    "language_code": "lt",
+    "id": 3860,
+    "original": "Atrakinai ženklelį „:name“.",
+    "value": "Atrakinai ženkliuką „:name“."
+  },
+  {
+    "group": "notifications",
+    "key": "badge_title",
+    "language_code": "lt",
+    "id": 3858,
+    "original": "Naujas ženklelis!",
+    "value": "Naujas ženkliukas!"
+  },
+  {
+    "group": "notifications",
+    "key": "pref_gamification_desc",
+    "language_code": "lt",
+    "id": 3898,
+    "original": "Nauji ženkleliai ir lygiai, kai leidžia žaidybinimo režimas.",
+    "value": "Pranešimai apie naujus ženkliukus ir lygius, jei tai leidžia pasirinktas žaidybinimo režimas."
+  },
+  {
+    "group": "personalization_active",
+    "key": "recommendation_player",
+    "language_code": "lt",
+    "id": 4374,
+    "original": "Monetų likutis ir nuoroda į personažo parduotuvę.",
+    "value": "Monetų likutis ir nuoroda į palydovo išvaizdos parduotuvę."
+  },
+  {
+    "group": "personalization_active",
+    "key": "title",
+    "language_code": "lt",
+    "id": 4346,
+    "original": "Šiuo metu taikomas personalizavimas",
+    "value": "Šiuo metu taikomas pritaikymas"
+  },
+  {
+    "group": "plans",
+    "key": "calendar_invalid_page",
+    "language_code": "lt",
+    "id": 4132,
+    "original": "Neteisingas kalendoriaus puslapis.",
+    "value": "Netinkamas kalendoriaus puslapis."
+  },
+  {
+    "group": "plans",
+    "key": "calendar_partial",
+    "language_code": "lt",
+    "id": 4112,
+    "original": "Dalinai atlikta",
+    "value": "Atlikta iš dalies"
+  },
+  {
+    "group": "plans",
+    "key": "convert_hint",
+    "language_code": "lt",
+    "id": 1824,
+    "original": "Bus sukurtas įprotis, o sena užduotis perkelta į archyvą. Ankstesni uždirbti užduoties XP išliks.",
+    "value": "Bus sukurtas įprotis, o ankstesnė užduotis bus perkelta į archyvą. Už ją anksčiau gauti XP išliks."
+  },
+  {
+    "group": "plans",
+    "key": "invalid_linked_goal",
+    "language_code": "lt",
+    "id": 2820,
+    "original": "Pasirinktas tikslas negalioja.",
+    "value": "Pasirinktas tikslas nepasiekiamas arba netinkamas."
+  },
+  {
+    "group": "preferences",
+    "key": "onboarding.ui.default",
+    "language_code": "lt",
+    "id": 2446,
+    "original": "Pradėsiu nuo numatyto varianto.",
+    "value": "Pradėsiu nuo numatytųjų nustatymų."
+  },
+  {
+    "group": "preferences",
+    "key": "onboarding.ui.manual",
+    "language_code": "lt",
+    "id": 2462,
+    "original": "Nustatysiu pati / pats",
+    "value": "Nustatysiu savarankiškai"
+  },
+  {
+    "group": "preferences",
+    "key": "onboarding.ui.offer_title",
+    "language_code": "lt",
+    "id": 2492,
+    "original": "Susipažinkime dar geriau?",
+    "value": "Susipažinkime dar geriau"
+  },
+  {
+    "group": "preferences",
+    "key": "profile_summary.saved_note",
+    "language_code": "lt",
+    "id": 3476,
+    "original": "Rezultatas pagal išsaugotus apklausos atsakymus. Pakeitus atsakymus, išsaugokite formą.",
+    "value": "Rezultatas apskaičiuotas pagal išsaugotus apklausos atsakymus. Jei pakeitei atsakymus, išsaugok pakeitimus."
+  },
+  {
+    "group": "preferences",
+    "key": "ui.progress",
+    "language_code": "lt",
+    "id": 1640,
+    "original": "Klausimyno progresas",
+    "value": "Apklausos eiga"
+  },
+  {
+    "group": "preferences",
+    "key": "ui.result_title",
+    "language_code": "lt",
+    "id": 1630,
+    "original": "Tavo apklausos rezultatas",
+    "value": "Tavo apklausos rezultatai"
+  },
+  {
+    "group": "profile",
+    "key": "password_new_placeholder",
+    "language_code": "lt",
+    "id": 918,
+    "original": "Įveskite naują slaptažodį.",
+    "value": "Įvesk naują slaptažodį."
+  },
+  {
+    "group": "profile",
+    "key": "stats_title",
+    "language_code": "lt",
+    "id": 922,
+    "original": "Tavo progresas",
+    "value": "Tavo pažanga"
+  },
+  {
+    "group": "profile",
+    "key": "ui.current_password_placeholder",
+    "language_code": "lt",
+    "id": 2406,
+    "original": "Įveskite esamą slaptažodį.",
+    "value": "Įvesk dabartinį slaptažodį."
+  },
+  {
+    "group": "profile",
+    "key": "ui.current_password_required",
+    "language_code": "lt",
+    "id": 2410,
+    "original": "Įveskite esamą slaptažodį.",
+    "value": "Įvesk dabartinį slaptažodį."
+  },
+  {
+    "group": "profile_settings",
+    "key": "export_description",
+    "language_code": "lt",
+    "id": 5230,
+    "original": "Atsisiųskite savo paskyros duomenis JSON formatu. Faile gali būti asmeninė informacija, todėl laikykite jį saugiai.",
+    "value": "Atsisiųsk savo paskyros duomenis JSON formatu. Faile gali būti asmeninės informacijos, todėl laikyk jį saugiai."
+  },
+  {
+    "group": "profile_settings",
+    "key": "personalization",
+    "language_code": "lt",
+    "id": 3908,
+    "original": "Personalizavimas",
+    "value": "Pritaikymas"
+  },
+  {
+    "group": "progress",
+    "key": "category_meter_hint",
+    "language_code": "lt",
+    "id": 4016,
+    "original": "Progreso juostos rodo dabartinę kategorijų pažangą, ne pasirinkto laikotarpio rezultatą.",
+    "value": "Pažangos juostos rodo dabartinę sričių pažangą, o ne pasirinkto laikotarpio rezultatą."
+  },
+  {
+    "group": "progress",
+    "key": "chart_xp",
+    "language_code": "lt",
+    "id": 4868,
+    "original": "XP dinamika",
+    "value": "XP pokytis"
+  },
+  {
+    "group": "progress",
+    "key": "motivation_mechanism_player",
+    "language_code": "lt",
+    "id": 4932,
+    "original": "Akcentuojamas progresas, atlygiai ir personažo pritaikymas.",
+    "value": "Akcentuojama pažanga, atlygiai ir palydovo išvaizdos pritaikymas."
+  },
+  {
+    "group": "progress",
+    "key": "motivation_mechanism_socializer",
+    "language_code": "lt",
+    "id": 4926,
+    "original": "Akcentuojamas progresas ir galimybė dalyvauti bendruomenėje.",
+    "value": "Akcentuojama pažanga ir galimybė dalyvauti bendruomenėje."
+  },
+  {
+    "group": "progress",
+    "key": "recommendation_action_mascot",
+    "language_code": "lt",
+    "id": 5052,
+    "original": "Jei personažo kūrimas tau malonus, peržiūrėk turimus aprangos ir išvaizdos pasirinkimus.",
+    "value": "Jei tau patinka kurti palydovą, peržiūrėk turimus aprangos ir išvaizdos pasirinkimus."
+  },
+  {
+    "group": "progress",
+    "key": "recommendation_action_progress",
+    "language_code": "lt",
+    "id": 5034,
+    "original": "Peržiūrėk savaitės progresą ir išsirink vieną pasiekimą, kurį norėtum pakartoti.",
+    "value": "Peržiūrėk savaitės pažangą ir išsirink vieną pasiekimą, kurį norėtum pakartoti."
+  },
+  {
+    "group": "progress",
+    "key": "weekly_factor_mascot",
+    "language_code": "lt",
+    "id": 5014,
+    "original": "Personažo kūrimas",
+    "value": "Palydovo kūrimas"
+  },
+  {
+    "group": "progress",
+    "key": "weekly_factor_progress",
+    "language_code": "lt",
+    "id": 4996,
+    "original": "Progreso matymas",
+    "value": "Matoma pažanga"
+  },
+  {
+    "group": "progress",
+    "key": "weekly_section_mascot",
+    "language_code": "lt",
+    "id": 4990,
+    "original": "Personažas",
+    "value": "Palydovas"
+  },
+  {
+    "group": "progress",
+    "key": "weekly_section_progress",
+    "language_code": "lt",
+    "id": 4988,
+    "original": "Mano progresas",
+    "value": "Mano pažanga"
+  },
+  {
+    "group": "public",
+    "key": "progress",
+    "language_code": "lt",
+    "id": 1416,
+    "original": "Progresas",
+    "value": "Pažanga"
+  },
+  {
+    "group": "quantity",
+    "key": "locked",
+    "language_code": "lt",
+    "id": 4072,
+    "original": "Įvykdymo būdas nekeičiamas, kai veikla jau turi išsaugotą progresą arba įvykdymų istoriją.",
+    "value": "Atlikimo būdo pakeisti negalima, jei jau yra užfiksuota veiklos pažanga arba atlikimo istorija."
+  },
+  {
+    "group": "welcome",
+    "key": "description",
+    "language_code": "lt",
+    "id": 1138,
+    "original": "Planuok tikslus ir kasdienes užduotis. Už atliktus darbus rink atlygius savo personažui.",
+    "value": "Planuok tikslus ir kasdienes užduotis. Už atliktus darbus rink atlygius savo palydovui."
+  },
+  {
+    "group": "welcome",
+    "key": "intro_second",
+    "language_code": "lt",
+    "id": 1166,
+    "original": "Kiekvienas mažas žingsnis - žingsnis arčiau tikslo.",
+    "value": "Kiekvienas mažas žingsnis priartina prie tikslo."
+  },
+  {
+    "group": "welcome",
+    "key": "progress_description",
+    "language_code": "lt",
+    "id": 2030,
+    "original": "Matyk savo progresą, rink XP ir pastebėk net mažas pergales.",
+    "value": "Stebėk savo pažangą, rink XP ir pastebėk net mažas pergales."
+  },
+  {
+    "group": "admin",
+    "key": "confirm_delete_range",
+    "language_code": "lt",
+    "id": 2554,
+    "original": "Ar tikrai norite ištrinti šį lygio intervalą?",
+    "value": "Ar tikrai nori ištrinti šį lygio intervalą?"
+  },
+  {
+    "group": "community",
+    "key": "participation_info",
+    "language_code": "lt",
+    "id": 3604,
+    "original": "Dalyvavimas bendruomenėje neprivalomas. Prisijungus kiti bendruomenės dalyviai gali matyti jūsų vardą, naudotojo vardą, profilio nuotrauką, aprašymą, veiklų skaičius ir rodomus žaidybinimo pasiekimus, įskaitant monetų balansą. Išėjus iš bendruomenės, jūsų profilis ir vieta reitinguose kitiems dalyviams neberodomi.",
+    "value": "Dalyvavimas bendruomenėje neprivalomas. Prisijungus kiti bendruomenės dalyviai gali matyti tavo vardą, naudotojo vardą, profilio nuotrauką, aprašymą, veiklų skaičius ir rodomus žaidybinimo pasiekimus, įskaitant monetų balansą. Išėjus iš bendruomenės, tavo profilis ir vieta reitinguose kitiems dalyviams neberodomi."
+  },
+  {
+    "group": "form_validation",
+    "key": "browser.checkbox",
+    "language_code": "lt",
+    "id": 4768,
+    "original": "Pažymėkite lauką „:attribute“.",
+    "value": "Pažymėk lauką „:attribute“."
+  },
+  {
+    "group": "form_validation",
+    "key": "browser.date",
+    "language_code": "lt",
+    "id": 4778,
+    "original": "Pasirinkite tinkamą datą lauke „:attribute“.",
+    "value": "Pasirink tinkamą datą lauke „:attribute“."
+  },
+  {
+    "group": "form_validation",
+    "key": "browser.email",
+    "language_code": "lt",
+    "id": 4770,
+    "original": "Įveskite tinkamą el. pašto adresą.",
+    "value": "Įvesk tinkamą el. pašto adresą."
+  },
+  {
+    "group": "form_validation",
+    "key": "browser.invalid",
+    "language_code": "lt",
+    "id": 4794,
+    "original": "Patikrinkite lauką „:attribute“.",
+    "value": "Patikrink lauką „:attribute“."
+  },
+  {
+    "group": "form_validation",
+    "key": "browser.number",
+    "language_code": "lt",
+    "id": 4776,
+    "original": "Įveskite tinkamą skaičių lauke „:attribute“.",
+    "value": "Įvesk tinkamą skaičių lauke „:attribute“."
+  },
+  {
+    "group": "form_validation",
+    "key": "browser.required",
+    "language_code": "lt",
+    "id": 4764,
+    "original": "Užpildykite lauką „:attribute“.",
+    "value": "Užpildyk lauką „:attribute“."
+  },
+  {
+    "group": "form_validation",
+    "key": "browser.select",
+    "language_code": "lt",
+    "id": 4766,
+    "original": "Pasirinkite reikšmę lauke „:attribute“.",
+    "value": "Pasirink reikšmę lauke „:attribute“."
+  },
+  {
+    "group": "form_validation",
+    "key": "browser.step",
+    "language_code": "lt",
+    "id": 4792,
+    "original": "Lauke „:attribute“ pasirinkite reikšmę tinkamu žingsniu.",
+    "value": "Lauke „:attribute“ pasirink reikšmę tinkamu žingsniu."
+  },
+  {
+    "group": "form_validation",
+    "key": "browser.tooShort",
+    "language_code": "lt",
+    "id": 4788,
+    "original": "Lauke „:attribute“ įveskite bent :min simbolių.",
+    "value": "Lauke „:attribute“ įvesk bent :min simbolių."
+  },
+  {
+    "group": "form_validation",
+    "key": "browser.url",
+    "language_code": "lt",
+    "id": 4772,
+    "original": "Įveskite tinkamą nuorodą lauke „:attribute“.",
+    "value": "Įvesk tinkamą nuorodą lauke „:attribute“."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.accepted",
+    "language_code": "lt",
+    "id": 4574,
+    "original": "Patvirtinkite lauką „:attribute“.",
+    "value": "Patvirtink lauką „:attribute“."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.date",
+    "language_code": "lt",
+    "id": 4528,
+    "original": "Lauke „:attribute“ pasirinkite tinkamą datą.",
+    "value": "Lauke „:attribute“ pasirink tinkamą datą."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.email",
+    "language_code": "lt",
+    "id": 4518,
+    "original": "Įveskite tinkamą el. pašto adresą.",
+    "value": "Įvesk tinkamą el. pašto adresą."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.file",
+    "language_code": "lt",
+    "id": 4548,
+    "original": "Lauke „:attribute“ pasirinkite tinkamą failą.",
+    "value": "Lauke „:attribute“ pasirink tinkamą failą."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.image",
+    "language_code": "lt",
+    "id": 4550,
+    "original": "Lauke „:attribute“ pasirinkite paveikslėlį.",
+    "value": "Lauke „:attribute“ pasirink paveikslėlį."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.in",
+    "language_code": "lt",
+    "id": 4508,
+    "original": "Pasirinkite tinkamą reikšmę lauke „:attribute“.",
+    "value": "Pasirink tinkamą reikšmę lauke „:attribute“."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.integer",
+    "language_code": "lt",
+    "id": 4498,
+    "original": "Lauke „:attribute“ įrašykite sveikąjį skaičių.",
+    "value": "Lauke „:attribute“ įrašyk sveikąjį skaičių."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.lowercase",
+    "language_code": "lt",
+    "id": 4520,
+    "original": "Lauke „:attribute“ naudokite mažąsias raides.",
+    "value": "Lauke „:attribute“ naudok mažąsias raides."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.numeric",
+    "language_code": "lt",
+    "id": 4500,
+    "original": "Lauke „:attribute“ įrašykite skaičių.",
+    "value": "Lauke „:attribute“ įrašyk skaičių."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.required",
+    "language_code": "lt",
+    "id": 4480,
+    "original": "Užpildykite lauką „:attribute“.",
+    "value": "Užpildyk lauką „:attribute“."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.required_if",
+    "language_code": "lt",
+    "id": 4482,
+    "original": "Užpildykite lauką „:attribute“.",
+    "value": "Užpildyk lauką „:attribute“."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.required_unless",
+    "language_code": "lt",
+    "id": 4484,
+    "original": "Užpildykite lauką „:attribute“.",
+    "value": "Užpildyk lauką „:attribute“."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.required_with",
+    "language_code": "lt",
+    "id": 4486,
+    "original": "Užpildykite lauką „:attribute“.",
+    "value": "Užpildyk lauką „:attribute“."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.required_with_all",
+    "language_code": "lt",
+    "id": 4488,
+    "original": "Užpildykite lauką „:attribute“.",
+    "value": "Užpildyk lauką „:attribute“."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.required_without",
+    "language_code": "lt",
+    "id": 4490,
+    "original": "Užpildykite lauką „:attribute“.",
+    "value": "Užpildyk lauką „:attribute“."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.required_without_all",
+    "language_code": "lt",
+    "id": 4492,
+    "original": "Užpildykite lauką „:attribute“.",
+    "value": "Užpildyk lauką „:attribute“."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.timezone",
+    "language_code": "lt",
+    "id": 4540,
+    "original": "Pasirinkite tinkamą laiko juostą.",
+    "value": "Pasirink tinkamą laiko juostą."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.uploaded",
+    "language_code": "lt",
+    "id": 4558,
+    "original": "Failo „:attribute“ įkelti nepavyko. Patikrinkite jo dydį.",
+    "value": "Failo „:attribute“ įkelti nepavyko. Patikrink jo dydį."
+  },
+  {
+    "group": "form_validation",
+    "key": "rule.url",
+    "language_code": "lt",
+    "id": 4542,
+    "original": "Lauke „:attribute“ įveskite tinkamą nuorodą.",
+    "value": "Lauke „:attribute“ įvesk tinkamą nuorodą."
+  },
+  {
+    "group": "legal",
+    "key": "privacy_required",
+    "language_code": "lt",
+    "id": 5224,
+    "original": "Patvirtinkite, kad susipažinote su privatumo politika.",
+    "value": "Patvirtink, kad susipažinai su privatumo politika."
+  },
+  {
+    "group": "legal",
+    "key": "terms_required",
+    "language_code": "lt",
+    "id": 5222,
+    "original": "Patvirtinkite, kad sutinkate su naudojimosi sąlygomis.",
+    "value": "Patvirtink, kad sutinki su naudojimosi sąlygomis."
+  },
+  {
+    "group": "legal",
+    "key": "version_changed",
+    "language_code": "lt",
+    "id": 5226,
+    "original": "Dokumentai pasikeitė. Atnaujinkite registracijos puslapį ir peržiūrėkite dokumentus iš naujo.",
+    "value": "Dokumentai pasikeitė. Atnaujink registracijos puslapį ir peržiūrėk dokumentus iš naujo."
+  },
+  {
+    "group": "mascot",
+    "key": "admin.delete_used",
+    "language_code": "lt",
+    "id": 3306,
+    "original": "Bent vienas pasirinktas elementas jau įsigytas arba išsaugotas naudotojo išvaizdoje. Vietoje ištrynimo grąžinkite jį į juodraščius. Nieko neištrinta.",
+    "value": "Bent vienas pasirinktas elementas jau įsigytas arba išsaugotas naudotojo išvaizdoje. Vietoje ištrynimo grąžink jį į juodraščius. Nieko neištrinta."
+  },
+  {
+    "group": "mascot",
+    "key": "admin.description",
+    "language_code": "lt",
+    "id": 3128,
+    "original": "Valdykite palydovo išvaizdos katalogą.",
+    "value": "Valdyk palydovo išvaizdos katalogą."
+  },
+  {
+    "group": "mascot",
+    "key": "admin.editor_description",
+    "language_code": "lt",
+    "id": 3150,
+    "original": "Įkelkite sluoksnius ir išbandykite juos prieš paskelbdami.",
+    "value": "Įkelk sluoksnius ir išbandyk juos prieš paskelbiant."
+  },
+  {
+    "group": "mascot",
+    "key": "admin.png_note",
+    "language_code": "lt",
+    "id": 3166,
+    "original": "Kiekvienas failas: skaidrus 1254 × 1254 px PNG, iki 5 MB. Nekeiskite sluoksnių pozicijų.",
+    "value": "Kiekvienas failas: skaidrus 1254 × 1254 px PNG, iki 5 MB. Nekeisk sluoksnių pozicijų."
+  },
+  {
+    "group": "mascot",
+    "key": "admin.required",
+    "language_code": "lt",
+    "id": 3178,
+    "original": "Užpildykite privalomą lauką.",
+    "value": "Užpildyk privalomą lauką."
+  },
+  {
+    "group": "mascot",
+    "key": "admin.required_png",
+    "language_code": "lt",
+    "id": 3184,
+    "original": "Įkelkite privalomą PNG sluoksnį.",
+    "value": "Įkelk privalomą PNG sluoksnį."
+  },
+  {
+    "group": "mascot",
+    "key": "admin.simulator_note",
+    "language_code": "lt",
+    "id": 3156,
+    "original": "Derinkite elementus nekeičiant savo išvaizdos ar monetų likučio.",
+    "value": "Derink elementus. Tavo išvaizda ir monetų likutis nesikeis."
+  },
+  {
+    "group": "mascot",
+    "key": "hair_color.admin_note",
+    "language_code": "lt",
+    "id": 3406,
+    "original": "Pagrindinius plaukų PNG įkelkite sluoksnių skiltyje. Kiekvienai papildomai spalvai įkelkite abu tos pačios šukuosenos sluoksnius.",
+    "value": "Pagrindinius plaukų PNG įkelk sluoksnių skiltyje. Kiekvienai papildomai spalvai įkelk abu tos pačios šukuosenos sluoksnius."
+  },
+  {
+    "group": "mascot",
+    "key": "hair_color.pair_required",
+    "language_code": "lt",
+    "id": 3412,
+    "original": "Papildomai spalvai reikia abiejų PNG sluoksnių. Pagrindinės spalvos failus įkelkite sluoksnių skiltyje.",
+    "value": "Papildomai spalvai reikia abiejų PNG sluoksnių. Pagrindinės spalvos failus įkelk sluoksnių skiltyje."
+  },
+  {
+    "group": "profile",
+    "key": "password_confirm",
+    "language_code": "lt",
+    "id": 920,
+    "original": "Pakartokite slaptažodį",
+    "value": "Pakartok slaptažodį"
+  },
+  {
+    "group": "profile",
+    "key": "ui.confirm_password_placeholder",
+    "language_code": "lt",
+    "id": 2408,
+    "original": "Pakartokite naują slaptažodį.",
+    "value": "Pakartok naują slaptažodį."
+  },
+  {
+    "group": "profile_settings",
+    "key": "community_description",
+    "language_code": "lt",
+    "id": 3954,
+    "original": "Dalyvavimas bendruomenėje neprivalomas. Prisijungus kiti bendruomenės dalyviai gali matyti jūsų vardą, naudotojo vardą, profilio nuotrauką, aprašymą, veiklų skaičius ir rodomus žaidybinimo pasiekimus, įskaitant monetų balansą. Išėjus iš bendruomenės, jūsų profilis ir vieta reitinguose kitiems dalyviams neberodomi.",
+    "value": "Dalyvavimas bendruomenėje neprivalomas. Prisijungus kiti bendruomenės dalyviai gali matyti tavo vardą, naudotojo vardą, profilio nuotrauką, aprašymą, veiklų skaičius ir rodomus žaidybinimo pasiekimus, įskaitant monetų balansą. Išėjus iš bendruomenės, tavo profilis ir vieta reitinguose kitiems dalyviams neberodomi."
+  },
+  {
+    "group": "admin",
+    "key": "dashboard_stats.categories_note",
+    "language_code": "en",
+    "id": 5171,
+    "original": "Includes accounts that completed onboarding. Bars count explicit selections, excluding accounts configured to show all areas. Multiple areas may be selected; percentages use all onboarding-completed accounts.",
+    "value": "Includes accounts that completed onboarding. Bars count explicit selections, excluding accounts configured to show all areas. Multiple areas may be selected. Percentages are calculated using all accounts that completed onboarding."
+  },
+  {
+    "group": "admin",
+    "key": "gamification_stats.bonus_note",
+    "language_code": "en",
+    "id": 5125,
+    "original": "Only streak XP records and coin awards are counted separately. Other bonuses are included in final activity XP; their usage counts and extra XP are not available separately.",
+    "value": "Only streak XP records and coin awards are counted separately. Other bonuses are included in the final activity XP. Their usage counts and additional XP are not available separately."
+  },
+  {
+    "group": "admin",
+    "key": "gamification_stats.coin_note",
+    "language_code": "en",
+    "id": 5079,
+    "original": "Awards use recorded coin awards; spending uses actual paid purchase prices. Balance is shown separately; older or manual changes may not match the recorded totals.",
+    "value": "Coins awarded are calculated from reward records, while spending is based on actual purchase prices. The balance is shown separately. Older or manual changes may cause it to differ from the recorded totals."
+  },
+  {
+    "group": "admin",
+    "key": "gamification_stats.xp_note",
+    "language_code": "en",
+    "id": 5117,
+    "original": "Shows the sum of current XP records (amount), including applied bonuses. Undoing a completion may remove its record; this is not a lifetime award total.",
+    "value": "Shows the sum of current XP records (amount), including applied bonuses. Undoing a completion may remove its record. This is not a lifetime award total."
+  },
+  {
+    "group": "focus",
+    "key": "guide_controls",
+    "language_code": "en",
+    "id": 4339,
+    "original": "You can pause, resume or stop a session. The timer continues as you move between portal pages. You can mark the task complete separately; the timer does not complete it automatically.",
+    "value": "You can pause, resume or stop a session. The timer continues as you move between portal pages. You can mark the task as complete separately. The timer does not complete it automatically."
+  },
+  {
+    "group": "preferences",
+    "key": "ui.profile_skipped",
+    "language_code": "en",
+    "id": 1637,
+    "original": "You skipped the motivation section. Your preferences were recorded; any previous active motivation profile remains unchanged.",
+    "value": "You skipped the motivation section. Your preferences have been saved. If you already have an active motivation profile, it remains unchanged."
+  },
+  {
+    "group": "preferences",
+    "key": "ui.score_hint",
+    "language_code": "en",
+    "id": 1635,
+    "original": "Each dimension scores from 2 to 14. The highest-scoring dimensions are highlighted; these are not percentages or a fixed label.",
+    "value": "Each dimension is scored from 2 to 14. The highest-scoring dimensions are highlighted. These are not percentages or a permanent label."
+  },
+  {
+    "group": "profile_settings",
+    "key": "aggregate_description",
+    "language_code": "en",
+    "id": 5185,
+    "original": "Optionally allow administrators to use weekly reflection responses collected after this consent and, if personal interaction statistics are enabled, interaction windows for system improvement and research. The dashboard displays only group totals with at least 5 distinct users; individual responses and user identities are not displayed. You can withdraw consent at any time, after which your data will no longer be included in these statistics. Personal features continue to work as before.",
+    "value": "Optionally allow administrators to use weekly reflection responses collected after this consent and, if personal interaction statistics are enabled, interaction windows for system improvement and research. The dashboard displays only group totals with at least 5 distinct users. Individual responses and user identities are not displayed. You can withdraw consent at any time, after which your data will no longer be included in these statistics. Personal features continue to work as before."
+  },
+  {
+    "group": "progress",
+    "key": "reward_rules_current",
+    "language_code": "en",
+    "id": 5265,
+    "original": "These are the current rules; previous rewards may have been granted using different values.",
+    "value": "These are the current rules. Previous rewards may have been granted using different values."
+  }
+]
