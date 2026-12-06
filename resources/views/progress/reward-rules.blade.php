@@ -51,7 +51,7 @@
                         <h3>{{ t('dashboard.ui.streak') }}</h3>
                         <p>{{ t('progress.reward_rules_streak') }}</p>
                         @if ($nextStreakReward !== null)
-                            <p class="ap-reward-next" data-next-streak-reward>{{ t('progress.reward_rules_next_streak', ['days' => $nextStreakReward['day'], 'amount' => $nextStreakReward['coins']]) }}</p>
+                            <p class="ap-reward-next" data-next-streak-reward>{{ t('progress.reward_rules_next_streak', ['days' => $nextStreakReward['day'], 'amount' => $nextStreakReward['coins'], 'xp' => $nextStreakReward['xp']]) }}</p>
                         @endif
                     </div>
                 </section>

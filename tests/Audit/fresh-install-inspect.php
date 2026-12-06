@@ -55,7 +55,7 @@ foreach (['core-system', 'badge-catalog', 'mascot-catalog', 'translation-catalog
     ensure(is_array($data) && array_intersect_key($catalog, $data) === [], 'Duplicate catalog table.');
     $catalog += $data;
 }
-ensure(count($catalog) === 23 && array_sum(array_map('count', $catalog)) === 4784, 'Unexpected catalog totals.');
+ensure(count($catalog) === 23 && array_sum(array_map('count', $catalog)) === 4813, 'Unexpected catalog totals.');
 $tables = DB::select("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name");
 $tableNames = array_column($tables, 'name');
 ensure(count($tableNames) === 63, 'Unexpected table count.');
@@ -117,7 +117,7 @@ $summary = [
     'migration_history_rows' => 1,
     'explicit_indexes' => count($indexes),
     'catalog_tables' => count($catalog),
-    'catalog_rows' => 4784,
+    'catalog_rows' => 4813,
     'table_counts' => $counts,
     'badge_icons_verified' => count($badgeHashes),
     'mascot_png_verified' => count($mascotHashes),
@@ -126,4 +126,4 @@ $summary = [
     'snapshot_sha256' => hash('sha256', json_encode([$snapshots, $badgeHashes, $mascotHashes], JSON_THROW_ON_ERROR)),
 ];
 file_put_contents(__DIR__ . '/fresh-install-inspection.json', json_encode($summary, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
-echo "Verified all 4,784 catalog rows, empty non-catalog tables, and image assets.\n";
+echo "Verified all 4,813 catalog rows, empty non-catalog tables, and image assets.\n";

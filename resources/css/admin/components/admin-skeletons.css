@@ -346,8 +346,8 @@
     height: 44px;
 }
 
-.admin-body .aas-game-feature--bonuses .aas-game-list .aas-table {
-    min-width: 690px;
+.admin-body .aas-game-feature--streak-rewards .aas-game-list .aas-table {
+    min-width: 480px;
 }
 
 .admin-body .aas-game-feature:is(.aas-game-feature--badges, .aas-game-feature--mascot-items) .aas-game-list .aas-table {
@@ -708,8 +708,7 @@
     width: 9%;
 }
 
-.admin-body .aas-list--questions .aas-col-actions,
-.admin-body .aas-list--bonus-contexts .aas-col-actions {
+.admin-body .aas-list--questions .aas-col-actions {
     width: 110px;
 }
 
@@ -754,7 +753,7 @@
     flex: 1 1 160px;
 }
 
-.admin-body .admin-container [data-admin-skeleton-host] .admin-create-heading > .admin-create-actions {
+.admin-body .admin-container [data-admin-skeleton-host] .admin-create-heading>.admin-create-actions {
     justify-content: flex-end;
     margin-left: auto;
 }

@@ -24,7 +24,7 @@ class SecurityRegressionTest extends AuroraModuleTestCase
             ['POST', '/lt/admin/gamification/mascot-items/bulk'],
             ['PUT', '/lt/admin/gamification/coin-rewards'],
             ['POST', '/lt/admin/gamification/levels'],
-            ['POST', '/lt/admin/gamification/bonuses'],
+            ['POST', '/lt/admin/gamification/streak-rewards'],
             ['POST', '/lt/admin/lookups/tasks/create/priority'],
             ['POST', '/lt/users'],
         ];

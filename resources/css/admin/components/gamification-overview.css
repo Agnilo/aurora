@@ -368,3 +368,42 @@
         font-size: 10px;
     }
 }
+
+/* A.11.6 reward configuration */
+.admin-body .admin-reward-config>.admin-reward-config__panel {
+    margin-top: var(--space-5);
+    border: 0;
+    background: var(--color-bg-card);
+    box-shadow: var(--shadow-soft);
+}
+
+.admin-body .admin-reward-config .admin-reward-config__heading {
+    align-items: center;
+    padding: var(--space-4) var(--space-5);
+}
+
+.admin-body .admin-reward-config .admin-reward-config__heading h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.admin-body .admin-container .admin-reward-config .admin-reward-config__panel .table-responsive,
+.admin-body .admin-container .admin-reward-config .admin-reward-config__panel .admin-game__table {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+}
+
+.admin-body .admin-reward-config .admin-game__table thead th {
+    border-top: 0;
+}
+
+.admin-body .admin-reward-config .admin-game__table td:last-child {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.admin-body .admin-reward-config .admin-game__table td:not(:first-child) {
+    font-variant-numeric: tabular-nums;
+}

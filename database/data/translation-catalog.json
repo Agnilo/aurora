@@ -40599,18 +40599,18 @@
       "group": "progress",
       "key": "reward_rules_xp",
       "language_code": "lt",
-      "value": "Užduočių ir įpročių bazinis XP priklauso nuo pasirinkto sunkumo arba tavo nustatytos vertės. Galiojantys bonusai gali pakeisti galutinį XP. Užbaigus etapą ar tikslą gali būti skiriamas papildomas XP pagal jo veiklų vertę.",
+      "value": "Sistemos XP režimu užduočių ir įpročių XP priklauso nuo sunkumo. Rankiniu režimu XP vertę nustatai pats, o galiojančios premijos gali ją pakeisti. Užbaigus etapą ar tikslą gali būti skiriamas papildomas XP pagal faktiškai uždirbtą jo užduočių XP. Pavyzdžiui, daugiklis ×1,2 reiškia 20 % papildomo XP. Etapų premijos į tikslo premijos pagrindą neįtraukiamos.",
       "created_at": "2026-12-04 19:35:52",
-      "updated_at": "2026-12-04 19:35:52"
+      "updated_at": "2026-12-06 00:00:00"
     },
     {
       "id": 5245,
       "group": "progress",
       "key": "reward_rules_xp",
       "language_code": "en",
-      "value": "Base XP for tasks and habits depends on the selected difficulty or your own value. Applicable bonuses may change the final XP. Completing a milestone or goal may grant additional XP based on its activities.",
+      "value": "In system XP mode, task and habit XP depends on difficulty. In manual mode, you set the XP value and applicable bonuses may change it. Completing a milestone or goal may grant additional XP based on the XP actually earned from its tasks. For example, a ×1.2 multiplier means 20% additional XP. Milestone premiums are excluded from the goal premium base.",
       "created_at": "2026-12-04 19:35:52",
-      "updated_at": "2026-12-04 19:35:52"
+      "updated_at": "2026-12-06 00:00:00"
     },
     {
       "id": 5246,
@@ -40743,36 +40743,36 @@
       "group": "progress",
       "key": "reward_rules_streak",
       "language_code": "lt",
-      "value": "Už kiekvieną nustatytą serijos ribą atlygis skiriamas tik kartą pagal konkrečią atlygio taisyklę. Šis bonusas suteikia ir XP, ir monetų.",
+      "value": "Aktyvumo serijos atlygis skiriamas vieną kartą pagal konkrečią atlygio taisyklę. XP ir monetų kiekiai nustatomi atskirai.",
       "created_at": "2026-12-04 19:35:52",
-      "updated_at": "2026-12-04 19:35:52"
+      "updated_at": "2026-12-06 00:00:00"
     },
     {
       "id": 5261,
       "group": "progress",
       "key": "reward_rules_streak",
       "language_code": "en",
-      "value": "Each configured streak milestone is rewarded only once per reward rule. This bonus grants both XP and coins.",
+      "value": "A streak reward is granted once per reward rule. XP and coin amounts are configured independently.",
       "created_at": "2026-12-04 19:35:52",
-      "updated_at": "2026-12-04 19:35:52"
+      "updated_at": "2026-12-06 00:00:00"
     },
     {
       "id": 5262,
       "group": "progress",
       "key": "reward_rules_next_streak",
       "language_code": "lt",
-      "value": "Kita dar negauta serijos premija: :days d. – :amount XP ir tiek pat monetų.",
+      "value": "Kita dar negauta serijos premija: :days d. – :xp XP ir :amount monetų.",
       "created_at": "2026-12-04 19:35:52",
-      "updated_at": "2026-12-04 19:35:52"
+      "updated_at": "2026-12-06 00:00:00"
     },
     {
       "id": 5263,
       "group": "progress",
       "key": "reward_rules_next_streak",
       "language_code": "en",
-      "value": "Next unclaimed streak reward: :days days – :amount XP and the same number of coins.",
+      "value": "Next unclaimed streak reward: :days days – :xp XP and :amount coins.",
       "created_at": "2026-12-04 19:35:52",
-      "updated_at": "2026-12-04 19:35:52"
+      "updated_at": "2026-12-06 00:00:00"
     },
     {
       "id": 5264,
@@ -41187,6 +41187,222 @@
       "value": "Brown",
       "created_at": "2026-12-04 22:03:55",
       "updated_at": "2026-12-04 22:03:55"
+    },
+    {
+      "id": 5310,
+      "group": "gamification",
+      "key": "level.20_24",
+      "language_code": "lt",
+      "value": "Bręstantis augalas",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5311,
+      "group": "gamification",
+      "key": "level.20_24",
+      "language_code": "en",
+      "value": "Maturing Plant",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5312,
+      "group": "gamification",
+      "key": "level.25",
+      "language_code": "lt",
+      "value": "Žydintis augalas",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5313,
+      "group": "gamification",
+      "key": "level.25",
+      "language_code": "en",
+      "value": "Flowering Plant",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5314,
+      "group": "gamification",
+      "key": "level.30",
+      "language_code": "lt",
+      "value": "Vešintis augalas",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5315,
+      "group": "gamification",
+      "key": "level.30",
+      "language_code": "en",
+      "value": "Flourishing Plant",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5316,
+      "group": "admin",
+      "key": "reward_admin.system",
+      "language_code": "lt",
+      "value": "Sistemos XP režimas",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5317,
+      "group": "admin",
+      "key": "reward_admin.system",
+      "language_code": "en",
+      "value": "System XP mode",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5318,
+      "group": "admin",
+      "key": "reward_admin.difficulty",
+      "language_code": "lt",
+      "value": "Sudėtingumas",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5319,
+      "group": "admin",
+      "key": "reward_admin.difficulty",
+      "language_code": "en",
+      "value": "Difficulty",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5320,
+      "group": "admin",
+      "key": "reward_admin.premiums",
+      "language_code": "lt",
+      "value": "Etapų ir tikslų premijos",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5321,
+      "group": "admin",
+      "key": "reward_admin.premiums",
+      "language_code": "en",
+      "value": "Milestone and goal bonuses",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5322,
+      "group": "admin",
+      "key": "reward_admin.manual",
+      "language_code": "lt",
+      "value": "Rankinio XP režimo daugikliai",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5323,
+      "group": "admin",
+      "key": "reward_admin.manual",
+      "language_code": "en",
+      "value": "Manual XP mode multipliers",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5324,
+      "group": "admin",
+      "key": "reward_admin.streak",
+      "language_code": "lt",
+      "value": "Aktyvumo serijos",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5325,
+      "group": "admin",
+      "key": "reward_admin.streak",
+      "language_code": "en",
+      "value": "Activity streaks",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5326,
+      "group": "admin",
+      "key": "reward_admin.system_hint",
+      "language_code": "lt",
+      "value": "Bazinis XP už užduotis ir įpročius pagal pasirinktą sudėtingumą. Daugikliai netaikomi.",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5327,
+      "group": "admin",
+      "key": "reward_admin.system_hint",
+      "language_code": "en",
+      "value": "Base XP for tasks and habits according to the selected difficulty. Multipliers do not apply.",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5328,
+      "group": "admin",
+      "key": "reward_admin.premiums_hint",
+      "language_code": "lt",
+      "value": "Papildomas XP apskaičiuojamas nuo atliktų susietų užduočių XP. Ankstesni atlygiai neperrašomi.",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5329,
+      "group": "admin",
+      "key": "reward_admin.premiums_hint",
+      "language_code": "en",
+      "value": "Additional XP is calculated from completed linked tasks. Previous rewards are not rewritten.",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5330,
+      "group": "admin",
+      "key": "reward_admin.manual_hint",
+      "language_code": "lt",
+      "value": "Taikoma tik rankiniu būdu nustatytam užduočių ir įpročių XP pagal prioritetą.",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5331,
+      "group": "admin",
+      "key": "reward_admin.manual_hint",
+      "language_code": "en",
+      "value": "Applies only to manually assigned task and habit XP based on priority.",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5332,
+      "group": "admin",
+      "key": "reward_admin.streak_hint",
+      "language_code": "lt",
+      "value": "XP ir monetų atlygiai už pasiektas aktyvumo serijas. Ankstesni atlygiai neperrašomi.",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5333,
+      "group": "admin",
+      "key": "reward_admin.streak_hint",
+      "language_code": "en",
+      "value": "XP and coin rewards for achieved activity streaks. Previous rewards are not rewritten.",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
     }
   ]
 }

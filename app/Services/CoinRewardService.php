@@ -16,13 +16,26 @@ class CoinRewardService
     public static function settings(): array
     {
         $settings = [];
-        foreach (DB::table('coin_reward_settings')->pluck('coins', 'key') as $key => $value) {
+        foreach (DB::table('coin_reward_settings')->whereIn('key', self::ACTIVITY_TYPES)->pluck('coins', 'key') as $key => $value) {
             if (!is_string($key) || !is_numeric($value)) {
                 throw new \LogicException('Invalid coin reward setting.');
             }
             $settings[$key] = (int) $value;
         }
         return $settings;
+    }
+
+    /** A streak's XP and coins are independent. Unconfigured coin rewards are zero. */
+    public static function streakCoins(int $day): int
+    {
+        $amount = DB::table('coin_reward_settings')->where('key', 'streak_' . $day)->value('coins');
+        if ($amount === null) {
+            return 0;
+        }
+        if (!is_numeric($amount) || (int) $amount < 0) {
+            throw new \LogicException('Invalid streak coin setting.');
+        }
+        return (int) $amount;
     }
 
     public static function balanceForUpdate(User $user): int

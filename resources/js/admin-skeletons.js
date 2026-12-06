@@ -3,8 +3,8 @@ import adminSkeletonMarkup from './generated/admin-skeletons.json';
 // Native admin GET navigation only. Never intercept requests or mutations.
 const listPaths = new Set([
     'users', 'translations', 'translation-groups', 'languages', 'preferences/questions',
-    'gamification/levels', 'gamification/xp-rules', 'gamification/bonuses',
-    'gamification/badges', 'gamification/bonus-contexts', 'gamification/badge-categories',
+    'gamification/levels', 'gamification/xp-rules', 'gamification/streak-rewards',
+    'gamification/badges', 'gamification/badge-categories',
     'gamification/mascot-items',
 ]);
 
@@ -22,8 +22,11 @@ export function adminSkeletonKind(target, base) {
     }
     if (path === 'gamification/mascot-items/defaults') return 'mascot-defaults';
     if (/^gamification\/mascot-items\/(?:create|[^/]+\/edit)$/.test(path)) return 'mascot-editor';
+    if (/^gamification\/coin-rewards\/[^/]+\/edit$/.test(path)) return 'form';
     if (path === 'gamification/coin-rewards' || path === 'gamification/coin-rewards/edit') return 'game-coin-rewards';
-    const feature = /^gamification\/(levels|xp-rules|mascot-items|bonuses|badges)$/.exec(path);
+    if (path === 'gamification/streak-rewards') return 'game-streak-rewards';
+    if (/^gamification\/xp-rules\/bonus\/[^/]+\/edit$/.test(path)) return 'form';
+    const feature = /^gamification\/(levels|xp-rules|mascot-items|badges)$/.exec(path);
     if (feature) return `game-${feature[1]}`;
     const refinedLists = {
         users: 'list-users',
@@ -31,7 +34,6 @@ export function adminSkeletonKind(target, base) {
         'translation-groups': 'list-translation-groups',
         languages: 'list-languages',
         'preferences/questions': 'list-questions',
-        'gamification/bonus-contexts': 'list-bonus-contexts',
         'gamification/badge-categories': 'list-badge-categories',
     };
     if (Object.hasOwn(refinedLists, path)) return refinedLists[path];

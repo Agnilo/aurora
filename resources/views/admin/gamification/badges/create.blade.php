@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 @section('content')
-    <div class="container py-4">
+    <div class="reward-admin-editor">
         <h1 class="fw-bold mb-4">{{ t('admin.game_overview.add_badge') }}</h1>
         <div class="card shadow-sm">
             <div class="card-body">
@@ -28,11 +28,9 @@
                             @include('admin.gamification.badges.condition', ['categoryKey' => $categoryKey, 'badge' => null, 'dynamic' => true])
                         @endforeach
                     </div>
-                    <div class="d-flex justify-content-between">
-                        <a href="{{ route('admin.gamification.badges.index', app()->getLocale()) }}"
-                            class="btn btn-outline-secondary"><x-lucide-arrow-left class="aurora-icon" width="20"
-                                height="20" aria-hidden="true" focusable="false" /> {{ t('preferences.ui.back') }}</a>
+                    <div class="reward-admin-actions">
                         <button class="btn btn-primary" type="submit">{{ t('button.create') }}</button>
+                        <a class="btn btn-outline-secondary" href="{{ route('admin.gamification.badges.index', app()->getLocale()) }}">{{ t('button.cancel') }}</a>
                     </div>
                 </form>
             </div>

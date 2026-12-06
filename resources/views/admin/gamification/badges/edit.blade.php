@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 @section('content')
-    <div class="container py-4">
+    <div class="reward-admin-editor">
         <h1 class="fw-bold mb-4">{{ t('admin.edit_badge') }}</h1>
         <div class="card shadow-sm">
             <div class="card-body">
@@ -12,11 +12,9 @@
                             class="form-control" value="{{ $badge->key }}" disabled></div>
                     @include('admin.gamification.badges.fields', ['badge' => $badge])
                     @include('admin.gamification.badges.condition', ['categoryKey' => $badge->category?->key ?? '', 'badge' => $badge, 'dynamic' => false])
-                    <div class="d-flex justify-content-between">
-                        <a href="{{ route('admin.gamification.badges.index', app()->getLocale()) }}"
-                            class="btn btn-outline-secondary"><x-lucide-arrow-left class="aurora-icon" width="20"
-                                height="20" aria-hidden="true" focusable="false" /> {{ t('preferences.ui.back') }}</a>
+                    <div class="reward-admin-actions">
                         <button class="btn btn-primary" type="submit">{{ t('button.save') }}</button>
+                        <a class="btn btn-outline-secondary" href="{{ route('admin.gamification.badges.index', app()->getLocale()) }}">{{ t('button.cancel') }}</a>
                     </div>
                 </form>
             </div>

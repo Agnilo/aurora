@@ -14,21 +14,6 @@ function initBadgeCategory() {
     sync();
 }
 
-function initBonusContext() {
-    const select = document.getElementById('bonus-context');
-    const wrap = document.getElementById('streak-days-wrap');
-    const field = document.getElementById('streak-days');
-    if (!select || !wrap) return;
-    const toggle = () => {
-        const selected = select.options[select.selectedIndex];
-        const visible = selected?.dataset?.key === 'streak';
-        wrap.hidden = !visible;
-        if (field) field.required = visible;
-    };
-    select.addEventListener('change', toggle);
-    toggle();
-}
-
 function initLookupColor() {
     const picker = document.getElementById('colorPicker');
     const input = document.getElementById('colorHex');
@@ -39,7 +24,6 @@ function initLookupColor() {
 
 function initAdminFields() {
     initBadgeCategory();
-    initBonusContext();
     initLookupColor();
 }
 

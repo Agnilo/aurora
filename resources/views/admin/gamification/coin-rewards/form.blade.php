@@ -1,9 +1,10 @@
 @extends('layouts.admin')
 
 @section('content')
-    <div class="container py-4">
+    <div class="reward-admin-editor">
         <h1 class="fw-bold mb-4" id="coin-reward-title">{{ t('button.edit') }} |
-            {{ t('gamification.coin_rewards.' . $activity) }}</h1>
+            {{ t('gamification.coin_rewards.' . $activity) }}
+        </h1>
 
         <div class="card shadow-sm">
             <div class="card-body">
@@ -15,7 +16,7 @@
                         <label class="form-label"
                             for="coin-reward-activity">{{ t('gamification.coin_rewards.activity') }}</label>
                         <input class="form-control" id="coin-reward-activity"
-                            value="{{ t('gamification.coin_rewards.' . $activity) }}" readonly>
+                            value="{{ t('gamification.coin_rewards.' . $activity) }}" disabled>
                     </div>
                     <div class="mb-4">
                         <label class="form-label" for="coin-reward-amount">{{ t('profile.coins') }}</label>
@@ -26,14 +27,9 @@
                         <div class="invalid-feedback">{{ $message }}</div> @enderror
                         <div class="form-text">{{ t('gamification.coin_rewards.future_only') }}</div>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center gap-2">
-                        <a class="btn btn-outline-secondary"
-                            href="{{ route('admin.gamification.coin-rewards.edit', ['locale' => app()->getLocale()]) }}">
-                            <x-lucide-arrow-left class="aurora-icon" width="20" height="20" aria-hidden="true"
-                                focusable="false" />
-                            {{ t('preferences.ui.back') }}
-                        </a>
+                    <div class="reward-admin-actions">
                         <button class="btn btn-primary" type="submit">{{ t('button.save') }}</button>
+                        <a class="btn btn-outline-secondary" href="{{ route('admin.gamification.coin-rewards.edit', ['locale' => app()->getLocale()]) }}">{{ t('button.cancel') }}</a>
                     </div>
                 </form>
             </div>

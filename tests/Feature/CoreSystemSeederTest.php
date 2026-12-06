@@ -63,7 +63,7 @@ final class CoreSystemSeederTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
         DB::table('categories')->where('id', 1)->update(['color' => '#123456']);
-        DB::table('xp_rules')->where('id', 1)->update(['xp' => 777]);
+        DB::table('xp_rules')->where('key', 'task_difficulty_low')->update(['xp' => 777]);
         DB::table('coin_reward_settings')->where('key', 'goal_completed')->update(['coins' => 99]);
         DB::table('languages')->where('code', 'en')->update(['is_active' => 0]);
         DB::table('assessment_questions')->where('id', 1)->update(['text' => 'Custom question']);

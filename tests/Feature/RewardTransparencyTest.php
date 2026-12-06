@@ -22,13 +22,16 @@ class RewardTransparencyTest extends AuroraModuleTestCase
         $first = $create('streak_999', 5, 11);
         $create('test_streak_duplicate', 5, 99);
         $create('test_streak_later', 9, 17);
+        foreach ([5 => 3, 9 => 7] as $day => $coins) {
+            DB::table('coin_reward_settings')->updateOrInsert(['key' => 'streak_' . $day], ['coins' => $coins, 'created_at' => now(), 'updated_at' => now()]);
+        }
 
-        $this->assertSame(['day' => 5, 'coins' => 11], GamificationService::nextStreakReward(1, $this->owner));
+        $this->assertSame(['day' => 5, 'coins' => 3, 'xp' => 11], GamificationService::nextStreakReward(1, $this->owner));
         GamificationService::applyStreakBonus($this->owner, 5);
-        $this->assertDatabaseHas('user_coin_awards', ['user_id' => $this->owner->id, 'award_type' => 'streak', 'awardable_id' => $first->id, 'coins' => 11]);
-        $this->assertSame(['day' => 9, 'coins' => 17], GamificationService::nextStreakReward(0, $this->owner));
+        $this->assertDatabaseHas('user_coin_awards', ['user_id' => $this->owner->id, 'award_type' => 'streak', 'awardable_id' => $first->id, 'coins' => 3]);
+        $this->assertSame(['day' => 9, 'coins' => 7, 'xp' => 17], GamificationService::nextStreakReward(0, $this->owner));
         $this->assertNull(GamificationService::nextStreakReward(9, $this->owner));
-        $this->assertSame(['day' => 5, 'coins' => 11], GamificationService::nextStreakReward(0, $this->onboardedUser()));
+        $this->assertSame(['day' => 5, 'coins' => 3, 'xp' => 11], GamificationService::nextStreakReward(0, $this->onboardedUser()));
     }
 
     public function test_current_reward_rules_are_read_from_database_and_respect_visibility(): void

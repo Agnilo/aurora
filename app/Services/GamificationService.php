@@ -8,6 +8,8 @@ use App\Models\PointsLog;
 use App\Models\User;
 use App\Models\UserStreak;
 use App\Models\Bonus;
+use App\Models\BonusContext;
+use App\Models\Task;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -22,7 +24,7 @@ class GamificationService
         self::recalcGoalProgress($goal);
 
         $goal->refresh();
-        $goal->loadMissing(['milestones.tasks.priority']);
+        $goal->loadMissing(['milestones.tasks.pointsLog']);
 
         self::syncMilestoneBonusLogs($goal);
         self::syncGoalBonusLog($goal);
@@ -68,16 +70,15 @@ class GamificationService
     private static function syncMilestoneBonusLogs(Goal $goal): void
     {
         foreach ($goal->milestones as $milestone) {
-            $milestone->loadMissing('tasks.priority');
-
             $shouldHave = (bool) $milestone->is_completed;
-            $xp = self::calculateMilestoneXp($milestone);
 
             $log = PointsLog::where('milestone_id', $milestone->id)
                 ->where('type', 'milestone_completed')
                 ->first();
 
-            if ($shouldHave && $xp > 0) {
+            $xp = $shouldHave && $log === null ? self::calculateMilestoneXp($milestone) : (int) ($log->amount ?? 0);
+
+            if ($shouldHave) {
                 if (!$log) {
                     PointsLog::create([
                         'user_id' => $goal->user_id,
@@ -104,13 +105,14 @@ class GamificationService
     private static function syncGoalBonusLog(Goal $goal): void
     {
         $shouldHave = (bool) $goal->is_completed;
-        $xp = self::calculateGoalXp($goal);
 
         $log = PointsLog::where('goal_id', $goal->id)
             ->where('type', 'goal_completed')
             ->first();
 
-        if ($shouldHave && $xp > 0) {
+        $xp = $shouldHave && $log === null ? self::calculateGoalXp($goal) : (int) ($log->amount ?? 0);
+
+        if ($shouldHave) {
             if (!$log) {
                 PointsLog::create([
                     'user_id' => $goal->user_id,
@@ -133,44 +135,88 @@ class GamificationService
         }
     }
 
+    /** Only actual, recorded task XP contributes to completion premiums. */
+    private static function earnedTaskXp(Task $task): int
+    {
+        if ($task->completed_at === null) {
+            return 0;
+        }
+
+        $task->loadMissing('pointsLog');
+        $log = $task->pointsLog;
+
+        return $log !== null && $log->type === 'task_completed'
+            ? max(0, (int) $log->amount)
+            : 0;
+    }
+
+    /** The multiplier includes the base: 1.2 means 20% additional XP, not 120%. */
+    private static function completionPremium(string $contextKey, int $baseXp, float $defaultMultiplier): int
+    {
+        if ($baseXp <= 0) {
+            return 0;
+        }
+
+        $context = BonusContext::where('key', $contextKey)->first();
+        if ($context !== null && !$context->active) {
+            return 0;
+        }
+
+        $rules = Bonus::query()
+            ->whereHas('bonusContext', fn($query) => $query->where('key', $contextKey))
+            ->orderByRaw("type = 'flat' DESC")
+            ->orderBy('id')
+            ->get();
+        $rule = $rules->first(fn(Bonus $bonus) => $bonus->active);
+
+        // A missing configuration uses the documented default. Explicitly disabled
+        // rules award nothing. Flat rules remain optional administrator overrides.
+        if ($rule === null && $rules->isNotEmpty()) {
+            return 0;
+        }
+        if ($rule !== null && $rule->type === 'flat') {
+            return max(0, (int) floor($rule->value));
+        }
+        $multiplier = $rule->value ?? $defaultMultiplier;
+        // Avoid binary floating-point artefacts such as floor(10 * (1.2 - 1)) = 1.
+        return max(0, (int) floor(round($baseXp * ($multiplier - 1), 8)));
+    }
+
     public static function calculateMilestoneXp(Milestone $milestone): int
     {
-        $milestone->loadMissing('tasks.priority');
-
-        if ($milestone->tasks->filter(fn($task) => !$task->archived_at || $task->completed_at)->count() === 0)
+        if (!$milestone->is_completed) {
             return 0;
+        }
 
-        $avg = $milestone->tasks->filter(fn($task) => !$task->archived_at || $task->completed_at)
-            ->map(fn($t) => PointsService::calculateXp($t))
-            ->avg();
+        $milestone->loadMissing('tasks.pointsLog');
+        $baseXp = 0;
+        foreach ($milestone->tasks as $task) {
+            $baseXp += self::earnedTaskXp($task);
+        }
 
-        return BonusService::applyForContext(
-            ($milestone->goal ?? throw new \LogicException('Milestone goal is missing.'))->user ?? throw new \LogicException('Goal owner is missing.'),
-            'milestone_multiplication',
-            (float) $avg,
-            $milestone
-        );
+        return self::completionPremium('milestone_multiplication', $baseXp, 1.2);
     }
 
     public static function calculateGoalXp(Goal $goal): int
     {
-        $goal->loadMissing('milestones.tasks.priority');
-
-        $parts = $goal->milestones->map(fn($m) => (float) self::calculateMilestoneXp($m));
-        $direct = $goal->directTasks()->forGoalProgress()->get();
-        if ($direct->isNotEmpty()) {
-            $parts->push((float) $direct->avg(fn($task) => PointsService::calculateXp($task)));
-        }
-        if ($parts->isEmpty())
+        if (!$goal->is_completed) {
             return 0;
-        $avg = $parts->avg();
+        }
 
-        return BonusService::applyForContext(
-            $goal->user ?? throw new \LogicException('Goal owner is missing.'),
-            'goal_multiplication',
-            (float) $avg,
-            $goal
-        );
+        $goal->loadMissing('milestones.tasks.pointsLog');
+        $baseXp = 0;
+        // Nested and direct tasks are disjoint. Never include milestone premiums
+        // themselves or the XP of recurring habits in the goal premium base.
+        foreach ($goal->milestones as $milestone) {
+            foreach ($milestone->tasks as $task) {
+                $baseXp += self::earnedTaskXp($task);
+            }
+        }
+        foreach ($goal->directTasks()->forGoalProgress()->with('pointsLog')->get() as $task) {
+            $baseXp += self::earnedTaskXp($task);
+        }
+
+        return self::completionPremium('goal_multiplication', $baseXp, 1.3);
     }
 
     public static function giveCoins(User $user, int $amount = 1): void
@@ -255,7 +301,7 @@ class GamificationService
         }
 
         DB::transaction(function () use ($user, $bonus, $streakDay) {
-            if (!CoinRewardService::awardOnce($user, 'streak', $bonus->id, (int) $bonus->value)) {
+            if (!CoinRewardService::awardOnce($user, 'streak', $bonus->id, CoinRewardService::streakCoins($streakDay))) {
                 return;
             }
 
@@ -272,7 +318,7 @@ class GamificationService
     }
 
     /**
-     * @return array{day: int, coins: int}|null
+     * @return array{day: int, coins: int, xp: int}|null
      */
     public static function nextStreakReward(int $currentStreak, ?User $user = null): ?array
     {
@@ -301,7 +347,8 @@ class GamificationService
 
         return [
             'day' => (int) $bonus->streak_days,
-            'coins' => (int) $bonus->value,
+            'coins' => CoinRewardService::streakCoins((int) $bonus->streak_days),
+            'xp' => (int) $bonus->value,
         ];
     }
 

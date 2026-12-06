@@ -20,12 +20,12 @@ final class CoreSeedData
         'roles' => 1,
         'permissions' => 3,
         'role_has_permissions' => 3,
-        'levels' => 4,
-        'xp_rules' => 7,
+        'levels' => 7,
+        'xp_rules' => 3,
         'bonus_contexts' => 6,
-        'bonuses' => 15,
+        'bonuses' => 13,
         'assessment_questions' => 16,
-        'coin_reward_settings' => 4,
+        'coin_reward_settings' => 12,
     ];
 
     /** @return array<string, list<array<string, mixed>>> */

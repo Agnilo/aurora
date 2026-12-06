@@ -1,0 +1,200 @@
+[
+  {
+    "slot": "top",
+    "key": "mint",
+    "old": 40,
+    "new": 20
+  },
+  {
+    "slot": "top",
+    "key": "rose",
+    "old": 50,
+    "new": 20
+  },
+  {
+    "slot": "shoes",
+    "key": "item-950f475b-50a7-4e8a-8276-3f9de50c6da6",
+    "old": 10,
+    "new": 15
+  },
+  {
+    "slot": "shoes",
+    "key": "item-211e4647-2ce7-4297-b3e4-7c186ee6b5ba",
+    "old": 10,
+    "new": 15
+  },
+  {
+    "slot": "shoes",
+    "key": "item-07960002-7393-42ba-a331-a090348724dd",
+    "old": 10,
+    "new": 15
+  },
+  {
+    "slot": "background",
+    "key": "mint",
+    "old": 25,
+    "new": 20
+  },
+  {
+    "slot": "background",
+    "key": "lavender",
+    "old": 25,
+    "new": 20
+  },
+  {
+    "slot": "background",
+    "key": "blue",
+    "old": 25,
+    "new": 20
+  },
+  {
+    "slot": "background",
+    "key": "peach",
+    "old": 25,
+    "new": 20
+  },
+  {
+    "slot": "background",
+    "key": "grey",
+    "old": 25,
+    "new": 20
+  },
+  {
+    "slot": "background",
+    "key": "yellow",
+    "old": 15,
+    "new": 20
+  },
+  {
+    "slot": "background",
+    "key": "pink",
+    "old": 15,
+    "new": 20
+  },
+  {
+    "slot": "eye_color",
+    "key": "blue",
+    "old": 20,
+    "new": 0
+  },
+  {
+    "slot": "eye_color",
+    "key": "green",
+    "old": 20,
+    "new": 0
+  },
+  {
+    "slot": "eye_color",
+    "key": "hazel",
+    "old": 20,
+    "new": 0
+  },
+  {
+    "slot": "expression",
+    "key": "sad",
+    "old": 15,
+    "new": 0
+  },
+  {
+    "slot": "hair",
+    "key": "item-9da79614-bb50-4552-aee7-a28a9a6e9373",
+    "old": 10,
+    "new": 25
+  },
+  {
+    "slot": "accessory",
+    "key": "item-d07a2231-2ee1-4733-9be2-1f27fdbe6529",
+    "old": 20,
+    "new": 25
+  },
+  {
+    "slot": "accessory",
+    "key": "item-613692b1-a3a1-4df6-8073-6920843f9907",
+    "old": 30,
+    "new": 40
+  },
+  {
+    "slot": "accessory",
+    "key": "item-a5b1fb74-2697-4930-878d-7b6ce660a0f0",
+    "old": 20,
+    "new": 25
+  },
+  {
+    "slot": "accessory",
+    "key": "item-9b08cc3f-c520-420f-a8f6-ac22f8e60286",
+    "old": 10,
+    "new": 15
+  },
+  {
+    "slot": "accessory",
+    "key": "item-127c49aa-2dae-45a7-955e-c05c02c2e5c9",
+    "old": 10,
+    "new": 15
+  },
+  {
+    "slot": "outfit",
+    "key": "item-25946713-345e-4489-94dc-8024d1b91d43",
+    "old": 10,
+    "new": 35
+  },
+  {
+    "slot": "outfit",
+    "key": "item-136a3fd5-7d42-4730-a7e5-4203d6af2c52",
+    "old": 10,
+    "new": 35
+  },
+  {
+    "slot": "outfit",
+    "key": "item-68101140-9bda-4020-a125-a9f8f3d92712",
+    "old": 10,
+    "new": 35
+  },
+  {
+    "slot": "outfit",
+    "key": "item-5b408bc4-6055-4fa6-a7e7-38a460108940",
+    "old": 10,
+    "new": 35
+  },
+  {
+    "slot": "bottom",
+    "key": "item-b2bc30f8-0a11-4f64-a860-8a01793f877a",
+    "old": 10,
+    "new": 20
+  },
+  {
+    "slot": "bottom",
+    "key": "item-0137d324-7ad4-471e-968a-e342bb73dba1",
+    "old": 10,
+    "new": 15
+  },
+  {
+    "slot": "bottom",
+    "key": "item-265a8431-c179-4100-9619-686c6c81d8b1",
+    "old": 15,
+    "new": 20
+  },
+  {
+    "slot": "top",
+    "key": "item-6c32b6e4-49d9-4d04-a9eb-17280d1af8e9",
+    "old": 5,
+    "new": 10
+  },
+  {
+    "slot": "top",
+    "key": "item-4f1f7c28-d742-45c6-a43e-b2eb7609e5c5",
+    "old": 15,
+    "new": 20
+  },
+  {
+    "slot": "top",
+    "key": "item-4f28ff4b-5065-4bd9-a5de-d8e5b54c2d28",
+    "old": 10,
+    "new": 20
+  },
+  {
+    "slot": "top",
+    "key": "item-58c1b925-2ab7-4dc2-ab3c-f6e2f104c611",
+    "old": 5,
+    "new": 10
+  }
+]

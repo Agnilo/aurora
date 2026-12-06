@@ -24,10 +24,12 @@ class GamificationSeeder extends Seeder
                 return;
             }
             foreach (CoreSeedData::read()['coin_reward_settings'] as $row) {
-                DB::table('coin_reward_settings')->where('key', $row['key'])->update([
-                    'coins' => $row['coins'],
-                    'updated_at' => $row['updated_at'],
-                ]);
+                $query = DB::table('coin_reward_settings')->where('key', $row['key']);
+                if ($query->exists()) {
+                    $query->update(['coins' => $row['coins'], 'updated_at' => $row['updated_at']]);
+                } else {
+                    DB::table('coin_reward_settings')->insert($row);
+                }
             }
         });
     }

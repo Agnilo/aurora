@@ -63,7 +63,7 @@ class User extends Authenticatable
             $user->gameDetails()->create([
                 'level' => 1,
                 'xp' => 0,
-                'xp_next' => 100,
+                'xp_next' => \App\Services\LevelsService::xpForNextLevel(1) ?? 100,
                 'coins' => 0,
                 'streak_current' => 0,
                 'streak_best' => 0,

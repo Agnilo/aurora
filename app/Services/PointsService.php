@@ -22,6 +22,20 @@ class PointsService
         );
     }
 
+    /** Use the awarded amount for completed tasks when calculating parent rewards. */
+    public static function historicalOrCalculatedXp(Task $task): int
+    {
+        if ($task->completed_at !== null) {
+            $task->loadMissing('pointsLog');
+            $log = $task->pointsLog;
+            if ($log !== null && $log->type === 'task_completed') {
+                return (int) $log->amount;
+            }
+        }
+
+        return self::calculateXp($task);
+    }
+
     public static function upsertTaskLog(Task $task): void
     {
         if (is_null($task->completed_at)) {
@@ -29,13 +43,13 @@ class PointsService
         }
 
         $task->loadMissing(['priority', 'milestone.goal']);
-        $xp = self::calculateXp($task);
 
         $log = PointsLog::where('task_id', $task->id)
             ->where('type', 'task_completed')
             ->first();
 
         if (!$log) {
+            $xp = self::calculateXp($task);
             DB::transaction(function () use ($task, $xp) {
                 PointsLog::create([
                     'user_id' => $task->user_id,
@@ -47,6 +61,7 @@ class PointsService
                 ]);
                 CoinRewardService::awardActivity($task->user ?? throw new \LogicException('Task owner is missing.'), 'task_completed', $task->id);
             });
+            $task->unsetRelation('pointsLog');
             return;
         }
 
@@ -59,6 +74,7 @@ class PointsService
         PointsLog::where('task_id', $task->id)
             ->where('type', 'task_completed')
             ->delete();
+        $task->unsetRelation('pointsLog');
     }
 
     public static function syncUserGamification(User $user): void
@@ -117,7 +133,6 @@ class PointsService
     {
         $task->refresh();
         $task->loadMissing(['priority', 'status']);
-
         if ($task->completed_at) {
             self::upsertTaskLog($task);
         } else {

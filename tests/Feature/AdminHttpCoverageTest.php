@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Models\{Badge, BadgeCategory, Bonus, BonusContext, Level, TaskPriority, User, XpRule};
+use App\Models\{Badge, BadgeCategory, Level, TaskPriority, User, XpRule};
 use App\Models\Localization\{Language, Translation, TranslationGroup};
 use App\Models\Preferences\AssessmentQuestion;
 use App\Services\CoinRewardService;
@@ -43,10 +43,8 @@ class AdminHttpCoverageTest extends AuroraModuleTestCase
             '/gamification/levels',
             '/gamification/levels/create',
             '/gamification/xp-rules',
-            '/gamification/bonuses',
-            '/gamification/bonuses/create',
-            '/gamification/bonus-contexts',
-            '/gamification/bonus-contexts/create',
+            '/gamification/streak-rewards',
+            '/gamification/streak-rewards/create',
             '/gamification/badge-categories',
             '/gamification/badge-categories/create',
             '/gamification/badges',
@@ -231,25 +229,22 @@ class AdminHttpCoverageTest extends AuroraModuleTestCase
         $this->assertDatabaseMissing('levels', ['id' => $level->id]);
     }
 
-    public function test_bonus_context_and_bonus_update_keep_translation_keys_and_type(): void
+    public function test_retired_bonus_admin_routes_are_unavailable_without_changing_reward_data(): void
     {
         $base = '/lt/admin/gamification';
-        $this->post($base . '/bonus-contexts', ['label' => 'Coverage bonus context', 'description' => 'Initial', 'active' => 1])->assertSessionHasNoErrors()->assertRedirect();
-        $context = BonusContext::where('key', 'coverage_bonus_context')->firstOrFail();
-        $this->get("$base/bonus-contexts/{$context->id}/edit")->assertOk();
-        $this->put("$base/bonus-contexts/{$context->id}", ['label' => 'Renamed context', 'description' => 'Updated', 'active' => 1])->assertSessionHasNoErrors()->assertRedirect();
-        $this->assertSame('coverage_bonus_context', $context->fresh()->key);
-        $data = ['bonus_context_id' => $context->id, 'label' => 'Coverage award', 'type' => 'flat', 'value' => 15, 'active' => 1];
-        $this->post($base . '/bonuses', $data)->assertSessionHasNoErrors()->assertRedirect();
-        $bonus = Bonus::where('bonus_context_id', $context->id)->firstOrFail();
-        $this->get("$base/bonuses/{$bonus->id}/edit")->assertOk();
-        $this->put("$base/bonuses/{$bonus->id}", array_replace($data, ['label' => 'Updated award', 'type' => 'multiplier', 'value' => 25, 'active' => 0]))->assertSessionHasNoErrors()->assertRedirect();
-        $this->assertSame('flat', $bonus->fresh()->type);
-        $this->assertEquals(25, $bonus->fresh()->value);
-        $this->assertFalse((bool) $bonus->fresh()->active);
-        $this->assertDatabaseHas('translations', ['group' => 'gamification', 'key' => 'bonus.' . $bonus->key, 'language_code' => 'lt', 'value' => 'Updated award']);
-        $streak = BonusContext::firstOrCreate(['key' => 'streak'], ['label' => 'streak', 'active' => true]);
-        $this->postJson($base . '/bonuses', array_replace($data, ['bonus_context_id' => $streak->id]))->assertUnprocessable()->assertJsonValidationErrors('streak_days');
+        $bonuses = DB::table('bonuses')->count();
+        $contexts = DB::table('bonus_contexts')->count();
+        foreach (['bonuses', 'bonus-contexts'] as $resource) {
+            $this->get("$base/$resource")->assertNotFound();
+            $this->get("$base/$resource/create")->assertNotFound();
+            $this->get("$base/$resource/1/edit")->assertNotFound();
+            $this->postJson("$base/$resource", [])->assertNotFound();
+            $this->putJson("$base/$resource/1", [])->assertNotFound();
+        }
+        $this->assertSame($bonuses, DB::table('bonuses')->count());
+        $this->assertSame($contexts, DB::table('bonus_contexts')->count());
+        $this->get($base . '/xp-rules')->assertOk();
+        $this->get($base . '/streak-rewards')->assertOk();
     }
 
     public function test_badge_category_and_badge_bulk_operations(): void

@@ -289,10 +289,10 @@
       "level_from": 1,
       "level_to": 4,
       "xp_required": 450,
-      "reward_coins": 0,
+      "reward_coins": 5,
       "translation_key": "level.1",
       "created_at": "2025-12-16 18:52:59",
-      "updated_at": "2025-12-16 19:58:18"
+      "updated_at": "2026-12-06 00:00:00"
     },
     {
       "id": 2,
@@ -302,66 +302,60 @@
       "reward_coins": 10,
       "translation_key": "level.5",
       "created_at": "2025-12-16 18:52:59",
-      "updated_at": "2025-12-16 19:58:26"
+      "updated_at": "2026-12-06 00:00:00"
     },
     {
       "id": 3,
       "level_from": 10,
       "level_to": 14,
       "xp_required": 2100,
-      "reward_coins": 50,
+      "reward_coins": 15,
       "translation_key": "level.10",
       "created_at": "2025-12-16 18:52:59",
-      "updated_at": "2025-12-16 19:58:33"
+      "updated_at": "2026-12-06 00:00:00"
     },
     {
       "id": 4,
       "level_from": 15,
       "level_to": 19,
-      "xp_required": 3200,
-      "reward_coins": 200,
+      "xp_required": 3600,
+      "reward_coins": 25,
       "translation_key": "level.20",
       "created_at": "2025-12-16 18:52:59",
-      "updated_at": "2025-12-16 19:58:41"
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5,
+      "level_from": 20,
+      "level_to": 24,
+      "xp_required": 6000,
+      "reward_coins": 25,
+      "translation_key": "level.20_24",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 6,
+      "level_from": 25,
+      "level_to": 29,
+      "xp_required": 10000,
+      "reward_coins": 25,
+      "translation_key": "level.25",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 7,
+      "level_from": 30,
+      "level_to": 34,
+      "xp_required": 17000,
+      "reward_coins": 25,
+      "translation_key": "level.30",
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
     }
   ],
   "xp_rules": [
-    {
-      "id": 1,
-      "key": "task_complete",
-      "label": "Užduotis įvykdyta",
-      "xp": 10,
-      "active": 1,
-      "created_at": "2025-12-16 18:52:59",
-      "updated_at": "2025-12-16 18:52:59"
-    },
-    {
-      "id": 2,
-      "key": "milestone_complete",
-      "label": "Etapas įvykdytas",
-      "xp": 30,
-      "active": 1,
-      "created_at": "2025-12-16 18:52:59",
-      "updated_at": "2025-12-16 18:52:59"
-    },
-    {
-      "id": 3,
-      "key": "goal_complete",
-      "label": "Tikslas įvykdytas",
-      "xp": 100,
-      "active": 1,
-      "created_at": "2025-12-16 18:52:59",
-      "updated_at": "2025-12-16 18:52:59"
-    },
-    {
-      "id": 4,
-      "key": "daily_streak",
-      "label": "Dienos serija",
-      "xp": 5,
-      "active": 1,
-      "created_at": "2025-12-16 18:52:59",
-      "updated_at": "2025-12-16 18:52:59"
-    },
     {
       "id": 5,
       "key": "task_difficulty_low",
@@ -461,19 +455,6 @@
       "streak_days": 7
     },
     {
-      "id": 2,
-      "key": "focus_boost",
-      "label": "Focus boost",
-      "type": "multiplier",
-      "value": 1.2,
-      "active": 1,
-      "created_at": "2025-12-16 18:52:59",
-      "updated_at": "2025-12-18 19:58:50",
-      "context": "general",
-      "bonus_context_id": 4,
-      "streak_days": null
-    },
-    {
       "id": 3,
       "key": "streak_5",
       "label": "streak_5",
@@ -485,19 +466,6 @@
       "context": "general",
       "bonus_context_id": 1,
       "streak_days": 5
-    },
-    {
-      "id": 4,
-      "key": "general_bonuses_testas",
-      "label": "testas",
-      "type": "flat",
-      "value": 22,
-      "active": 1,
-      "created_at": "2025-12-18 19:47:09",
-      "updated_at": "2025-12-18 19:47:09",
-      "context": "general",
-      "bonus_context_id": 4,
-      "streak_days": null
     },
     {
       "id": 5,
@@ -904,9 +872,9 @@
   "coin_reward_settings": [
     {
       "key": "task_completed",
-      "coins": 2,
+      "coins": 1,
       "created_at": "2026-11-26 18:35:33",
-      "updated_at": "2026-11-28 15:29:45"
+      "updated_at": "2026-12-06 00:00:00"
     },
     {
       "key": "habit_completed",
@@ -916,15 +884,63 @@
     },
     {
       "key": "milestone_completed",
-      "coins": 5,
+      "coins": 3,
       "created_at": "2026-11-26 18:35:33",
-      "updated_at": "2026-12-04 12:59:38"
+      "updated_at": "2026-12-06 00:00:00"
     },
     {
       "key": "goal_completed",
-      "coins": 10,
+      "coins": 5,
       "created_at": "2026-11-26 18:35:33",
-      "updated_at": "2026-12-04 12:59:42"
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "key": "streak_1",
+      "coins": 2,
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "key": "streak_2",
+      "coins": 2,
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "key": "streak_3",
+      "coins": 2,
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "key": "streak_5",
+      "coins": 3,
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "key": "streak_7",
+      "coins": 5,
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "key": "streak_14",
+      "coins": 8,
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "key": "streak_30",
+      "coins": 12,
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "key": "streak_60",
+      "coins": 20,
+      "created_at": "2026-12-06 00:00:00",
+      "updated_at": "2026-12-06 00:00:00"
     }
   ]
 }

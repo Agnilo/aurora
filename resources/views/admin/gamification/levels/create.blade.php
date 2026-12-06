@@ -2,7 +2,7 @@
 
 @section('content')
 
-    <div class="container py-4">
+    <div class="reward-admin-editor">
 
         <h1 class="fw-bold mb-4">{{ t('admin.add_level_range') }}</h1>
 
@@ -63,16 +63,11 @@
                     </div>
 
                     {{-- ACTIONS --}}
-                    <div class="d-flex justify-content-between">
-                        <a href="{{ route('admin.gamification.levels.index', app()->getLocale()) }}"
-                            class="btn btn-outline-secondary">
-                            <x-lucide-arrow-left class="aurora-icon" width="20" height="20" aria-hidden="true"
-                                focusable="false" /> {{ t('preferences.ui.back') }}
-                        </a>
-
-                        <button class="btn btn-primary">
+                    <div class="reward-admin-actions">
+                        <button type="submit" class="btn btn-primary">
                             {{ t('button.create') }}
                         </button>
+                        <a class="btn btn-outline-secondary" href="{{ route('admin.gamification.levels.index', app()->getLocale()) }}">{{ t('button.cancel') }}</a>
                     </div>
 
                 </form>

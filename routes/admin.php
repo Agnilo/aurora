@@ -10,8 +10,6 @@ use App\Http\Controllers\Admin\LanguageController;
 use App\Http\Controllers\Admin\Gamification\GamificationDashboardController;
 use App\Http\Controllers\Admin\Gamification\BadgeAdminController;
 use App\Http\Controllers\Admin\Gamification\BadgeCategoryAdminController;
-use App\Http\Controllers\Admin\Gamification\BonusAdminController;
-use App\Http\Controllers\Admin\Gamification\BonusContextAdminController;
 use App\Http\Controllers\Admin\Gamification\LevelAdminController;
 use App\Http\Controllers\Admin\Gamification\XpRuleAdminController;
 use App\Http\Controllers\Admin\Preferences\AssessmentQuestionAdminController;
@@ -67,11 +65,12 @@ Route::group([
     Route::prefix('gamification')->as('gamification.')->group(function () {
         Route::get('/', [GamificationDashboardController::class, 'index'])->name('dashboard');
         Route::resource('levels', LevelAdminController::class)->except(['show']);
+        Route::get('xp-rules/bonus/{bonus}/edit', [XpRuleAdminController::class, 'editBonus'])->name('xp-rules.bonus.edit');
+        Route::put('xp-rules/bonus/{bonus}', [XpRuleAdminController::class, 'updateBonus'])->name('xp-rules.bonus.update');
         Route::resource('xp-rules', XpRuleAdminController::class)->only(['index', 'edit', 'update']);
-        Route::resource('bonuses', BonusAdminController::class)->only(['index', 'create', 'store', 'edit', 'update']);
+        Route::resource('streak-rewards', \App\Http\Controllers\Admin\Gamification\StreakRewardAdminController::class)->parameters(['streak-rewards' => 'bonus'])->only(['index', 'create', 'store', 'edit', 'update']);
         Route::post('badges/bulk', [BadgeAdminController::class, 'bulk'])->name('badges.bulk');
         Route::resource('badges', BadgeAdminController::class)->except(['show']);
-        Route::resource('bonus-contexts', BonusContextAdminController::class)->except(['show', 'destroy']);
         Route::resource('badge-categories', BadgeCategoryAdminController::class)->except(['show', 'destroy']);
         Route::get('mascot-items/defaults', [\App\Http\Controllers\Admin\Gamification\MascotDefaultsController::class, 'edit'])->name('mascot-items.defaults');
         Route::post('mascot-items/defaults', [\App\Http\Controllers\Admin\Gamification\MascotDefaultsController::class, 'update'])->name('mascot-items.defaults.update');

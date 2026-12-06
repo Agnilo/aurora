@@ -34,7 +34,7 @@ function buildSkeletonTemplates(string $root): void
     $outputs = [];
     $requiredTemplates = [
         'page' => ['dashboard', 'mascot', 'goals', 'tasks', 'habits', 'calendar', 'focus', 'progress', 'motivation', 'community', 'badges', 'goal-create', 'goal-edit', 'goal-show', 'task-create', 'task-edit', 'habit-create', 'habit-edit', 'profile-details', 'profile-password', 'profile-personalization', 'profile-notifications', 'profile-privacy', 'profile-avatar', 'public-profile'],
-        'admin' => ['dashboard', 'form', 'game-dashboard', 'mascot-editor', 'mascot-defaults', 'game-levels', 'game-xp-rules', 'game-coin-rewards', 'game-mascot-items', 'game-bonuses', 'game-badges', 'list-users', 'list-translations', 'list-translation-groups', 'list-languages', 'list-questions', 'list-lookup-goals', 'list-lookup-tasks', 'list-lookup-categories', 'list-bonus-contexts', 'list-badge-categories', 'table', 'lookups'],
+        'admin' => ['dashboard', 'form', 'game-dashboard', 'mascot-editor', 'mascot-defaults', 'game-levels', 'game-xp-rules', 'game-coin-rewards', 'game-mascot-items', 'game-streak-rewards', 'game-badges', 'list-users', 'list-translations', 'list-translation-groups', 'list-languages', 'list-questions', 'list-lookup-goals', 'list-lookup-tasks', 'list-lookup-categories', 'list-badge-categories', 'table', 'lookups'],
     ];
     foreach ($requiredTemplates as $group => $required) {
         $html = view('components.' . $group . '-skeletons')->render();
