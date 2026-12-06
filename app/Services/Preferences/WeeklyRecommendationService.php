@@ -72,7 +72,10 @@ final class WeeklyRecommendationService
 
         $counts = [];
         $sections = $weekly['sections'] ?? [];
-        if (($weekly['enabled'] ?? false) === true && ($weekly['outsideRetention'] ?? false) === false && is_array($sections)) {
+        if (($weekly['enabled'] ?? false) === true
+            && ($weekly['outsideRetention'] ?? false) === false
+            && ($weekly['partialRetention'] ?? false) === false
+            && is_array($sections)) {
             foreach ($sections as $section) {
                 if (!is_array($section)) {
                     continue;

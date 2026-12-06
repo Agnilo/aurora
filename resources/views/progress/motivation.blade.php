@@ -133,7 +133,7 @@
                         datetime="{{ $record->completed_at->toIso8601String() }}">{{ $record->completed_at->format('Y-m-d H:i') }}</time>
                     <span
                         class="am-history-status">@if($active?->id === $record->id){{ t('progress.motivation_current') }}@elseif(in_array($record, $comparisons, true))<a
-                        href="{{ route('progress.motivation', ['locale' => $locale, 'compare' => $record->id]) }}">{{ t('progress.motivation_compare') }}</a>@else{{ t('progress.motivation_not_comparable') }}@endif</span>
+                        href="{{ route('progress.motivation', ['locale' => $locale, 'compare' => $record->id, 'week' => $weekly['start']]) }}">{{ t('progress.motivation_compare') }}</a>@else{{ t('progress.motivation_not_comparable') }}@endif</span>
                 </div>
             @empty
                 <p>{{ t('progress.motivation_no_history') }}</p>

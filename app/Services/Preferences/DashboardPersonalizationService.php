@@ -43,7 +43,7 @@ class DashboardPersonalizationService
      */
     public static function layout(string $level, array $scores, ?string $override = null): array
     {
-        $types = AdaptiveGamificationService::focusTypes($scores, $level, $override, 3);
+        $types = AdaptiveGamificationService::dashboardTypes($scores, $level, $override);
         $priority = $level === 'prominent'
             ? array_values(array_unique(array_map(fn($type) => self::PRIMARY_PANELS[$type], $types)))
             : [];
@@ -54,6 +54,45 @@ class DashboardPersonalizationService
             'priority' => $priority,
             'panels' => array_values(array_unique(array_merge($priority, self::DEFAULT_PANELS))),
         ];
+    }
+
+    /**
+     * Find relevant goals outside the limited dashboard list, without loading all
+     * of the user's goals or including hidden categories or other users' goals.
+     *
+     * @param list<string> $types
+     * @param list<int> $visibleCategoryIds
+     * @param iterable<array-key, Goal> $displayedGoals
+     * @return list<Goal>
+     */
+    public function goalCandidates(User $user, array $types, array $visibleCategoryIds, iterable $displayedGoals): array
+    {
+        $goals = [];
+        // Keep the existing fallback order; any displayed favorite already has
+        // the same priority ordering as the targeted favorite query below.
+        foreach ($displayedGoals as $goal) {
+            $goals[$goal->id] = $goal;
+        }
+        if ($visibleCategoryIds !== [] && array_intersect(['achiever', 'free_spirit'], $types) !== []) {
+            $query = $user->goals()->where('is_completed', false)
+                ->whereIn('category_id', $visibleCategoryIds);
+            if (in_array('achiever', $types, true)) {
+                $started = (clone $query)->where('progress', '>', 0)->where('progress', '<', 100)
+                    ->orderByDesc('is_important')->orderByDesc('is_favorite')
+                    ->orderByDesc('progress')->orderBy('id')->first();
+                if ($started !== null) {
+                    $goals[$started->id] ??= $started;
+                }
+            }
+            if (in_array('free_spirit', $types, true)) {
+                $favorite = (clone $query)->where('is_favorite', true)
+                    ->orderByDesc('is_important')->orderByDesc('updated_at')->orderBy('id')->first();
+                if ($favorite !== null) {
+                    $goals[$favorite->id] ??= $favorite;
+                }
+            }
+        }
+        return array_values($goals);
     }
 
     /**

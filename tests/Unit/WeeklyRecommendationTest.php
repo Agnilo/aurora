@@ -65,6 +65,18 @@ final class WeeklyRecommendationTest extends TestCase
         $this->assertSame(2, $service->build($weekly + ['enabled' => true], $layout)['cards'][0]['count']);
     }
 
+    public function test_partial_retention_keeps_recommendations_without_misleading_weekly_totals(): void
+    {
+        $service = new WeeklyRecommendationService();
+        $weekly = ['selected' => ['focus'], 'enabled' => true, 'sections' => [['key' => 'focus', 'count' => 3]]];
+        $layout = ['level' => 'subtle', 'types' => ['player']];
+        $partial = $service->build($weekly + ['partialRetention' => true], $layout);
+        $this->assertSame('reflection', $partial['source']);
+        $this->assertSame(['focus'], array_column($partial['cards'], 'factor'));
+        $this->assertNull($partial['cards'][0]['count']);
+        $this->assertSame(3, $service->build($weekly + ['partialRetention' => false], $layout)['cards'][0]['count']);
+    }
+
     public function test_invalid_data_and_duplicate_factors_are_handled(): void
     {
         $result = (new WeeklyRecommendationService())->build(['selected' => ['focus', 'focus', [], 'unknown'], 'enabled' => true, 'sections' => [null, ['key' => 'focus', 'count' => '99']]], null);

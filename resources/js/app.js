@@ -26,3 +26,4 @@ import './focus-tooltip.js';
 import './page-skeletons.js';
 
 import './mascot-scene-loading.js';
+import './profile-preferences.js';

@@ -27,7 +27,7 @@ class AdaptiveFeedbackService
             return [['kind' => 'confirmation', 'message' => $message, 'title' => $message, 'detail' => '', 'amount' => '']];
         }
         $types = $level === UserPreference::GAMIFICATION_PROMINENT
-            ? AdaptiveGamificationService::focusTypes(
+            ? AdaptiveGamificationService::feedbackTypes(
                 $this->profiles->scores($user),
                 $level,
                 $user->preferences?->player_type_override
@@ -44,10 +44,10 @@ class AdaptiveFeedbackService
             true
         );
         if ($activity === 'task' && $milestoneCompleted) {
-            $notices[] = self::achievement('milestone', t('celebration.milestone_title'), t('adaptive_feedback.milestone_completed'));
+            $notices[] = self::achievement('milestone', t('celebration.milestone_title'), '');
         }
         if ($activity === 'task' && $goalCompleted) {
-            $notices[] = self::achievement('goal', t('celebration.goal_title'), t('adaptive_feedback.goal_completed'));
+            $notices[] = self::achievement('goal', t('celebration.goal_title'), '');
         }
         $earnedLevel = $reward['level'] ?? 0;
         if ($earnedLevel > 0) {
@@ -100,7 +100,7 @@ class AdaptiveFeedbackService
 
         $allowed = ['philanthropist', 'socializer', 'free_spirit', 'achiever', 'player', 'disruptor'];
         $types = array_values(array_intersect($allowed, $types));
-        if (count($types) <= 2) {
+        if (count($types) <= AdaptiveGamificationService::MAX_FEEDBACK_TYPES) {
             foreach ($types as $type) {
                 $parts[] = $translate('adaptive_feedback.' . $type, [], '');
             }

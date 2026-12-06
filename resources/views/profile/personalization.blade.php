@@ -10,6 +10,7 @@
         @else
             <p class="pr-settings-description">{{ t('preferences.ui.profile_skipped') }}</p>
         @endif
+        @include('profile.preference-fields')
         @include('profile.active-personalization')
     </div>
 @endsection

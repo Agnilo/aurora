@@ -9,6 +9,45 @@ use Illuminate\Support\Str;
 
 class AdaptiveGamificationService
 {
+    // These limits affect presentation only, never the stored HEXAD scores.
+    public const MAX_DASHBOARD_TYPES = 3;
+    public const MAX_FEEDBACK_TYPES = 2;
+    public const MAX_COMMUNITY_TYPES = 2;
+
+    /**
+     * @param array<array-key, mixed> $scores
+     * @return list<string>
+     */
+    public static function dashboardTypes(array $scores, string $level, ?string $override = null): array
+    {
+        return self::focusTypes($scores, $level, $override, self::MAX_DASHBOARD_TYPES);
+    }
+
+    /**
+     * @param array<array-key, mixed> $scores
+     * @return list<string>
+     */
+    public static function feedbackTypes(array $scores, string $level, ?string $override = null): array
+    {
+        $types = self::focusTypes($scores, $level, $override, self::MAX_FEEDBACK_TYPES);
+        return self::usesTypedFeedback($level, $types) ? $types : [];
+    }
+
+    /**
+     * @param array<array-key, mixed> $scores
+     * @return list<string>
+     */
+    public static function communityTypes(array $scores, string $level, ?string $override = null): array
+    {
+        return self::focusTypes($scores, $level, $override, self::MAX_COMMUNITY_TYPES);
+    }
+
+    /** @param list<string> $types */
+    public static function usesTypedFeedback(string $level, array $types): bool
+    {
+        return $level === UserPreference::GAMIFICATION_PROMINENT
+            && $types !== [] && count($types) <= self::MAX_FEEDBACK_TYPES;
+    }
     public function __construct(private readonly MotivationProfileService $profiles)
     {
     }
@@ -17,7 +56,7 @@ class AdaptiveGamificationService
      * @param array<array-key, mixed> $scores
      * @return list<string>
      */
-    public static function focusTypes(array $scores, string $level, ?string $override = null, int $maxDominantTypes = 2): array
+    public static function focusTypes(array $scores, string $level, ?string $override = null, int $maxDominantTypes = self::MAX_FEEDBACK_TYPES): array
     {
         if (!in_array($level, [UserPreference::GAMIFICATION_SUBTLE, UserPreference::GAMIFICATION_PROMINENT], true)) {
             return [];

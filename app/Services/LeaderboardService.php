@@ -28,7 +28,7 @@ class LeaderboardService
         if (!$participates) {
             return compact('participates');
         }
-        $types = AdaptiveGamificationService::focusTypes(
+        $types = AdaptiveGamificationService::communityTypes(
             $this->profiles->scores($viewer),
             $this->profiles->gamificationLevel($viewer),
             $viewer->preferences?->player_type_override

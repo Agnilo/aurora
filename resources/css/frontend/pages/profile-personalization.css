@@ -80,3 +80,64 @@
         text-align: left;
     }
 }
+
+/* B.2.1: editable preferences */
+.profile-page .pr-preference-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+}
+
+.profile-page .pr-preference-grid .pr-field {
+    min-width: 0;
+}
+
+.profile-page .pr-preference-categories {
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    margin: 0 0 16px;
+}
+
+.profile-page .pr-preference-categories[hidden] {
+    display: none;
+}
+
+.profile-page .pr-preference-categories legend {
+    font-size: .875rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.profile-page .pr-preference-category-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
+.profile-page .pr-preference-category-grid label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: .875rem;
+}
+
+@media (max-width: 640px) {
+    .profile-page .pr-preference-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* B.2.1: category options aligned */
+.profile-page .pr-preference-grid {
+    align-items: start;
+}
+
+.profile-page .pr-preference-option {
+    min-width: 0;
+}
+
+.profile-page .pr-preference-option .pr-preference-categories {
+    margin: 12px 0 0;
+}

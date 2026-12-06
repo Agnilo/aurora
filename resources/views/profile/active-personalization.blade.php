@@ -37,7 +37,7 @@
         </div>
         <div>
             <dt>{{ t('personalization_active.adaptive_feedback') }}</dt>
-            <dd>{{ t('profile_settings.option_' . ($gameLevel === 'prominent' && $types && count($types) <= 2 ? 'show' : 'hide')) }}
+            <dd>{{ t('profile_settings.option_' . (\App\Services\Preferences\AdaptiveGamificationService::usesTypedFeedback($gameLevel, $types) ? 'show' : 'hide')) }}
             </dd>
         </div>
     </dl>
@@ -47,8 +47,7 @@
         <h4>{{ t('adaptive_dashboard.profile_title') }}</h4>
         <ul class="pr-active-personalization-recommendations">
             @foreach($types as $type)
-                <li><x-lucide-info width="15" height="15" aria-hidden="true" />
-                    <span>{{ t('adaptive_dashboard.profile_' . $type) }}</span>
+                <li><span>{{ t('adaptive_dashboard.profile_' . $type) }}</span>
                 </li>
             @endforeach
         </ul>
@@ -59,7 +58,6 @@
         @else
             <p>{{ t('adaptive_dashboard.subtle_note') }}</p>
         @endif
-        <p>{{ t('adaptive_dashboard.conditional_note') }}</p>
     @elseif($assessment)
         <p>{{ t('personalization_active.tie_note') }}</p>
     @endif

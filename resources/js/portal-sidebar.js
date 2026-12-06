@@ -1,4 +1,3 @@
-import '../css/frontend/layout/portal-brand.css';
 
 function initDashboardBrand(doc) {
     const topbar = doc.querySelector('.dashboard-ui-topbar');

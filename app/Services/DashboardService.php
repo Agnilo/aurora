@@ -101,6 +101,14 @@ class DashboardService
         $activeGoalCount = $user->goals()->whereIn('category_id', $visibleCategoryIds)->where('is_completed', false)->count();
         $categoryLevels = $user->categoryLevels()->whereIn('category_id', $visibleCategoryIds)->with('category')->get();
 
+        $adaptiveService = app(\App\Services\Preferences\DashboardPersonalizationService::class);
+        $adaptiveLayout = $adaptiveService->forUser($user);
+        $adaptiveGoals = $adaptiveService->goalCandidates($user, $adaptiveLayout['types'], $visibleCategoryIds, $activeGoals);
+        $adaptiveCards = $adaptiveService->cards($user, $adaptiveLayout, $adaptiveGoals, $categoryLevels, [
+            'habit_total' => $dailyHabitTotal,
+            'habit_done' => $dailyHabitDone,
+        ]);
+
         $currentWeekStart = $today->copy()->startOfWeek(Carbon::MONDAY);
         $requestedDate = $requestedWeek
             ? Carbon::createFromFormat('!Y-m-d', $requestedWeek, 'Europe/Vilnius')
@@ -150,6 +158,8 @@ class DashboardService
             'completedToday',
             'activitiesToday',
             'activeGoals',
+            'adaptiveLayout',
+            'adaptiveCards',
             'categoryLevels',
             'showStreak',
             'todayHabits',

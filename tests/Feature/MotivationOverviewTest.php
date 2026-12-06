@@ -57,6 +57,17 @@ class MotivationOverviewTest extends AuroraModuleTestCase
         $this->assertCount(6, $data['scores']);
     }
 
+    public function test_history_comparison_link_preserves_selected_reflection_week(): void
+    {
+        $older = $this->assessment($this->owner, 5);
+        $active = $this->assessment($this->owner, 9);
+        app(MotivationProfileService::class)->activate($this->owner, $active);
+        $week = app(\App\Services\Preferences\WeeklyReflectionService::class)->week(null)->subWeek()->toDateString();
+        $this->get(route('progress.motivation', ['locale' => 'lt', 'compare' => 'none', 'week' => $week]))
+            ->assertOk()
+            ->assertSee(route('progress.motivation', ['locale' => 'lt', 'compare' => $older->id, 'week' => $week]));
+    }
+
     public function test_page_requires_authentication(): void
     {
         auth()->logout();

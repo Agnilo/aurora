@@ -10,12 +10,6 @@
     };
     $visibleCategoryLevels = $categoryLevels->filter(fn($level) => $level->category);
     $showGame = app(\App\Services\Preferences\MotivationProfileService::class)->gamificationLevel($user) !== 'hidden';
-    $adaptiveService = app(\App\Services\Preferences\DashboardPersonalizationService::class);
-    $adaptiveLayout = $adaptiveService->forUser($user);
-    $adaptiveCards = $adaptiveService->cards($user, $adaptiveLayout, $activeGoals, $visibleCategoryLevels, [
-        'habit_total' => $dailyHabitTotal,
-        'habit_done' => $dailyHabitDone,
-    ]);
     $details = $user->gameDetails;
     $levelProgress = \App\Services\LevelsService::levelProgress($details);
     $xpPercent = $levelProgress['percent'];
@@ -122,8 +116,8 @@
                                         height="20" /></span><span><strong>{{ $level->category->translated_name }}</strong>
                                     @if($showGame)
                                         <x-level-progress :level="$level->level" :xp="$level->xp" :xp-next="$level->xp_next"
-                                            :percent="$areaProgress" :label="$level->category->translated_name" meter-class="dashboard-ui-meter"
-                                            class="dashboard-ui-area-level" />
+                                            :percent="$areaProgress" :label="$level->category->translated_name"
+                                            meter-class="dashboard-ui-meter" class="dashboard-ui-area-level" />
                                     @endif
                                     @if(!$showGame)<x-lucide-chevron-right class="dashboard-ui-area-arrow aurora-icon"
                                     width="16" height="16" aria-hidden="true" />@endif
@@ -171,8 +165,9 @@
                                 <span class="dashboard-ui-stat-icon dashboard-ui-stat-icon--level"><x-lucide-star
                                         class="aurora-icon" width="20" height="20" aria-hidden="true" /></span>
                                 <div class="dashboard-ui-companion-stat-copy">
-                                    <x-level-progress :level="$details?->level" :xp="$details?->xp" :xp-next="$details?->xp_next"
-                                        :percent="$xpPercent" meter-class="dashboard-ui-meter" />
+                                    <x-level-progress :level="$details?->level" :xp="$details?->xp"
+                                        :xp-next="$details?->xp_next"
+                                            :percent="$xpPercent" meter-class="dashboard-ui-meter" />
                                 </div>
                             </div>
                             @if ($showStreak)

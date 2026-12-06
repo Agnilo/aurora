@@ -123,7 +123,7 @@
                     </select>
                 </div>
 
-                <div class="col-md-6 d-flex flex-column">
+                <div class="col-md-6 d-flex flex-column align-self-start">
                     <label for="admin-show-streak"
                         class="form-label">{{ t('admin_user_preferences.show_streak') }}</label>
                     @php
@@ -153,20 +153,20 @@
                             </option>
                         @endforeach
                     </select>
+                    <fieldset id="admin-priority-areas" class="mt-3 admin-priority-inline" @if($priorityMode !== 'custom') hidden disabled @endif>
+                        <legend class="visually-hidden">{{ t('admin_user_preferences.priority_categories') }}</legend>
+                        <div class="d-flex flex-wrap gap-3">
+                            @foreach($categories as $category)
+                                <label class="form-check-label">
+                                    <input class="form-check-input" type="checkbox" name="priority_category_ids[]"
+                                        value="{{ $category->id }}" @checked(in_array($category->id, array_map('intval', (array) $selectedCategories), true))>
+                                    {{ $category->translated_name }}
+                                </label>
+                            @endforeach
+                        </div>
+                    </fieldset>
                 </div>
             </div>
-            <fieldset id="admin-priority-areas" class="mt-3" @if($priorityMode !== 'custom') hidden disabled @endif>
-                <legend class="visually-hidden">{{ t('admin_user_preferences.priority_categories') }}</legend>
-                <div class="d-flex flex-wrap gap-3">
-                    @foreach($categories as $category)
-                        <label class="form-check-label">
-                            <input class="form-check-input" type="checkbox" name="priority_category_ids[]"
-                                value="{{ $category->id }}" @checked(in_array($category->id, array_map('intval', (array) $selectedCategories), true))>
-                            {{ $category->translated_name }}
-                        </label>
-                    @endforeach
-                </div>
-            </fieldset>
 
             <div class="mt-4 border-top pt-3">
                 <h3 class="h6">{{ t('admin_user_preferences.motivation_profile') }}</h3>

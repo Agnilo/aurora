@@ -39,9 +39,22 @@ class ProfileSettingsController extends Controller
         return view('profile.personalization', compact('user', 'preferences', 'assessment', 'categories'));
     }
 
-    public function savePersonalization(Request $request, string $locale): never
+    public function savePersonalization(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
-        abort(403);
+        /** @var array{gamification_level: string, xp_mode: string, show_streak: string, priority_mode: string, priority_category_ids?: array<array-key, int|string|bool|float>} $data */
+        $data = $request->validate([
+            'gamification_level' => ['required', 'string', 'in:survey,hidden,subtle,prominent'],
+            'xp_mode' => ['required', 'string', 'in:survey,system,manual'],
+            'show_streak' => ['required', 'string', 'in:survey,show,hide'],
+            'priority_mode' => ['required', 'string', 'in:survey,none,custom'],
+            'priority_category_ids' => ['exclude_unless:priority_mode,custom', 'required_if:priority_mode,custom', 'array', 'min:1'],
+            'priority_category_ids.*' => ['required', 'integer', 'distinct', 'exists:categories,id'],
+        ], [
+            'priority_category_ids.required_if' => t('profile_settings.select_category'),
+            'priority_category_ids.min' => t('profile_settings.select_category'),
+        ]);
+        app(\App\Services\Preferences\PreferenceUpdateService::class)->apply(AuthenticatedUser::get($request), $data);
+        return redirect()->route('profile.personalization', ['locale' => $locale])->with('success', t('profile_settings.saved'));
     }
 
     public function privacy(Request $request, ProfileService $profiles, \App\Services\InteractionService $interactions, AggregateStatisticsConsentService $consent): \Illuminate\Contracts\View\View
