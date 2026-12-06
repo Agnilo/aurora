@@ -74,7 +74,10 @@ try {
     console.log(`Isolated project: ${sandbox}`);
     // Copy source and installed packages, never the existing .env, SQLite files,
     // storage, Git history, or public storage symlink. No junctions to the original project.
-    const sources = ['app', 'bootstrap', 'config', 'database/migrations', 'database/baseline', 'database/seeders', 'database/factories', 'resources', 'routes', 'public', 'vendor', 'node_modules', 'lang', 'artisan', 'composer.json', 'composer.lock', 'package.json', 'package-lock.json', 'vite.config.js', 'postcss.config.js', 'tailwind.config.js', 'jsconfig.json', 'tsconfig.json'];
+    const sources = ['app', 'bootstrap', 'config', 'database/migrations', 'database/baseline', 'database/data', 'database/seeders', 'database/factories', 'docs/legal', 'scripts/build-skeleton-templates.php', 'resources', 'routes', 'public', 'vendor', 'node_modules', 'lang', 'artisan', 'composer.json', 'composer.lock', 'package.json', 'package-lock.json', 'vite.config.js', 'postcss.config.js', 'tailwind.config.js', 'jsconfig.json', 'tsconfig.json'];
+    for (const rel of ['database/data/translation-catalog.json', 'docs/legal', 'scripts/build-skeleton-templates.php']) {
+        if (!fs.existsSync(path.join(root, rel))) throw new Error(`Missing required E2E source: ${rel}`);
+    }
     for (const rel of sources) {
         const src = path.join(root, rel);
         if (!fs.existsSync(src)) continue;
@@ -102,6 +105,9 @@ try {
     fs.writeFileSync(path.join(sandbox, '.env'), Object.entries(local).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join('\n') + '\n');
     fs.copyFileSync(path.join(root, 'tests/e2e/seed.php'), path.join(sandbox, 'e2e-seed.php'));
     command('php', ['e2e-seed.php', ...(csv ? [csv] : [])], sandbox);
+    command('php', ['scripts/build-skeleton-templates.php'], sandbox);
+    // Build in the temporary copy only; the working project's Vite files are untouched.
+    command(process.execPath, [path.join(sandbox, 'node_modules/vite/bin/vite.js'), 'build'], sandbox);
     const vite = start(process.execPath, [path.join(sandbox, 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', String(vitePort), '--strictPort'], sandbox, 'vite.log');
     await waitHttp(`http://127.0.0.1:${vitePort}/@vite/client`, vite);
     if (!fs.existsSync(path.join(sandbox, 'public/hot'))) throw new Error('Isolated Vite hot file was not generated.');

@@ -1,4 +1,5 @@
 <section class="onb-card" aria-labelledby="onb-heading">
+    <span id="onb-heading" class="visually-hidden">{{ t($motivationOnly ? 'preferences.ui.motivation' : 'preferences.onboarding.ui.title') }}</span>
     <header class="onb-heading">
         <div><h2 id="onb-question-title" hidden></h2></div>
         <ol class="onb-dots" id="onb-dots" aria-label="{{ t('preferences.onboarding.ui.progress') }}" hidden></ol>

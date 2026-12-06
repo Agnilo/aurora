@@ -31,7 +31,7 @@
                 <x-mascot :selection="$selection" :customizable="false" class="mascot-customizer-preview" />
                 <div class="aurora-mascot-scene-placeholder" aria-hidden="true"><span class="aps-shape"></span></div>
                 <div class="aurora-mascot-scene-error" role="status">{{ t('mascot.preview_error') }}</div>
-                <div class="mascot-shop-balance" aria-label="{{ t('mascot.balance') }}: {{ $balance }}">
+                <div class="mascot-shop-balance" role="group" aria-label="{{ t('mascot.balance') }}">
                     <x-lucide-badge-cent class="aurora-icon" width="19" height="19" aria-hidden="true" />
                     <strong>{{ $balance }}</strong>
                 </div>

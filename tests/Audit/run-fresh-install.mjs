@@ -47,7 +47,7 @@ try {
     };
     Object.assign(env, local);
     fs.writeFileSync(path.join(sandbox, '.env'), Object.entries(local).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join('\n') + '\n');
-    fs.copyFileSync(path.join(root, 'tests/audit/fresh-install-inspect.php'), path.join(sandbox, 'fresh-install-inspect.php'));
+    fs.copyFileSync(path.join(root, 'tests/Audit/fresh-install-inspect.php'), path.join(sandbox, 'fresh-install-inspect.php'));
     command('Verify isolated connection before migration', ['fresh-install-inspect.php', 'preflight']);
     command('Fresh migration and seed', ['artisan', 'migrate', '--seed', '--force', '--no-interaction']);
     command('Inspect installed data', ['fresh-install-inspect.php', 'inspect']);

@@ -7,7 +7,7 @@
         <header class="gp-heading">
             <div>
                 <h1>{{ t('tasks.title') }}</h1>
-                <p class="gp-description">{{ t('tasks.description') }}</p>
+                <p class="gp-description">{{ t('plans.form.task_intro') }}</p>
             </div>
             <button class="pl-primary" type="button" data-plan-create>
                 <x-lucide-plus class="aurora-icon" width="16" height="16" aria-hidden="true" focusable="false" />

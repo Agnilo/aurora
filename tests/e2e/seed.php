@@ -27,6 +27,10 @@ echo Artisan::output();
 foreach (['lt' => 'Lietuvių', 'en' => 'English'] as $code => $name) {
     Language::updateOrCreate(['code' => $code], ['name' => $name, 'is_active' => true, 'is_default' => $code === 'lt']);
 }
+// Use the canonical LT/EN catalog before adding test fixtures or importing an override CSV.
+if (Artisan::call('db:seed', ['--class' => 'Database\\Seeders\\TranslationSeeder', '--force' => true]) !== 0) {
+    throw new RuntimeException(Artisan::output());
+}
 if (isset($argv[1])) {
     $result = app(TranslationAdminService::class)->import($argv[1]);
     echo 'CSV import: ' . json_encode($result) . PHP_EOL;

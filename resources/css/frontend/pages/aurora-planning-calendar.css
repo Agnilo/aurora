@@ -160,7 +160,7 @@
 .apc-page .apc-weekdays {
     margin-bottom: 5px;
     text-align: center;
-    color: #817b82;
+    color: #706a72;
     font-size: 12px;
     font-weight: 500;
     padding: 5px 0
@@ -182,7 +182,7 @@
 }
 
 .apc-page .apc-day.is-outside .apc-day-number {
-    color: #8e878d
+    color: #706a72
 }
 
 .apc-page .apc-day.is-today {

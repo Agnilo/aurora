@@ -103,7 +103,7 @@
             <div class="dropup aurora-rail-account-dropdown aurora-rail-profile">
                 <button class="aurora-rail-link aurora-rail-account-button aurora-rail-profile-button" type="button"
                     id="aurora-rail-profile-menu" data-bs-toggle="dropdown" aria-expanded="false"
-                    aria-label="{{ t('app_shell.profile') }}" title="{{ t('app_shell.profile') }}">
+                    aria-label="{{ $railUser->name }} | {{ t('app_shell.profile') }}" title="{{ t('app_shell.profile') }}">
                     @if($railAvatar)
                         <img class="aurora-rail-avatar" src="{{ $railAvatar }}" alt="">
                     @else
