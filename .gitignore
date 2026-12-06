@@ -1,24 +1,63 @@
-/.phpunit.cache
-/node_modules
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+auth.json
+/storage/*.key
+
+# Laravel and Vite generated files
 /public/hot
 /public/storage
-/storage/*.key
-/vendor
-.env
-.env.backup
-.env.production
+/public/build/
+
+# Local databases and backups
+/database/*.sqlite*
+/database/*.db
+/database/*.db-*
+/database/*.sql
+/database/*.bak
+/database/*.backup
+
+# Private user files
+/storage/app/profile-media/
+
+# Tests and analysis
+/.phpunit.cache/
 .phpunit.result.cache
-Homestead.json
-Homestead.yaml
-auth.json
-npm-debug.log
-yarn-error.log
-/.fleet
-/.idea
-/.vscode
 /test-results/
 /playwright-report/
 /coverage/
 /phpstan-results.txt
+
+# Performance reports
 /performance-results.txt
 /performance-results-after.txt
+/aurora-performance*.txt
+
+# Temporary database audits and exports
+/aurora-*-audit.json
+/aurora-database-audit.txt
+/aurora-schema-fresh.json
+/aurora-system-data.json
+/aurora-system-data-utf8.json
+/aurora-legacy-migration-data.json
+/schema-fingerprint.txt
+
+# Temporary migration packages
+/l82b3b-package/
+
+# Development tools
+/.fleet/
+/.idea/
+/.vscode/
+Homestead.json
+Homestead.yaml
+npm-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
