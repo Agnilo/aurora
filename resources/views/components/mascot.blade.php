@@ -1,8 +1,8 @@
-@props(['selection' => null, 'pose' => null, 'customizable' => true, 'staticRoom' => false])
+@props(['selection' => null, 'pose' => null, 'customizable' => true, 'staticRoom' => false, 'subject' => null])
 @php
     $service = app(\App\Services\MascotService::class);
-    $isLink = $customizable && $selection === null && $pose === null && auth()->check() && \Illuminate\Support\Facades\Route::has('mascot.edit');
-    $mascot = $service->renderForDisplay(auth()->user(), $selection, $pose);
+    $isLink = $subject === null && $customizable && $selection === null && $pose === null && auth()->check() && \Illuminate\Support\Facades\Route::has('mascot.edit');
+    $mascot = $service->renderForDisplay($subject ?? auth()->user(), $selection, $pose);
     $roomBackground = ($isLink || $staticRoom) && $mascot['mode'] === 'layered' ? ($mascot['layers']['background'] ?? null) : null;
 @endphp
 @if($mascot['mode'] === 'layered' || $mascot['image'])

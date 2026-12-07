@@ -37,7 +37,7 @@
     padding-bottom: 0;
 }
 
-.public-profile-page .pp-progress-item + .pp-progress-item {
+.public-profile-page .pp-progress-item+.pp-progress-item {
     border-top: 1px solid rgb(25 30 40 / 10%);
 }
 
@@ -77,4 +77,48 @@
     .public-profile-page .pp-main {
         gap: 20px;
     }
+}
+
+/* Public profile: read-only companion scene; scoped to this page. */
+.public-profile-page .pr-sidebar {
+    display: grid;
+    gap: 22px;
+}
+
+.public-profile-page .pp-mascot-panel {
+    min-width: 0;
+}
+
+.public-profile-page .pp-mascot-stage {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-md, 13px);
+    overflow: hidden;
+    background: var(--color-bg-soft, #f4f0ed);
+}
+
+.public-profile-page .pp-mascot-stage .aurora-mascot-stack {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+    isolation: isolate;
+    pointer-events: none;
+}
+
+.public-profile-page .pp-mascot-stage .aurora-mascot-stack:has(> [data-mascot-layer="background"])>.aurora-mascot-layer:not([data-mascot-layer="background"]) {
+    inset: auto;
+    left: 15%;
+    bottom: 12%;
+    width: 70%;
+    height: 70%;
+}
+
+.public-profile-page .pp-mascot-stage>.aps-shape {
+    position: absolute;
+    inset: 15%;
+    border-radius: var(--radius-md, 13px);
 }

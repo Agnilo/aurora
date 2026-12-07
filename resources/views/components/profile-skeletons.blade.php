@@ -80,7 +80,7 @@
                     @for($i = 0; $i < 3; $i++)<div class="pr-badge aps-profile-badge"><span class="aps-shape aps-badge-art"></span><span class="aps-shape aps-short"></span></div>@endfor
                 </div></section>
             </div>
-            <aside class="pr-sidebar aps-profile-game"><div class="pr-panel pr-stats"><div class="pr-section-title"><span class="aps-shape aps-profile-section-title"></span></div><div class="pr-level"><span class="aps-shape aps-line"></span></div><span class="aps-shape aps-meter"></span><x-page-skeleton-rows :count="3" /></div></aside>
+            <aside class="pr-sidebar aps-profile-game"><section class="pr-panel pp-mascot-panel"><div class="pr-section-title"><span class="aps-shape aps-profile-section-title"></span></div><div class="pp-mascot-stage"><span class="aps-shape"></span></div></section><div class="pr-panel pr-stats"><div class="pr-section-title"><span class="aps-shape aps-profile-section-title"></span></div><div class="pr-level"><span class="aps-shape aps-line"></span></div><span class="aps-shape aps-meter"></span><x-page-skeleton-rows :count="3" /></div></aside>
         </div>
     </div>
 </template>

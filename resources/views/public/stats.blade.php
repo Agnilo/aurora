@@ -6,6 +6,14 @@
 @endphp
 
 <aside class="pr-sidebar" aria-labelledby="pp-stats-title">
+    <section class="pr-panel pp-mascot-panel" aria-labelledby="pp-mascot-title" data-public-mascot>
+        <h2 id="pp-mascot-title" class="pr-section-title">{{ t('mascot.title') }}</h2>
+        <div class="pp-mascot-stage" data-mascot-scene="pending">
+            <x-mascot :subject="$user" :customizable="false" />
+            <div class="aurora-mascot-scene-placeholder" aria-hidden="true"><span class="aps-shape"></span></div>
+            <div class="aurora-mascot-scene-error" role="status">{{ t('mascot.preview_error') }}</div>
+        </div>
+    </section>
     <div class="pr-panel pr-stats">
         <h2 id="pp-stats-title" class="pr-section-title">{{ t('public.progress') }}</h2>
 
