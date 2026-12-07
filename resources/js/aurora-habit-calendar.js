@@ -1,4 +1,5 @@
 import { startFragmentSkeletons } from './fragment-skeletons.js';
+import { sameNavigationPage, isHabitsPage } from './localized-navigation.js';
 
 (() => {
     const root = document.querySelector('[data-habit-calendar]');
@@ -15,7 +16,7 @@ import { startFragmentSkeletons } from './fragment-skeletons.js';
     function updateListLinks(fragment) {
         document.querySelectorAll('[data-habit-list] a[href]').forEach(link => {
             const url = new URL(link.href, location.href);
-            if (url.origin !== location.origin || url.pathname !== location.pathname || url.searchParams.get('tab') !== 'habits') return;
+            if (!sameNavigationPage(url, new URL(location.href)) || !isHabitsPage(url)) return;
             url.searchParams.set('week', fragment.dataset.week);
             if (link.hasAttribute('data-habit-filter')) url.searchParams.delete('calendar_page');
             else url.searchParams.set('calendar_page', fragment.dataset.calendarPage);
@@ -26,7 +27,7 @@ import { startFragmentSkeletons } from './fragment-skeletons.js';
     function updateDashboardLinks(fragment) {
         document.querySelectorAll('.dashboard-ui-task-tabs a, .dashboard-ui-weekly .dashboard-ui-calendar-navigation a').forEach(link => {
             const url = new URL(link.href, location.href);
-            if (url.origin !== location.origin || url.pathname !== location.pathname) return;
+            if (!sameNavigationPage(url, new URL(location.href))) return;
             url.searchParams.set(weekParam, fragment.dataset.week);
             url.searchParams.set('calendar_page', fragment.dataset.calendarPage);
             link.href = url.href;
@@ -43,7 +44,7 @@ import { startFragmentSkeletons } from './fragment-skeletons.js';
     }
 
     async function load(url, focusKey = null, showSkeleton = true) {
-        if (url.origin !== location.origin || url.pathname !== location.pathname) return;
+        if (!sameNavigationPage(url, new URL(location.href))) return;
         if (onDashboard) url = mergeDashboardUrl(url);
         desiredUrl = new URL(url.href);
         const id = ++sequence;

@@ -20,7 +20,7 @@ final class RewardAdministrationTest extends AuroraModuleTestCase
         $this->get(self::BASE)->assertOk()->assertViewHas('types', CoinRewardService::ACTIVITY_TYPES)
             ->assertDontSee('streak_11/edit', false);
         $this->get(self::BASE . '/task_completed/edit')->assertOk();
-        $this->put(self::BASE . '/task_completed', ['coins' => 9])->assertSessionHasNoErrors()->assertRedirect(self::BASE);
+        $this->put(self::BASE . '/task_completed', ['coins' => 9])->assertSessionHasNoErrors()->assertRedirect(route('admin.gamification.coin-rewards.edit', ['locale' => 'lt']));
         $this->assertSame(9, CoinRewardService::settings()['task_completed']);
         $this->assertSame(8, CoinRewardService::streakCoins(11));
         $this->putJson(self::BASE . '/task_completed', ['coins' => -1])->assertUnprocessable()->assertJsonValidationErrors('coins');

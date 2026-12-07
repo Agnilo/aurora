@@ -71,10 +71,10 @@ class AdminHttpCoverageTest extends AuroraModuleTestCase
     public function test_language_crud_and_default_protection_over_http(): void
     {
         $base = '/lt/admin/languages';
-        $this->post($base, ['code' => 'de', 'name' => 'German', 'is_active' => 1, 'is_default' => 0])->assertSessionHasNoErrors()->assertRedirect($base);
+        $this->post($base, ['code' => 'de', 'name' => 'German', 'is_active' => 1, 'is_default' => 0])->assertSessionHasNoErrors()->assertRedirect('/lt/' . \App\Support\LocalizedRoutes::translatedUri(substr($base, 4)));
         $id = Language::where('code', 'de')->firstOrFail()->id;
         $this->get("$base/$id/edit")->assertOk();
-        $this->put("$base/$id", ['code' => 'de', 'name' => 'Deutsch', 'is_active' => 0])->assertSessionHasNoErrors()->assertRedirect($base);
+        $this->put("$base/$id", ['code' => 'de', 'name' => 'Deutsch', 'is_active' => 0])->assertSessionHasNoErrors()->assertRedirect('/lt/' . \App\Support\LocalizedRoutes::translatedUri(substr($base, 4)));
         $this->assertDatabaseHas('languages', ['id' => $id, 'name' => 'Deutsch', 'is_active' => false]);
         $this->postJson($base, ['code' => 'de', 'name' => 'Duplicate'])->assertUnprocessable()->assertJsonValidationErrors('code');
         $this->delete("$base/$id")->assertRedirect();
@@ -87,13 +87,13 @@ class AdminHttpCoverageTest extends AuroraModuleTestCase
     public function test_translation_group_keeps_identity_after_rename(): void
     {
         $base = '/lt/admin/translation-groups';
-        $this->post($base, ['name' => 'Coverage group'])->assertSessionHasNoErrors()->assertRedirect($base);
+        $this->post($base, ['name' => 'Coverage group'])->assertSessionHasNoErrors()->assertRedirect('/lt/' . \App\Support\LocalizedRoutes::translatedUri(substr($base, 4)));
         $group = TranslationGroup::where('key', 'coverage_group')->firstOrFail();
         $this->get("$base/{$group->id}/edit")->assertOk();
-        $this->put("$base/{$group->id}", ['name' => 'Renamed coverage group'])->assertSessionHasNoErrors()->assertRedirect($base);
+        $this->put("$base/{$group->id}", ['name' => 'Renamed coverage group'])->assertSessionHasNoErrors()->assertRedirect('/lt/' . \App\Support\LocalizedRoutes::translatedUri(substr($base, 4)));
         $this->assertDatabaseHas('translation_groups', ['id' => $group->id, 'key' => 'coverage_group', 'name' => 'Renamed coverage group']);
         $this->postJson($base, ['name' => 'Renamed coverage group'])->assertUnprocessable()->assertJsonValidationErrors('name');
-        $this->delete("$base/{$group->id}")->assertRedirect($base);
+        $this->delete("$base/{$group->id}")->assertRedirect('/lt/' . \App\Support\LocalizedRoutes::translatedUri(substr($base, 4)));
         $this->assertDatabaseMissing('translation_groups', ['id' => $group->id]);
     }
 
@@ -153,7 +153,7 @@ class AdminHttpCoverageTest extends AuroraModuleTestCase
         $target = $this->onboardedUser();
         $role = Role::firstOrCreate(['name' => 'coverage_role', 'guard_name' => 'web']);
         $this->get('/lt/admin/users/' . $target->id . '/edit')->assertOk();
-        $this->put('/lt/admin/users/' . $target->id, ['name' => 'Edited user', 'email' => 'edited-coverage@example.test', 'roles' => [$role->name]])->assertSessionHasNoErrors()->assertRedirect('/lt/admin/users');
+        $this->put('/lt/admin/users/' . $target->id, ['name' => 'Edited user', 'email' => 'edited-coverage@example.test', 'roles' => [$role->name]])->assertSessionHasNoErrors()->assertRedirect('/lt/administravimas/naudotojai');
         $target->refresh();
         $this->assertSame('Edited user', $target->name);
         $this->assertNull($target->email_verified_at);
@@ -179,7 +179,7 @@ class AdminHttpCoverageTest extends AuroraModuleTestCase
         $base = '/lt/admin/preferences/questions/' . $question->id;
         $this->get($base . '/edit')->assertOk();
         $input = ['sort_order' => 123, 'question_translations' => ['lt' => 'Naujas klausimas', 'en' => 'Updated question'], 'option_translations' => array_map(fn($o) => ['lt' => 'Atsakymas ' . $o['value'], 'en' => 'Answer ' . $o['value']], $options)];
-        $this->put($base, $input)->assertSessionHasNoErrors()->assertRedirect($base . '/edit');
+        $this->put($base, $input)->assertSessionHasNoErrors()->assertRedirect('/lt/' . \App\Support\LocalizedRoutes::translatedUri(substr($base, 4) . '/edit'));
         $this->assertSame(123, $question->fresh()->sort_order);
         $this->assertSame($options, $question->fresh()->options);
         [$group, $key] = explode('.', $question->text_key, 2);
@@ -218,14 +218,14 @@ class AdminHttpCoverageTest extends AuroraModuleTestCase
     {
         $base = '/lt/admin/gamification/levels';
         $input = ['level_from' => 4, 'level_to' => 5, 'xp_required' => 600, 'reward_coins' => 15, 'title' => 'Coverage level'];
-        $this->post($base, $input)->assertSessionHasNoErrors()->assertRedirect($base);
+        $this->post($base, $input)->assertSessionHasNoErrors()->assertRedirect('/lt/' . \App\Support\LocalizedRoutes::translatedUri(substr($base, 4)));
         $level = Level::where('level_from', 4)->firstOrFail();
         $this->get("$base/{$level->id}/edit")->assertOk();
-        $this->put("$base/{$level->id}", array_replace($input, ['xp_required' => 700, 'title' => 'Updated level']))->assertSessionHasNoErrors()->assertRedirect($base);
+        $this->put("$base/{$level->id}", array_replace($input, ['xp_required' => 700, 'title' => 'Updated level']))->assertSessionHasNoErrors()->assertRedirect('/lt/' . \App\Support\LocalizedRoutes::translatedUri(substr($base, 4)));
         $this->assertDatabaseHas('levels', ['id' => $level->id, 'xp_required' => 700]);
         $this->put("$base/{$level->id}", array_replace($input, ['level_from' => 3]))->assertSessionHasErrors('level_from');
         $this->assertEquals(4, $level->fresh()->level_from);
-        $this->delete("$base/{$level->id}")->assertRedirect($base);
+        $this->delete("$base/{$level->id}")->assertRedirect('/lt/' . \App\Support\LocalizedRoutes::translatedUri(substr($base, 4)));
         $this->assertDatabaseMissing('levels', ['id' => $level->id]);
     }
 

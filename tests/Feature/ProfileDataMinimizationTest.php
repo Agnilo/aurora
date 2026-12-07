@@ -33,7 +33,7 @@ final class ProfileDataMinimizationTest extends TestCase
             'birthdate' => '2000-01-01',
             'gender' => 'other',
             'mood_default' => 'legacy',
-        ])->assertSessionHasNoErrors()->assertRedirect('/lt/profile');
+        ])->assertSessionHasNoErrors()->assertRedirect('/lt/profilis');
 
         $this->assertDatabaseHas('user_details', [
             'user_id' => $user->id,

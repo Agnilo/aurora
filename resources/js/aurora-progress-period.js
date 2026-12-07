@@ -1,4 +1,5 @@
 import { startFragmentSkeletons } from './fragment-skeletons.js';
+import { sameNavigationPage } from './localized-navigation.js';
 
 (() => {
     'use strict';
@@ -16,7 +17,7 @@ import { startFragmentSkeletons } from './fragment-skeletons.js';
             || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
 
         const target = new URL(link.href, window.location.href);
-        if (target.origin !== window.location.origin || target.pathname !== window.location.pathname
+        if (!sameNavigationPage(target, new URL(window.location.href))
             || !target.searchParams.has('period') || !target.searchParams.has('date')) return;
 
         event.preventDefault();

@@ -68,9 +68,19 @@ class AdditionalModuleCoverageTest extends AuroraModuleTestCase
         $this->assertSame($icon, $presentation['icon']);
         $this->assertSame($tone, $presentation['tone']);
         $this->assertNotEmpty($presentation['title']);
-        $url = $center->destination($this->owner, $item, 'lt');
-        $this->assertStringContainsString('/lt/', $url);
-        $this->assertStringContainsString($destination, $url);
+        [$ltPath, $enPath] = match ($destination) {
+            'tasks' => ['/lt/planai/uzduotys', '/en/plans?tab=tasks'],
+            'habits' => ['/lt/planai/iprociai', '/en/plans?tab=habits'],
+            'badges' => ['/lt/profilis/zenkliukai', '/en/profile/badges'],
+            'dashboard' => ['/lt/pradzia', '/en/dashboard'],
+            'goals' => ['/lt/tikslai', '/en/goals'],
+            'motivation' => ['/lt/motyvacija', '/en/motivation'],
+            'notifications' => ['/lt/pranesimai', '/en/notifications'],
+            default => throw new \LogicException('Unknown notification destination: ' . $destination),
+        };
+        $base = rtrim(url('/'), '/');
+        $this->assertSame($base . $ltPath, $center->destination($this->owner, $item, 'lt'));
+        $this->assertSame($base . $enPath, $center->destination($this->owner, $item, 'en'));
     }
 
     public function test_notification_open_marks_read_and_does_not_redirect_to_foreign_object(): void

@@ -8,10 +8,11 @@ const listPaths = new Set([
     'gamification/mascot-items',
 ]);
 
-export function adminSkeletonKind(target, base) {
+export function adminSkeletonKind(target, base, localizedSegments = {}) {
     if (target.origin !== base.origin || target.hash) return null;
-    const prefix = base.pathname.replace(/\/+$/, '');
-    const pathname = target.pathname.replace(/\/+$/, '');
+    const normalize = path => path.replace(/\/+$/, '').split('/').map(part => Object.hasOwn(localizedSegments, part) ? localizedSegments[part] : part).join('/');
+    const prefix = normalize(base.pathname);
+    const pathname = normalize(target.pathname);
     if (pathname === prefix) return 'dashboard';
     if (!pathname.startsWith(`${prefix}/`)) return null;
     const path = pathname.slice(prefix.length + 1);
@@ -55,6 +56,7 @@ export function initAdminSkeletons(doc = document) {
     if (!host || !container || host.dataset.adminSkeletonReady) return;
     host.dataset.adminSkeletonReady = '1';
     const base = new URL(host.dataset.adminBase, win.location.href);
+    const localizedSegments = JSON.parse(host.dataset.adminRouteMap || '{}');
     const templates = new Map(Object.entries(adminSkeletonMarkup));
     let delay, recovery, previousBusy, scroll, focus;
     let active = false;
@@ -80,7 +82,7 @@ export function initAdminSkeletons(doc = document) {
     function schedule(url) {
         clear(true);
         if (url.href === win.location.href) return;
-        const template = templates.get(adminSkeletonKind(url, base));
+        const template = templates.get(adminSkeletonKind(url, base, localizedSegments));
         if (!template) return;
         delay = win.setTimeout(() => {
             previousBusy = main.getAttribute('aria-busy');
@@ -113,7 +115,7 @@ export function initAdminSkeletons(doc = document) {
         if (method.toLowerCase() !== 'get' || (target && target !== '_self')) return;
         const action = submitter?.getAttribute('formaction') || form.action;
         const url = new URL(action, win.location.href);
-        if (!adminSkeletonKind(url, base)) return;
+        if (!adminSkeletonKind(url, base, localizedSegments)) return;
         const fields = new FormData(form, submitter || undefined);
         if (fields.has('_method')) return;
         url.search = new URLSearchParams(fields).toString();

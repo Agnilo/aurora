@@ -22,7 +22,7 @@ class CoinRewardAdminTest extends AuroraModuleTestCase
         $this->get(self::BASE)->assertOk();
         $this->get(self::BASE . '/task_completed/edit')->assertOk();
         $this->put(self::BASE . '/task_completed', ['coins' => 17])
-            ->assertSessionHasNoErrors()->assertRedirect(self::BASE);
+            ->assertSessionHasNoErrors()->assertRedirect(route('admin.gamification.coin-rewards.edit', ['locale' => 'lt']));
         $before['task_completed'] = 17;
         $this->assertEquals($before, CoinRewardService::settings());
     }

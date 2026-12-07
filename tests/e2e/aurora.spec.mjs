@@ -30,7 +30,7 @@ async function login(page, account = 'subtle', locale = 'lt') {
     await page.locator('#email').fill(fx.accounts[account]);
     await page.locator('#password').fill(fx.password);
     await Promise.all([
-        page.waitForURL(new RegExp(`/${locale}/(?:dashboard|onboarding)(?:[?#]|$)`)),
+        page.waitForURL(new RegExp(`/${locale}/(?:dashboard|onboarding|pradzia|susipazinkime)(?:[?#]|$)`)),
         page.locator('form.auth-form button[type=submit]').click()
     ]);
     await page.waitForFunction(() => !!window.AuroraToast);
@@ -185,7 +185,7 @@ checked('English login shows localized dashboard; wrong credentials show inline 
 
 checked('Authenticated onboarding hides irrelevant steps and completes', async ({ page }) => {
     await login(page, 'fresh');
-    await expect(page).toHaveURL(/\/lt\/onboarding/);
+    await expect(page).toHaveURL(/\/lt\/susipazinkime/);
     const start = page.locator('#onb-start');
     if (await start.isVisible()) await start.click();
     const game = page.locator('[data-code=gamification_level]');
@@ -199,7 +199,7 @@ checked('Authenticated onboarding hides irrelevant steps and completes', async (
     await expect(page.locator('[name="answers[show_streak]"]').first()).toBeDisabled();
     await choose(page, '[name="answers[priority_categories][]"][value="none"]');
     await submit(page, page.locator('#onb-submit'));
-    await expect(page).toHaveURL(/\/lt\/dashboard/);
+    await expect(page).toHaveURL(/\/lt\/pradzia/);
     await expect(page.locator('body')).toHaveAttribute('data-gamification', 'hidden');
 });
 
@@ -209,7 +209,7 @@ checked('Plan chooser opens and closes with Escape', async ({ page }) => {
     await page.locator('[data-plan-create]').click();
     const dialog = page.locator('#plan-chooser');
     await expect(dialog).toBeVisible();
-    await expect(dialog.locator('a[href$="/tasks/create"]')).toBeVisible();
+    await expect(dialog.locator('a[href$="/uzduotys/kurti"]')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(dialog).not.toBeVisible();
 });
@@ -235,14 +235,14 @@ checked('Create, edit and archive a task using real form; inherit goal category'
     await expect(row).toBeVisible();
     await row.locator('summary').click();
     await expect(row.locator('.pl-task-preview-body')).toBeVisible();
-    await row.locator('a[href$="/edit"]').click();
+    await row.locator('a[href$="/redaguoti"]').click();
     await expect(page.locator('select[name=category_id]')).toHaveValue(String(fx.secondCategory));
     await page.locator('input[name=title]').fill('E2E renamed task');
     await submit(page, page.locator('[data-plan-editor=task] button[type=submit]').first());
     const updated = taskRow(page, 'E2E renamed task');
     await expect(updated).toBeVisible();
     await updated.locator('summary').click();
-    await updated.locator('a[href$="/edit"]').click();
+    await updated.locator('a[href$="/redaguoti"]').click();
     await submit(page, page.locator('button[form=task-archive-form]'));
     await goto(page, 'plans?tab=tasks&status=archived');
     await expect(taskRow(page, 'E2E renamed task')).toBeVisible();

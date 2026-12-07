@@ -13,11 +13,20 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->extend('url', static fn(\Illuminate\Routing\UrlGenerator $original): \App\Support\LocalizedUrlGenerator => \App\Support\LocalizedUrlGenerator::from($original));
     }
 
     public function boot(): void
     {
         $this->configureRateLimits();
+        \Illuminate\Pagination\Paginator::queryStringResolver(static function (): array {
+            $query = request()->query();
+            $route = request()->route();
+            if ($route instanceof \Illuminate\Routing\Route && is_string($route->getAction('aurora_tab'))) {
+                unset($query['tab']); // The localized path already identifies the tab.
+            }
+            return $query;
+        });
         $configuredLocale = config('app.locale');
         $locale = Session::get('locale', $configuredLocale);
         App::setLocale(is_string($locale) ? $locale : (is_string($configuredLocale) ? $configuredLocale : 'lt'));

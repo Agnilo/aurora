@@ -1,5 +1,5 @@
 {{-- Inert navigation placeholders; no queries or live form controls. --}}
-<div data-admin-skeleton-host data-admin-base="{{ route('admin.dashboard', ['locale' => app()->getLocale()]) }}" hidden aria-hidden="true"></div>
+<div data-admin-skeleton-host data-admin-base="{{ route('admin.dashboard', ['locale' => app()->getLocale()]) }}" data-admin-route-map="{{ json_encode(array_flip(\App\Support\LocalizedRoutes::SEGMENTS), JSON_THROW_ON_ERROR) }}" hidden aria-hidden="true"></div>
 @foreach(['table', 'lookups', 'form', 'dashboard', 'game-dashboard', 'mascot-editor', 'mascot-defaults'] as $kind)
     <template data-admin-skeleton-template="{{ $kind }}">
         <div class="aas-page">

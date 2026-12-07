@@ -43,10 +43,10 @@ final class XpRuleAdministrationTest extends AuroraModuleTestCase
         $stage = $this->bonus('milestone_multiplication', 'test_stage', 1.2);
         $manual = $this->bonus('task_multiplication', 'test_high_priority', 2);
         $this->get(self::BASE . '/bonus/' . $stage->id . '/edit')->assertOk()->assertViewHas('percentage', true);
-        $this->put(self::BASE . '/bonus/' . $stage->id, ['value' => 25, 'active' => 1])->assertSessionHasNoErrors()->assertRedirect(self::BASE);
+        $this->put(self::BASE . '/bonus/' . $stage->id, ['value' => 25, 'active' => 1])->assertSessionHasNoErrors()->assertRedirect(route('admin.gamification.xp-rules.index', ['locale' => 'lt']));
         $this->assertEquals(1.25, $stage->fresh()->value);
         $this->assertSame('test_stage', $stage->fresh()->key);
-        $this->put(self::BASE . '/bonus/' . $manual->id, ['value' => 1.75, 'active' => 0])->assertSessionHasNoErrors()->assertRedirect(self::BASE);
+        $this->put(self::BASE . '/bonus/' . $manual->id, ['value' => 1.75, 'active' => 0])->assertSessionHasNoErrors()->assertRedirect(route('admin.gamification.xp-rules.index', ['locale' => 'lt']));
         $this->assertEquals(1.75, $manual->fresh()->value);
         $this->assertFalse($manual->fresh()->active);
         $this->assertTrue($stage->fresh()->active);

@@ -1,0 +1,83 @@
+/* Native form controls: enhance only single-choice dropdowns, retain the
+   browser's keyboard, touch, validation and form submission semantics. */
+@supports (appearance: base-select) and selector(select::picker(select)) {
+    @media (forced-colors: none) {
+        body select:not([multiple]):is(:not([size]), [size="1"]) {
+            appearance: base-select !important;
+            /* Remove existing Bootstrap/custom background arrow, not the native picker icon. */
+            background-image: none !important;
+            /* Existing form styles set display:block (or grid). The picker
+               indicator is a flex item and must stay on the same row. */
+            display: inline-flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: space-between;
+            gap: .5rem;
+            padding-inline-end: 12px !important;
+            min-inline-size: 0;
+        }
+
+        /* The compact editor toolbar is not an ordinary full-height field. */
+        body .aurora-rte select.aurora-rte-format:not([multiple]) {
+            width: auto;
+            min-width: 82px;
+            max-width: 140px;
+            min-height: 31px;
+            height: 31px;
+            padding: 0 7px !important;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        body select:not([multiple]):is(:not([size]), [size="1"])::picker(select) {
+            appearance: base-select;
+            box-sizing: border-box;
+            border: 1px solid var(--color-border-soft, #ddd5d1);
+            border-radius: .65rem;
+            background: #fffdfa;
+            color: var(--color-text-main, #29252b);
+            box-shadow: 0 8px 24px rgb(34 25 25 / 12%);
+            padding: .3rem;
+            margin-block: .25rem;
+            max-block-size: min(22rem, 55vh);
+            overflow: auto;
+            font: inherit;
+        }
+
+        body select:not([multiple]):is(:not([size]), [size="1"])::picker-icon {
+            content: '';
+            display: block;
+            flex: 0 0 16px;
+            inline-size: 16px;
+            block-size: 16px;
+            margin-inline-start: auto;
+            background-color: var(--color-text-muted, #68616b);
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 100% no-repeat;
+        }
+
+        body select:not([multiple]):is(:not([size]), [size="1"]) option {
+            padding: .5rem .65rem;
+            border-radius: .35rem;
+            min-block-size: 2rem;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            color: var(--color-text-main, #29252b);
+            background: transparent;
+        }
+
+        body select:not([multiple]):is(:not([size]), [size="1"]) option:checked {
+            background: var(--color-accent-soft, #ede5dc);
+            color: var(--color-text-main, #29252b);
+        }
+
+        body select:not([multiple]):is(:not([size]), [size="1"]) option:not(:disabled):is(:hover, :focus-visible) {
+            background: var(--color-accent-hover, #f3eee8);
+            outline: 1px solid var(--color-accent-border, #ab9480);
+            outline-offset: -1px;
+        }
+
+        body select:not([multiple]):is(:not([size]), [size="1"]) option:disabled {
+            opacity: .55;
+        }
+    }
+}

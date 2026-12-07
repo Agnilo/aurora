@@ -35,7 +35,7 @@
                         height="18" /></span>
             @endif
         </div>
-        <form class="ahc-date-form" method="GET" action="{{ route($calendarRoute, ['locale' => app()->getLocale()]) }}"
+        <form class="ahc-date-form" method="GET" action="{{ route($calendarRoute, ['locale' => app()->getLocale()] + ($onDashboard ? [] : ['tab' => 'habits'])) }}"
             data-calendar-date-form>
             @if($onDashboard)
                 <input type="hidden" name="tasks" value="{{ $base['tasks'] }}">
@@ -43,7 +43,9 @@
                     <input type="hidden" name="week" value="{{ $base['week'] }}">
                 @endif
             @else
-                <input type="hidden" name="tab" value="habits">
+                @if(app()->getLocale() !== 'lt')
+                    <input type="hidden" name="tab" value="habits">
+                @endif
                 <input type="hidden" name="status" value="{{ $status }}">
                 <input type="hidden" name="page" value="{{ $base['page'] }}">
             @endif

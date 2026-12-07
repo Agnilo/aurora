@@ -40,7 +40,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission' => PermissionMiddleware::class,
         ]);
 
-        $middleware->web(append: [
+        $middleware->web(prepend: [\App\Http\Middleware\NormalizeLocalizedRoute::class], append: [
             LocalizeValidation::class,
             SyncStreak::class,
             \App\Http\Middleware\EnsureOnboardingCompleted::class,

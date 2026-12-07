@@ -32,7 +32,7 @@
         compatibility.disabled = compatibilityBox.hidden;
         compatibility.required = !compatibilityBox.hidden;
         const blockedDelete = action.value === 'delete' && checks.some(check => check.checked && check.dataset.cannotDelete === 'true');
-        submit.disabled = selected === 0 || !action.value || blockedDelete || (!priceBox.hidden && !price.checkValidity()) || (!compatibilityBox.hidden && !compatibility.checkValidity());
+        submit.disabled = selected === 0 || !action.value || blockedDelete || (!priceBox.hidden && !price.validity.valid) || (!compatibilityBox.hidden && !compatibility.validity.valid);
         form.querySelector('[data-bulk-blocked]').hidden = !blockedDelete;
         clear.disabled = selected === 0;
     };

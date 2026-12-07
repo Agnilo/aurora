@@ -1,5 +1,6 @@
 import './aurora-date-picker.js';
 import { startFragmentSkeleton } from './fragment-skeletons.js';
+import { sameNavigationPage } from './localized-navigation.js';
 
 export function initDashboardCalendar(doc = document) {
     if (doc.documentElement.dataset.calendarNavigationReady === 'true') return;
@@ -18,7 +19,7 @@ export function initDashboardCalendar(doc = document) {
         const target = new URL(link.href, win.location.href);
         const current = new URL(win.location.href);
         const parameter = panel.matches('.dashboard-ui-weekly') ? 'week' : 'month';
-        if (target.origin !== current.origin || target.pathname !== current.pathname
+        if (!sameNavigationPage(target, current)
             || !target.searchParams.has(parameter)) return;
         event.preventDefault();
         await navigate(panel, target, link);
@@ -91,7 +92,7 @@ export function initDashboardCalendar(doc = document) {
             doc.querySelectorAll('a[href]').forEach(anchor => {
                 if (replacement.contains(anchor)) return;
                 const url = new URL(anchor.href, win.location.href);
-                if (url.origin !== current.origin || url.pathname !== current.pathname) return;
+                if (!sameNavigationPage(url, current)) return;
                 if (anchor.closest('.dashboard-ui-calendar-navigation') && anchor.closest(selector)) return;
                 if (url.searchParams.has(parameter) || url.searchParams.has('tasks') || url.searchParams.has('page')) {
                     url.searchParams.set(parameter, value);

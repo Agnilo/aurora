@@ -69,6 +69,34 @@ class MascotCatalogCoverageTest extends AuroraModuleTestCase
         return array_replace(['slot' => 'hair', 'name_lt' => 'Plaukai', 'name_en' => 'Hair', 'price' => 0, 'sort_order' => 10, 'active' => 1, 'hair_base_color' => 'pink'], $overrides);
     }
 
+    public function test_mascot_slot_options_and_listing_use_translated_ascending_order(): void
+    {
+        $labels = [
+            'lt' => ['hair' => 'Plaukai', 'body' => 'Odos atspalvis', 'accessory' => 'Aksesuarai', 'eye_color' => 'Akių spalva', 'shoes' => 'Batai', 'outfit' => 'Apranga', 'top' => 'Viršutinė apranga', 'bottom' => 'Apatinė apranga', 'background' => 'Kambario fonas', 'expression' => 'Išraiška', 'blush' => 'Skaistalai'],
+            'en' => ['hair' => 'Hair', 'body' => 'Skin tone', 'accessory' => 'Accessories', 'eye_color' => 'Eye colour', 'shoes' => 'Shoes', 'outfit' => 'Outfit', 'top' => 'Top', 'bottom' => 'Bottom', 'background' => 'Room', 'expression' => 'Expression', 'blush' => 'Blush'],
+        ];
+        foreach ($labels as $locale => $options) {
+            foreach ($options as $slot => $label) {
+                \App\Models\Localization\Translation::updateOrCreate(['group' => 'mascot', 'key' => 'slot.' . $slot, 'language_code' => $locale], ['value' => $label]);
+            }
+        }
+        app(\App\Services\TranslationService::class)->flushCache();
+        foreach (['accessory', 'eye_color'] as $slot) {
+            MascotItem::create(['slot' => $slot, 'key' => 'coverage_sort_' . $slot, 'translation_key' => 'mascot.test.sort_' . $slot, 'layers' => [], 'price' => 0, 'active' => false, 'sort_order' => 10]);
+        }
+        $expected = [
+            'lt' => ['eye_color', 'accessory', 'bottom', 'outfit', 'shoes', 'expression', 'background', 'body', 'hair', 'blush', 'top'],
+            'en' => ['accessory', 'blush', 'bottom', 'expression', 'eye_color', 'hair', 'outfit', 'background', 'shoes', 'body', 'top'],
+        ];
+        foreach ($expected as $locale => $order) {
+            app()->setLocale($locale);
+            $this->assertSame($order, array_keys(MascotItemAdminService::slotOptions()));
+            $items = app(MascotItemAdminService::class)->listing(['per_page' => 100]);
+            $actual = array_values(array_unique(array_map(static fn(MascotItem $item): string => $item->slot, $items->items())));
+            $this->assertSame(array_values(array_intersect($order, $actual)), $actual);
+        }
+    }
+
     public function test_admin_catalog_price_change_preserves_saved_free_item_for_existing_user(): void
     {
         UserMascot::create(['user_id' => $this->owner->id, 'selection' => ['hair' => $this->hair->key]]);

@@ -1,4 +1,5 @@
 import '../css/components/aurora-field-validation.css';
+import '../css/components/aurora-select.css';
 
 (() => {
     const source = document.querySelector('meta[name="aurora-validation"]');

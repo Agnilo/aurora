@@ -29,6 +29,24 @@ class MascotItemAdminService
     {
     }
 
+    /** @return array<string, string> */
+    public static function slotOptions(): array
+    {
+        $labels = [];
+        foreach (array_keys(self::SLOTS) as $slot) {
+            $labels[$slot] = t('mascot.slot.' . $slot);
+        }
+        // ICU follows Lithuanian/English collation when available. The ASCII
+        // fallback also works without ext-intl, including on local Windows.
+        $locale = app()->getLocale();
+        $collator = class_exists(\Collator::class) ? new \Collator($locale) : null;
+        uasort($labels, static function (string $a, string $b) use ($collator): int {
+            $comparison = $collator?->compare($a, $b);
+            return is_int($comparison) ? $comparison : strnatcasecmp(Str::ascii($a), Str::ascii($b));
+        });
+        return $labels;
+    }
+
     /**
      * @param array<string, mixed> $filters
      * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator<int, MascotItem>
@@ -39,12 +57,18 @@ class MascotItemAdminService
         if (!is_scalar($perPage)) {
             throw ValidationException::withMessages(['per_page' => t('mascot.admin.invalid_value')]);
         }
-        return MascotItem::query()->whereIn('slot', array_keys(self::SLOTS))
+        $slots = array_keys(self::slotOptions());
+        $cases = [];
+        foreach ($slots as $position => $slot) {
+            $cases[] = 'WHEN ? THEN ' . $position;
+        }
+        $slotOrder = 'CASE slot ' . implode(' ', $cases) . ' ELSE ' . count($slots) . ' END';
+        return MascotItem::query()->whereIn('slot', $slots)
             ->withCount('paidPurchases')->withSum('paidPurchases', 'price_paid')
             ->when(!empty($filters['slot']), fn($q) => $q->where('slot', $filters['slot']))
             ->when(!empty($filters['status']), fn($q) => $q->where('active', $filters['status'] === 'published'))
             ->when(!empty($filters['compatibility']), fn($q) => $q->where('compatibility', $filters['compatibility']))
-            ->orderBy('slot')->orderBy('sort_order')->orderBy('id')
+            ->orderByRaw($slotOrder, $slots)->orderBy('sort_order')->orderBy('id')
             ->paginate((int) $perPage)->withQueryString();
     }
 

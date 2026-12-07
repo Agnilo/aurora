@@ -82,9 +82,9 @@
                     <div>
                         <label class="form-label" for="mascot-slot">{{ t('mascot.admin.type') }}</label>
                         <select class="form-select" id="mascot-slot" name="slot" @disabled($item->exists)>
-                            @foreach(['hair', 'outfit', 'top', 'bottom', 'shoes', 'body', 'accessory', 'background', 'eye_color', 'expression', 'blush'] as $slot)
+                            @foreach(\App\Services\Admin\MascotItemAdminService::slotOptions() as $slot => $label)
                                 <option value="{{ $slot }}" @selected(old('slot', $item->slot) === $slot)>
-                                    {{ t('mascot.slot.' . $slot) }}</option>
+                                    {{ $label }}</option>
                             @endforeach
                         </select>
                         @if($item->exists)<input type="hidden" name="slot" value="{{ $item->slot }}">@endif

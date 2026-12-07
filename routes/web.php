@@ -25,17 +25,7 @@ Route::get('{locale}/lang', function ($locale) {
 
     Session::put('locale', $locale);
 
-    $previous = url()->previous();
-    $parsed = parse_url($previous);
-    $segments = collect(explode('/', $parsed['path'] ?? ''))->filter()->values();
-
-    if ($segments->count() && in_array($segments[0], $available)) {
-        $segments->shift();
-    }
-
-    $newPath = '/' . $locale . '/' . $segments->implode('/');
-
-    return redirect($newPath);
+    return redirect(\App\Support\LocalizedRoutes::switchUrl(request(), $locale));
 })->name('lang.switch');
 
 Route::get('/', function () {
@@ -181,3 +171,5 @@ Route::group([
 
     require __DIR__ . '/auth.php';
 });
+
+\App\Support\LocalizedRoutes::register();

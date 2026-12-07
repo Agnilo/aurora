@@ -23,8 +23,9 @@
             <div class="admin-mascot-status-field">
                 <label for="mascot-slot-filter" class="form-label">{{ t('mascot.admin.type') }}</label>
                 <select id="mascot-slot-filter" name="slot" class="form-select">
-                    @foreach(['' => 'mascot.admin.all', 'hair' => 'mascot.slot.hair', 'outfit' => 'mascot.slot.outfit', 'top' => 'mascot.slot.top', 'bottom' => 'mascot.slot.bottom', 'shoes' => 'mascot.slot.shoes', 'body' => 'mascot.slot.body', 'accessory' => 'mascot.slot.accessory', 'background' => 'mascot.slot.background', 'eye_color' => 'mascot.slot.eye_color', 'expression' => 'mascot.slot.expression', 'blush' => 'mascot.slot.blush'] as $slot => $label)
-                        <option value="{{ $slot }}" @selected((string) request('slot', '') === $slot)>{{ t($label) }}</option>
+                    <option value="">{{ t('mascot.admin.all') }}</option>
+                    @foreach(\App\Services\Admin\MascotItemAdminService::slotOptions() as $slot => $label)
+                        <option value="{{ $slot }}" @selected((string) request('slot', '') === $slot)>{{ $label }}</option>
                     @endforeach
                 </select>
             </div>

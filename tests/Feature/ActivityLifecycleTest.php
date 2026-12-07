@@ -11,7 +11,7 @@ class ActivityLifecycleTest extends AuroraModuleTestCase
 {
     public function test_goal_creation_persists_nested_ownership_and_category(): void
     {
-        $this->post('/lt/goals', ['title' => 'New goal', 'category_id' => $this->area->id, 'tags' => 'one, two', 'milestones' => [['title' => 'Stage', 'tasks' => [['title' => 'Nested task', 'points' => 7]]]]])->assertRedirect('/lt/goals')->assertSessionHasNoErrors();
+        $this->post('/lt/goals', ['title' => 'New goal', 'category_id' => $this->area->id, 'tags' => 'one, two', 'milestones' => [['title' => 'Stage', 'tasks' => [['title' => 'Nested task', 'points' => 7]]]]])->assertRedirect('/lt/tikslai')->assertSessionHasNoErrors();
         $goal = $this->owner->goals()->where('title', 'New goal')->firstOrFail();
         $this->assertSame(['one', 'two'], $goal->tags);
         $stage = $goal->milestones()->firstOrFail();
@@ -24,7 +24,7 @@ class ActivityLifecycleTest extends AuroraModuleTestCase
 
     public function test_goal_without_milestones_accepts_direct_task(): void
     {
-        $this->post('/lt/goals', ['title' => 'Simple goal', 'category_id' => $this->area->id])->assertRedirect('/lt/goals')->assertSessionHasNoErrors();
+        $this->post('/lt/goals', ['title' => 'Simple goal', 'category_id' => $this->area->id])->assertRedirect('/lt/tikslai')->assertSessionHasNoErrors();
         $goal = $this->owner->goals()->where('title', 'Simple goal')->firstOrFail();
         $this->post('/lt/tasks', $this->taskInput(['goal_id' => $goal->id]))->assertSessionHasNoErrors()->assertRedirect();
         $this->assertSame(1, $goal->directTasks()->count());
@@ -39,7 +39,7 @@ class ActivityLifecycleTest extends AuroraModuleTestCase
         $direct = $this->task(['goal_id' => $goal->id]);
         $habit = $this->habit(['goal_id' => $goal->id]);
         $this->postJson('/lt/tasks/' . $nested->id . '/toggle-complete', ['completed' => true])->assertOk();
-        $this->patch('/lt/goals/' . $goal->id, ['title' => 'Renamed', 'category_id' => $this->otherArea->id, 'milestones' => [['id' => $stage->id, 'title' => 'Stage', 'tasks' => [['id' => $nested->id, 'title' => $nested->title, 'points' => 10, 'status_id' => $nested->fresh()->status_id]]]]])->assertSessionHasNoErrors()->assertRedirect('/lt/goals');
+        $this->patch('/lt/goals/' . $goal->id, ['title' => 'Renamed', 'category_id' => $this->otherArea->id, 'milestones' => [['id' => $stage->id, 'title' => 'Stage', 'tasks' => [['id' => $nested->id, 'title' => $nested->title, 'points' => 10, 'status_id' => $nested->fresh()->status_id]]]]])->assertSessionHasNoErrors()->assertRedirect('/lt/tikslai');
         foreach ([$nested, $direct, $habit] as $activity) {
             $this->assertEquals($this->otherArea->id, $activity->fresh()->category_id);
         }
@@ -53,7 +53,7 @@ class ActivityLifecycleTest extends AuroraModuleTestCase
         $task = $this->task(['milestone_id' => $stage->id]);
         $this->postJson('/lt/tasks/' . $task->id . '/toggle-complete', ['completed' => true])->assertOk();
         $this->assertDatabaseHas('points_log', ['milestone_id' => $stage->id, 'type' => 'milestone_completed']);
-        $this->patch('/lt/goals/' . $goal->id, ['title' => $goal->title, 'category_id' => $this->area->id, 'milestones' => []])->assertSessionHasNoErrors()->assertRedirect('/lt/goals');
+        $this->patch('/lt/goals/' . $goal->id, ['title' => $goal->title, 'category_id' => $this->area->id, 'milestones' => []])->assertSessionHasNoErrors()->assertRedirect('/lt/tikslai');
         $this->assertDatabaseMissing('milestones', ['id' => $stage->id]);
         $this->assertDatabaseMissing('tasks', ['id' => $task->id]);
         $this->assertSame(0, $this->owner->pointsLog()->count());
@@ -66,7 +66,7 @@ class ActivityLifecycleTest extends AuroraModuleTestCase
         $task = $this->task(['goal_id' => $goal->id]);
         $habit = $this->habit(['goal_id' => $goal->id]);
         $this->postJson('/lt/tasks/' . $task->id . '/toggle-complete', ['completed' => true])->assertOk();
-        $this->delete('/lt/goals/' . $goal->id)->assertRedirect('/lt/goals');
+        $this->delete('/lt/goals/' . $goal->id)->assertRedirect('/lt/tikslai');
         $this->assertDatabaseMissing('goals', ['id' => $goal->id]);
         $this->assertDatabaseMissing('tasks', ['id' => $task->id]);
         $this->assertNull($habit->fresh()->goal_id);

@@ -29,7 +29,7 @@ async function login(page, account) {
     await page.locator('#email').fill(fx.accounts[account]);
     await page.locator('#password').fill(fx.password);
     await Promise.all([
-        page.waitForURL(/\/lt\/dashboard(?:[?#]|$)/),
+        page.waitForURL(/\/lt\/pradzia(?:[?#]|$)/),
         page.locator('form.auth-form button[type=submit]').click(),
     ]);
 }

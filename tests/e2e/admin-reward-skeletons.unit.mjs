@@ -8,6 +8,14 @@ const raw = await readFile(new URL('../../resources/js/admin-skeletons.js', impo
 const source = raw.replace(/^import adminSkeletonMarkup from ['"][^'"]+['"];?\s*$/m, 'const adminSkeletonMarkup = {};');
 const { adminSkeletonKind } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
 const base = new URL('https://aurora.test/lt/admin');
+
+test('localized admin navigation keeps its skeletons', () => {
+    const map = { administravimas: 'admin', zaidybinimas: 'gamification', lygiai: 'levels', redaguoti: 'edit', vertimai: 'translations' };
+    const localizedBase = new URL('https://aurora.test/lt/administravimas');
+    assert.equal(adminSkeletonKind(new URL(localizedBase.href + '/zaidybinimas/lygiai'), localizedBase, map), 'game-levels');
+    assert.equal(adminSkeletonKind(new URL(localizedBase.href + '/zaidybinimas/lygiai/1/redaguoti'), localizedBase, map), 'form');
+    assert.equal(adminSkeletonKind(new URL(localizedBase.href + '/vertimai'), localizedBase, map), 'list-translations');
+});
 const kind = path => adminSkeletonKind(new URL(`${base.href}/gamification/${path}`), base);
 
 test('all reward create and edit pages have a form skeleton', () => {

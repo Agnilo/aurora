@@ -12,7 +12,7 @@ async function openProgress(page, account, locale) {
     await page.locator('#email').fill(fx.accounts[account]);
     await page.locator('#password').fill(fx.password);
     await Promise.all([
-        page.waitForURL(new RegExp(`/${locale}/dashboard(?:[?#]|$)`)),
+        page.waitForURL(new RegExp(`/${locale}/(?:dashboard|pradzia)(?:[?#]|$)`)),
         page.locator('form.auth-form button[type=submit]').click(),
     ]);
     const response = await page.goto(`${base}/${locale}/progress`);

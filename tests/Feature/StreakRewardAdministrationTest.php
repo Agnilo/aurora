@@ -22,7 +22,7 @@ final class StreakRewardAdministrationTest extends AuroraModuleTestCase
     private function createRule(int $day = 11): Bonus
     {
         $this->post(self::BASE, ['streak_days' => $day, 'xp' => 25, 'coins' => 8, 'active' => 1])
-            ->assertSessionHasNoErrors()->assertRedirect(self::BASE);
+            ->assertSessionHasNoErrors()->assertRedirect(route('admin.gamification.streak-rewards.index', ['locale' => 'lt']));
         return Bonus::where('key', 'streak_' . $day)->firstOrFail();
     }
 
@@ -38,7 +38,7 @@ final class StreakRewardAdministrationTest extends AuroraModuleTestCase
         GamificationService::applyStreakBonus($this->owner, 11);
         $this->get(self::BASE . '/' . $rule->id . '/edit')->assertOk()->assertViewHas('coins', 8);
         $this->put(self::BASE . '/' . $rule->id, ['xp' => 40, 'coins' => 12, 'active' => 1])
-            ->assertSessionHasNoErrors()->assertRedirect(self::BASE);
+            ->assertSessionHasNoErrors()->assertRedirect(route('admin.gamification.streak-rewards.index', ['locale' => 'lt']));
         $this->assertEquals(40, $rule->fresh()->value);
         $this->assertSame(12, CoinRewardService::streakCoins(11));
         $this->assertEquals($activities, CoinRewardService::settings());
@@ -65,7 +65,7 @@ final class StreakRewardAdministrationTest extends AuroraModuleTestCase
         $this->assertSame(8, CoinRewardService::streakCoins(11));
         $this->assertDatabaseMissing('coin_reward_settings', ['key' => 'streak_12']);
         $this->assertSame(1, Bonus::where('key', 'streak_11')->count());
-        $this->put($url, ['xp' => 0, 'coins' => 0, 'active' => 0])->assertSessionHasNoErrors()->assertRedirect(self::BASE);
+        $this->put($url, ['xp' => 0, 'coins' => 0, 'active' => 0])->assertSessionHasNoErrors()->assertRedirect(route('admin.gamification.streak-rewards.index', ['locale' => 'lt']));
         $this->assertFalse($rule->fresh()->active);
         $this->assertSame(0, CoinRewardService::streakCoins(11));
     }
