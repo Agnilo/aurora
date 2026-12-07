@@ -50,9 +50,14 @@ class TranslationAdminService
         $keyQuery = (clone $query)->select('group', 'key')->groupBy('group', 'key');
         // Only fixed SQL direction tokens may be interpolated into ORDER BY.
         $direction = $direction === 'desc' ? 'desc' : 'asc';
+        $sqlite = DB::connection()->getDriverName() === 'sqlite';
         if ($sort === 'key') {
-            $keyQuery->orderByRaw('"group" COLLATE NOCASE ' . $direction)
-                ->orderByRaw('"key" COLLATE NOCASE ' . $direction);
+            if ($sqlite) {
+                $keyQuery->orderByRaw('"group" COLLATE NOCASE ' . $direction)
+                    ->orderByRaw('"key" COLLATE NOCASE ' . $direction);
+            } else {
+                $keyQuery->orderBy('group', $direction)->orderBy('key', $direction);
+            }
         } else {
             $language = substr($sort, 5);
             $valueQuery = Translation::query()->from('translations as sort_translation')
@@ -62,7 +67,7 @@ class TranslationAdminService
                 ->where('sort_translation.language_code', $language)->limit(1);
             $keyQuery->selectSub($valueQuery, 'sort_value')
                 ->orderByRaw('CASE WHEN sort_value IS NULL OR sort_value = \'\' THEN 1 ELSE 0 END ASC')
-                ->orderByRaw('sort_value COLLATE NOCASE ' . $direction);
+                ->orderByRaw(($sqlite ? 'sort_value COLLATE NOCASE ' : 'sort_value ') . $direction);
         }
         $keyPage = $keyQuery->orderBy('group')->orderBy('key')->paginate($perPage)->withQueryString();
 
