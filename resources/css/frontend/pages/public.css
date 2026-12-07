@@ -1,44 +1,317 @@
-/* Shared profile typography and glass panels are defined in profile.css. */
+/* Shared profile typography and panels are defined in profile.css. */
 .aurora-app .public-profile-page {
     background: transparent;
+    --dashboard-ui-surface: var(--color-bg-card, #fffdfa);
+    --dashboard-ui-muted: var(--color-text-muted, #68616b);
+    --dashboard-ui-ink: var(--color-ink, #28222c);
+    --dashboard-ui-radius: var(--radius-xl, 20px);
+    --dashboard-ui-rule: var(--color-rule-soft, rgba(40, 34, 44, .11));
 }
 
 .public-profile-page .pp-main {
     display: grid;
     min-width: 0;
-    gap: 24px;
+    gap: 22px;
+}
+
+.public-profile-page .pp-main>.pr-panel {
+    padding: 24px;
+}
+
+.public-profile-page .pp-main .pr-section-title {
+    margin-bottom: 18px;
+    font-size: 17px;
 }
 
 .public-profile-page .pp-description {
     margin: 0;
     overflow-wrap: anywhere;
     white-space: pre-line;
-    font-size: 15px;
-    line-height: 1.7;
+    font-size: 14px;
+    line-height: 1.65;
 }
 
+.public-profile-page .pr-sidebar {
+    min-width: 0;
+}
+
+/* Use the existing dashboard companion component and room layering. */
+.public-profile-page .pp-companion {
+    display: grid;
+    grid-template-rows: auto auto auto;
+    min-height: 0;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-soft);
+}
+
+.public-profile-page .pp-companion .dashboard-ui-companion-top {
+    min-height: 49px;
+    padding: 14px 18px 6px;
+    justify-content: flex-start;
+}
+
+.public-profile-page .pp-companion .dashboard-ui-companion-art {
+    min-height: 0;
+    height: clamp(225px, 17vw, 250px);
+}
+
+.public-profile-page .pp-companion .aurora-mascot-stack.aurora-mascot-room-link {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    pointer-events: none;
+}
+
+.public-profile-page .pp-companion .aurora-mascot-room-link>.aurora-mascot-layer {
+    width: min(92%, 240px);
+    height: auto;
+    aspect-ratio: 1;
+    bottom: 20px;
+}
+
+.public-profile-page .pp-companion .dashboard-ui-companion-stats {
+    background: var(--color-bg-card);
+    padding: 11px 9px;
+}
+
+.public-profile-page .pp-companion .dashboard-ui-companion-stat-copy small {
+    overflow-wrap: anywhere;
+}
+
+.public-profile-page .pp-companion .pp-companion-streak .dashboard-ui-companion-stat-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.public-profile-page .pp-companion .pp-companion-streak .dashboard-ui-companion-stat-copy strong {
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.public-profile-page .pp-companion .pp-best-streak {
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--dashboard-ui-muted);
+}
+
+.public-profile-page .pr-badges {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 14px;
+}
+
+.public-profile-page .pr-badge {
+    padding: 15px 10px;
+}
+
+.public-profile-page .pr-badge img {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 10px;
+}
+
+/* The existing navigation skeleton uses its own markup. Keep the same
+   combined card silhouette until the actual dashboard-style card loads. */
+.public-profile-page.aps-profile-page .pr-sidebar {
+    display: grid;
+    gap: 0;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--color-bg-card);
+    box-shadow: var(--shadow-soft);
+}
+
+.public-profile-page.aps-profile-page .pr-sidebar>.pr-panel {
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.public-profile-page.aps-profile-page .pp-mascot-panel {
+    padding: 14px 0 0;
+}
+
+.public-profile-page.aps-profile-page .pp-mascot-panel .pr-section-title {
+    margin: 0 18px 14px;
+}
+
+.public-profile-page.aps-profile-page .pp-mascot-stage {
+    position: relative;
+    height: clamp(225px, 17vw, 250px);
+    overflow: hidden;
+}
+
+.public-profile-page.aps-profile-page .pp-mascot-stage>.aps-shape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+}
+
+.public-profile-page.aps-profile-page .pr-stats {
+    padding: 12px 18px;
+    min-height: 72px;
+}
+
+.public-profile-page.aps-profile-page .pr-stats .pr-section-title {
+    display: none;
+}
+
+.public-profile-page.aps-profile-page .pr-stats .pr-level {
+    margin-bottom: 8px;
+}
+
+[data-gamification='hidden'] .public-profile-page.aps-profile-page .pr-sidebar {
+    display: none;
+}
+
+/* Dashboard-like proportions, instead of a fixed narrow sidebar or 50:50. */
+@media (min-width: 1001px) {
+    .profile-page.public-profile-page .pr-columns {
+        grid-template-columns: minmax(0, 1.55fr) minmax(320px, .90fr);
+        grid-template-areas:
+            'description companion'
+            'progress companion'
+            'badges badges';
+        grid-template-rows: auto auto auto;
+        align-items: start;
+        gap: 22px;
+    }
+
+    .public-profile-page .pr-columns>.pp-main {
+        display: contents;
+    }
+
+    .public-profile-page .pr-columns>.pp-main>.pr-panel:nth-child(1) {
+        grid-area: description;
+    }
+
+    .public-profile-page .pr-columns>.pp-main>.pr-panel:nth-child(2) {
+        grid-area: progress;
+        align-self: stretch;
+    }
+
+    .public-profile-page .pr-columns>.pp-main>.pr-panel:nth-child(3) {
+        grid-area: badges;
+    }
+
+    .public-profile-page .pr-columns>.pr-sidebar {
+        grid-area: companion;
+        align-self: stretch;
+        display: grid;
+    }
+
+    /* Fill the combined height of description and activity progress. */
+    .public-profile-page .pp-companion {
+        grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+
+    .public-profile-page .pp-companion .dashboard-ui-companion-art {
+        height: auto;
+        min-height: clamp(225px, 17vw, 250px);
+    }
+
+    /* Keep the navigation skeleton aligned to the same grid. */
+    .public-profile-page.aps-profile-page .pr-sidebar {
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    .public-profile-page.aps-profile-page .pp-mascot-panel {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .public-profile-page.aps-profile-page .pp-mascot-stage {
+        height: auto;
+        min-height: clamp(225px, 17vw, 250px);
+    }
+
+    [data-gamification='hidden'] .profile-page.public-profile-page .aps-profile-public-columns {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: none;
+        grid-template-rows: auto;
+    }
+
+    [data-gamification='hidden'] .public-profile-page .aps-profile-public-columns>.pp-main {
+        display: grid;
+    }
+
+    [data-gamification='hidden'] .public-profile-page .aps-profile-public-columns>.pp-main>.pr-panel {
+        grid-area: auto;
+    }
+}
+
+@media (max-width: 1000px) {
+    .public-profile-page .pr-columns>.pp-main {
+        display: contents;
+    }
+
+    .public-profile-page .pr-columns>.pp-main>.pr-panel:nth-child(3) {
+        order: 2;
+    }
+
+    .public-profile-page .pr-columns>.pr-sidebar {
+        order: 1;
+    }
+
+    .public-profile-page .pp-companion .dashboard-ui-companion-art,
+    .public-profile-page.aps-profile-page .pp-mascot-stage {
+        height: 250px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .public-profile-page .pp-main,
+    .public-profile-page .pr-columns {
+        gap: 16px;
+    }
+
+    .public-profile-page .pp-main>.pr-panel {
+        padding: 20px;
+    }
+
+    .public-profile-page .pp-companion .dashboard-ui-companion-art,
+    .public-profile-page.aps-profile-page .pp-mascot-stage {
+        height: 225px;
+    }
+
+    .public-profile-page .pp-companion .aurora-mascot-room-link>.aurora-mascot-layer {
+        width: min(92%, 207px);
+    }
+
+    .public-profile-page .pr-badges {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Public profile progress charts */
+
 .public-profile-page .pp-progress-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 20px;
     margin: 0;
 }
 
 .public-profile-page .pp-progress-item {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: 12px 20px;
-    padding-block: 18px;
-}
-
-.public-profile-page .pp-progress-item:first-child {
-    padding-top: 0;
-}
-
-.public-profile-page .pp-progress-item:last-child {
-    padding-bottom: 0;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    text-align: center;
 }
 
 .public-profile-page .pp-progress-item+.pp-progress-item {
-    border-top: 1px solid rgb(25 30 40 / 10%);
+    border: 0;
 }
 
 .public-profile-page .pp-progress-item dt {
@@ -47,78 +320,98 @@
 }
 
 .public-profile-page .pp-progress-item dd {
+    width: 100%;
+    min-width: 0;
     margin: 0;
-    color: rgb(16 21 30 / 55%);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
 }
 
-.public-profile-page .pp-progress-item dd strong {
-    color: #10151e;
+.public-profile-page .pp-progress-ring {
+    position: relative;
+    width: min(100%, 140px);
+    aspect-ratio: 1;
+    margin-inline: auto;
+}
+
+.public-profile-page .pp-progress-ring .aurora-progress-ring {
+    width: 100%;
+    height: 100%;
+}
+
+.public-profile-page .pp-progress-ring .aurora-progress-ring-fill {
+    stroke-linecap: butt;
+}
+
+.public-profile-page .pp-progress-ring-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.public-profile-page .pp-progress-ring-label strong {
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: clamp(16px, 2vw, 26px);
     font-weight: 500;
 }
 
-.public-profile-page .pp-progress-track {
-    grid-column: 1 / -1;
-    height: 6px;
-    overflow: hidden;
-    border-radius: 20px;
-    background: rgb(25 30 40 / 8%);
+.public-profile-page .pp-progress-ring-label small {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
 }
 
-.public-profile-page .pp-progress-track span {
-    display: block;
-    height: 100%;
-    border-radius: inherit;
-    background: #9b4f61;
+/* Chart accents */
+
+.public-profile-page [data-progress-type="goals_completed"] {
+    --aurora-ring-fill: var(--welcome-progress-accent);
 }
 
-@media (max-width: 600px) {
-    .public-profile-page .pp-main {
-        gap: 20px;
+.public-profile-page [data-progress-type="milestones_completed"] {
+    --aurora-ring-fill: color-mix(in srgb,
+            var(--color-lavender) 72%,
+            var(--color-ink));
+}
+
+.public-profile-page [data-progress-type="tasks_completed"] {
+    --aurora-ring-fill: var(--welcome-habits-accent);
+}
+
+@media (max-width: 500px) {
+    .public-profile-page .pp-progress-list {
+        gap: 10px;
+    }
+
+    .public-profile-page .pp-progress-item dt {
+        font-size: 12px;
+    }
+
+    .public-profile-page .pp-progress-ring-label small {
+        font-size: 10px;
+    }
+
+    .public-profile-page .pp-progress-ring-label {
+        gap: 2px;
     }
 }
 
-/* Public profile: read-only companion scene; scoped to this page. */
-.public-profile-page .pr-sidebar {
-    display: grid;
-    gap: 22px;
-}
-
-.public-profile-page .pp-mascot-panel {
-    min-width: 0;
-}
-
-.public-profile-page .pp-mascot-stage {
-    position: relative;
-    isolation: isolate;
-    width: 100%;
-    aspect-ratio: 1;
-    border-radius: var(--radius-md, 13px);
-    overflow: hidden;
-    background: var(--color-bg-soft, #f4f0ed);
-}
-
-.public-profile-page .pp-mascot-stage .aurora-mascot-stack {
-    position: absolute;
-    inset: 0;
+/* Navigation skeleton mirrors the three progress charts. */
+.public-profile-page .aps-profile-progress-ring {
+    display: block;
+    box-sizing: border-box;
     width: 100%;
     height: 100%;
-    transform: none;
-    isolation: isolate;
-    pointer-events: none;
+    aspect-ratio: 1;
+    border: clamp(6px, .8vw, 11px) solid var(--color-skeleton-1);
+    border-radius: 50%;
+    background: transparent;
+    animation: none;
 }
 
-.public-profile-page .pp-mascot-stage .aurora-mascot-stack:has(> [data-mascot-layer="background"])>.aurora-mascot-layer:not([data-mascot-layer="background"]) {
-    inset: auto;
-    left: 15%;
-    bottom: 12%;
-    width: 70%;
-    height: 70%;
-}
-
-.public-profile-page .pp-mascot-stage>.aps-shape {
-    position: absolute;
-    inset: 15%;
-    border-radius: var(--radius-md, 13px);
+.public-profile-page .aps-profile-progress-name {
+    width: min(72px, 80%);
+    height: 14px;
 }

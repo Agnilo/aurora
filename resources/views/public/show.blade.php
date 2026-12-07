@@ -50,11 +50,17 @@
                                 $total = $stats[$row['total']] ?? 0;
                                 $percentage = $total > 0 ? max(0, min(100, round($done / $total * 100))) : 0;
                             @endphp
-                            <div class="pp-progress-item">
+                            <div class="pp-progress-item" data-progress-type="{{ $row['completed'] }}">
                                 <dt>{{ t($row['label']) }}</dt>
-                                <dd><strong>{{ $done }}</strong> / {{ $total }}</dd>
-                                <progress class="pp-progress-track aurora-native-meter" aria-hidden="true"
-                                    value="{{ $percentage }}" max="100"></progress>
+                                <dd>
+                                    <div class="pp-progress-ring">
+                                        <x-progress-ring :value="$percentage" :thickness="8" />
+                                        <div class="pp-progress-ring-label">
+                                            <strong>{{ $percentage }}%</strong>
+                                            <small>{{ $done }} / {{ $total }}</small>
+                                        </div>
+                                    </div>
+                                </dd>
                             </div>
                         @endforeach
                     </dl>

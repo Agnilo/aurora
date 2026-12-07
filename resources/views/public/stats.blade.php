@@ -5,40 +5,39 @@
     $xpPercent = $levelProgress['percent'];
 @endphp
 
-<aside class="pr-sidebar" aria-labelledby="pp-stats-title">
-    <section class="pr-panel pp-mascot-panel" aria-labelledby="pp-mascot-title" data-public-mascot>
-        <h2 id="pp-mascot-title" class="pr-section-title">{{ t('mascot.title') }}</h2>
-        <div class="pp-mascot-stage" data-mascot-scene="pending">
-            <x-mascot :subject="$user" :customizable="false" />
+<aside class="pr-sidebar" aria-labelledby="pp-mascot-title">
+    <section class="dashboard-ui-companion dashboard-ui-card pp-companion" data-public-mascot>
+        <div class="dashboard-ui-companion-top">
+            <h2 id="pp-mascot-title">{{ t('public.companion') }}</h2>
+        </div>
+
+        <div class="dashboard-ui-companion-art" data-mascot-scene="pending">
+            <x-mascot :subject="$user" :customizable="false" :static-room="true" />
             <div class="aurora-mascot-scene-placeholder" aria-hidden="true"><span class="aps-shape"></span></div>
             <div class="aurora-mascot-scene-error" role="status">{{ t('mascot.preview_error') }}</div>
         </div>
-    </section>
-    <div class="pr-panel pr-stats">
-        <h2 id="pp-stats-title" class="pr-section-title">{{ t('public.progress') }}</h2>
 
-        <div class="pr-level">
-            <span>{{ t('profile.level') }}</span>
-            <strong>{{ $game->level ?? 1 }}</strong>
-        </div>
-        <progress class="pr-xp-track aurora-native-meter" aria-label="XP" value="{{ $xpPercent }}" max="100"></progress>
-        <p class="pr-xp-label">{{ $xp }} / {{ $xpNext }} XP</p>
-
-        <dl class="pr-stat-list">
-            <div>
-                <dt>{{ t('profile.coins') }}</dt>
-                <dd>{{ $game->coins ?? 0 }}</dd>
+        <div class="dashboard-ui-companion-stats">
+            <div class="dashboard-ui-companion-stat">
+                <span class="dashboard-ui-stat-icon dashboard-ui-stat-icon--level">
+                    <x-lucide-star class="aurora-icon" width="20" height="20" aria-hidden="true" />
+                </span>
+                <div class="dashboard-ui-companion-stat-copy">
+                    <x-level-progress :level="$game->level ?? 1" :xp="$xp" :xp-next="$xpNext"
+                        :percent="$xpPercent" meter-class="dashboard-ui-meter" />
+                </div>
             </div>
             @if($showStreak)
-                <div>
-                    <dt>{{ t('profile.streak_current') }}</dt>
-                    <dd>{{ $game->streak_current ?? 0 }}</dd>
-                </div>
-                <div>
-                    <dt>{{ t('profile.streak_best') }}</dt>
-                    <dd>{{ $game->streak_best ?? 0 }}</dd>
+                <div class="dashboard-ui-companion-stat pp-companion-streak">
+                    <span class="dashboard-ui-stat-icon dashboard-ui-stat-icon--streak">
+                        <x-lucide-flame class="aurora-icon" width="20" height="20" aria-hidden="true" />
+                    </span>
+                    <div class="dashboard-ui-companion-stat-copy">
+                        <strong>{{ t('dashboard.ui.streak') }}: {{ $game->streak_current ?? 0 }}</strong>
+                        <small class="pp-best-streak">{{ t('public.best_streak_days') }}: {{ $game->streak_best ?? 0 }}</small>
+                    </div>
                 </div>
             @endif
-        </dl>
-    </div>
+        </div>
+    </section>
 </aside>

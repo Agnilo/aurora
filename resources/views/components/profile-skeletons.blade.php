@@ -73,9 +73,19 @@
         <div class="pr-columns aps-profile-public-columns">
             <div class="pp-main">
                 <section class="pr-panel"><div class="pr-section-title"><span class="aps-shape aps-profile-section-title"></span></div><span class="aps-shape aps-profile-description"></span></section>
-                <section class="pr-panel"><div class="pr-section-title"><span class="aps-shape aps-profile-section-title"></span></div><div class="pp-progress-list">
-                    @for($i = 0; $i < 3; $i++)<div class="pp-progress-item"><span class="aps-shape aps-line"></span><span class="aps-shape aps-row-end"></span><span class="aps-shape pp-progress-track"></span></div>@endfor
-                </div></section>
+                <section class="pr-panel">
+                    <div class="pr-section-title"><span class="aps-shape aps-profile-section-title"></span></div>
+                    <div class="pp-progress-list">
+                        @for($i = 0; $i < 3; $i++)
+                            <div class="pp-progress-item">
+                                <span class="aps-shape aps-profile-progress-name"></span>
+                                <div class="pp-progress-ring">
+                                    <span class="aps-profile-progress-ring"></span>
+                                </div>
+                            </div>
+                        @endfor
+                    </div>
+                </section>
                 <section class="pr-panel aps-profile-game"><div class="pr-section-title"><span class="aps-shape aps-profile-section-title"></span></div><div class="pr-badges">
                     @for($i = 0; $i < 3; $i++)<div class="pr-badge aps-profile-badge"><span class="aps-shape aps-badge-art"></span><span class="aps-shape aps-short"></span></div>@endfor
                 </div></section>
