@@ -34,12 +34,27 @@ class HexadPersonalizationPolicyTest extends TestCase
                 $layout = DashboardPersonalizationService::layout($mode, $scores);
                 $this->assertSame($dashboard, $layout['types'], $context);
                 $this->assertCount(4, array_unique($layout['panels']), $context);
+                $this->assertSame('progress', $layout['panels'][1], $context);
+                $expectedMovable = array_values(array_diff(
+                    array_unique(array_merge($layout['priority'], ['habits', 'progress', 'tasks', 'goals'])),
+                    ['progress']
+                ));
+                $this->assertSame($expectedMovable, array_values(array_diff($layout['panels'], ['progress'])), $context);
                 if ($mode !== 'prominent' || $dashboard === []) {
                     $this->assertSame(['habits', 'progress', 'tasks', 'goals'], $layout['panels'], $context);
                     $this->assertSame([], $layout['priority'], $context);
                 }
             }
         }
+    }
+
+    public function test_achiever_prioritizes_goals_without_moving_daily_progress(): void
+    {
+        $scores = array_fill_keys(UserAssessment::PLAYER_TYPES, 6);
+        $scores['achiever'] = 14;
+        $this->assertSame(['goals', 'progress', 'habits', 'tasks'], DashboardPersonalizationService::layout('prominent', $scores)['panels']);
+        $this->assertSame(['habits', 'progress', 'tasks', 'goals'], DashboardPersonalizationService::layout('subtle', $scores)['panels']);
+        $this->assertSame(['habits', 'progress', 'tasks', 'goals'], DashboardPersonalizationService::layout('prominent', $scores, 'player')['panels']);
     }
 
     public function test_missing_invalid_or_manually_overridden_profiles(): void

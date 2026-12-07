@@ -48,11 +48,19 @@ class DashboardPersonalizationService
             ? array_values(array_unique(array_map(fn($type) => self::PRIMARY_PANELS[$type], $types)))
             : [];
 
+        // Daily progress keeps its standard position independently of HEXAD.
+        // Preserve the relative order of all other prioritized panels.
+        $panels = array_values(array_diff(
+            array_unique(array_merge($priority, self::DEFAULT_PANELS)),
+            ['progress']
+        ));
+        array_splice($panels, 1, 0, ['progress']);
+
         return [
             'level' => $level,
             'types' => $types,
             'priority' => $priority,
-            'panels' => array_values(array_unique(array_merge($priority, self::DEFAULT_PANELS))),
+            'panels' => $panels,
         ];
     }
 

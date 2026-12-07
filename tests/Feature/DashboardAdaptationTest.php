@@ -51,7 +51,8 @@ class DashboardAdaptationTest extends AuroraModuleTestCase
         $layout = $service->forUser($this->owner);
         $this->assertSame([$type], $layout['types']);
         $this->assertSame([$panel], $layout['priority']);
-        $this->assertSame($panel, $layout['panels'][0]);
+        $this->assertSame($panel, $layout['panels'][$panel === 'progress' ? 1 : 0]);
+        $this->assertSame('progress', $layout['panels'][1]);
         $this->assertCount(4, array_unique($layout['panels']));
         $cards = $service->cards($this->owner, $layout, [], $levels, ['habit_total' => 4, 'habit_done' => 1]);
         $this->assertCount(1, $cards);
