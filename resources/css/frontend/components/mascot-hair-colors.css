@@ -24,33 +24,73 @@
     color: inherit;
 }
 
-.mascot-hair-native--enhanced {
-    display: none;
+.mascot-customizer #mascot-hair-color.mascot-hair-native--enhanced {
+    display: none !important;
 }
 
-.mascot-hair-swatches {
+.mascot-hair-swatches,
+.mascot-body-swatches {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+    align-items: center;
 }
 
-.mascot-hair-swatch {
+.mascot-hair-swatch,
+.mascot-body-swatch {
+    box-sizing: border-box;
     width: 30px;
     height: 30px;
-    background: var(--swatch);
     border: 2px solid var(--color-bg-card);
     border-radius: var(--radius-pill);
     cursor: pointer;
 }
 
+.mascot-hair-swatch {
+    background: var(--swatch);
+}
+
 .mascot-hair-swatch[aria-pressed="true"],
-.mascot-hair-swatch:focus-visible {
+.mascot-hair-swatch:focus-visible,
+.mascot-body-choice input:checked+.mascot-body-swatch,
+.mascot-body-choice input:focus-visible+.mascot-body-swatch {
     outline: 2px solid var(--color-focus);
     outline-offset: 3px;
 }
 
-.mascot-hair-swatch:disabled {
+.mascot-hair-swatch:disabled,
+.mascot-body-choice input:disabled+.mascot-body-swatch {
     cursor: default;
+}
+
+.mascot-accordion :is([data-mascot-category="body"], [data-mascot-category="eye_color"], [data-mascot-category="expression"]) .mascot-category-body {
+    height: auto;
+    padding: 12px 6px;
+}
+
+.mascot-body-choice {
+    position: relative;
+    display: flex;
+    margin: 0;
+}
+
+.mascot-body-choice input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.mascot-body-swatch {
+    display: grid;
+    place-items: center;
+    flex: none;
+}
+
+.mascot-body-swatch svg {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 @media (min-width: 761px) {
@@ -93,4 +133,54 @@
 
 .mascot-customizer .mascot-options {
     min-height: 0;
+}
+
+
+/* Compact expression samples use the existing eye and expression PNG layers. */
+.mascot-expression-choices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.mascot-expression-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.mascot-accordion .mascot-item-preview.mascot-expression-preview {
+    box-sizing: border-box;
+    width: 58px;
+    height: 58px;
+    aspect-ratio: 1;
+    border: 2px solid var(--color-bg-card);
+    border-radius: 50%;
+    background: #fdd9c1;
+}
+
+.mascot-accordion .mascot-expression-preview img {
+    position: absolute;
+    inset: auto;
+    width: 300%;
+    height: 300%;
+    max-width: none;
+    max-height: none;
+    left: -100%;
+    top: -58%;
+    object-fit: contain;
+    transform: none;
+    image-rendering: pixelated;
+}
+
+.mascot-expression-choice input:checked+.mascot-expression-preview,
+.mascot-expression-choice input:focus-visible+.mascot-expression-preview {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.mascot-expression-choice:has(input:disabled) {
+    cursor: default;
 }

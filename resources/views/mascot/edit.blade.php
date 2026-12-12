@@ -89,8 +89,12 @@
             <div class="mascot-accordion" id="mascot-editor-options" data-mascot-accordion
                 data-editor-group="appearance">
                 @foreach(['hair', 'body', 'eye_color', 'expression', 'blush', 'outfit', 'top', 'bottom', 'shoes', 'accessory', 'background'] as $slot)
-                @php($options = $catalog[$slot] ?? [])
-                @php($inactive = ($slot === 'outfit' && $selection['clothing_mode'] !== 'full') || (in_array($slot, ['top', 'bottom'], true) && $selection['clothing_mode'] === 'full'))
+                @php
+                    $options = $catalog[$slot] ?? [];
+                @endphp
+                @php
+                    $inactive = ($slot === 'outfit' && $selection['clothing_mode'] !== 'full') || (in_array($slot, ['top', 'bottom'], true) && $selection['clothing_mode'] === 'full');
+                @endphp
                 <fieldset class="mascot-category" data-mascot-category="{{ $slot }}" data-mascot-slot="{{ $slot }}"
                     @if(!in_array($slot, ['hair', 'body', 'eye_color', 'expression', 'blush'], true)) hidden @endif
                     data-mascot-inactive="{{ $inactive ? 'true' : 'false' }}" @disabled(!$ready)>
@@ -107,6 +111,71 @@
                     </legend>
                     <div id="mascot-category-{{ $slot }}" class="mascot-category-body" @if($slot !== 'hair') hidden
                     @endif>
+                        @if(in_array($slot, ['body', 'eye_color'], true))
+                            <div class="mascot-body-swatches" role="group"
+                                aria-label="{{ t('mascot.slot.' . $slot) }}">
+                                @foreach($options as $key => $option)
+                                    @php
+                                        $swatchColor = $option['color'] ?? match($key) {
+                                            'item-6775febc-9230-4b4b-b80a-f2cb7b112d6e' => '#B78260',
+                                            'item-d615d02c-1409-4531-9078-bd92117ab980' => '#79433B',
+                                            default => null,
+                                        };
+                                    @endphp
+                                    <label class="mascot-choice mascot-body-choice" title="{{ $option['label'] }}">
+                                        <input type="radio" name="{{ $slot }}" value="{{ $key }}"
+                                            data-choice-label="{{ $option['label'] }}"
+                                            aria-label="{{ $option['label'] }}"
+                                            @checked(($selection[$slot] ?? array_key_first($options)) === $key)
+                                            @if(!$inactive) required @endif>
+                                        <span class="mascot-body-swatch" aria-hidden="true">
+                                            <svg viewBox="0 0 26 26" width="26" height="26" focusable="false">
+                                                @if($swatchColor)
+                                                    <circle cx="13" cy="13" r="13" fill="{{ $swatchColor }}" />
+                                                @else
+                                                    <circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" />
+                                                    <text x="13" y="18" text-anchor="middle" fill="currentColor" font-size="14">?</text>
+                                                @endif
+                                            </svg>
+                                        </span>
+                                    </label>
+                                @endforeach
+                            </div>
+                        @elseif($slot === 'expression')
+                            @php
+                                $previewEyes = $catalog['eye_color']['brown']['layers']
+                                    ?? ($catalog['eye_color'][$defaults['eye_color'] ?? '']['layers']
+                                    ?? ($catalog['eye_color'][array_key_first($catalog['eye_color'] ?? [])]['layers'] ?? []));
+                            @endphp
+                            <div class="mascot-expression-choices" role="group"
+                                aria-label="{{ t('mascot.slot.expression') }}">
+                                @foreach($options as $key => $option)
+                                    <label class="mascot-choice mascot-expression-choice" title="{{ $option['label'] }}">
+                                        <input type="radio" name="{{ $slot }}" value="{{ $key }}"
+                                            data-choice-label="{{ $option['label'] }}"
+                                            aria-label="{{ $option['label'] }}{{ !$option['owned'] ? ' - ' . $option['price'] . ' ' . t('mascot.balance') : '' }}"
+                                            @checked(($selection[$slot] ?? array_key_first($options)) === $key)
+                                            @if(!$inactive) required @endif>
+                                        <span class="mascot-item-preview mascot-expression-preview"
+                                            data-mascot-thumb="pending" aria-hidden="true">
+                                            @foreach(array_merge($previewEyes, $option['layers']) as $url)
+                                                <img data-mascot-src="{{ $url }}" alt="" loading="lazy"
+                                                    fetchpriority="low" draggable="false">
+                                                <noscript><img src="{{ $url }}" alt="" loading="lazy"
+                                                        draggable="false"></noscript>
+                                            @endforeach
+                                        </span>
+                                        @if(!$option['owned'])
+                                            <span class="mascot-item-state mascot-item-price">
+                                                <x-lucide-lock class="aurora-icon" width="13" height="13" aria-hidden="true" />
+                                                {{ $option['price'] }}
+                                                <x-lucide-badge-cent class="aurora-icon" width="14" height="14" aria-hidden="true" />
+                                            </span>
+                                        @endif
+                                    </label>
+                                @endforeach
+                            </div>
+                        @else
                         <div class="mascot-choices">
                             @forelse($options as $key => $option)
                                 <label class="mascot-choice">
@@ -128,7 +197,6 @@
                                                 @endforeach
                                             @endif
                                         </span>
-                                        <span>{{ $option['label'] }}</span>
                                         @if($option['owned'])
                                             <span
                                                 class="mascot-item-state">{{ t($option['price'] === 0 ? 'mascot.free' : 'mascot.owned') }}</span>
@@ -148,6 +216,7 @@
                                 @endif
                             @endforelse
                         </div>
+                        @endif
                         @if($slot === 'hair')
                             <div class="mascot-hair-colors" data-hair-colors>
                                 <label for="mascot-hair-color">{{ t('mascot.hair_color.title') }}</label>

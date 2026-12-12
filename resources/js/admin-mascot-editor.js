@@ -10,9 +10,14 @@
     const originalSlot = root.dataset.originalSlot;
     const slot = root.querySelector('#mascot-slot');
     const useUpload = root.querySelector('[data-use-upload]');
-    const error = root.querySelector('[data-preview-error]');
     const submit = root.querySelector('[data-mascot-submit]');
     const uploads = [...root.querySelectorAll('[data-upload-layer]')];
+    const uploadErrors = new Map(uploads.map(input => [
+        input.name, root.querySelector(`#${input.id}-error`),
+    ]));
+    const serverErrors = new Map(uploads.map(input => [
+        input.name, uploadErrors.get(input.name)?.textContent.trim() || '',
+    ]));
     const selects = [...root.querySelectorAll('[data-simulate]')];
     const mode = root.querySelector('[data-simulate-mode]');
     const hairPreview = root.querySelector('[data-hair-preview-color]');
@@ -59,10 +64,19 @@
             img.hidden = !url;
             if (url && img.getAttribute('src') !== url) img.src = url;
         }
+        for (const input of uploads) {
+            const message = input.disabled ? '' : invalid.has(input.name)
+                ? root.dataset.error : (serverErrors.get(input.name) || '');
+            const fieldError = uploadErrors.get(input.name);
+            input.classList.toggle('is-invalid', Boolean(message));
+            input.setAttribute('aria-invalid', message ? 'true' : 'false');
+            if (fieldError) {
+                if (fieldError.textContent !== message) fieldError.textContent = message;
+                fieldError.hidden = !message;
+            }
+        }
         const activeInvalid = uploads.some(input => !input.disabled && invalid.has(input.name));
         const activePending = uploads.some(input => !input.disabled && pending.has(input.name));
-        error.hidden = !activeInvalid;
-        error.textContent = activeInvalid ? root.dataset.error : '';
         submit.disabled = activeInvalid || activePending;
     };
     const baseColor = root.querySelector('#hair-base-color');
@@ -96,6 +110,7 @@
         urls.delete(name);
         invalid.delete(name);
         pending.delete(name);
+        serverErrors.delete(name);
         const file = input.files[0];
         if (!file) { show(); return; }
         if (file.type !== 'image/png' || file.size > 5 * 1024 * 1024) { invalid.add(name); show(); return; }

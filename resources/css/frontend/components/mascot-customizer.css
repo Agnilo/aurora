@@ -343,7 +343,7 @@
 }
 
 .mascot-item-preview--outfit img {
-    transform: scale(1.65) translateY(-22%);
+    transform: scale(2) translateY(-22%);
 }
 
 .mascot-item-state {
@@ -543,18 +543,8 @@
 }
 
 .mascot-accordion .mascot-item-preview {
-    width: min(100%, 64px);
+    width: min(100%, 88px);
     flex: none;
-}
-
-.mascot-accordion .mascot-choices .mascot-choice-content>span:nth-child(2) {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    min-height: 28px;
-    line-height: 14px;
-    overflow-wrap: anywhere;
 }
 
 .mascot-accordion .mascot-item-state {

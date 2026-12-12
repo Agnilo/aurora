@@ -68,7 +68,6 @@
                     <button type="button" class="btn btn-outline-secondary"
                         data-preview-reset>{{ t('mascot.reset') }}</button>
                     <p class="admin-mascot-hint mb-0">{{ t('mascot.admin.simulator_note') }}</p>
-                    <p class="text-danger mb-0" role="alert" data-preview-error hidden></p>
                 </div>
             </section>
             <form class="admin-game__panel admin-mascot-form" method="POST" enctype="multipart/form-data"
@@ -76,9 +75,17 @@
                 @csrf
                 @if($item->exists) @method('PUT') @endif
                 <div class="admin-mascot-fields">
-                    @if($errors->any())
-                        <p class="text-danger" role="alert">{{ $errors->first() }}</p>
-                    @endif
+                    @php
+                        $uploadErrorFields = array_merge(...array_values(\App\Services\Admin\MascotItemAdminService::SLOTS));
+                        $generalErrors = collect($errors->getMessages())->reject(
+                            static fn($messages, $field) => in_array($field, $uploadErrorFields, true)
+                                || str_starts_with($field, 'hair-color-')
+                                || in_array($field, ['hair_colors', 'hair_base_color'], true)
+                        );
+                    @endphp
+                    @foreach($generalErrors as $messages)
+                        <p class="text-danger mb-0" role="alert">{{ $messages[0] }}</p>
+                    @endforeach
                     <div>
                         <label class="form-label" for="mascot-slot">{{ t('mascot.admin.type') }}</label>
                         <select class="form-select" id="mascot-slot" name="slot" @disabled($item->exists)>
@@ -138,8 +145,12 @@
                     @foreach(['hair-back' => 'hair', 'hair-front' => 'hair', 'outfit' => 'outfit', 'top' => 'top', 'bottom' => 'bottom', 'shoes' => 'shoes', 'body' => 'body', 'accessory' => 'accessory', 'background' => 'background', 'eyes' => 'eye_color', 'expression' => 'expression', 'blush' => 'blush'] as $layer => $slot)
                         <div data-upload-slot="{{ $slot }}" @if(old('slot', $item->slot) !== $slot) hidden @endif>
                             <label class="form-label" for="upload-{{ $layer }}">{{ t('mascot.admin.layer.' . $layer) }}</label>
-                            <input type="file" class="form-control" id="upload-{{ $layer }}" name="{{ $layer }}"
-                                data-upload-layer="{{ $layer }}" accept="image/png" @disabled(old('slot', $item->slot) !== $slot || ($item->exists && in_array($item->slot, ['accessory', 'blush'], true) && $item->key === 'none'))>
+                            <input type="file" @class(['form-control', 'is-invalid' => $errors->has($layer)]) id="upload-{{ $layer }}" name="{{ $layer }}"
+                                data-upload-layer="{{ $layer }}" accept="image/png"
+                                aria-describedby="upload-{{ $layer }}-error" aria-invalid="{{ $errors->has($layer) ? 'true' : 'false' }}"
+                                @disabled(old('slot', $item->slot) !== $slot || ($item->exists && in_array($item->slot, ['accessory', 'blush'], true) && $item->key === 'none'))>
+                            <p id="upload-{{ $layer }}-error" class="text-danger mt-1 mb-0" role="alert"
+                                data-upload-error @if(!$errors->has($layer)) hidden @endif>{{ $errors->first($layer) }}</p>
                             @if(isset($current[$layer]))
                             <p class="admin-mascot-hint mt-1 mb-0">{{ t('mascot.admin.keep_file') }}</p>@endif
                         </div>
@@ -174,8 +185,11 @@
                                         @php($field = 'hair-color-' . $color . '-' . $side)
                                         <div>
                                             <label class="form-label" for="{{ $field }}">{{ t('mascot.admin.layer.hair-' . $side) }}</label>
-                                            <input type="file" class="form-control" id="{{ $field }}" name="{{ $field }}" data-upload-layer="{{ $field }}" accept="image/png">
-                                            @error($field)<p class="text-danger mt-1 mb-0">{{ $message }}</p>@enderror
+                                            <input type="file" @class(['form-control', 'is-invalid' => $errors->has($field)]) id="{{ $field }}" name="{{ $field }}"
+                                                data-upload-layer="{{ $field }}" accept="image/png"
+                                                aria-describedby="{{ $field }}-error" aria-invalid="{{ $errors->has($field) ? 'true' : 'false' }}">
+                                            <p id="{{ $field }}-error" class="text-danger mt-1 mb-0" role="alert"
+                                                data-upload-error @if(!$errors->has($field)) hidden @endif>{{ $errors->first($field) }}</p>
                                             @if(isset($item->hair_colors[$color]['hair-' . $side]))
                                                 <p class="admin-mascot-hint mt-1 mb-0">{{ t('mascot.admin.keep_file') }}</p>
                                             @endif
