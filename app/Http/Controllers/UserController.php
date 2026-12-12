@@ -91,7 +91,7 @@ class UserController extends Controller
      */
     public function destroy(string $locale, User $user): \Illuminate\Http\RedirectResponse
     {
-        $user->delete();
+        app(\App\Services\AccountDeletionService::class)->delete($user);
         return redirect()->route('users.index', ['locale' => app()->getLocale()])
             ->with('success', t('admin.user_deleted'));
     }

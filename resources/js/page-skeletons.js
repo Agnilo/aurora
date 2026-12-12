@@ -73,6 +73,20 @@ if (main && host) {
         // A fast response replaces the old document before this timer is needed.
         showTimer = window.setTimeout(() => showLoading(template), 160);
     });
+    // Google Calendar POST navigation (stage 6).
+    window.addEventListener('submit', event => {
+        if (event.defaultPrevented || !(event.target instanceof HTMLFormElement)) return;
+        const form = event.target;
+        const page = form.closest('.agc-page');
+        if (!page || form.method.toLowerCase() !== 'post' || (form.target && form.target !== '_self')) return;
+        const destination = new URL(form.action, window.location.href);
+        if (destination.origin !== window.location.origin) return;
+        const connected = page.querySelector('.agc-connection[data-connected="true"]') !== null;
+        const template = templates.get(connected ? 'google-calendar' : 'google-calendar-disconnected');
+        if (!template) return;
+        clearLoading(true);
+        showTimer = window.setTimeout(() => showLoading(template), 160);
+    });
     window.addEventListener('pagehide', () => clearLoading(true));
     window.addEventListener('pageshow', () => clearLoading());
     window.addEventListener('keydown', event => {

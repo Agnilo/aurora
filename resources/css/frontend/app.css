@@ -27,6 +27,7 @@
 @import "./pages/motivation-overview.css";
 @import "./pages/weekly-reflection.css";
 @import "./pages/weekly-recommendations.css";
+@import "./pages/aurora-google-calendar.css";
 
 @import "./components/pagination.css";
 @import "./components/skeleton.css";

@@ -1,0 +1,467 @@
+/* Google Calendar integration: scoped to its own page, using Aurora theme tokens. */
+.aurora-app .agc-page {
+    max-width: 1000px;
+    color: var(--color-text-main);
+    font-family: var(--font-ui);
+}
+
+.agc-page .agc-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.agc-page .agc-card {
+    background: var(--color-bg-card);
+    border: 0;
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 16px;
+}
+
+.agc-page .agc-service,
+.agc-page .agc-setting {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.agc-page .agc-service-icon,
+.agc-page .agc-setting-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: var(--color-accent-soft);
+    color: var(--color-accent-text);
+    border-radius: var(--radius-md);
+}
+
+.agc-page .agc-service-icon {
+    width: 52px;
+    height: 52px;
+}
+
+.agc-page .agc-setting-icon {
+    width: 42px;
+    height: 42px;
+}
+
+.agc-page .agc-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.agc-page h2,
+.agc-page h3 {
+    margin: 0;
+    letter-spacing: -.025em;
+    color: var(--color-text-main);
+}
+
+.agc-page h2 {
+    font-size: 19px;
+    font-weight: 650;
+}
+
+.agc-page h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.agc-page p {
+    margin: 0;
+}
+
+.agc-page .agc-copy p,
+.agc-page .agc-scope,
+.agc-page .agc-footer p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+}
+
+.agc-page .agc-copy h3+p {
+    margin-top: 5px;
+}
+
+.agc-page .agc-connection {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 4px;
+}
+
+.agc-page .agc-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-text-soft);
+    flex: none;
+}
+
+.agc-page .agc-connection[data-connected="true"] {
+    color: var(--color-positive);
+}
+
+.agc-page .agc-connection[data-connected="true"] .agc-status-dot {
+    background: var(--color-positive);
+}
+
+.agc-page .agc-scope {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-rule-soft);
+}
+
+.agc-page form {
+    margin: 0;
+}
+
+.apc-page .agc-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    font: 600 14px/1.35 var(--font-ui);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.apc-page .agc-button--primary {
+    background: var(--color-primary);
+    color: var(--color-primary-text);
+}
+
+.apc-page .agc-button--primary:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+}
+
+.apc-page .agc-button--secondary {
+    background: var(--color-bg-card);
+    color: var(--color-text-main);
+    box-shadow: var(--shadow-soft);
+}
+
+.apc-page .agc-button--secondary:hover {
+    background: var(--color-accent-soft);
+    color: var(--color-text-main);
+}
+
+.apc-page .agc-button--disconnect {
+    background: var(--color-bg-card);
+    color: var(--color-danger);
+    box-shadow: var(--shadow-soft);
+}
+
+.apc-page .agc-button--disconnect:hover {
+    background: var(--color-danger-surface);
+    color: var(--color-danger);
+}
+
+.apc-page .agc-button:focus-visible,
+.agc-page .agc-switch:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.agc-page :is(.agc-button, .agc-switch):disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.agc-page .agc-settings>h2 {
+    margin-bottom: 4px;
+}
+
+.agc-page .agc-setting {
+    align-items: flex-start;
+    padding: 20px 0;
+}
+
+.agc-page .agc-setting+.agc-setting {
+    border-top: 1px solid var(--color-rule-soft);
+}
+
+.agc-page .agc-setting:last-child {
+    padding-bottom: 0;
+}
+
+.agc-page .agc-toggle-form {
+    flex: none;
+    align-self: center;
+}
+
+.agc-page .agc-switch {
+    position: relative;
+    display: block;
+    width: 46px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg-muted);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.agc-page .agc-switch>span {
+    display: block;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-bg-card);
+    box-shadow: 0 1px 3px rgba(40, 34, 44, .16);
+    transition: transform var(--transition-fast);
+}
+
+.agc-page .agc-switch[aria-checked="true"] {
+    background: var(--color-accent-strong);
+    border-color: var(--color-accent-strong);
+}
+
+.agc-page .agc-switch[aria-checked="true"]>span {
+    transform: translateX(20px);
+}
+
+.agc-page .agc-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-top: 9px;
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.agc-page .agc-copy .agc-auto-status {
+    margin-top: 8px;
+}
+
+.agc-page .agc-auto-status[data-status="ok"] {
+    color: var(--color-positive);
+}
+
+.agc-page .agc-auto-status:is([data-status="partial"], [data-status="failed"], [data-status="reconnect"]) {
+    color: var(--color-warning);
+}
+
+.agc-page .agc-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 4px 8px;
+}
+
+.agc-page .agc-result {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-soft);
+}
+
+.agc-page .agc-result-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.agc-page .agc-metric {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+    padding: 10px 12px;
+    background: var(--color-bg-card);
+    border-radius: var(--radius-sm);
+}
+
+.agc-page .agc-metric strong {
+    font: 600 23px/1.3 var(--font-mono);
+}
+
+.agc-page .agc-metric span {
+    color: var(--color-text-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.agc-page .agc-result p {
+    font-size: 13px;
+    margin-top: 12px;
+    color: var(--color-text-muted);
+}
+
+.agc-page .agc-notice {
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+}
+
+.agc-page .agc-card .agc-notice {
+    margin: 14px 0 0;
+}
+
+.agc-page .agc-notice--success {
+    background: var(--color-mint-soft);
+    color: var(--color-positive);
+}
+
+.agc-page .agc-notice--warning {
+    background: var(--color-bg-soft);
+    color: var(--color-warning);
+}
+
+@media (max-width: 640px) {
+    .agc-page .agc-card {
+        padding: 18px;
+    }
+
+    .agc-page .agc-service {
+        flex-wrap: wrap;
+    }
+
+    .agc-page .agc-service .agc-copy {
+        flex: 1 1 calc(100% - 70px);
+    }
+
+    .agc-page .agc-service .agc-action,
+    .agc-page .agc-action .agc-button {
+        width: 100%;
+    }
+
+    .agc-page .agc-setting {
+        gap: 10px;
+    }
+
+    .agc-page .agc-setting-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .agc-page .agc-result-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .agc-page .agc-footer {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .apc-page .agc-button,
+    .agc-page :is(.agc-switch, .agc-switch > span) {
+        transition: none;
+    }
+}
+
+/* Native-navigation placeholder: same geometry as the Google Calendar cards. */
+.aurora-page-skeleton-host .agc-skeleton {
+    max-width: 1000px;
+    margin-inline: auto;
+}
+
+.agc-skeleton .agc-heading {
+    margin-bottom: 8px;
+}
+
+.agc-skeleton .agc-heading>div {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 14px;
+}
+
+.agc-skeleton .aps-page-title {
+    width: min(475px, 100%);
+}
+
+.agc-skeleton .agc-card {
+    margin-bottom: 0;
+}
+
+.agc-skeleton .agc-copy {
+    display: grid;
+    gap: 8px;
+}
+
+.agc-skeleton .agc-skeleton-button {
+    width: 176px;
+    height: 40px;
+    flex: none;
+    border-radius: var(--radius-sm);
+}
+
+.agc-skeleton .agc-skeleton-back {
+    width: 126px;
+}
+
+.agc-skeleton .agc-skeleton-service-icon {
+    width: 52px;
+    height: 52px;
+    flex: none;
+    border-radius: var(--radius-md);
+}
+
+.agc-skeleton .agc-skeleton-setting-icon {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border-radius: var(--radius-md);
+}
+
+.agc-skeleton .agc-skeleton-switch {
+    width: 46px;
+    height: 26px;
+    flex: none;
+    align-self: center;
+    border-radius: var(--radius-pill);
+}
+
+.agc-skeleton .agc-skeleton-heading {
+    width: min(245px, 75%);
+    height: 21px;
+    margin-bottom: 14px;
+}
+
+.agc-skeleton .agc-skeleton-description {
+    width: min(95%, 620px);
+    height: 13px;
+}
+
+.agc-skeleton .agc-skeleton-description--short {
+    width: min(78%, 390px);
+}
+
+.agc-skeleton .agc-footer .aps-line {
+    width: min(70%, 490px);
+}
+
+.agc-skeleton .agc-skeleton-disconnect {
+    width: 105px;
+}
+
+@media (max-width: 640px) {
+    .agc-skeleton .agc-service .agc-skeleton-button {
+        width: 100%;
+    }
+
+    .agc-skeleton .agc-skeleton-setting-icon {
+        width: 32px;
+        height: 32px;
+    }
+}

@@ -11,15 +11,18 @@ class GamificationSeeder extends Seeder
     {
         DB::transaction(function (): void {
             $installed = CoreSeedData::install(['levels', 'xp_rules', 'bonus_contexts', 'bonuses']);
-            if (!$installed || DB::table('users')->exists() || DB::table('migrations')->count() !== 1
-                || !DB::table('migrations')->where('migration', 'like', '%_create_aurora_baseline')->exists()) {
+            if (
+                !$installed || DB::table('users')->exists()
+                || !DB::table('migrations')->where('migration', 'like', '%_create_aurora_baseline')->where('batch', 1)->exists()
+                || DB::table('migrations')->where('batch', '<>', 1)->exists()
+            ) {
                 return;
             }
 
-            // The baseline retains the original migration defaults for regression tests.
-            // Replace those exact defaults only on a newly initialized, unused database.
+            // A fresh database may have multiple migrations in its initial batch.
+            // Replace the exact baseline defaults only on initial, unused installation.
             $legacy = ['goal_completed' => 20, 'habit_completed' => 1, 'milestone_completed' => 10, 'task_completed' => 2];
-            $current = DB::table('coin_reward_settings')->orderBy('key')->pluck('coins', 'key')->map(static fn ($coins): int => (int) $coins)->all();
+            $current = DB::table('coin_reward_settings')->orderBy('key')->pluck('coins', 'key')->map(static fn($coins): int => (int) $coins)->all();
             if ($current !== $legacy) {
                 return;
             }

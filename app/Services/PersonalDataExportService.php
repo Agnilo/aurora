@@ -46,6 +46,23 @@ final class PersonalDataExportService
             ] as $table) {
                 $data[$table] = DB::table($table)->where('user_id', $id)->get()->all();
             }
+            // Explicit allowlist: never include refresh_token, even encrypted.
+            $data['google_calendar_connections'] = DB::table('google_calendar_connections')
+                ->where('user_id', $id)
+                ->get([
+                    'user_id',
+                    'calendar_id',
+                    'auto_sync',
+                    'auto_sync_status',
+                    'auto_sync_at',
+                    'sync_habits',
+                    'sync_tasks',
+                    'sync_goals',
+                    'sync_milestones',
+                    'created_at',
+                    'updated_at'
+                ])
+                ->all();
             $data['milestones'] = DB::table('milestones')->whereIn('goal_id', DB::table('goals')->where('user_id', $id)->select('id'))->get()->all();
             $data['habit_completions'] = DB::table('habit_completions')->whereIn('habit_id', DB::table('habits')->where('user_id', $id)->select('id'))->get()->all();
             $data['user_assessment_answers'] = DB::table('user_assessment_answers')->whereIn('user_assessment_id', DB::table('user_assessments')->where('user_id', $id)->select('id'))->get()->all();

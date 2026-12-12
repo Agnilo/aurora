@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Models\User;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -11,43 +13,63 @@ final class AccountDeletionService
 {
     public function delete(User $user): void
     {
-        $paths = DB::transaction(function () use ($user): array {
-            $account = User::query()->whereKey($user->getKey())->lockForUpdate()->firstOrFail();
-            $details = $account->detailsRelation()->first();
-            $paths = [];
+        // Serialize deletion with Google connect, disconnect and sync operations.
+        $lock = Cache::lock('aurora:google-calendar:' . $user->id, 120);
+        $lock->block(3);
+        try {
+            [$paths, $encrypted] = DB::transaction(function () use ($user): array {
+                $account = User::query()->whereKey($user->getKey())->lockForUpdate()->firstOrFail();
+                $details = $account->detailsRelation()->first();
+                $paths = [];
 
-            foreach (['avatar' => 'avatars', 'cover' => 'covers'] as $field => $directory) {
-                $path = $details?->getAttribute($field);
-                if ($path === null || $path === '') {
-                    continue;
+                $encrypted = DB::table('google_calendar_connections')
+                    ->where('user_id', $account->id)->value('refresh_token');
+
+                foreach (['avatar' => 'avatars', 'cover' => 'covers'] as $field => $directory) {
+                    $path = $details?->getAttribute($field);
+                    if ($path === null || $path === '') {
+                        continue;
+                    }
+                    if (!is_string($path) || !$this->validPath($path, $directory)) {
+                        Log::warning('Account deletion: unexpected profile asset path; manual review required.');
+                        continue;
+                    }
+                    $paths[] = $path;
+                    DB::table('account_asset_deletions')->insertOrIgnore([
+                        'path' => $path,
+                        'created_at' => now(),
+                    ]);
                 }
-                if (!is_string($path) || !$this->validPath($path, $directory)) {
-                    // Do not delete arbitrary paths from the public disk.
-                    Log::warning('Account deletion: unexpected profile asset path; manual review required.');
-                    continue;
+
+                // These Laravel tables do not have foreign keys to the account.
+                DB::table('sessions')->where('user_id', $account->id)->delete();
+                DB::table('password_reset_tokens')->where('email', $account->email)->delete();
+
+                // Preserve model events and all existing foreign-key cascades.
+                if ($account->delete() !== true) {
+                    throw new \RuntimeException('Account deletion did not complete.');
                 }
-                $paths[] = $path;
-                DB::table('account_asset_deletions')->insertOrIgnore([
-                    'path' => $path,
-                    'created_at' => now(),
-                ]);
+
+                return [$paths, is_string($encrypted) ? $encrypted : null];
+            }, 3);
+
+            // The account and local credentials have been deleted. A remote
+            // outage must not prevent erasure or cause credentials to be retained.
+            if ($encrypted !== null && $encrypted !== '') {
+                try {
+                    $revoked = app(GoogleCalendarService::class)->revoke(Crypt::decryptString($encrypted));
+                } catch (\Throwable) {
+                    $revoked = false;
+                }
+                if (!$revoked) {
+                    Log::warning('Account deletion: Google access revocation could not be confirmed.');
+                }
             }
 
-            // These Laravel tables do not have foreign keys to the account.
-            DB::table('sessions')->where('user_id', $account->id)->delete();
-            DB::table('password_reset_tokens')->where('email', $account->email)->delete();
+        } finally {
+            $lock->release();
+        }
 
-            // Eloquent deletion preserves model events (including Spatie role cleanup).
-            // Owned domain data is removed by its existing foreign-key cascades.
-            if ($account->delete() !== true) {
-                throw new \RuntimeException('Account deletion did not complete.');
-            }
-
-            return $paths;
-        }, 3);
-
-        // The durable queue is committed with the account deletion. If storage
-        // is temporarily unavailable the scheduled command can safely retry.
         foreach ($paths as $path) {
             $this->purgePath($path);
         }
@@ -114,7 +136,6 @@ final class AccountDeletionService
             DB::table('account_asset_deletions')->where('path', $path)->delete();
             return true;
         } catch (\Throwable) {
-            // Avoid logging the deleted user's file paths or other identifiers.
             Log::warning('Account asset cleanup failed; scheduled retry required.');
             return false;
         }
