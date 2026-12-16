@@ -109,7 +109,7 @@ final class GoogleCalendarController extends Controller
     {
         $user = AuthenticatedUser::get($request);
         $pending = $request->session()->pull(self::SESSION_KEY);
-        $locale = is_array($pending) && ($pending['locale'] ?? null) === 'en' ? 'en' : 'lt';
+        $locale = app(\App\Services\LocaleCatalog::class)->resolve(is_array($pending) ? ($pending['locale'] ?? null) : $locale);
         $state = $request->query('state');
         $code = $request->query('code');
         if (

@@ -11,7 +11,7 @@ class LanguageController extends Controller
 {
     public function index(): \Illuminate\Contracts\View\View
     {
-        $languages = Language::orderByDesc('is_default')->orderBy('code')->get();
+        $languages = Language::withExists('translations')->orderByDesc('is_default')->orderBy('code')->get();
         return view('admin.languages.index', compact('languages'));
     }
 
@@ -40,7 +40,7 @@ class LanguageController extends Controller
     public function destroy(string $locale, Language $language): \Illuminate\Http\RedirectResponse
     {
         if (!app(LanguageAdminService::class)->delete($language)) {
-            return back()->with('error', t('admin.consistency.cannot_delete_default_language'));
+            return back()->with('error', t($language->deletionBlockedReason() ?? 'errors.cannot_delete'));
         }
         return back()->with('success', t('admin.language_deleted'));
     }
@@ -50,6 +50,15 @@ class LanguageController extends Controller
      */
     private function validated(Request $request, ?Language $language = null): array
     {
+        $code = $request->input('code');
+        if (is_string($code)) {
+            $code = trim($code);
+            // Preserve a previously stored regional code's spelling on edit.
+            $request->merge([
+                'code' => $language !== null && strcasecmp($code, $language->code) === 0
+                    ? $language->code : strtolower($code)
+            ]);
+        }
         /** @var array<string, mixed> $data Laravel validation returns validated input. */
         $data = $request->validate([
             'code' => 'required|string|max:8|regex:/^[a-z]{2,3}(?:-[A-Za-z]{2})?$/D|unique:languages,code' . ($language ? ',' . $language->id : ''),

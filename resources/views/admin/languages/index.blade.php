@@ -26,6 +26,11 @@
                 </thead>
                 <tbody>
                     @forelse($languages as $lang)
+                        @php
+                            $blockedReason = $lang->deletionBlockedReason();
+                            $cannotDelete = $blockedReason !== null;
+                            $deleteReason = $blockedReason !== null ? t($blockedReason) : '';
+                        @endphp
                         <tr>
                             <td class="fw-semibold"><code>{{ $lang->code }}</code></td>
                             <td>{{ $lang->name }}</td>
@@ -45,7 +50,7 @@
                                         class="btn btn-sm btn-outline-primary text-nowrap">
                                         {{ t('button.edit') }}
                                     </a>
-                                    @if($lang->is_default)
+                                    @if($cannotDelete)
                                         <button type="button" class="btn btn-sm btn-outline-secondary text-nowrap" disabled
                                             aria-describedby="language-delete-info-{{ $lang->id }}">
                                             {{ t('button.delete') }}
@@ -53,14 +58,14 @@
                                         <button type="button" id="language-delete-info-{{ $lang->id }}"
                                             class="btn btn-sm border-0 bg-transparent text-muted p-1 d-inline-flex align-items-center justify-content-center flex-shrink-0"
                                             data-language-delete-info data-bs-toggle="tooltip" data-bs-placement="top"
-                                            title="{{ t('admin.consistency.cannot_delete_default_language') }}"
-                                            aria-label="{{ t('admin.consistency.cannot_delete_default_language') }}">
+                                            title="{{ $deleteReason }}" aria-label="{{ $deleteReason }}">
                                             <x-lucide-info width="14" height="14" aria-hidden="true" />
                                         </button>
                                     @else
                                         <form action="{{ route('admin.languages.destroy', [app()->getLocale(), $lang]) }}"
-                                            method="POST" class="m-0" data-confirm="{{ t('dashboard.confirm_delete') }}"
-                                            data-native-confirm>
+                                            method="POST" class="m-0"
+                                            data-confirm="{{ $lang->translations_exists ? t('admin.language_delete_with_translations') : t('dashboard.confirm_delete') }}"
+                                            data-aurora-confirm-delete>
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-sm btn-outline-danger text-nowrap">
@@ -86,4 +91,5 @@
             </table>
         </div>
     </div>
+    @include('admin.partials.confirm-dialog')
 @endsection

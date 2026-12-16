@@ -28,7 +28,7 @@ class LookupAdminController extends Controller
             'section' => $section,
             'type' => $type,
             'title' => t($def['title']),
-            'languages' => Language::where('is_active', true)->get(),
+            'languages' => Language::query()->orderByDesc('is_default')->orderBy('code')->get(),
         ]);
     }
 
@@ -84,7 +84,7 @@ class LookupAdminController extends Controller
      */
     private function validated(Request $request): array
     {
-        $languages = Language::where('is_active', true)->get(['code'])->map(static fn(Language $language): string => $language->code)->all();
+        $languages = Language::query()->get(['code'])->map(static fn(Language $language): string => $language->code)->all();
         /** @var array{value: array<string, string|null>, color?: string|null, color_hex?: string|null, icon?: string|null, icon_custom?: string|null, image?: \Illuminate\Http\UploadedFile|null} $data */
         $data = $request->validate([
             'value' => ['required', 'array:' . implode(',', $languages)],

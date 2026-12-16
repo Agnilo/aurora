@@ -1,0 +1,20 @@
+.aurora-language-select {
+    box-sizing: border-box;
+    min-width: 4.5rem;
+    max-width: 7rem;
+    width: auto;
+    min-height: 28px;
+    padding: 3px 6px;
+    border: 1px solid var(--color-border-soft, #dedbd6);
+    border-radius: var(--radius-xs, 6px);
+    background-color: var(--color-bg-card, #fff);
+    color: var(--color-ink, #29262d);
+    font: 600 11px/1.4 var(--font-mono, monospace);
+    cursor: pointer;
+    appearance: auto;
+}
+
+.aurora-language-select:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}

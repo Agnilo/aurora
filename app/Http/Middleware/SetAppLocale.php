@@ -2,36 +2,41 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\LocaleCatalog;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Session;
 
 class SetAppLocale
 {
     /** @param Closure(Request): Response $next */
     public function handle(Request $request, Closure $next): Response
     {
-        if ($request->is('up')) {
+        // Root is resolved inside the web middleware, after the session is started.
+        if ($request->is('up') || $request->segment(1) === null) {
             return $next($request);
         }
 
-        /** @var list<string> $available Configured in config/app.php. */
-        $available = config('app.available_locales', ['en', 'lt']);
+        $catalog = app(LocaleCatalog::class);
         $first = $request->segment(1);
-
-        if ($first !== null && in_array($first, $available, true)) {
-            App::setLocale($first);
-            Session::put('locale', $first);
+        if ($catalog->isActive($first)) {
+            app()->setLocale($first);
+            // This middleware also runs on the web route group, where the session exists.
+            if ($request->hasSession()) {
+                $request->session()->put('locale', $first);
+            }
             return $next($request);
         }
 
-        $locale = Session::get('locale', config('app.locale'));
-        if (!is_string($locale) || !in_array($locale, $available, true)) {
-            $locale = $available[0] ?? 'lt';
+        // Do not redirect a write to another endpoint or repeatedly prefix a disabled locale.
+        abort_unless($request->isMethodSafe(), 404);
+        if ($request->segment(2) === 'lang') {
+            abort(400);
         }
-
+        $locale = $catalog->defaultCode();
+        if (preg_match('/^[a-z]{2,3}(?:-[a-z]{2})?$/iD', $first) === 1) {
+            return redirect()->route('home', ['locale' => $locale]);
+        }
         return redirect('/' . $locale . $request->getRequestUri());
     }
 }

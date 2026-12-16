@@ -23,11 +23,6 @@ class TranslationGroup extends Model
 
     public function label(): string
     {
-        $translation = Translation::where('group', 'group')
-            ->where('key', $this->key . '.group')
-            ->where('language_code', app()->getLocale())
-            ->first(['value']);
-
-        return $translation->value ?? $this->name;
+        return t('group.' . $this->key . '.group', [], $this->name);
     }
 }

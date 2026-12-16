@@ -5,12 +5,11 @@
         </a>
         <div class="admin-header-actions">
             <nav class="admin-lang-switch" aria-label="{{ t('admin.ui.language') }}">
-                <a href="{{ route('lang.switch', ['locale' => 'lt']) }}" lang="lt" hreflang="lt"
-                    class="{{ app()->getLocale() === 'lt' ? 'active' : '' }}" @if(app()->getLocale() === 'lt')
-                    aria-current="page" @endif>LT</a>
-                <a href="{{ route('lang.switch', ['locale' => 'en']) }}" lang="en" hreflang="en"
-                    class="{{ app()->getLocale() === 'en' ? 'active' : '' }}" @if(app()->getLocale() === 'en')
-                    aria-current="page" @endif>EN</a>
+                @foreach(app(\App\Services\LocaleCatalog::class)->activeCodes() as $language)
+                    <a href="{{ route('lang.switch', ['locale' => $language]) }}" lang="{{ $language }}"
+                        hreflang="{{ $language }}" class="{{ app()->getLocale() === $language ? 'active' : '' }}"
+                        @if(app()->getLocale() === $language) aria-current="page" @endif>{{ strtoupper($language) }}</a>
+                @endforeach
             </nav>
             <div class="dropdown">
                 <button type="button" class="admin-user-btn dropdown-toggle" data-bs-toggle="dropdown"

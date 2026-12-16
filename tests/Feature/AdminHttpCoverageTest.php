@@ -114,6 +114,21 @@ class AdminHttpCoverageTest extends AuroraModuleTestCase
         $this->getJson('/lt/admin/translations?sort=unsafe')->assertUnprocessable()->assertJsonValidationErrors('sort');
     }
 
+    public function test_lookup_inactive_language_can_be_saved_and_omitted_value_is_preserved(): void
+    {
+        Language::updateOrCreate(['code' => 'fr'], ['name' => 'French', 'is_active' => false, 'is_default' => false]);
+        $priority = TaskPriority::create(['name' => 'D package priority', 'color' => '#aabbcc', 'order' => 99]);
+        $base = '/lt/admin/lookups/tasks/priority/' . $priority->id;
+        $identity = ['group' => 'lookup', 'key' => 'tasks.priority.d_package_priority', 'language_code' => 'fr'];
+        $this->get($base . '/edit')->assertOk()->assertSee('value[fr]', false);
+        $this->put($base, ['value' => ['lt' => 'Prioritetas', 'fr' => 'Priorité'], 'color_hex' => '112233'])->assertSessionHasNoErrors()->assertRedirect();
+        $this->assertDatabaseHas('translations', $identity + ['value' => 'Priorité']);
+        $this->put($base, ['value' => ['lt' => 'Kitas'], 'color_hex' => '112233'])->assertSessionHasNoErrors()->assertRedirect();
+        $this->assertDatabaseHas('translations', $identity + ['value' => 'Priorité']);
+        $this->put($base, ['value' => ['lt' => 'Kitas', 'fr' => ''], 'color_hex' => '112233'])->assertSessionHasNoErrors()->assertRedirect();
+        $this->assertDatabaseMissing('translations', $identity);
+    }
+
     public function test_translation_csv_http_import_export_and_bulk_delete(): void
     {
         $base = '/lt/admin/translations';

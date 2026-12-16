@@ -140,6 +140,21 @@ class MascotCatalogCoverageTest extends AuroraModuleTestCase
         $this->assertSame('hair', $this->hair->fresh()->slot);
     }
 
+    public function test_extra_inactive_language_can_be_edited_and_cleared_without_affecting_core_names(): void
+    {
+        Language::updateOrCreate(['code' => 'fr'], ['name' => 'French', 'is_active' => false, 'is_default' => false]);
+        $base = '/lt/admin/gamification/mascot-items/' . $this->hair->id;
+        $identity = ['group' => 'mascot', 'key' => 'coverage.hair', 'language_code' => 'fr'];
+        $this->get($base . '/edit')->assertOk()->assertSee('name="name_fr"', false);
+        $this->put($base, $this->baseInput(['name_fr' => 'Cheveux']))->assertSessionHasNoErrors()->assertRedirect();
+        $this->assertDatabaseHas('translations', $identity + ['value' => 'Cheveux']);
+        $this->put($base, $this->baseInput())->assertSessionHasNoErrors()->assertRedirect();
+        $this->assertDatabaseHas('translations', $identity + ['value' => 'Cheveux']);
+        $this->put($base, $this->baseInput(['name_fr' => '']))->assertSessionHasNoErrors()->assertRedirect();
+        $this->assertDatabaseMissing('translations', $identity);
+        $this->assertDatabaseHas('translations', ['group' => 'mascot', 'key' => 'coverage.hair', 'language_code' => 'lt', 'value' => 'Plaukai']);
+    }
+
     public function test_compatibility_is_editable_filterable_and_validated(): void
     {
         $base = '/lt/admin/gamification/mascot-items';

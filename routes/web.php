@@ -16,20 +16,26 @@ use App\Http\Controllers\Preferences\OnboardingController;
 use App\Http\Controllers\ProfileSettingsController;
 use App\Http\Controllers\MascotController;
 
-Route::get('{locale}/lang', function ($locale) {
-    $available = ['en', 'lt'];
-
-    if (!in_array($locale, $available)) {
-        abort(400);
-    }
-
+Route::get('{locale}/lang', function (string $locale) {
+    $catalog = app(\App\Services\LocaleCatalog::class);
+    abort_unless($catalog->isActive($locale), 400);
     Session::put('locale', $locale);
+    $user = request()->user();
+    if ($user instanceof \App\Models\User) {
+        $catalog->remember($user, $locale);
+        Session::forget('locale_selected');
+    } else {
+        Session::put('locale_selected', $locale);
+    }
 
     return redirect(\App\Support\LocalizedRoutes::switchUrl(request(), $locale));
 })->name('lang.switch');
 
 Route::get('/', function () {
-    return redirect('/' . config('app.locale'));
+    $catalog = app(\App\Services\LocaleCatalog::class);
+    $user = request()->user();
+    $preferred = $user instanceof \App\Models\User ? $catalog->preferredFor($user) : null;
+    return redirect()->route('home', ['locale' => $catalog->resolve(Session::get('locale', $preferred))]);
 });
 
 require __DIR__ . '/admin.php';

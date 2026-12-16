@@ -20,13 +20,8 @@ class TranslationAdminService
     {
         $pageSizes = self::PAGE_SIZES;
         $groups = TranslationGroup::orderBy('name')->get();
-        $groupLabels = Translation::where('group', 'group')
-            ->where('language_code', app()->getLocale())
-            ->whereIn('key', $groups->map(fn($item) => $item->key . '.group')->all())
-            ->pluck('value', 'key');
-        $groups = $groups->map(function ($item) use ($groupLabels) {
-            $label = $groupLabels->get($item->key . '.group');
-            $item->display_label = is_string($label) ? $label : $item->name;
+        $groups = $groups->map(function ($item) {
+            $item->display_label = $item->label();
             return $item;
         });
         $alphabet = app()->getLocale() === 'lt' ? 'aąbcčdeęėfghiįyjklmnopqrsštuųūvwxzž' : 'abcdefghijklmnopqrstuvwxyz';
@@ -113,9 +108,12 @@ class TranslationAdminService
         if (!TranslationGroup::where('key', $data['group'])->exists()) {
             return false;
         }
+        if (!array_filter($data['value'], static fn(?string $value): bool => $value !== null && trim($value) !== '')) {
+            throw ValidationException::withMessages(['value' => t('admin.translation_requires_value')]);
+        }
         DB::transaction(function () use ($data) {
             foreach ($data['value'] as $langCode => $val) {
-                if ($val === null || $val === '')
+                if ($val === null || trim($val) === '')
                     continue;
                 Translation::updateOrCreate([
                     'group' => $data['group'],
@@ -143,11 +141,23 @@ class TranslationAdminService
             }
             Translation::whereIn('id', $rows->modelKeys())->update(['group' => $data['group'], 'key' => $data['key']]);
             foreach ($data['value'] as $language => $value) {
-                Translation::updateOrCreate([
+                $identity = [
                     'group' => $data['group'],
                     'key' => $data['key'],
                     'language_code' => $language,
-                ], ['value' => $value ?? '']);
+                ];
+                if ($value === null || trim($value) === '') {
+                    Translation::where($identity)->delete();
+                    continue;
+                }
+                Translation::updateOrCreate($identity, ['value' => $value]);
+            }
+            // A translation key is represented by its language rows, not a separate table.
+            // Reject removal of its final non-empty value; use the explicit delete action instead.
+            $hasValue = Translation::where('group', $data['group'])->where('key', $data['key'])
+                ->get(['value'])->contains(static fn(Translation $translation): bool => trim($translation->value) !== '');
+            if (!$hasValue) {
+                throw ValidationException::withMessages(['value' => t('admin.translation_requires_value')]);
             }
         });
         app('translation')->flushCache();
@@ -192,22 +202,33 @@ class TranslationAdminService
     public function export($handle): void
     {
         fputcsv($handle, ['group', 'key', 'language_code', 'value'], ',', '"', '');
-        foreach (Translation::orderBy('id')->cursor() as $translation) {
+        // A missing language row is exported as an empty cell, not created in the DB.
+        $keys = Translation::query()->select('group', 'key')->distinct();
+        $rows = Translation::query()->fromSub($keys, 'translation_keys')
+            ->crossJoin('languages')
+            ->leftJoin('translations', static function (\Illuminate\Database\Query\JoinClause $join): void {
+                $join->on('translations.group', '=', 'translation_keys.group')
+                    ->on('translations.key', '=', 'translation_keys.key')
+                    ->on('translations.language_code', '=', 'languages.code');
+            })
+            ->select(['translation_keys.group', 'translation_keys.key', 'languages.code as language_code', 'translations.value'])
+            ->orderBy('translation_keys.group')->orderBy('translation_keys.key')->orderBy('languages.id');
+        foreach ($rows->cursor() as $translation) {
             fputcsv($handle, [$translation->group, $translation->key, $translation->language_code, $translation->value], ',', '"', '');
         }
     }
 
     /**
-     * @return array{added: int, skipped: int, invalid: int, groups: int}
+     * Blank cells never delete translations. The legacy add-only mode is kept for callers
+     * that explicitly rely on it; the administration UI enables updates.
+     * @return array{added: int, updated: int, skipped: int, invalid: int, groups: int}
      */
-    public function import(string $path): array
+    public function import(string $path, bool $overwrite = false): array
     {
         $handle = fopen($path, 'r');
         if ($handle === false) {
             throw ValidationException::withMessages(['file' => t('security.invalid_csv')]);
         }
-        $rows = [];
-        $countInvalid = 0;
         try {
             $languages = Language::pluck('code')->all();
             $header = fgetcsv($handle, 0, ',', '"', '');
@@ -217,40 +238,54 @@ class TranslationAdminService
             if ($header !== ['group', 'key', 'language_code', 'value']) {
                 throw ValidationException::withMessages(['file' => t('security.invalid_csv')]);
             }
-            $line = 0;
-            while (($row = fgetcsv($handle, 0, ',', '"', '')) !== false) {
-                if (++$line > 10000) {
-                    throw ValidationException::withMessages(['file' => __('validation.max.array', ['attribute' => 'CSV', 'max' => 10000])]);
+            $summary = DB::transaction(function () use ($handle, $languages, $overwrite) {
+                $added = $updated = $skipped = $invalid = $groups = $line = 0;
+                $knownGroups = [];
+                while (($row = fgetcsv($handle, 0, ',', '"', '')) !== false) {
+                    if (++$line > 100000) {
+                        throw ValidationException::withMessages(['file' => __('validation.max.array', ['attribute' => 'CSV', 'max' => 100000])]);
+                    }
+                    if (count($row) !== 4 || !mb_check_encoding(implode('', $row), 'UTF-8')) {
+                        $invalid++;
+                        continue;
+                    }
+                    [$group, $key, $language, $value] = $row;
+                    if (!$group || !$key || mb_strlen($group) > 255 || mb_strlen($key) > 255 || mb_strlen($value ?? '') > 10000 || !in_array($language, $languages, true)) {
+                        $invalid++;
+                        continue;
+                    }
+                    if ($value === null || trim($value) === '') {
+                        $skipped++;
+                        continue;
+                    }
+                    if (!isset($knownGroups[$group])) {
+                        $groupModel = TranslationGroup::firstOrCreate(['key' => $group], ['name' => ucfirst(str_replace('_', ' ', $group))]);
+                        $groups += (int) $groupModel->wasRecentlyCreated;
+                        $knownGroups[$group] = true;
+                    }
+                    $translation = Translation::firstOrNew([
+                        'group' => $group,
+                        'key' => $key,
+                        'language_code' => $language,
+                    ]);
+                    if (!$translation->exists) {
+                        $translation->value = $value;
+                        $translation->save();
+                        $added++;
+                    } elseif ($overwrite && $translation->value !== $value) {
+                        $translation->value = $value;
+                        $translation->save();
+                        $updated++;
+                    } else {
+                        $skipped++;
+                    }
                 }
-                if (count($row) !== 4 || !mb_check_encoding(implode('', $row), 'UTF-8')) {
-                    $countInvalid++;
-                    continue;
-                }
-                [$group, $key, $language, $value] = $row;
-                if (!$group || !$key || mb_strlen($group) > 255 || mb_strlen($key) > 255 || mb_strlen($value ?? '') > 10000 || !in_array($language, $languages, true)) {
-                    $countInvalid++;
-                    continue;
-                }
-                $rows[] = [$group, $key, $language, $value ?? ''];
-            }
+                return compact('added', 'updated', 'skipped', 'invalid', 'groups');
+            });
         } finally {
             fclose($handle);
         }
-        [$countAdded, $countSkipped, $groupsCreated] = DB::transaction(function () use ($rows) {
-            $added = $skipped = $groups = 0;
-            foreach ($rows as [$group, $key, $language, $value]) {
-                $groupModel = TranslationGroup::firstOrCreate(['key' => $group], ['name' => ucfirst(str_replace('_', ' ', $group))]);
-                $groups += (int) $groupModel->wasRecentlyCreated;
-                $translation = Translation::firstOrCreate([
-                    'group' => $group,
-                    'key' => $key,
-                    'language_code' => $language,
-                ], ['value' => $value]);
-                $translation->wasRecentlyCreated ? $added++ : $skipped++;
-            }
-            return [$added, $skipped, $groups];
-        });
         app('translation')->flushCache();
-        return ['added' => $countAdded, 'skipped' => $countSkipped, 'invalid' => $countInvalid, 'groups' => $groupsCreated];
+        return $summary;
     }
 }

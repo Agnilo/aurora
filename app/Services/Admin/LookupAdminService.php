@@ -75,7 +75,7 @@ class LookupAdminService
         $slug = Str::slug($this->lookupName($item), '_');
         $keyWithoutGroup = "$section.$type.$slug";
         $fullKey = "lookup.$keyWithoutGroup";
-        $languages = Language::where('is_active', true)->get();
+        $languages = Language::query()->orderByDesc('is_default')->orderBy('code')->get();
         $translations = Translation::where('group', 'lookup')->where('key', $keyWithoutGroup)
             ->whereIn('language_code', $languages->pluck('code'))->get()->keyBy('language_code');
         app('translation')->flushCache();
@@ -145,13 +145,18 @@ class LookupAdminService
      */
     private function saveTranslations(string $key, array $values, bool $updating): void
     {
-        foreach (Language::where('is_active', true)->get(['code']) as $language) {
+        foreach (Language::query()->get(['code']) as $language) {
             $code = $language->code;
-            $value = $values[$code] ?? null;
+            if (!array_key_exists($code, $values)) {
+                continue;
+            }
+            $value = $values[$code];
             $identity = ['group' => 'lookup', 'key' => $key, 'language_code' => $code];
-            if ($updating && ($value === null || $value === '')) {
-                Translation::where($identity)->delete();
-            } elseif ($updating || $value) {
+            if ($value === null || trim($value) === '') {
+                if ($updating) {
+                    Translation::where($identity)->delete();
+                }
+            } else {
                 Translation::updateOrCreate($identity, ['value' => $value]);
             }
         }

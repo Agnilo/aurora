@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin\Gamification;
 use App\Http\Controllers\Controller;
 use App\Services\Admin\GamificationStatisticsService;
 use App\Models\MascotItem;
+use App\Models\Localization\Language;
 use App\Services\Admin\MascotItemAdminService;
 use App\Services\MascotHairColors;
 use Illuminate\Http\Request;
@@ -86,13 +87,14 @@ class MascotItemAdminController extends Controller
         $rules = [
             'slot' => ['required', Rule::in($item->exists ? [$item->slot] : array_keys(MascotItemAdminService::SLOTS))],
             'compatibility' => ['sometimes', 'required', 'string', Rule::in(MascotItem::COMPATIBILITIES)],
-            'name_lt' => ['required', 'string', 'max:120'],
-            'name_en' => ['required', 'string', 'max:120'],
             'price' => ['required', 'integer', 'between:0,1000000'],
             'sort_order' => ['required', 'integer', 'between:0,1000000'],
             'active' => ['required', 'boolean'],
             'hair_base_color' => ['exclude_unless:slot,hair', 'required', 'string', Rule::in(array_keys(MascotHairColors::PALETTE))],
         ];
+        foreach (MascotItemAdminService::languageCodes() as $code) {
+            $rules['name_' . $code] = [in_array($code, Language::CORE_CODES, true) ? 'required' : 'nullable', 'string', 'max:120'];
+        }
         foreach (MascotItemAdminService::SLOTS as $layers) {
             foreach ($layers as $layer)
                 $rules[$layer] = $pngRules;

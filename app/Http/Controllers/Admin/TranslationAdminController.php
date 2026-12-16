@@ -18,7 +18,7 @@ class TranslationAdminController extends Controller
 
     public function index(Request $request): \Illuminate\Contracts\View\View
     {
-        $languages = Language::where('is_active', true)->get(['code'])->map(static fn(Language $language): string => $language->code)->values();
+        $languages = Language::orderBy('id')->get(['code'])->map(static fn(Language $language): string => $language->code)->values();
         $allowedSorts = $languages->map(fn($code) => 'lang_' . $code)->prepend('key')->all();
         $request->validate([
             'group' => 'nullable|string|max:255',
@@ -40,7 +40,7 @@ class TranslationAdminController extends Controller
 
     public function create(): \Illuminate\Contracts\View\View
     {
-        $languages = Language::where('is_active', true)->get();
+        $languages = Language::orderBy('id')->get();
         $groups = TranslationGroup::orderBy('name')->get();
         return view('admin.translations.create', compact('languages', 'groups'));
     }
@@ -79,7 +79,7 @@ class TranslationAdminController extends Controller
     {
         $items = Translation::where('group', $translationGroup)->where('key', $translationKey)->get();
         abort_if($items->isEmpty(), 404);
-        $languages = Language::where('is_active', true)->get();
+        $languages = Language::orderBy('id')->get();
         $groups = TranslationGroup::orderBy('name')->get();
         $translations = $items->keyBy('language_code');
         $group = $translationGroup;
@@ -109,7 +109,7 @@ class TranslationAdminController extends Controller
             'selected.*' => 'required|integer|min:1|distinct',
             'group' => 'nullable|string|max:255',
             'search' => 'nullable|string|max:255',
-            'sort' => ['nullable', 'string', Rule::in(Language::where('is_active', true)->get(['code'])->map(static fn(Language $language): string => 'lang_' . $language->code)->prepend('key')->all())],
+            'sort' => ['nullable', 'string', Rule::in(Language::orderBy('id')->get(['code'])->map(static fn(Language $language): string => 'lang_' . $language->code)->prepend('key')->all())],
             'direction' => 'nullable|in:asc,desc',
             'per_page' => ['nullable', 'integer', Rule::in(TranslationAdminService::PAGE_SIZES)],
         ]);
@@ -137,8 +137,8 @@ class TranslationAdminController extends Controller
 
     public function import(Request $request, string $locale): \Illuminate\Http\RedirectResponse
     {
-        $request->validate(['file' => 'required|file|mimes:csv,txt|max:2048']);
-        $summary = $this->service->import($request->file('file')->getRealPath());
-        return back()->with('success', t('admin.import_summary', $summary));
+        $request->validate(['file' => 'required|file|mimes:csv,txt|max:10240']);
+        $summary = $this->service->import($request->file('file')->getRealPath(), overwrite: true);
+        return back()->with('success', t('admin.import_summary_v2', $summary));
     }
 }

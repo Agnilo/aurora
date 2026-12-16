@@ -1,8 +1,14 @@
 import '../css/frontend/components/aurora-date-picker.css';
 
 const DAY = 86400000;
-const locale = document.documentElement.lang.toLowerCase().startsWith('lt') ? 'lt-LT' : 'en-GB';
-const lt = locale === 'lt-LT';
+const requestedLocale = document.documentElement.lang.trim().replace(/_/g, '-');
+let locale = 'en-GB';
+try {
+    const normalized = requestedLocale.toLowerCase();
+    const candidate = normalized === 'lt' ? 'lt-LT' : normalized === 'en' ? 'en-GB' : requestedLocale;
+    if (candidate && Intl.DateTimeFormat.supportedLocalesOf([candidate]).length) locale = candidate;
+} catch { }
+const lt = locale.toLowerCase().startsWith('lt');
 const words = lt ? {
     previous: 'Ankstesnis mėnuo', next: 'Kitas mėnuo', month: 'Mėnuo', year: 'Metai',
     choose: 'Pasirink datą', week: 'Pasirink savaitę', today: 'Šiandien',

@@ -28,7 +28,18 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->route('dashboard', ['locale' => session('locale', config('app.locale'))]);
+        $catalog = app(\App\Services\LocaleCatalog::class);
+        $user = $request->user();
+        if (!$user instanceof \App\Models\User) {
+            abort(401);
+        }
+        $selected = $request->session()->pull('locale_selected');
+        $locale = $catalog->isActive($selected) && is_string($selected)
+            ? $selected
+            : ($catalog->preferredFor($user) ?? $catalog->resolve(app()->getLocale()));
+        $catalog->remember($user, $locale);
+        $request->session()->put('locale', $locale);
+        return redirect()->route('dashboard', ['locale' => $locale]);
 
     }
 
@@ -42,6 +53,7 @@ class AuthenticatedSessionController extends Controller
         $request->session()->invalidate();
 
         $request->session()->regenerateToken();
+        $request->session()->put('locale', app()->getLocale());
 
         return redirect('/');
     }

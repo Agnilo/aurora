@@ -51,7 +51,7 @@ class AssessmentQuestionAdminService
     public function editData(AssessmentQuestion $question): array
     {
         $question->loadCount('answers');
-        $languages = $this->languages($question);
+        $languages = $this->languages();
         $options = $question->options ?? [];
         $keys = array_filter(array_merge([$question->text_key], array_column($options, 'label_key')));
         $translations = [];
@@ -84,7 +84,7 @@ class AssessmentQuestionAdminService
     {
         DB::transaction(function () use ($question, $validate) {
             $record = AssessmentQuestion::query()->whereKey($question->getKey())->lockForUpdate()->firstOrFail();
-            $languages = $this->languages($record)->map(static fn(Language $language): string => $language->code)->values()->all();
+            $languages = $this->languages()->map(static fn(Language $language): string => $language->code)->values()->all();
             $options = $record->options ?? [];
             if (!$record->text_key || count(array_filter(array_column($options, 'label_key'))) !== count($options)) {
                 throw ValidationException::withMessages(['question_translations' => t('preferences.admin.errors.missing_keys')]);
@@ -108,11 +108,9 @@ class AssessmentQuestionAdminService
     /**
      * @return Collection<int, Language>
      */
-    private function languages(AssessmentQuestion $question): Collection
+    private function languages(): Collection
     {
-        return Language::query()->where(function ($query) use ($question) {
-            $query->where('is_active', true)->orWhere('code', $question->locale);
-        })->orderBy('code')->get();
+        return Language::query()->orderBy('code')->get();
     }
 
     /**

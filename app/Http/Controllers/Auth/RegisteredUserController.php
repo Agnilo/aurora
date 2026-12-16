@@ -93,6 +93,7 @@ class RegisteredUserController extends Controller
                 'email' => $validated['email'],
                 'password' => Hash::make($validated['password']),
             ]);
+            app(\App\Services\LocaleCatalog::class)->remember($user, app()->getLocale());
             $service->complete($user, $service->start($user), $answers, false);
             if ($snapshot !== null) {
                 $legal->recordPreview($user, $snapshot);
@@ -105,7 +106,8 @@ class RegisteredUserController extends Controller
         event(new Registered($user));
         Auth::login($user);
         $request->session()->regenerate();
-        $request->session()->forget('onboarding.pending');
+        $request->session()->forget(['onboarding.pending', 'locale_selected']);
+        $request->session()->put('locale', app()->getLocale());
 
         $destination = route('dashboard', ['locale' => app()->getLocale()]);
         return $request->expectsJson()

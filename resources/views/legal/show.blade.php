@@ -15,7 +15,7 @@
                 <img class="welcome-logo" src="{{ asset('images/welcome/wordmark-1024-cropped.png') }}" alt="Aurora">
             </a>
             <nav class="welcome-languages" aria-label="{{ t('welcome.language') }}">
-                @foreach (['lt', 'en'] as $language)
+                @foreach (app(\App\Services\LocaleCatalog::class)->activeCodes() as $language)
                     <a href="{{ route('legal.show', ['locale' => $language, 'document' => $document]) }}"
                         lang="{{ $language }}" hreflang="{{ $language }}"
                         @if (app()->getLocale() === $language) aria-current="page" @endif>{{ strtoupper($language) }}</a>
@@ -36,7 +36,10 @@
                 @endforeach
             </nav>
             <p class="legal-draft">{{ t('legal.draft') }}</p>
-            <article class="legal-document">{{ $html }}</article>
+            @if($documentLocale !== app()->getLocale())
+                <p class="legal-draft">{{ t('legal.document_locale_fallback') }}</p>
+            @endif
+            <article class="legal-document" lang="{{ $documentLocale }}">{{ $html }}</article>
         </main>
         @include('layouts.partials.public-footer')
     </div>

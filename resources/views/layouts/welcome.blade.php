@@ -24,11 +24,11 @@
 
             <div class="welcome-header-actions">
                 <nav class="welcome-languages" aria-label="{{ t('welcome.language') }}">
-                    @foreach (['lt', 'en'] as $language)
-                        <a href="{{ route('home', ['locale' => $language]) }}"
+                    @foreach (app(\App\Services\LocaleCatalog::class)->activeCodes() as $language)
+                        <a href="{{ route('lang.switch', ['locale' => $language]) }}"
                            lang="{{ $language }}" hreflang="{{ $language }}"
                            @if (app()->getLocale() === $language) aria-current="page" @endif>{{ strtoupper($language) }}</a>
-                        @if ($loop->first)<span aria-hidden="true">/</span>@endif
+                        @if (!$loop->last)<span aria-hidden="true">/</span>@endif
                     @endforeach
                 </nav>
 

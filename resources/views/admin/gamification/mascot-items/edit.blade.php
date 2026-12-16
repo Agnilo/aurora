@@ -106,12 +106,12 @@
                         <p class="admin-mascot-hint mt-2 mb-0">{{ t('mascot.admin.compatibility_hint') }}</p>
                     </div>
                     <div class="admin-mascot-fields-grid">
-                        @foreach(['lt', 'en'] as $lang)
+                        @foreach(\App\Services\Admin\MascotItemAdminService::languageCodes() as $lang)
                             <div>
                                 <label class="form-label" for="name-{{ $lang }}">{{ t('mascot.admin.name') }}
                                     ({{ strtoupper($lang) }})</label>
                                 <input class="form-control" id="name-{{ $lang }}" name="name_{{ $lang }}"
-                                    value="{{ old('name_' . $lang, $names[$lang] ?? '') }}" required maxlength="120">
+                                    value="{{ old('name_' . $lang, $names[$lang] ?? '') }}" @required(in_array($lang, \App\Models\Localization\Language::CORE_CODES, true)) maxlength="120">
                             </div>
                         @endforeach
                         <div>

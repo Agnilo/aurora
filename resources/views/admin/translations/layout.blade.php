@@ -20,6 +20,12 @@
                             aria-label="{{ t('button.import_csv') }}" data-admin-upload-submit>
                     </label>
                 </form>
+                <button type="button"
+                    class="btn btn-sm border-0 bg-transparent text-muted p-1 d-inline-flex align-items-center justify-content-center"
+                    data-admin-translation-import-info data-bs-toggle="tooltip" data-bs-placement="top"
+                    title="{{ t('admin.translation_csv_help') }}" aria-label="{{ t('admin.translation_csv_help') }}">
+                    <x-lucide-info width="14" height="14" aria-hidden="true" />
+                </button>
             </div>
         </div>
 

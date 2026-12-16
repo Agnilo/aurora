@@ -22,18 +22,11 @@
                 @endif
             </a>
             <nav class="auth-languages" aria-label="{{ t('auth.language') }}">
-                @foreach (['lt', 'en'] as $language)
-                                <a href="{{ route(
-                        request()->route()->getName(),
-                        array_merge(
-                            request()->query(),
-                            request()->route()->parameters(),
-                            ['locale' => $language]
-                        )
-                    ) }}" lang="{{ $language }}" hreflang="{{ $language }}" @if (app()->getLocale() === $language)
-                    aria-current="page" @endif>
-                                    {{ strtoupper($language) }}
-                                </a>
+                @foreach (app(\App\Services\LocaleCatalog::class)->activeCodes() as $language)
+                    <a href="{{ route('lang.switch', ['locale' => $language]) }}" lang="{{ $language }}"
+                        hreflang="{{ $language }}" @if (app()->getLocale() === $language) aria-current="page" @endif>
+                        {{ strtoupper($language) }}
+                    </a>
                 @endforeach
             </nav>
         </header>

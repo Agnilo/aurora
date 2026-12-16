@@ -15,7 +15,7 @@ const pendingPlanCompletions = new Set();
 const completionUrl = form => {
     if (form.method.toLowerCase() !== 'post' || !form.querySelector('input[name="completed"]')) return null;
     const url = new URL(form.action, location.href);
-    return url.origin === location.origin && /\/(?:lt|en)\/(?:tasks\/\d+\/toggle-complete|habits\/\d+\/complete)$/.test(url.pathname)
+    return url.origin === location.origin && /\/[a-z]{2,3}(?:-[a-z]{2})?\/(?:tasks\/\d+\/toggle-complete|habits\/\d+\/complete)$/i.test(url.pathname)
         ? url.href : null;
 };
 

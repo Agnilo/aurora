@@ -17,7 +17,8 @@ final class LegalRegistrationService
     /** @return array{locale: string, version: string, terms: string, privacy: string} */
     public function snapshot(string $locale): array
     {
-        abort_unless(in_array($locale, ['lt', 'en'], true), 404);
+        abort_unless(app(LocaleCatalog::class)->isActive($locale), 404);
+        $locale = in_array($locale, ['lt', 'en'], true) ? $locale : 'lt';
         $terms = $this->read($locale, 'terms');
         $privacy = $this->read($locale, 'privacy');
         $version = hash('sha256', json_encode([$locale, $terms, $privacy], JSON_THROW_ON_ERROR));

@@ -2,7 +2,7 @@
 
 namespace App\Services\Admin;
 
-use App\Models\Localization\Translation;
+use App\Models\Localization\{Language, Translation};
 use App\Models\MascotItem;
 use App\Services\{MascotAssetUploadService, MascotHairColors, MascotService};
 use Illuminate\Support\Facades\{DB, File};
@@ -70,6 +70,14 @@ class MascotItemAdminService
             ->when(!empty($filters['compatibility']), fn($q) => $q->where('compatibility', $filters['compatibility']))
             ->orderByRaw($slotOrder, $slots)->orderBy('sort_order')->orderBy('id')
             ->paginate((int) $perPage)->withQueryString();
+    }
+
+    /** @return list<string> */
+    public static function languageCodes(): array
+    {
+        $codes = Language::query()->orderBy('code')->get(['code'])
+            ->map(static fn(Language $language): string => $language->code)->all();
+        return array_values(array_unique([...Language::CORE_CODES, ...$codes]));
     }
 
     /**
@@ -418,8 +426,23 @@ class MascotItemAdminService
                     'active' => (bool) $data['active'],
                 ])->save();
                 [$group, $nameKey] = explode('.', $translationKey, 2);
-                foreach (['lt', 'en'] as $lang) {
-                    Translation::updateOrCreate(['group' => $group, 'key' => $nameKey, 'language_code' => $lang], ['value' => $data['name_' . $lang]]);
+                foreach (self::languageCodes() as $lang) {
+                    $field = 'name_' . $lang;
+                    if (!array_key_exists($field, $data)) {
+                        continue; // An omitted field is not an instruction to delete a translation.
+                    }
+                    $value = $data[$field];
+                    $identity = ['group' => $group, 'key' => $nameKey, 'language_code' => $lang];
+                    if ($value === null || (is_string($value) && trim($value) === '')) {
+                        if (in_array($lang, Language::CORE_CODES, true)) {
+                            throw ValidationException::withMessages([$field => t('mascot.admin.required')]);
+                        }
+                        Translation::query()->where($identity)->delete();
+                    } elseif (is_string($value)) {
+                        Translation::updateOrCreate($identity, ['value' => $value]);
+                    } else {
+                        throw ValidationException::withMessages([$field => t('mascot.admin.invalid_value')]);
+                    }
                 }
             });
         } catch (\Throwable $error) {

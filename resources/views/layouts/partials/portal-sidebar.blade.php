@@ -128,7 +128,7 @@
                             <span>{{ t('app_shell.language') }}</span>
                         </span>
                         <span class="aurora-rail-profile-language-options">
-                            @foreach(['lt', 'en'] as $language)
+                            @foreach(app(\App\Services\LocaleCatalog::class)->activeCodes() as $language)
                                 <a class="dropdown-item aurora-rail-menu-language"
                                     href="{{ route('lang.switch', ['locale' => $language]) }}" lang="{{ $language }}"
                                     hreflang="{{ $language }}" @if($railLocale === $language) aria-current="true"

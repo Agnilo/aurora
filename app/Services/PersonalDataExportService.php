@@ -16,7 +16,7 @@ final class PersonalDataExportService
             $data = [
                 'format_version' => 1,
                 'exported_at' => now()->toIso8601String(),
-                'account' => DB::table('users')->where('id', $id)->first(['id', 'name', 'email', 'email_verified_at', 'created_at', 'updated_at']),
+                'account' => DB::table('users')->where('id', $id)->first(['id', 'name', 'email', 'email_verified_at', 'preferred_locale', 'created_at', 'updated_at']),
             ];
             // Fixed list of application-owned tables; never export credentials, caches or sessions.
             foreach ([

@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Cache;
 
 class TranslationService
 {
-    protected string $fallback = 'en';
+    private const FALLBACK_LOCALES = ['lt', 'en'];
     /** @var array<string, array<string, array<string, string|null>>>|null */
     private ?array $translations = null;
 
@@ -17,10 +17,12 @@ class TranslationService
         [$group, $key] = $this->splitKey($fullKey);
         $locale = app()->getLocale();
         $cached = $this->cachedTranslations();
-        $value = $cached[$locale][$group][$key] ?? null;
-
-        if (!$this->hasValue($value) && $locale !== $this->fallback) {
-            $value = $cached[$this->fallback][$group][$key] ?? null;
+        $value = null;
+        foreach (array_unique([$locale, ...self::FALLBACK_LOCALES]) as $candidate) {
+            $value = $cached[$candidate][$group][$key] ?? null;
+            if ($this->hasValue($value)) {
+                break;
+            }
         }
         if ($value === null || !$this->hasValue($value)) {
             return $fullKey;
@@ -45,10 +47,11 @@ class TranslationService
     {
         $cached = $this->cachedTranslations();
         $locale = app()->getLocale();
-        $fallback = array_filter($cached[$this->fallback][$group] ?? [], $this->hasValue(...));
-        $local = array_filter($cached[$locale][$group] ?? [], $this->hasValue(...));
-
-        return array_replace($fallback, $local);
+        $result = [];
+        foreach (array_reverse(array_unique([$locale, ...self::FALLBACK_LOCALES])) as $candidate) {
+            $result = array_replace($result, array_filter($cached[$candidate][$group] ?? [], $this->hasValue(...)));
+        }
+        return $result;
     }
 
     private function hasValue(?string $value): bool

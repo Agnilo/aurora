@@ -27,13 +27,13 @@
 
         <div class="app-header-actions">
             <nav class="app-languages" aria-label="{{ t('app_shell.language') }}">
-                @foreach (['lt', 'en'] as $language)
+                @foreach (app(\App\Services\LocaleCatalog::class)->activeCodes() as $language)
                     <a href="{{ route('lang.switch', ['locale' => $language]) }}"
                        lang="{{ $language }}" hreflang="{{ $language }}"
                        @if (app()->getLocale() === $language) aria-current="page" @endif>
                         {{ strtoupper($language) }}
                     </a>
-                    @if ($loop->first)<span aria-hidden="true">/</span>@endif
+                    @if (!$loop->last)<span aria-hidden="true">/</span>@endif
                 @endforeach
             </nav>
 

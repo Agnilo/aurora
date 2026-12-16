@@ -1,6 +1,9 @@
 <fieldset class="auth-legal-confirmations">
     <legend>{{ t('legal.registration_title') }}</legend>
     <p class="auth-legal-note">{{ t('legal.registration_preview') }}</p>
+    @if(!in_array(app()->getLocale(), ['lt', 'en'], true))
+        <p class="auth-legal-note">{{ t('legal.document_locale_fallback') }}</p>
+    @endif
     <div class="auth-legal-links">
         @foreach (['terms', 'privacy', 'cookies'] as $document)
             <a href="{{ route('legal.show', ['locale' => app()->getLocale(), 'document' => $document]) }}"
