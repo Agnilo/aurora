@@ -33,6 +33,7 @@ auth.json
 /playwright-report/
 /coverage/
 /phpstan-results.txt
+/backups/
 
 # Performance reports
 /performance-results.txt
@@ -48,6 +49,7 @@ auth.json
 /aurora-legacy-migration-data.json
 /schema-fingerprint.txt
 /aurora-translation-integrity.json
+
 
 # Temporary migration packages
 /l82b3b-package/
