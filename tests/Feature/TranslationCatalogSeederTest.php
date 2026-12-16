@@ -23,10 +23,11 @@ final class TranslationCatalogSeederTest extends TestCase
         $this->assertSame('dashboard.you_can', $service->get('dashboard.you_can'));
         $this->seed(TranslationSeeder::class);
         $this->assertDatabaseCount('translation_groups', 44);
-        $this->assertDatabaseCount('translations', 4566);
-        $this->assertSame(2283, DB::table('translations')->where('language_code', 'lt')->count());
-        $this->assertSame(2283, DB::table('translations')->where('language_code', 'en')->count());
+        $this->assertDatabaseCount('translations', 4582);
+        $this->assertSame(2291, DB::table('translations')->where('language_code', 'lt')->count());
+        $this->assertSame(2291, DB::table('translations')->where('language_code', 'en')->count());
         $this->assertSame('Tu gali.', $service->get('dashboard.you_can'));
+        $this->assertSame('Norėdami ištrinti kalbą, pirmiausia ją deaktyvuokite.', $service->get('admin.language_active_protected'));
         app()->setLocale('en');
         $this->assertSame('You can.', $service->get('dashboard.you_can'));
         app()->setLocale('lt');

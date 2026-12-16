@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Aurora')</title>
     <link rel="icon" type="image/x-icon" href="data:,">
-    @vite(['resources/css/vendor/fonts.css', 'resources/css/frontend/auth.css', 'resources/js/auth.js'])
+    @vite(['resources/js/language-switch.js', 'resources/css/vendor/fonts.css', 'resources/css/frontend/auth.css', 'resources/js/auth.js'])
     @include('layouts.partials.system-toast-assets')
 </head>
 
@@ -22,12 +22,19 @@
                 @endif
             </a>
             <nav class="auth-languages" aria-label="{{ t('auth.language') }}">
-                @foreach (app(\App\Services\LocaleCatalog::class)->activeCodes() as $language)
-                    <a href="{{ route('lang.switch', ['locale' => $language]) }}" lang="{{ $language }}"
-                        hreflang="{{ $language }}" @if (app()->getLocale() === $language) aria-current="page" @endif>
-                        {{ strtoupper($language) }}
-                    </a>
-                @endforeach
+                @php
+                    $languageCodes = app(\App\Services\LocaleCatalog::class)->activeCodes();
+                @endphp
+                @if(count($languageCodes) > 2)
+                    @include('layouts.partials.language-select')
+                @else
+                    @foreach ($languageCodes as $language)
+                        <a href="{{ route('lang.switch', ['locale' => $language]) }}" lang="{{ $language }}"
+                            hreflang="{{ $language }}" @if (app()->getLocale() === $language) aria-current="page" @endif>
+                            {{ strtoupper($language) }}
+                        </a>
+                    @endforeach
+                @endif
             </nav>
         </header>
         <main id="main" class="auth-main">

@@ -47,6 +47,7 @@ auth.json
 /aurora-system-data-utf8.json
 /aurora-legacy-migration-data.json
 /schema-fingerprint.txt
+/aurora-translation-integrity.json
 
 # Temporary migration packages
 /l82b3b-package/

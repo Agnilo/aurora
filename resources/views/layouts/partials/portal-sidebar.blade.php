@@ -128,12 +128,19 @@
                             <span>{{ t('app_shell.language') }}</span>
                         </span>
                         <span class="aurora-rail-profile-language-options">
-                            @foreach(app(\App\Services\LocaleCatalog::class)->activeCodes() as $language)
-                                <a class="dropdown-item aurora-rail-menu-language"
-                                    href="{{ route('lang.switch', ['locale' => $language]) }}" lang="{{ $language }}"
-                                    hreflang="{{ $language }}" @if($railLocale === $language) aria-current="true"
-                                    @endif>{{ strtoupper($language) }}</a>
-                            @endforeach
+                            @php
+                                $languageCodes = app(\App\Services\LocaleCatalog::class)->activeCodes();
+                            @endphp
+                            @if(count($languageCodes) > 2)
+                                @include('layouts.partials.language-select')
+                            @else
+                                @foreach($languageCodes as $language)
+                                    <a class="dropdown-item aurora-rail-menu-language"
+                                        href="{{ route('lang.switch', ['locale' => $language]) }}" lang="{{ $language }}"
+                                        hreflang="{{ $language }}" @if($railLocale === $language) aria-current="true"
+                                        @endif>{{ strtoupper($language) }}</a>
+                                @endforeach
+                            @endif
                         </span>
                     </li>
                     @role('admin')

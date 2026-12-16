@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>{{ t('legal.' . $document) }} | Aurora</title>
-    @vite(['resources/css/vendor/fonts.css', 'resources/css/frontend/welcome.css'])
+    @vite(['resources/js/language-switch.js', 'resources/css/vendor/fonts.css', 'resources/css/frontend/welcome.css'])
 </head>
 <body class="welcome-page legal-page">
     <a class="welcome-skip" href="#main">{{ t('welcome.skip') }}</a>
@@ -15,12 +15,19 @@
                 <img class="welcome-logo" src="{{ asset('images/welcome/wordmark-1024-cropped.png') }}" alt="Aurora">
             </a>
             <nav class="welcome-languages" aria-label="{{ t('welcome.language') }}">
-                @foreach (app(\App\Services\LocaleCatalog::class)->activeCodes() as $language)
+                @php
+                    $languageCodes = app(\App\Services\LocaleCatalog::class)->activeCodes();
+                @endphp
+                @if(count($languageCodes) > 2)
+                    @include('layouts.partials.language-select', ['languageDocument' => $document])
+                @else
+                @foreach ($languageCodes as $language)
                     <a href="{{ route('legal.show', ['locale' => $language, 'document' => $document]) }}"
                         lang="{{ $language }}" hreflang="{{ $language }}"
                         @if (app()->getLocale() === $language) aria-current="page" @endif>{{ strtoupper($language) }}</a>
                     @if (!$loop->last)<span aria-hidden="true">/</span>@endif
                 @endforeach
+                @endif
             </nav>
         </header>
         <main class="legal-main" id="main">

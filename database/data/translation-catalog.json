@@ -41403,6 +41403,150 @@
       "value": "XP and coin rewards for achieved activity streaks. Previous rewards are not rewritten.",
       "created_at": "2026-12-06 00:00:00",
       "updated_at": "2026-12-06 00:00:00"
+    },
+    {
+      "id": 5334,
+      "group": "admin",
+      "key": "language_core_protected",
+      "language_code": "lt",
+      "value": "Pagrindinės sistemos kalbos ištrinti negalima.",
+      "created_at": "2026-12-16 00:00:00",
+      "updated_at": "2026-12-16 00:00:00"
+    },
+    {
+      "id": 5335,
+      "group": "admin",
+      "key": "language_core_protected",
+      "language_code": "en",
+      "value": "A core system language cannot be deleted.",
+      "created_at": "2026-12-16 00:00:00",
+      "updated_at": "2026-12-16 00:00:00"
+    },
+    {
+      "id": 5336,
+      "group": "admin",
+      "key": "language_delete_with_translations",
+      "language_code": "lt",
+      "value": "Ar tikrai norite ištrinti kalbą ir visus jos vertimus? Šio veiksmo atšaukti negalima.",
+      "created_at": "2026-12-16 00:00:00",
+      "updated_at": "2026-12-16 00:00:00"
+    },
+    {
+      "id": 5337,
+      "group": "admin",
+      "key": "language_delete_with_translations",
+      "language_code": "en",
+      "value": "Are you sure you want to delete this language and all its translations? This action cannot be undone.",
+      "created_at": "2026-12-16 00:00:00",
+      "updated_at": "2026-12-16 00:00:00"
+    },
+    {
+      "id": 5338,
+      "group": "admin",
+      "key": "translation_requires_value",
+      "language_code": "lt",
+      "value": "Įveskite bent vieną vertimą. Norėdami pašalinti visą raktą naudokite ištrynimo veiksmą.",
+      "created_at": "2026-12-16 00:00:00",
+      "updated_at": "2026-12-16 00:00:00"
+    },
+    {
+      "id": 5339,
+      "group": "admin",
+      "key": "translation_requires_value",
+      "language_code": "en",
+      "value": "Enter at least one translation. To remove the entire key use the delete action.",
+      "created_at": "2026-12-16 00:00:00",
+      "updated_at": "2026-12-16 00:00:00"
+    },
+    {
+      "id": 5340,
+      "group": "admin",
+      "key": "import_summary_v2",
+      "language_code": "lt",
+      "value": "Importas baigtas. Pridėta: :added. Atnaujinta: :updated. Praleista: :skipped. Netinkama: :invalid. Sukurta grupių: :groups.",
+      "created_at": "2026-12-16 00:00:00",
+      "updated_at": "2026-12-16 00:00:00"
+    },
+    {
+      "id": 5341,
+      "group": "admin",
+      "key": "import_summary_v2",
+      "language_code": "en",
+      "value": "Import complete. Added: :added. Updated: :updated. Skipped: :skipped. Invalid: :invalid. Groups created: :groups.",
+      "created_at": "2026-12-16 00:00:00",
+      "updated_at": "2026-12-16 00:00:00"
+    },
+    {
+      "id": 5342,
+      "group": "admin",
+      "key": "language_active_protected",
+      "language_code": "lt",
+      "value": "Norėdami ištrinti kalbą, pirmiausia ją deaktyvuokite.",
+      "created_at": "2026-12-16 00:00:00",
+      "updated_at": "2026-12-16 00:00:00"
+    },
+    {
+      "id": 5343,
+      "group": "admin",
+      "key": "language_active_protected",
+      "language_code": "en",
+      "value": "Deactivate the language before deleting it.",
+      "created_at": "2026-12-16 00:00:00",
+      "updated_at": "2026-12-16 00:00:00"
+    },
+    {
+      "id": 5344,
+      "group": "admin",
+      "key": "translation_csv_help",
+      "language_code": "lt",
+      "value": "Importuojant CSV failą, esami vertimai atnaujinami. Tuščios reikšmės praleidžiamos.",
+      "created_at": "2026-12-16 00:00:00",
+      "updated_at": "2026-12-16 00:00:00"
+    },
+    {
+      "id": 5345,
+      "group": "admin",
+      "key": "translation_csv_help",
+      "language_code": "en",
+      "value": "CSV import updates existing translations. Empty values are skipped.",
+      "created_at": "2026-12-16 00:00:00",
+      "updated_at": "2026-12-16 00:00:00"
+    },
+    {
+      "id": 5346,
+      "group": "legal",
+      "key": "document_locale_fallback",
+      "language_code": "lt",
+      "value": "Šis dokumentas pateikiamas lietuvių kalba, nes pasirinktos kalbos dokumentas dar neparengtas.",
+      "created_at": "2026-12-16 00:00:00",
+      "updated_at": "2026-12-16 00:00:00"
+    },
+    {
+      "id": 5347,
+      "group": "legal",
+      "key": "document_locale_fallback",
+      "language_code": "en",
+      "value": "This document is shown in Lithuanian because it is not yet available in the selected language.",
+      "created_at": "2026-12-16 00:00:00",
+      "updated_at": "2026-12-16 00:00:00"
+    },
+    {
+      "id": 5348,
+      "group": "admin",
+      "key": "group_not_empty",
+      "language_code": "lt",
+      "value": "Grupės ištrinti negalima, kol joje yra vertimų.",
+      "created_at": "2026-12-16 00:00:00",
+      "updated_at": "2026-12-16 00:00:00"
+    },
+    {
+      "id": 5349,
+      "group": "admin",
+      "key": "group_not_empty",
+      "language_code": "en",
+      "value": "A group cannot be deleted while it contains translations.",
+      "created_at": "2026-12-16 00:00:00",
+      "updated_at": "2026-12-16 00:00:00"
     }
   ]
 }

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ t('welcome.description') }}">
     <title>@yield('title', 'Aurora').</title>
-    @vite(['resources/css/vendor/fonts.css', 'resources/css/frontend/welcome.css', 'resources/js/aurora-system-toasts.js'])
+    @vite(['resources/js/language-switch.js', 'resources/css/vendor/fonts.css', 'resources/css/frontend/welcome.css', 'resources/js/aurora-system-toasts.js'])
     @include('layouts.partials.system-toast-assets')
 </head>
 <body class="welcome-page">
@@ -24,12 +24,19 @@
 
             <div class="welcome-header-actions">
                 <nav class="welcome-languages" aria-label="{{ t('welcome.language') }}">
-                    @foreach (app(\App\Services\LocaleCatalog::class)->activeCodes() as $language)
+                    @php
+                        $languageCodes = app(\App\Services\LocaleCatalog::class)->activeCodes();
+                    @endphp
+                    @if(count($languageCodes) > 2)
+                        @include('layouts.partials.language-select')
+                    @else
+                    @foreach ($languageCodes as $language)
                         <a href="{{ route('lang.switch', ['locale' => $language]) }}"
                            lang="{{ $language }}" hreflang="{{ $language }}"
                            @if (app()->getLocale() === $language) aria-current="page" @endif>{{ strtoupper($language) }}</a>
                         @if (!$loop->last)<span aria-hidden="true">/</span>@endif
                     @endforeach
+                    @endif
                 </nav>
 
                 @auth

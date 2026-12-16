@@ -21,6 +21,7 @@ export default defineConfig({
                 'resources/js/onboarding.js',
                 'resources/css/frontend/welcome.css',
                 'resources/js/aurora-system-toasts.js',
+                'resources/js/language-switch.js',
             ],
             refresh: true,
         }),

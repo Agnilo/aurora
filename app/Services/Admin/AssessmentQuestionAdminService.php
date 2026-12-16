@@ -6,7 +6,7 @@ use App\Models\Localization\Language;
 use App\Models\Localization\Translation;
 use App\Models\Preferences\AssessmentQuestion;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Cache;
+use App\Services\TranslationService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -102,7 +102,7 @@ class AssessmentQuestionAdminService
             }
             $record->update(['sort_order' => $data['sort_order']]);
         });
-        DB::afterCommit(fn() => Cache::forget('translations.cache'));
+        DB::afterCommit(fn() => app(TranslationService::class)->flushCache());
     }
 
     /**

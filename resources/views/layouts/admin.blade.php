@@ -7,7 +7,7 @@
     <title>{{ t('admin.portal_title') }}</title>
     <link rel="icon" type="image/x-icon" href="data:,">
     @include('layouts.partials.date-picker-labels')
-    @vite(['resources/css/vendor/fonts.css', 'resources/css/vendor/bootstrap.css', 'resources/css/admin/app.css', 'resources/js/admin.js'])
+    @vite(['resources/js/language-switch.js', 'resources/css/vendor/fonts.css', 'resources/css/vendor/bootstrap.css', 'resources/css/admin/app.css', 'resources/js/admin.js'])
     @include('layouts.partials.system-toast-assets')
 </head>
 

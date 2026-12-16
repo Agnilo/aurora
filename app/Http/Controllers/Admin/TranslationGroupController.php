@@ -18,7 +18,7 @@ class TranslationGroupController extends Controller
 
     public function index(): \Illuminate\Contracts\View\View
     {
-        $groups = TranslationGroup::orderBy('name')->get();
+        $groups = TranslationGroup::withCount('translations')->orderBy('name')->get();
         return view('admin.translation-groups.index', compact('groups'));
     }
 
@@ -68,7 +68,9 @@ class TranslationGroupController extends Controller
 
     public function destroy(string $locale, TranslationGroup $translation_group): \Illuminate\Http\RedirectResponse
     {
-        $this->service->delete($translation_group);
+        if (!$this->service->delete($translation_group)) {
+            return back()->with('error', t('admin.group_not_empty'));
+        }
         return redirect()->route('admin.translation-groups.index', $locale)
             ->with('success', t('admin.group_deleted'));
     }

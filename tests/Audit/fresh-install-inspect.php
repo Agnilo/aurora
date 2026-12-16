@@ -55,14 +55,24 @@ foreach (['core-system', 'badge-catalog', 'mascot-catalog', 'translation-catalog
     ensure(is_array($data) && array_intersect_key($catalog, $data) === [], 'Duplicate catalog table.');
     $catalog += $data;
 }
-ensure(count($catalog) === 23 && array_sum(array_map('count', $catalog)) === 4813, 'Unexpected catalog totals.');
+ensure(count($catalog) === 23 && array_sum(array_map('count', $catalog)) === 4829, 'Unexpected catalog totals.');
 $tables = DB::select("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name");
 $tableNames = array_column($tables, 'name');
-ensure(count($tableNames) === 63, 'Unexpected table count.');
+ensure(count($tableNames) === 64, 'Unexpected table count.');
 $indexes = DB::select("SELECT name FROM sqlite_master WHERE type='index' AND sql IS NOT NULL AND tbl_name <> 'migrations'");
 ensure(count($indexes) === 67, 'Unexpected explicit index count.');
 $history = DB::table('migrations')->pluck('migration')->all();
-ensure($history === ['2026_12_05_235900_create_aurora_baseline'], 'Unexpected migration history.');
+$expectedHistory = [
+    '2026_12_05_235900_create_aurora_baseline',
+    '2026_12_12_213752_create_google_calendar_connections_table',
+    '2026_12_12_222235_add_automatic_sync_to_google_calendar_connections',
+    '2026_12_12_222914_add_sync_habits_to_google_calendar_connections',
+    '2026_12_12_225000_add_activity_types_to_google_calendar_connections',
+    '2026_12_16_203000_add_preferred_locale_to_users_table',
+];
+sort($history, SORT_STRING);
+ensure($history === $expectedHistory, 'Unexpected migration history.');
+ensure(in_array('preferred_locale', array_column(DB::select('PRAGMA table_info(users)'), 'name'), true), 'Missing preferred locale column.');
 $counts = [];
 $snapshots = [];
 foreach ($tableNames as $table) {
@@ -113,11 +123,11 @@ ensure(DB::selectOne('PRAGMA integrity_check')->integrity_check === 'ok', 'Integ
 ensure((int) DB::selectOne('PRAGMA foreign_keys')->foreign_keys === 1, 'Foreign keys disabled.');
 $summary = [
     'sqlite_version' => DB::selectOne('SELECT sqlite_version() AS version')->version,
-    'application_tables' => 62,
-    'migration_history_rows' => 1,
+    'application_tables' => 63,
+    'migration_history_rows' => 6,
     'explicit_indexes' => count($indexes),
     'catalog_tables' => count($catalog),
-    'catalog_rows' => 4813,
+    'catalog_rows' => 4829,
     'table_counts' => $counts,
     'badge_icons_verified' => count($badgeHashes),
     'mascot_png_verified' => count($mascotHashes),
@@ -126,4 +136,4 @@ $summary = [
     'snapshot_sha256' => hash('sha256', json_encode([$snapshots, $badgeHashes, $mascotHashes], JSON_THROW_ON_ERROR)),
 ];
 file_put_contents(__DIR__ . '/fresh-install-inspection.json', json_encode($summary, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
-echo "Verified all 4,813 catalog rows, empty non-catalog tables, and image assets.\n";
+echo "Verified all 4,829 catalog rows, empty non-catalog tables, and image assets.\n";

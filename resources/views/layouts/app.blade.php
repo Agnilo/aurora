@@ -24,7 +24,7 @@
             }
         } catch { }
     </script>
-    @vite(['resources/css/vendor/fonts.css', 'resources/css/vendor/bootstrap.css', 'resources/css/frontend/app.css', 'resources/js/app.js'])
+    @vite(['resources/js/language-switch.js', 'resources/css/vendor/fonts.css', 'resources/css/vendor/bootstrap.css', 'resources/css/frontend/app.css', 'resources/js/app.js'])
 
 
     @php

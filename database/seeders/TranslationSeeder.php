@@ -85,7 +85,7 @@ final class TranslationSeeder extends Seeder
     {
         if (
             array_keys($data) !== ['translation_groups', 'translations']
-            || count($data['translation_groups']) !== 44 || count($data['translations']) !== 4566
+            || count($data['translation_groups']) !== 44 || count($data['translations']) !== 4582
         ) {
             throw new RuntimeException('Unexpected translation catalog size.');
         }
@@ -109,7 +109,7 @@ final class TranslationSeeder extends Seeder
             }
             $pairs[$locale][$key] = true;
         }
-        if (count($pairs['lt']) !== 2283 || count($pairs['en']) !== 2283 || array_diff_key($pairs['lt'], $pairs['en']) !== []) {
+        if (count($pairs['lt']) !== 2291 || count($pairs['en']) !== 2291 || array_diff_key($pairs['lt'], $pairs['en']) !== []) {
             throw new RuntimeException('Incomplete LT/EN translation pairs.');
         }
     }

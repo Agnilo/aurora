@@ -43,10 +43,22 @@ class TranslationGroupService
         app('translation')->flushCache();
     }
 
-    public function delete(TranslationGroup $group): void
+    public function delete(TranslationGroup $group): bool
     {
-        $group->delete();
-        app('translation')->flushCache();
+        $deleted = DB::transaction(function () use ($group): bool {
+            $current = TranslationGroup::query()->lockForUpdate()->findOrFail($group->id);
+            // No foreign key on translations.group: refuse to orphan existing translations.
+            if ($current->key === 'group' || $current->translations()->exists()) {
+                return false;
+            }
+            Translation::query()->where('group', 'group')
+                ->where('key', $current->key . '.group')->delete();
+            return (bool) $current->delete();
+        }, 3);
+        if ($deleted) {
+            app('translation')->flushCache();
+        }
+        return $deleted;
     }
 
     private function ensureGroupTranslations(TranslationGroup $group): void
